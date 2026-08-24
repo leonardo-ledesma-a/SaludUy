@@ -1,23 +1,78 @@
-package logica;
+package Logica;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+
 
 public class HandlerUsuario {
-	private static HandlerUsuario instance;
-	
-	private Map<String, Usuario> users;
-	
-	private HandlerUsuario(){};
-	
-	
-	public HandlerUsuario getInstance() {
-		if (instance == null) {
-			instance = new HandlerUsuario();
-		}
-		return instance;
-	}
-	
-	//public HandlerUsuario
-	
+private static HandlerUsuario instance;
+
+private Map<String, Usuario> users;
+
+private HandlerUsuario() {
+    users = new HashMap<>();
+}
+
+public static HandlerUsuario getInstance() {
+    if (instance == null) {
+        instance = new HandlerUsuario();
+    }
+    return instance;
+}
+
+public int existeNicknameCorreo(String nickname, String correo) {
+
+    boolean existeNick = users.containsKey(nickname);
+    boolean existeCorreo = false;
+
+    for (Usuario u : users.values()) {
+        if (u.getCorreo().equals(correo)) {
+            existeCorreo = true;
+        }
+    }
+
+    if (!existeNick && !existeCorreo)
+        return 0;
+
+    if (existeNick && !existeCorreo)
+        return 1;
+
+    if (!existeNick && existeCorreo)
+        return 2;
+
+    return 3;
+}
+
+public void agregarPaciente(Paciente p) {
+    users.put(p.getNickname(), p);
+}
+
+public void agregarMedico(Medico m) {
+    users.put(m.getNickname(), m);
+}
+
+public List<DTPaciente> listarPacientes() {
+
+    List<DTPaciente> pacientes = new ArrayList<>();
+
+    for (Usuario u : users.values()) {
+
+        if (u instanceof Paciente) {
+
+            Paciente p = (Paciente) u;
+
+            DTPaciente dtp = p.getDTPaciente();
+
+            pacientes.add(dtp);
+        }
+    }
+
+    return pacientes;
+}
+
+public Usuario obtenerUsuario(String nickname) {
+    return users.get(nickname);
+}
 }

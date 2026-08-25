@@ -1,34 +1,34 @@
 package datatypes;
 
-import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class DTDiaConsulta {
 	private String nombre;
 	private String descripcion;
 	private DiaSemana dia;
-	private LocalDate fecha;
+	private LocalTime horaInicio;
 	private float costo;
 	
-	public DTDiaConsulta(String nom, String descrip,DiaSemana diaSem,LocalDate fechaAct,float cost) {
-		nombre=nom;
-		descripcion=descrip;
-		dia=diaSem;
-		fecha=fechaAct;
-		costo=cost;
+	public DTDiaConsulta(String nom, String descrip,DiaSemana diaSem,LocalTime fechaAct,float cost) {
+		this.nombre=nom;
+		this.descripcion=descrip;
+		this.dia=diaSem;
+		this.horaInicio=fechaAct;
+		this.costo=cost;
 	}
 	public String getNombre() {
-		return nombre;
+		return this.nombre;
 	}
 	public String getDescripcion() {
-		return descripcion;
+		return this.descripcion;
 	}
 	public DiaSemana getDiaSemana() {
-		return dia;
+		return this.dia;
 	}
-	public LocalDate getFecha() {
-		return fecha;
+	public LocalTime getFecha() {
+		return this.horaInicio;
 	}
 	public float getCosto() {
-		return costo;
+		return this.costo;
 	}
 }

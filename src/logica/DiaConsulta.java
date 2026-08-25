@@ -1,5 +1,9 @@
 package logica;
 
+import datatypes.DiaSemana;
+import datatypes.DTDiaConsulta;
+import datatypes.DTConsulta;
+
 import java.time.LocalTime;
 import java.util.ArrayList;
 
@@ -59,7 +63,7 @@ public void setCosto(float costo) {this.costo = costo;}
 public ArrayList<DTConsulta> obtenerConsultas(){
 	ArrayList<DTConsulta> res;
 	for (Consulta consulta : this.consultas) {
-		res.add(consulta.getDTConsulta)
+		res.add(consulta.getDTConsulta())
 	}
 	return res;
 }

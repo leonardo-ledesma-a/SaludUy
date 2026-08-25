@@ -4,6 +4,7 @@ import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
 
+import java.util.List;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
@@ -18,7 +19,7 @@ private float costo;
 
 private Clinica clinica;
 private Especialidad especialidad;
-private ArrayList<Consulta> consultas;
+private List<Consulta> consultas;
 
 DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, Clinica clinica, Especialidad especialidad){
 	this.nombre = nombre;
@@ -61,7 +62,7 @@ public void setCosto(float costo) {this.costo = costo;}
 
 
 public ArrayList<DTConsulta> obtenerConsultas(){
-	ArrayList<DTConsulta> res;
+	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : this.consultas) {
 		res.add(consulta.getDTConsulta())
 	}
@@ -75,11 +76,11 @@ public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
 	boolean encontrado = false;
 	
 	while ((!encontrado) && (i < fin)){										//itera desde el inicio buscando la consulta con nombre nombreConsulta
-		encontrado = consultas[i].getNombre == nombreConsulta;
+		encontrado = consultas.get(i).getNombre() == nombreConsulta;
 	}
 	
 	if (encontrado) {														//Si la encontró agrega la reserva a esa consulta;
-		consultas[i].agregarReserva(reserva);
+		consultas.get(i).agregarReserva(reserva);
 	}
 	
 	return encontrado;

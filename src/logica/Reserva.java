@@ -4,47 +4,39 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class Reserva {
-private 
-   		LocalDate fecha;
-   		int nroPaciente;
-		float Costo;
-		boolean usaBeneficio;
-public 
- 	  LocalDate getFecha() {
-		return this.fecha;
-};
- 	  int getNroPaciente() {
- 	  return this.nroPaciente;
- 	  };
+   		private LocalDate fecha;
+   		private int nroPaciente;
+		private float costo;
+		private boolean usaBeneficio;
+		
+ 	  public LocalDate getFecha() {return this.fecha; };
  	  
- 	  float getCosto() {
- 		  return this.Costo;
- 	  }; 
+ 	  public int getNroPaciente() { return this.nroPaciente; }
  	  
- 	  boolean isUsaBeneficio() { return usaBeneficio; }
+ 	  public float getCosto() { return this.costo; } 
  	  
- 	  void setFecha(LocalDate Fecha) {
- 		  this.fecha = Fecha;
- 	  };
- 	  void setNroPaciente(int nroPaciente) {
- 		  this.nroPaciente = nroPaciente;
- 	  };
- 	  void setCosto(float Costo) {
- 		  this.Costo = Costo;
- 	  };
- 	  Reserva(){};
- 	  Reserva(LocalDate fecha, int nroPaciente, float Costo){
+ 	  public boolean isUsaBeneficio() { return usaBeneficio; }
+ 	  
+ 	  public void setFecha(LocalDate fecha) { this.fecha = fecha; };
+ 	  
+ 	  public void setNroPaciente(int nroPaciente) { this.nroPaciente = nroPaciente; }
+ 	  
+ 	 
+ 	  public void setCosto(float costo) { this.costo = costo; }
+ 	  
+ 	  public Reserva(){};
+ 	  public Reserva(LocalDate fecha, int nroPaciente, float costo){
  		  this.fecha = fecha;
  		  this.nroPaciente = nroPaciente;
- 		  this.Costo = Costo; 
+ 		  this.costo = costo; 
  	  };
  	  Reserva(Reserva obj){
  		  this.fecha = obj.fecha;
  		  this.nroPaciente = obj.nroPaciente;
- 		  this.Costo = obj.Costo; 
+ 		  this.costo = obj.costo; 
  	  };
- 	  DTReserva getDTReserva() {
- 		  DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.Costo, this.usaBeneficio);
+ 	  public DTReserva getDTReserva() {
+ 		  DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio);
  		  return DT;
  	  };
  	  

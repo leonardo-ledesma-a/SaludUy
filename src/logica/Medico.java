@@ -1,6 +1,6 @@
 package logica;
 
-import datatypes.*;
+import datatypes.Mes;
 import java.util.ArrayList;
 
 public class Medico extends Usuario {
@@ -12,6 +12,8 @@ public class Medico extends Usuario {
 	
 	private ArrayList <Especialidad> especialidades;
 	private ArrayList <Consulta> consultas;
+	
+	//constructor
 	
 	Medico (String nickname, String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, ArrayList<Especialidad> especialidades){
 		super(nickname, nombre, apellido, correo);
@@ -32,6 +34,8 @@ public class Medico extends Usuario {
 		this.sitioWeb = "";
 	}
 	
+	//getters
+	
 	public int getNroRegistro() {return this.nroRegistro;}
 	
 	public Mes getLicencia() {return this.licencia;}
@@ -40,7 +44,15 @@ public class Medico extends Usuario {
 	
 	public String getSitioWeb() {return this.sitioWeb;}
 	
-
+	//setters
+	
+	public void setNroRegistro(int nroRegistro) {this.nroRegistro = nroRegistro;}
+	
+	public void setLicencia(Mes licencia) {this.licencia = licencia;}
+	
+	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;}
+	
+	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;}
 	
 	
 	

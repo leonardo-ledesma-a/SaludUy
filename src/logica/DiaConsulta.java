@@ -1,0 +1,85 @@
+package logica;
+
+import java.time.LocalTime;
+
+public class DiaConsulta {
+
+	
+private String nombre;
+private String descripcion;
+private DiaSemana dia;
+private LocalTime horaInicio;	
+private float costo;
+
+private Clinica clinica;
+private Especialidad especialidad;
+private ArrayList<Consulta> consultas;
+
+DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, Clinica clinica, Especialidad especialidad){
+	this.nombre = nombre;
+	this.descripcion = descripcion;
+	this.dia = dia;
+	this.horaInicio = horaInicio;
+	this.costo = costo;
+	this.clinica = clinica;
+	this.especialidad = especialidad;
+}
+
+//getters
+
+public String getNombre() {return nombre;}
+
+public String getDescripcion() {return descripcion;}
+
+public DiaSemana getDia() {return dia;}
+
+public LocalTime getHoraInicio() {return horaInicio;}
+
+public float getCosto() {return costo;}
+
+public DTDiaConsulta getDiaConsulta() {
+	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo);
+	return dtc;
+}
+
+//setters 
+
+public void setNombre(String nombre) {this.nombre = nombre;}
+
+public void setDescripcion(String descripcion) {this.descripcion = descripcion;}
+
+public void setDia(DiaSemana dia) {this.dia = dia;}
+
+public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
+
+public void setCosto(float costo) {this.costo = costo;}
+
+
+public ArrayList<DTConsulta> obtenerConsultas(){
+	ArrayList<DTConsulta> res;
+	for (Consulta consulta : this.consultas) {
+		res.add(consulta.getDTConsulta)
+	}
+	return res;
+}
+
+public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
+	
+	int fin = this.consultas.size();
+	int i = 0;
+	boolean encontrado = false;
+	
+	while ((!encontrado) && (i < fin)){										//itera desde el inicio buscando la consulta con nombre nombreConsulta
+		encontrado = consultas[i].getNombre == nombreConsulta;
+	}
+	
+	if (encontrado) {														//Si la encontró agrega la reserva a esa consulta;
+		consultas[i].agregarReserva(reserva);
+	}
+	
+	return encontrado;
+	
+}
+
+
+}

@@ -1,6 +1,6 @@
 package datatypes;
 
-enum Mes{
+public enum Mes{
 	Enero,
 	Febrero, 
 	Marzo, 

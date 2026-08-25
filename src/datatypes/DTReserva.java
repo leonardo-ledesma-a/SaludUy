@@ -9,13 +9,14 @@ public class DTReserva{
 	private float costo;
 	private boolean usaBeneficio;
 		
-	public DTReserva(LocalDate fecha, int nroPaciente, float costo) {
+	public DTReserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) {
 	 	  this.fecha = fecha;
 	 	  this.nroPaciente = nroPaciente;
-	 	  this.costo = costo; 
+	 	  this.costo = costo;
+	 	  this.usaBeneficio = usaBeneficio;
 	 }
 	 	  
-		
+	
 	public LocalDate getFecha() { return fecha; }
 		
 	public int getNroPaciente() { return nroPaciente; }

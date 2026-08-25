@@ -39,6 +39,9 @@ public
  		  this.nroPaciente = obj.nroPaciente;
  		  this.Costo = obj.Costo; 
  	  };
- 	  DTReserva getDTReserva() {};
+ 	  DTReserva getDTReserva() {
+ 		  DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.Costo);
+ 		  return DT;
+ 	  };
  	  
 };

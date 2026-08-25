@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import datatypes.DTUsuario;
 import datatypes.DTMedico;
 import datatypes.DTConsulta;
+import java.util.List;
 
 public class Medico extends Usuario {
 	
@@ -13,12 +14,12 @@ public class Medico extends Usuario {
 	private float costoAdicional;
 	private String sitioWeb;
 	
-	private ArrayList <Especialidad> especialidades;
-	private ArrayList <Consulta> consultas;
+	private List<Especialidad> especialidades;
+	private List<Consulta> consultas;
 	
 	//constructor
 	
-	Medico (String nickname, String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, ArrayList<Especialidad> especialidades){
+	Medico (String nickname, String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -66,8 +67,8 @@ public class Medico extends Usuario {
 		}
 	
 	
-	public ArrayList<DTConsulta> obtenerConsultas() {
-		ArrayList <DTConsulta> res;
+	public List<DTConsulta> obtenerConsultas() {
+		List<DTConsulta> res;
 		for (Consulta consulta : this.consultas) {
 			res.add(consulta.getDTConsulta());
 		}

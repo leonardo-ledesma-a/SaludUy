@@ -2,6 +2,7 @@ package logica;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
@@ -16,7 +17,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		int error = hu.existeNicknameCorreo(nickname,correo);
 		if (error == 0 ) {
-			Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,ci,fechaIngreso,antecedentes);
+			Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,fechaIngreso,ci,antecedentes);
 			hu.agregarPaciente(p);
 		}
 		return error;	
@@ -24,22 +25,25 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public int altaMedico(String nickname, String nombre, String apellido, String correo, int registro,
-						  MesLicencia licencia, int costoAdicional, String web, ArrayList<String> especialidades) {
+						  Mes licencia, int costoAdicional, String web, List<String> especialidades) {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		int error = hu.existeNicknameCorreo(nickname,correo);
 		if (error == 0) {
 			HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-			ArrayList<Especialidad> esp;
+			List<Especialidad> esp = new ArrayList<>() ;
 			for (String especialidad : especialidades) {
-				esp.add(he.find(especialidad));
+				if (he.find(especialidad) != null) {
+					esp.add(he.find(especialidad));
+				}
 			}
 			Medico m = new Medico(nickname,nombre,apellido,correo,registro,licencia,costoAdicional,web,esp);
+			hu.agregarMedico(m);
 		}
 		return error;
 	}
 
 	@Override
-	public ArrayList<DTPaciente> listarPacientes() {
+	public List<DTPaciente> listarPacientes() {
 		return null;
 	}
 
@@ -49,12 +53,12 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public ArrayList<DTReserva> listarReservas(String nickname) {
+	public List<DTReserva> listarReservas(String nickname) {
 		return null;
 	}
 
 	@Override
-	public ArrayList<String> listarUsuarios() {
+	public List<String> listarUsuarios() {
 		return null;
 	}
 

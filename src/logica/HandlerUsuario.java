@@ -64,7 +64,7 @@ public List<DTPaciente> listarPacientes() {
 
             Paciente p = (Paciente) u;
 
-            DTPaciente dtp = p.getDTPaciente();
+            DTPaciente dtp = p.obtenerDTUsuario();
 
             pacientes.add(dtp);
         }

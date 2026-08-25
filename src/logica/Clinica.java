@@ -1,5 +1,7 @@
 package logica;
 import datatypes.DTClinica;
+import java.util.Map;
+import java.util.HashMap;
 
 class Clinica {
 	private String nombre;
@@ -8,6 +10,7 @@ class Clinica {
 	private String sitioWeb;
 	private float costoTicket;
 	private float costoConsulta;
+	private HashMap<String, DiaConsulta> diasconsulta;
 
 	public Clinica() {};
 	public Clinica(String nombre, String descripcion,

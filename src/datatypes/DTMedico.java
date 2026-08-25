@@ -1,6 +1,5 @@
 package datatypes;
 
-import datatypes.Mes;
 
 public class DTMedico extends DTUsuario {
 

@@ -8,7 +8,7 @@ public class DTMedico extends DTUsuario {
 	private float costoAdicional;
 	private String sitioWeb;
 	
-	DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb){
+	public DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -16,7 +16,7 @@ public class DTMedico extends DTUsuario {
 		this.sitioWeb = sitioWeb;
 	}
 	
-	DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional){
+	public DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;

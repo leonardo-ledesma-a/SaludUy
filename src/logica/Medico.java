@@ -2,6 +2,9 @@ package logica;
 
 import datatypes.Mes;
 import java.util.ArrayList;
+import datatypes.DTUsuario;
+import datatypes.DTMedico;
+import datatypes.DTConsulta;
 
 public class Medico extends Usuario {
 	

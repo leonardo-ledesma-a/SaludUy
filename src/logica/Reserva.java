@@ -25,10 +25,11 @@ public class Reserva {
  	  public void setCosto(float costo) { this.costo = costo; }
  	  
  	  public Reserva(){};
- 	  public Reserva(LocalDate fecha, int nroPaciente, float costo){
+ 	  public Reserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio){
  		  this.fecha = fecha;
  		  this.nroPaciente = nroPaciente;
  		  this.costo = costo; 
+ 		  this.usaBeneficio=usaBeneficio; //agrego
  	  };
  	  Reserva(Reserva obj){
  		  this.fecha = obj.fecha;

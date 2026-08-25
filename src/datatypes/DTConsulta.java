@@ -1,5 +1,36 @@
 package datatypes;
 
-public class DTConsulta {
 
+import java.time.LocalDate;
+
+public class DTConsulta {
+	private String nombre;
+	private LocalDate fecha;
+	private int numSala;
+	private int nroDisp;
+	private float costo;
+	
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
+		this.nombre=nombre;
+		this.fecha=fecha;
+		this.numSala=numSala;
+		this.nroDisp=nroDisp;
+		this.costo=costo;
+	}
+	
+	public String getNombre() {
+		return nombre;
+	}
+	public LocalDate getFecha() {
+		return fecha;
+	}
+	public int getNumSala() {
+		return numSala;
+	}
+	public int getNroDisp() {
+		return nroDisp;
+	}
+	public float getCosto() {
+		return costo;
+	}
 }

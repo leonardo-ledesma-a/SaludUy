@@ -2,12 +2,10 @@ package logica;
 
 import java.util.Map;
 import java.util.HashMap;
-
 import java.util.List;
 import java.util.ArrayList;
 
 import datatypes.DTDiaConsulta;
-
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;
@@ -30,7 +28,7 @@ public class HandlerDiaConsulta {
 				break;
 			}
 		
-		}mn j
+		}
 	}
 	public List<DTDiaConsulta> obtenerDTDiasConsulta(){
 		List<DTDiaConsulta> dias= new ArrayList<>();

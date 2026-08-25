@@ -1,5 +1,82 @@
 package logica;
 
-public class Consulta {
+import java.time.LocalDate;
 
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+
+import datatypes.DTReserva;
+import datatypes.DTConsulta;
+
+
+public class Consulta {
+	private String nombre;
+	private LocalDate fecha;
+	private int numSala;
+	private int nroDisp;
+	private float costo;
+	private Medico medico;
+	private Map<Integer,Reserva> reservas; //usar Integer en el map
+	
+	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico) {
+		this.nombre=nombre;
+		this.fecha=fecha;
+		this.numSala=numSala;
+		this.nroDisp=nroDisp;
+		this.costo=costo;
+		this.medico=medico;
+		reservas= new HashMap<>();
+	}
+	
+	public String getNicknMedico() {
+		return medico.getNickname();
+	}
+	
+	public List<DTReserva> getDTReservas(){
+		List<DTReserva> reservs= new ArrayList<>();
+		for(Reserva r : reservas.values()) {
+			DTReserva dtr= r.getDTReserva();
+			reservs.add(dtr);
+			
+		}
+		return reservs;
+	}
+	
+	public DTConsulta getDTConsulta() {
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo);
+		return res;
+
+	}
+	
+	public String getNombre() {
+		return nombre;
+	}
+	public LocalDate getFecha() {
+		return fecha;
+	}
+	public int getNumSala() {
+		return numSala;
+	}
+	public int getNroDisp() {
+		return nroDisp;
+	}
+	public float getCosto() {
+		return costo;
+	}
+	public Medico getMedico() {
+		return medico;
+	}
+	public List<Reserva> getReservas(){
+		List<Reserva> reservs= new ArrayList<>();
+		for(Reserva r : reservas.values()) {
+			reservs.add(r);
+		}
+		return reservs;
+	}
+	
+	public void agregarReserva(Reserva r) {
+		reservas.put(r.getNroPaciente(), r);
+	}
 }

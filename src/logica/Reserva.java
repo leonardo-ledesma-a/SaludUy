@@ -8,21 +8,25 @@ private
    		LocalDate fecha;
    		int nroPaciente;
 		float Costo;
+		boolean usaBeneficio;
 public 
  	  LocalDate getFecha() {
 		return this.fecha;
 };
- 	  int getnroPaciente() {
+ 	  int getNroPaciente() {
  	  return this.nroPaciente;
  	  };
  	  
  	  float getCosto() {
  		  return this.Costo;
  	  }; 
+ 	  
+ 	  boolean isUsaBeneficio() { return usaBeneficio; }
+ 	  
  	  void setFecha(LocalDate Fecha) {
  		  this.fecha = Fecha;
  	  };
- 	  void setnroPaciente(int nroPaciente) {
+ 	  void setNroPaciente(int nroPaciente) {
  		  this.nroPaciente = nroPaciente;
  	  };
  	  void setCosto(float Costo) {
@@ -40,7 +44,7 @@ public
  		  this.Costo = obj.Costo; 
  	  };
  	  DTReserva getDTReserva() {
- 		  DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.Costo);
+ 		  DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.Costo, this.usaBeneficio);
  		  return DT;
  	  };
  	  

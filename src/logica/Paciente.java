@@ -18,23 +18,23 @@ public class Paciente extends Usuario{
 
 	
 	// Constructor sin beneficios para Pacientes nuevos
-	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
-		super(nickname, nombre, apellido, correo);
-		this.fechaNacimiento = fechaNacimiento;
-		this.fechaIngreso = fechaIngreso;
-		this.ci = ci;
-		this.antecedentes = antecedentes;
-		this.beneficiosPorAnio = new HashMap<>();
+	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, ArrayList <Reserva> reservas) {
+		this(nickname, nombre, apellido, correo, fechaNacimiento, fechaIngreso, ci, antecedentes, reservas, null);
 	}
 	
 	
 	//Constructor con beneficios
-	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, Map<Integer, BeneficioAnual> beneficiosPorAnio) {
+	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, ArrayList <Reserva> reservas, Map<Integer, BeneficioAnual> beneficiosPorAnio) {
 		super(nickname, nombre, apellido, correo);
 		this.fechaNacimiento = fechaNacimiento;
 		this.fechaIngreso = fechaIngreso;
 		this.ci = ci;
 		this.antecedentes = antecedentes;
+		this.reservas = new ArrayList<>();
+		this.beneficiosPorAnio = new HashMap<>();
+		if (reservas != null) {
+			this.reservas.addAll(reservas);
+		}
 		if (beneficiosPorAnio != null) {
 			this.beneficiosPorAnio.putAll(beneficiosPorAnio);
 		}
@@ -51,21 +51,32 @@ public class Paciente extends Usuario{
 	
 	@Override 
 	public DTUsuario obtenerDTUsuario() {
-		DTUsuario = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo());
+		DTUsuario dtu = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes);
+		return dtu;
 	}
 	
+	
+	//La función de obtenerDTUsuario hace lo mismo que esto, no sé como debería quedar
 	public DTPaciente getDTPaciente() {
-		DTPaciente dtp = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.getFechaNacimiento(), this.getFechaIngreso(), this.getCi(), this.getAntecedentes());
+		DTPaciente dtp = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes);
 		return dtp;
 	}
-	/*
-	public ArrayList<Reservas> obtenerReservas() {
-		
-	}
-	*/
 	
-	public Reserva crearReserva(LocalDate fecha, int nroReserva, float Costo) {
-		Reserva r = new Reserva(fecha, nroReserva, Costo);
+	
+	
+	public ArrayList<DTReserva> obtenerReservas() {
+		ArrayList<DTReserva> resultado = new ArrayList<>();
+		for (Reserva r: reservas) {
+			DTReserva dtr = r.getDTReserva();
+			resultado.add(dtr);
+		}
+		return resultado;
+	}
+	
+	
+	public Reserva crearReserva(LocalDate fecha, int nroReserva, float costo) {
+		Reserva r = new Reserva(fecha, nroReserva, costo);
+		reservas.add(r);
 		return r;
 	}
 	

@@ -36,7 +36,7 @@ public class Paciente extends Usuario{
 	public String getAntecedentes() { return antecedentes; }
 	
 	@Override 
-	public DTPaciente obtenerDTUsuario() {
+	public DTUsuario obtenerDTUsuario() {
 		DTPaciente dtu = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes);
 		return dtu;
 	}

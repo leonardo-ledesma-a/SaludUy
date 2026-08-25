@@ -10,7 +10,7 @@ abstract class Usuario {
 	private String correo;
 	
 	
-	Usuario(String nickname, String nombre, String apellido, String correo){
+	protected Usuario(String nickname, String nombre, String apellido, String correo){
 		this.nickname = nickname;
 		this.nombre = nombre;
 		this.apellido = apellido;

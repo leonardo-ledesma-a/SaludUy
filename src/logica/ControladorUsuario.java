@@ -13,14 +13,29 @@ public class ControladorUsuario implements IControladorUsuario{
 	@Override
 	public int altaPaciente(String nickname,String nombre,String apellido,String correo,
 			  				 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) {
-		return 0;
-		
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		int error = hu.existeNicknameCorreo(nickname,correo);
+		if (error == 0 ) {
+			Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,ci,fechaIngreso,antecedentes);
+			hu.agregarPaciente(p);
+		}
+		return error;	
 	}
 
 	@Override
 	public int altaMedico(String nickname, String nombre, String apellido, String correo, int registro,
 						  MesLicencia licencia, int costoAdicional, String web, ArrayList<String> especialidades) {
-		return 0;
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		int error = hu.existeNicknameCorreo(nickname,correo);
+		if (error == 0) {
+			HandlerEspecialidades he = HandlerEspecialidades.getInstance();
+			ArrayList<Especialidad> esp;
+			for (String especialidad : especialidades) {
+				esp.add(he.find(especialidad));
+			}
+			Medico m = new Medico(nickname,nombre,apellido,correo,registro,licencia,costoAdicional,web,esp);
+		}
+		return error;
 	}
 
 	@Override

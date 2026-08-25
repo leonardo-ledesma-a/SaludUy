@@ -1,11 +1,6 @@
 package datatypes;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Map;
-
-import logica.BeneficioAnual;
-import logica.Reserva;
 
 public class DTPaciente extends DTUsuario{
 	

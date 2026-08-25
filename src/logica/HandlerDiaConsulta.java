@@ -40,4 +40,8 @@ public class HandlerDiaConsulta {
 		return dias;
 		
 	}
+	
+	public DiaConsulta obtenerDiaConsulta(String nombre) {
+		return diasConsulta.get(nombre); //get(nombre) equivale a find(nombre)
+	}
 }

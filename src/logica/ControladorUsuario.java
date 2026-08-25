@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
-import datatypes.MesLicencia;
+import datatypes.Mes;
 
 public class ControladorUsuario implements IControladorUsuario{
 	
@@ -19,7 +19,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public int altaMedico(String nickname, String nombre, String apellido, String correo, int registro,
-						  MesLicencia licencia, int costoAdicional, String web, ArrayList<String> especialidades) {
+						  Mes licencia, int costoAdicional, String web, ArrayList<String> especialidades) {
 		return 0;
 	}
 

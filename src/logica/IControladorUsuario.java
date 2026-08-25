@@ -1,7 +1,7 @@
 package logica;
 
 import java.time.LocalDate;
-import datatypes.MesLicencia;
+import datatypes.Mes;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -13,7 +13,7 @@ public interface IControladorUsuario {
 					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes);
 	
 	int altaMedico(String nickname,String nombre,String apellido,String correo,
-				   int registro,MesLicencia licencia,int costoAdicional,String web,ArrayList<String> especialidades);
+				   int registro,Mes licencia,int costoAdicional,String web,ArrayList<String> especialidades);
 	
 	ArrayList<DTPaciente> listarPacientes(); 
 	

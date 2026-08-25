@@ -1,6 +1,6 @@
 package datatypes;
 
-import logica.Mes;
+import datatypes.Mes;
 
 public class DTMedico extends DTUsuario {
 

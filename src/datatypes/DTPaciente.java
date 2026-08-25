@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import logica.BeneficioAnual;
-import logica.Reservas;
+import logica.Reserva;
 
 public class DTPaciente extends DTUsuario{
 	

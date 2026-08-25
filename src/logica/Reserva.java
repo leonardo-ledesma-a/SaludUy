@@ -3,7 +3,7 @@ import datatypes.DTReserva;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-class Reserva {
+public class Reserva {
 private 
    		LocalDate fecha;
    		int nroPaciente;

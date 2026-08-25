@@ -14,7 +14,7 @@ public class Paciente extends Usuario{
 	private String antecedentes;
 	
 	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
-	private ArrayList <Reservas> reservas;
+	private ArrayList <Reserva> reservas;
 
 	
 	// Constructor sin beneficios para Pacientes nuevos

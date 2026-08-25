@@ -43,7 +43,7 @@ public LocalTime getHoraInicio() {return horaInicio;}
 
 public float getCosto() {return costo;}
 
-public DTDiaConsulta getDiaConsulta() {
+public DTDiaConsulta getDTDiaConsulta() {
 	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo);
 	return dtc;
 }

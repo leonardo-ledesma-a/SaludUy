@@ -1,10 +1,10 @@
 package logica;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Iterator;
-
+import datatypes.DTClinica;
 
 class HandlerClinica{
 
@@ -18,15 +18,33 @@ public static HandlerClinica getInstance() {
 	}
  return instance;
 };
-public Set<String> listarNombreClinicas(){
+public List<String> listarNombreClinicas(){
 	Iterator<Map.Entry<String, Clinica>> it = clinicas.entrySet().iterator();
-	HashSet<String> conjunto = new HashSet();
+	List<String> conjunto = new ArrayList<String>();
 	while (it.hasNext()) {	
 		Map.Entry<String, Clinica> entry = it.next();
 		conjunto.add(entry.getKey());
 	};
 return conjunto;
 };
+
+public DTClinica seleccionarClinica(String nombreClinica) {
 	
+	Clinica c = clinicas.get(nombreClinica);
+    return c.getDTClinica();
+};
+
+public boolean altaClinica(String nombreClinica, String descripcion, String direccion, float costoTicketMedicamento,
+		float costoOrdenConsulta) {
+		boolean Existe = clinicas.containsKey(nombreClinica);
+		if (!Existe) {
+			Clinica c = new Clinica(nombreClinica, descripcion,
+					direccion, costoTicketMedicamento, costoOrdenConsulta);
+			clinicas.put(nombreClinica, c);
+			return true; //Alta dada con éxito
 	
+		}
+	return false; // No se puede dar de alta porque ya existe un usuario con ese nombre
+}
+
 }

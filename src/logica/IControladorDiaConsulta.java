@@ -10,7 +10,7 @@ public interface IControladorDiaConsulta {
 	
 	List<DTDiaConsulta> listarDiasConsultas();
 	
-	List<DTConsulta> listarConsultas(String nombreDiaConsulta);
+	List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta);
 	
 //	DTConsultaMedico consultarConsulta(DTConsulta consulta); 
 	

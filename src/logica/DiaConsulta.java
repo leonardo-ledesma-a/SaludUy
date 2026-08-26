@@ -41,6 +41,8 @@ public DiaSemana getDia() {return dia;}
 
 public LocalTime getHoraInicio() {return horaInicio;}
 
+public Especialidad getEspecialidad() {return especialidad;}
+
 public float getCosto() {return costo;}
 
 public DTDiaConsulta getDTDiaConsulta() {
@@ -64,7 +66,7 @@ public void setCosto(float costo) {this.costo = costo;}
 public ArrayList<DTConsulta> obtenerConsultas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : this.consultas) {
-		res.add(consulta.getDTConsulta())
+		res.add(consulta.getDTConsulta());
 	}
 	return res;
 }
@@ -76,7 +78,8 @@ public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
 	boolean encontrado = false;
 	
 	while ((!encontrado) && (i < fin)){										//itera desde el inicio buscando la consulta con nombre nombreConsulta
-		encontrado = consultas.get(i).getNombre() == nombreConsulta;
+		encontrado = consultas.get(i).getNombre().equals(nombreConsulta);
+		i++;
 	}
 	
 	if (encontrado) {														//Si la encontró agrega la reserva a esa consulta;
@@ -85,6 +88,18 @@ public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
 	
 	return encontrado;
 	
+}
+
+public boolean existeConsultaNombre(String nombre) {
+	for(Consulta c : consultas) {
+		if(c.getNombre().equals(nombre)) {
+			return true;
+		}
+	}
+	return false;
+}
+public void agregarConsulta(Consulta c) {
+	consultas.add(c);
 }
 
 

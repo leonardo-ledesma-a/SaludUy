@@ -27,7 +27,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDC);
-		return (disponibleReserva(String nicknameP, String nombreC));
+		return (dc.disponibleReserva(nicknameP, nombreC));
 	}
 	
 	

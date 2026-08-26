@@ -110,4 +110,22 @@ public boolean existeMedicoEspecialidad(String nick) {
 	return especialidad.existeMedico(nick);
 }
 
+public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
+	int error = 0;
+	for (Consulta c : consultas) {
+		if (nombreConsulta.equals(c.getNombre())) {
+			boolean hayC = c.hayCupos();
+			if (hayC) {
+				boolean yaR = c.yaReservado(nicknamePaciente);
+				if (yaR) {
+					error = 2;
+				}
+			} else {
+				error = 1;
+			}
+		}
+	}
+	return error;
+}
+
 }

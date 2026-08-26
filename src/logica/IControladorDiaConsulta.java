@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
-import datatypes.DTConsultaMedico;
+//import datatypes.DTConsultaMedico;
 
 public interface IControladorDiaConsulta {
 	

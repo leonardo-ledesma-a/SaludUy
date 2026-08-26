@@ -81,6 +81,18 @@ public class Consulta {
 	}
 	public void agregarConjuntoConsultas() {
 		medico.agregarConsulta(this);
-		
+	}
+	
+	public boolean hayCupos() {
+		return (nroDisp > 0);
+	}
+	
+	public boolean yaReservado(String nicknamePaciente) {
+		for (Reserva r : reservas.values()) {
+			if (nicknamePaciente.equals(r.getNickPaciente())) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

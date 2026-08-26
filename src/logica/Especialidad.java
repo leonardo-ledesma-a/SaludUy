@@ -44,6 +44,13 @@ public class Especialidad{
 	public void setDiasConsulta(ArrayList<DiaConsulta> diasConsulta) {
 		this.diasConsulta = diasConsulta;
 	}
-	
+	public Medico existeMedico(String nick) {
+		for(Medico m : medicos) {
+			if(m.getNickname().equals(nick)) {
+				return m;
+			}
+		}
+		return null;
+	}
 	
 }

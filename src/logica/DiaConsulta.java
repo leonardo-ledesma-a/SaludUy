@@ -106,6 +106,8 @@ public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int n
 	consultas.add(c);
 	return c;
 }
-
+public boolean existeMedicoEspecialidad(String nick) {
+	return especialidad.existeMedico(nick);
+}
 
 }

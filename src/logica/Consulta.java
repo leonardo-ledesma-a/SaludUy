@@ -79,4 +79,8 @@ public class Consulta {
 	public void agregarReserva(Reserva r) {
 		reservas.put(r.getNroPaciente(), r);
 	}
+	public void agregarConjuntoConsultas() {
+		medico.agregarConsulta(this);
+		
+	}
 }

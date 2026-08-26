@@ -40,11 +40,8 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		}
 		DiaConsulta dc= hd.getDiaConsulta(nomDiaConsulta);
 		Especialidad e= dc.getEspecialidad();
-		HandlerUsuario hu= HandlerUsuario.getInstance();
-		Usuario u= hu.obtenerUsuario(nickMedico);
-		Medico m = (Medico) u; //casteo a medico
-		boolean dos= m.tieneEspecialidad(e);
-		if(dos==false) {
+		Medico m= dc.existeMedicoEspecialidad(nickMedico);
+		if(m==null) {
 			return 2;
 		}
 		DiaSemana f= dc.getDia();
@@ -55,7 +52,8 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		float costoBase= dc.getCosto();
 		float costoAdicional= m.getCostoAdicional();
 		float costoConsulta= costoBase+(costoBase*costoAdicional / 100);
-		hd.crearConsultaDia(nombre, fecha, numSala, nroDisp, costoConsulta, m, dc);
+		Consulta c=dc.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta,m);
+		c.agregarConjuntoConsultas();
 		return 0;
 	}
 }

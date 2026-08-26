@@ -1,12 +1,37 @@
 package logica;
 
 import java.time.LocalDate;
+import java.util.List;
+
+import datatypes.DTConsulta;
+import datatypes.DTDiaConsulta;
 
 public class ControladorDiaConsulta implements IControladorDiaConsulta {
-	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {
-		return 1;
+	
+	@Override
+	public List<DTDiaConsulta> listarDiasConsultas() {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		return (hdc.obtenerDTDiasConsulta());
 	}
 	
+	
+	@Override
+	public List<DTConsulta> listarConsultas(String nombreDiaConsulta){
+		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
+		return (dc.obtenerConsultas());
+	}
+	
+	
+	@Override
+	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = hdc.getDiaConsulta(nombreDC);
+		return (disponibleReserva(String nicknameP, String nombreC));
+	}
+	
+	
+	@Override
 	public int altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) {
 		HandlerDiaConsulta hd= HandlerDiaConsulta.getInstance();
 		boolean uno= hd.existeNombreConsulta(nombre);

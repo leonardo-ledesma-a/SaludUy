@@ -101,6 +101,11 @@ public boolean existeConsultaNombre(String nombre) {
 public void agregarConsulta(Consulta c) {
 	consultas.add(c);
 }
+public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
+	Consulta c= new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
+	consultas.add(c);
+	return c;
+}
 
 
 }

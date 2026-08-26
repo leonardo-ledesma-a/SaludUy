@@ -56,9 +56,8 @@ public class HandlerDiaConsulta {
 		return diasConsulta.get(nombreDia); //a traves de la clave el mapa devuelve el diaConsutla correspondiente
 	}
 	
-	public void crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m, DiaConsulta dc) {
-		Consulta c= new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
-		dc.agregarConsulta(c);
+	public void crearConsultaDia(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m, DiaConsulta dc) {
+		Consulta c= dc.crearConsulta(nombre,fecha, numSala, nroDisp, costo, m);
 		m.agregarConsulta(c);
 	}
 }

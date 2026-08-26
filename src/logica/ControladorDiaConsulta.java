@@ -30,7 +30,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		float costoBase= dc.getCosto();
 		float costoAdicional= m.getCostoAdicional();
 		float costoConsulta= costoBase+(costoBase*costoAdicional / 100);
-		hd.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, m, dc);
+		hd.crearConsultaDia(nombre, fecha, numSala, nroDisp, costoConsulta, m, dc);
 		return 0;
 	}
 }

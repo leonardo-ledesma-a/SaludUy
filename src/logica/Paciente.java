@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Paciente extends Usuario{
-	private final LocalDate fechaNacimiento;
-	private final LocalDate fechaIngreso;
-	private final String ci;
+	private LocalDate fechaNacimiento;
+	private LocalDate fechaIngreso;
+	private String ci;
 	private String antecedentes;
 	
 	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
@@ -58,6 +58,46 @@ public class Paciente extends Usuario{
 		Reserva r = new Reserva(fecha, nroReserva, costo, usaBeneficio);
 		reservas.add(r);
 		return r;
+	}
+
+
+	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
+		return beneficiosPorAnio;
+	}
+
+
+	public void setBeneficiosPorAnio(Map<Integer, BeneficioAnual> beneficiosPorAnio) {
+		this.beneficiosPorAnio = beneficiosPorAnio;
+	}
+
+
+	public List<Reserva> getReservas() {
+		return reservas;
+	}
+
+
+	public void setReservas(List<Reserva> reservas) {
+		this.reservas = reservas;
+	}
+
+
+	public void setAntecedentes(String antecedentes) {
+		this.antecedentes = antecedentes;
+	}
+
+
+	public void setFechaNacimiento(LocalDate fechaNacimiento) {
+		this.fechaNacimiento = fechaNacimiento;
+	}
+
+
+	public void setFechaIngreso(LocalDate fechaIngreso) {
+		this.fechaIngreso = fechaIngreso;
+	}
+
+
+	public void setCi(String ci) {
+		this.ci = ci;
 	}
 	
 	

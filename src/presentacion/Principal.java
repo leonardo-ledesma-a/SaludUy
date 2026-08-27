@@ -1,5 +1,106 @@
 package presentacion;
 
+
+import java.awt.EventQueue;
+import java.awt.BorderLayout;
+
+import javax.swing.JFrame;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JLabel;
+
+import logica.Fabrica;
+import logica.IControladorUsuario;
+import logica.IControladorDiaConsulta;
+import logica.IControladorClinica;
+
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.JMenu;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+
+import javax.swing.JComboBox;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
+import javax.swing.JTextField;
+
 public class Principal {
 
+	private JFrame frmSaludUy;
+	private IControladorUsuario ICU;
+	private IControladorClinica ICC;
+	private IControladorDiaConsulta ICDC;
+
+	
+	//dimensiones
+	private final int jframeX = 600;
+    private final int jframeY = 200;
+    private final int jframeW = 1300;
+    private final int jframeH = 800;
+    
+    
+    
+    public static void main(String[] args) {
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Principal window = new Principal();
+                    window.frmSaludUy.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+    
+    
+    public Principal() {
+        Initialize();
+    }
+    
+    private void Initialize() {
+    	
+    	frmSaludUy = new JFrame();
+        frmSaludUy.setTitle("SaludUy");
+        frmSaludUy.setBounds(jframeX, jframeY, jframeW, jframeH);
+        frmSaludUy.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    	
+        JMenuBar menuBar = new JMenuBar();
+        frmSaludUy.setJMenuBar(menuBar);
+        
+        JMenu menuSistema = new JMenu("Sistema");
+        menuBar.add(menuSistema);
+        
+        JMenuItem menuSalir = new JMenuItem("Salir");
+        menuSalir.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent arg0) {
+                // Salgo de la aplicación
+                frmSaludUy.setVisible(false);
+                frmSaludUy.dispose();
+            }
+        });
+        
+        menuSistema.add(menuSalir);
+        
+        JMenu menuClinicas = new JMenu("Clinicas");
+        menuBar.add(menuClinicas);
+        
+        JMenu menuUsuarios = new JMenu("Usuarios");
+        menuBar.add(menuUsuarios);
+        
+        JMenu menuConsultas = new JMenu("Consultas");
+        menuBar.add(menuConsultas);
+        
+        
+    }
 }
+
+
+
+
+
+
+

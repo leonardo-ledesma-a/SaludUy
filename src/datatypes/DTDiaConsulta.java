@@ -25,7 +25,7 @@ public class DTDiaConsulta {
 	public DiaSemana getDiaSemana() {
 		return this.dia;
 	}
-	public LocalTime getFecha() {
+	public LocalTime getHoraInicio() {
 		return this.horaInicio;
 	}
 	public float getCosto() {

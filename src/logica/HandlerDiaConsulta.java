@@ -30,7 +30,7 @@ public class HandlerDiaConsulta {
 		
 		}
 	}
-	public List<DTDiaConsulta> obtenerDTDiasConsulta(){
+	public List<DTDiaConsulta> getDTDiasConsulta(){
 		List<DTDiaConsulta> dias= new ArrayList<>();
 		for(DiaConsulta d : diasConsulta.values()) {
 			DTDiaConsulta dtc= d.getDTDiaConsulta();

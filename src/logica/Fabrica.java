@@ -5,7 +5,7 @@ public class Fabrica {
 	private Fabrica(){
 	};
 	
-	public Fabrica getInstance() {
+	public static Fabrica getInstance() {
 		if (instance == null) {
 			instance = new Fabrica();
 		}

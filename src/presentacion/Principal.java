@@ -34,7 +34,7 @@ public class Principal {
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
-
+	
 	
 	//dimensiones
 	private final int jframeX = 600;
@@ -68,12 +68,35 @@ public class Principal {
         frmSaludUy.setTitle("SaludUy");
         frmSaludUy.setBounds(jframeX, jframeY, jframeW, jframeH);
         frmSaludUy.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    	Fabrica f = Fabrica.getInstance();
+    	ICU = f.getIControladorUsuario();
+    	
+    	// Agregamos absolute layout
+    	frmSaludUy.getContentPane().setLayout(null);
+    	
+    	//Agregamos internal frame de "Reserva consulta"
+    	ReservaConsulta resConsInternalFrame = new ReservaConsulta(ICU);
+    	frmSaludUy.getContentPane().add(resConsInternalFrame);
+    	resConsInternalFrame.setVisible(true);
     	
         JMenuBar menuBar = new JMenuBar();
         frmSaludUy.setJMenuBar(menuBar);
         
         JMenu menuSistema = new JMenu("Sistema");
         menuBar.add(menuSistema);
+        
+        //Agregamos popup de "AltaReserva"
+        AltaReserva popUpInternalFrame = new AltaReserva();
+        frmSaludUy.getContentPane().add(popUpInternalFrame);
+        popUpInternalFrame.setVisible(true);
+        
+        SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
+        frmSaludUy.getContentPane().add(selecDiaInternalFrame);
+        selecDiaInternalFrame.setVisible(true);
+        
+        VerConsultas consDCInternalFrame = new VerConsultas();
+        frmSaludUy.getContentPane().add(consDCInternalFrame);
+        consDCInternalFrame.setVisible(true);
         
         JMenuItem menuSalir = new JMenuItem("Salir");
         menuSalir.addActionListener(new ActionListener() {

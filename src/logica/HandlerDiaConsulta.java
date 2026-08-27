@@ -60,4 +60,7 @@ public class HandlerDiaConsulta {
 		return diasConsulta.get(nombreDia); //a traves de la clave el mapa devuelve el diaConsutla correspondiente
 	}
 	
+	public void add(DiaConsulta dc) {
+		diasConsulta.put(dc.getNombre(), dc);
+	}
 }

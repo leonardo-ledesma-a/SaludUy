@@ -1,4 +1,5 @@
 package logica;
+import java.util.ArrayList;
 
 public class Especialidad{
 	private String nombre;
@@ -43,6 +44,9 @@ public class Especialidad{
 
 	public void setDiasConsulta(ArrayList<DiaConsulta> diasConsulta) {
 		this.diasConsulta = diasConsulta;
+	}
+	public void add(DiaConsulta dc) {
+	    diasConsulta.add(dc);
 	}
 	
 	

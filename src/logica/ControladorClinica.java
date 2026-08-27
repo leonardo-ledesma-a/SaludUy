@@ -20,7 +20,6 @@ public class ControladorClinica implements IControladorClinica{
 
 	@Override
 	public DTClinica seleccionarClinica(String nombreClinica) {
-		// TODO Auto-generated method stub
 		HandlerClinica hc = HandlerClinica.getInstance();
 		return hc.seleccionarClinica(nombreClinica);
 	}

@@ -1,9 +1,10 @@
 package logica;
 import datatypes.DTClinica;
-import java.util.Map;
+import datatypes.DiaSemana;
+import java.time.LocalTime;
 import java.util.HashMap;
 
-class Clinica {
+public class Clinica {
 	private String nombre;
 	private String descripcion;
 	private String direccion;
@@ -75,10 +76,22 @@ class Clinica {
 	public void setsitioWeb(String sitioWeb) {
 		this.sitioWeb = sitioWeb;
 	}
+	public void add(DiaConsulta dia) {
+		this.diasconsulta.put(dia.getNombre(), dia);
+	}
+	
+	
 	public DTClinica getDTClinica() {
 		DTClinica DT = new DTClinica(this.nombre, this.descripcion, this.direccion, 
 				this.sitioWeb, this.costoTicket, this.costoConsulta);
 		return DT;
 		
+	}
+	public boolean altaDiaConsulta(String nombreDC, String nombreClinica, 
+			String descripcion, DiaSemana dia, LocalTime horaInicio, String especialidad) {
+		return false;
+	};
+	public boolean exists(String nombreDiaConsulta) {
+		return diasconsulta.containsKey(nombreDiaConsulta);
 	}
 }

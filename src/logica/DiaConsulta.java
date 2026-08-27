@@ -21,17 +21,24 @@ private Clinica clinica;
 private Especialidad especialidad;
 private List<Consulta> consultas;
 
-DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, Clinica clinica, Especialidad especialidad){
+DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, Clinica clinica, Especialidad especialidad){
 	this.nombre = nombre;
 	this.descripcion = descripcion;
 	this.dia = dia;
-	this.horaInicio = horaInicio;
-	this.costo = costo;
-	this.clinica = clinica;
+	this.horaInicio = horaInicio;	
+	this.clinica = clinica;	
 	this.especialidad = especialidad;
+	this.costo = clinica.getcostoConsulta()*(especialidad.getCosto());
+	
 }
 
+public void asociarDiaConsultaClinica() {
+	clinica.add(this);
+}
 //getters
+public void asociarDiaConsultaEspecialidad() {
+	especialidad.add(this);
+}
 
 public String getNombre() {return nombre;}
 
@@ -62,9 +69,9 @@ public void setCosto(float costo) {this.costo = costo;}
 
 
 public ArrayList<DTConsulta> obtenerConsultas(){
-	List<DTConsulta> res = new ArrayList<>();
+	ArrayList<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : this.consultas) {
-		res.add(consulta.getDTConsulta())
+		res.add(consulta.getDTConsulta());
 	}
 	return res;
 }

@@ -44,4 +44,7 @@ public class HandlerDiaConsulta {
 	public DiaConsulta obtenerDiaConsulta(String nombre) {
 		return diasConsulta.get(nombre); //get(nombre) equivale a find(nombre)
 	}
+	public boolean existe(String nombreDC) {
+		return diasConsulta.containsKey(nombreDC);
+	}
 }

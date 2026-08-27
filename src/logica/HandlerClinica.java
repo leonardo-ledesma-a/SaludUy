@@ -1,10 +1,12 @@
 package logica;
 import java.util.Map;
 import java.util.HashMap;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
 import datatypes.DTClinica;
+import datatypes.DiaSemana;
 
 class HandlerClinica{
 
@@ -45,6 +47,10 @@ public boolean altaClinica(String nombreClinica, String descripcion, String dire
 	
 		}
 	return false; // No se puede dar de alta porque ya existe un usuario con ese nombre
+}
+
+public Clinica buscarClinica(String nombreClinica) {
+		return clinicas.get(nombreClinica);
 }
 
 }

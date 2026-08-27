@@ -73,6 +73,14 @@ public List<DTPaciente> listarPacientes() {
     return pacientes;
 }
 
+public List<String> listarUsuarios(){
+	List<String> usuarios = new ArrayList<>();
+	for (Usuario u : users.values()) {
+		usuarios.add(u.getNickname());
+	}
+	return usuarios;
+}
+
 public Usuario obtenerUsuario(String nickname) {
     return users.get(nickname);
 }

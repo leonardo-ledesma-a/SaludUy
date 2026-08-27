@@ -44,7 +44,9 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public List<DTPaciente> listarPacientes() {
-		return null;
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		List<DTPaciente> pacientes = hu.listarPacientes();
+		return pacientes;
 	}
 
 	@Override
@@ -54,17 +56,23 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public List<DTReserva> listarReservas(String nickname) {
-		return null;
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerUsuario(nickname);
+		List<DTReserva> reservas = p.obtenerReservas();
+		return reservas;
 	}
 
 	@Override
 	public List<String> listarUsuarios() {
-		return null;
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		return hu.listarUsuarios();
 	}
 
 	@Override
 	public DTUsuario seleccionarUsuario(String nickname) {
-		return null;
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Usuario u = hu.obtenerUsuario(nickname);
+		return u.obtenerDTUsuario();
 	}
 	
 	

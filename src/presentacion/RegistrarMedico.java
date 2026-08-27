@@ -1,0 +1,360 @@
+package presentacion;
+
+import javax.swing.JInternalFrame;
+
+import excepciones.UsuarioRepetidoException;
+import logica.IControladorUsuario;
+import datatypes.Mes;
+
+import javax.swing.JList;
+import javax.swing.JComboBox;
+import javax.swing.JFormattedTextField;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
+import javax.swing.JTextField;
+import javax.swing.JButton;
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
+import javax.swing.JFrame;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class RegistrarMedico extends JInternalFrame{
+	
+	private IControladorUsuario controlUsr;
+	
+	private JTextField textFieldNick;
+    private JTextField textFieldNombre;
+    private JTextField textFieldApellido;
+    private JTextField textFieldCorreo;
+    private JTextField textFieldNroRegistro;
+    private JComboBox  comboBoxMesLicencia;
+    private JTextField textFieldWeb;
+    private JList ListEspecialidades;
+    private JTextField textFieldPorcentajeAdicional;
+    
+    private JLabel lblIngreseNroRegistro;
+    private JLabel lblIngreseMesLicencia;
+    private JLabel lblIngreseWeb;
+    private JLabel lblIngreseEspecialidades;
+    private	JLabel lblIngreseProcentajeAdicional;
+    private JLabel lblOpcional;
+    private JLabel lblIngreseTitulo;
+    private JLabel lblIngreseNick;
+    private JLabel lblIngreseNombre;
+    private JLabel lblIngreseApellido;
+    private JLabel lblIngreseCorreo;
+    private JButton btnAceptar;
+    private JButton btnCancelar;
+
+    
+    
+    
+    
+    /*protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
+
+        // Obtengo datos de los controles Swing
+    	String nickname = this.textFieldNick.getText();
+        String nombre = this.textFieldNombre.getText();
+        String apellido = this.textFieldApellido.getText();
+        String correo = this.textFieldCorreo.getText();
+        String nroRegistro = this.textFieldNroRegistro.getText();
+        Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
+        String sitiWeb = this.textFieldWeb.getText();
+        String
+        
+      
+        String
+
+        if (checkFormulario()) {
+            try {
+                controlUsr.registrarUsuario(nombreU, apellidoU, ciU);
+
+                // Muestro éxito de la operación
+                JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+            } catch (UsuarioRepetidoException e) {
+                // Muestro error de registro
+                JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
+            }
+
+            // Limpio el internal frame antes de cerrar la ventana
+            limpiarFormulario();
+            setVisible(false);
+        }
+    }*/
+    
+    
+    public RegistrarMedico(IControladorUsuario icu) {
+        // Se inicializa con el controlador de usuarios
+        controlUsr = icu;
+
+        // Propiedades del JInternalFrame como dimensión, posición dentro del frame,
+        // etc.
+        setResizable(true);
+        setIconifiable(true);
+        setMaximizable(true);
+        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        setClosable(true);
+        setTitle("Registrar un Medico");
+        setBounds(10, 40, 575, 430);
+        
+        GridBagLayout gridBagLayout = new GridBagLayout();
+        gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0, 0, 0 };
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 30 };
+        gridBagLayout.columnWeights = new double[] { 0.5, 0.5, 0.5, 0.5, Double.MIN_VALUE };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        getContentPane().setLayout(gridBagLayout);
+        
+        lblIngreseTitulo = new JLabel("Datos del Medico:");
+        lblIngreseTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+        GridBagConstraints gbc_lblIngreseTitulo = new GridBagConstraints();
+        gbc_lblIngreseTitulo.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseTitulo.insets = new Insets(10, 10, 20, 10);
+        gbc_lblIngreseTitulo.gridwidth = 6;
+        gbc_lblIngreseTitulo.gridx = 0;
+        gbc_lblIngreseTitulo.gridy = 0;
+        getContentPane().add(lblIngreseTitulo, gbc_lblIngreseTitulo);
+        
+        //Nick
+        
+        lblIngreseNick = new JLabel("Nickname:");
+        lblIngreseNick.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseNick = new GridBagConstraints();
+        gbc_lblIngreseNick.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseNick.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNick.gridx = 0;
+        gbc_lblIngreseNick.gridy = 1;
+        getContentPane().add(lblIngreseNick, gbc_lblIngreseNick);
+        
+        textFieldNick = new JTextField();
+        GridBagConstraints gbc_textFieldNick = new GridBagConstraints();
+        gbc_textFieldNick.gridwidth = 2;
+        gbc_textFieldNick.fill = GridBagConstraints.BOTH;
+        gbc_textFieldNick.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNick.gridx = 1;
+        gbc_textFieldNick.gridy = 1;
+        getContentPane().add(textFieldNick, gbc_textFieldNick);
+        textFieldNick.setColumns(10);
+        
+        //Nombre
+        
+        lblIngreseNombre = new JLabel("Nombre:");
+        lblIngreseNombre.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseNombre = new GridBagConstraints();
+        gbc_lblIngreseNombre.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseNombre.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNombre.gridx = 0;
+        gbc_lblIngreseNombre.gridy = 2;
+        getContentPane().add(lblIngreseNombre, gbc_lblIngreseNombre);
+        
+        textFieldNombre = new JTextField();
+        GridBagConstraints gbc_textFieldNombre = new GridBagConstraints();
+        gbc_textFieldNombre.gridwidth = 2;
+        gbc_textFieldNombre.fill = GridBagConstraints.BOTH;
+        gbc_textFieldNombre.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNombre.gridx = 1;
+        gbc_textFieldNombre.gridy = 2;
+        getContentPane().add(textFieldNombre, gbc_textFieldNombre);
+        textFieldNick.setColumns(10);
+        
+        //Apellido
+        
+        lblIngreseApellido = new JLabel("Apellido:");
+        lblIngreseApellido.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseApellido = new GridBagConstraints();
+        gbc_lblIngreseApellido.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseApellido.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseApellido.gridx = 0;
+        gbc_lblIngreseApellido.gridy = 3;
+        getContentPane().add(lblIngreseApellido, gbc_lblIngreseApellido);
+        
+        textFieldApellido = new JTextField();
+        GridBagConstraints gbc_textFieldApellido= new GridBagConstraints();
+        gbc_textFieldApellido.gridwidth = 2;
+        gbc_textFieldApellido.fill = GridBagConstraints.BOTH;
+        gbc_textFieldApellido.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldApellido.gridx = 1;
+        gbc_textFieldApellido.gridy = 3;
+        getContentPane().add(textFieldApellido, gbc_textFieldApellido);
+        textFieldNick.setColumns(10);
+        
+        //Correo
+        
+        lblIngreseCorreo= new JLabel("Correo:");
+        lblIngreseCorreo.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseCorreo = new GridBagConstraints();
+        gbc_lblIngreseCorreo.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseCorreo.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseCorreo.gridx = 0;
+        gbc_lblIngreseCorreo.gridy = 4;
+        getContentPane().add(lblIngreseCorreo, gbc_lblIngreseCorreo);
+        
+        
+        textFieldCorreo = new JTextField();
+        GridBagConstraints gbc_textFieldCorreo = new GridBagConstraints();
+        gbc_textFieldCorreo.gridwidth = 2;
+        gbc_textFieldCorreo.fill = GridBagConstraints.BOTH;
+        gbc_textFieldCorreo.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldCorreo.gridx = 1;
+        gbc_textFieldCorreo.gridy = 4;
+        getContentPane().add(textFieldCorreo, gbc_textFieldCorreo);
+        textFieldCorreo.setColumns(10);
+        
+        //numero registro
+        
+        lblIngreseNroRegistro= new JLabel("Nro. de Registro:");
+        lblIngreseNroRegistro.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseNroRegistro= new GridBagConstraints();
+        gbc_lblIngreseNroRegistro.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseNroRegistro.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseNroRegistro.gridx = 0;
+        gbc_lblIngreseNroRegistro.gridy = 5;
+        getContentPane().add(lblIngreseNroRegistro, gbc_lblIngreseNroRegistro);
+        
+        
+        textFieldNroRegistro = new JTextField();
+        GridBagConstraints gbc_textFieldNroRegistro = new GridBagConstraints();
+        gbc_textFieldNroRegistro.gridwidth = 2;
+        gbc_textFieldNroRegistro.fill = GridBagConstraints.BOTH;
+        gbc_textFieldNroRegistro.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldNroRegistro.gridx = 1;
+        gbc_textFieldNroRegistro.gridy = 5;
+        getContentPane().add(textFieldNroRegistro, gbc_textFieldNroRegistro);
+        textFieldCorreo.setColumns(10);
+        
+        //mes licencia
+        
+        lblIngreseMesLicencia= new JLabel("Mes de Licencia:");
+        lblIngreseMesLicencia.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseMesLicencia= new GridBagConstraints();
+        gbc_lblIngreseMesLicencia.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseMesLicencia.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseMesLicencia.gridx = 0;
+        gbc_lblIngreseMesLicencia.gridy = 6;
+        getContentPane().add(lblIngreseMesLicencia, gbc_lblIngreseMesLicencia);
+        
+        
+        
+        comboBoxMesLicencia = new JComboBox <> (Mes.values());
+        GridBagConstraints gbc_comboBoxMesLicencia = new GridBagConstraints();
+        gbc_comboBoxMesLicencia.gridwidth = 2;
+        gbc_comboBoxMesLicencia.fill = GridBagConstraints.BOTH;
+        gbc_comboBoxMesLicencia.insets = new Insets(0, 0, 5, 0);
+        gbc_comboBoxMesLicencia.gridx = 1;
+        gbc_comboBoxMesLicencia.gridy = 6;
+        getContentPane().add(comboBoxMesLicencia, gbc_comboBoxMesLicencia);
+        textFieldCorreo.setColumns(10);
+        
+        //lblIngres
+        
+        lblIngreseWeb= new JLabel("* Sitio web:");
+        lblIngreseWeb.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseWeb= new GridBagConstraints();
+        gbc_lblIngreseWeb.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseWeb.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseWeb.gridx = 0;
+        gbc_lblIngreseWeb.gridy = 7;
+        getContentPane().add(lblIngreseWeb, gbc_lblIngreseWeb);
+        
+        
+        textFieldWeb = new JTextField();
+        GridBagConstraints gbc_textFieldWeb= new GridBagConstraints();
+        gbc_textFieldWeb.gridwidth = 2;
+        gbc_textFieldWeb.fill = GridBagConstraints.BOTH;
+        gbc_textFieldWeb.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldWeb.gridx = 1;
+        gbc_textFieldWeb.gridy = 7;
+        getContentPane().add(textFieldWeb, gbc_textFieldWeb);
+        textFieldCorreo.setColumns(10);
+        
+        //Especialidades
+        
+        
+        lblIngreseEspecialidades = new JLabel("Especialidades:");
+        lblIngreseEspecialidades.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseEspecialidades= new GridBagConstraints();
+        gbc_lblIngreseEspecialidades.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseEspecialidades.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseEspecialidades.gridx = 0;
+        gbc_lblIngreseEspecialidades.gridy = 8;
+        getContentPane().add(lblIngreseEspecialidades, gbc_lblIngreseEspecialidades);
+        
+        
+        String opciones[] = {"hola", "como", "estas"}; 
+        ListEspecialidades = new JList<>(opciones);
+        GridBagConstraints gbc_textFieldEspecialidades= new GridBagConstraints();
+        gbc_textFieldEspecialidades.gridwidth = 2;
+        gbc_textFieldEspecialidades.fill = GridBagConstraints.BOTH;
+        gbc_textFieldEspecialidades.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldEspecialidades.gridx = 1;
+        gbc_textFieldEspecialidades.gridy = 8;
+        getContentPane().add(ListEspecialidades, gbc_textFieldEspecialidades);
+        textFieldCorreo.setColumns(10);
+        
+
+        
+        //Porcentaje Adicional
+
+        
+        lblIngreseProcentajeAdicional = new JLabel("Porcentaje Adicional:");
+        lblIngreseProcentajeAdicional.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseProcentajeAdicional= new GridBagConstraints();
+        gbc_lblIngreseProcentajeAdicional.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseProcentajeAdicional.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseProcentajeAdicional.gridx = 0;
+        gbc_lblIngreseProcentajeAdicional.gridy = 9;
+        getContentPane().add(lblIngreseProcentajeAdicional, gbc_lblIngreseProcentajeAdicional);
+        
+        
+        textFieldPorcentajeAdicional = new JTextField();
+        GridBagConstraints gbc_textFieldPorcentajeAdicional = new GridBagConstraints();
+        gbc_textFieldPorcentajeAdicional.gridwidth = 2;
+        gbc_textFieldPorcentajeAdicional.fill = GridBagConstraints.BOTH;
+        gbc_textFieldPorcentajeAdicional.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldPorcentajeAdicional.gridx = 1;
+        gbc_textFieldPorcentajeAdicional.gridy = 9;
+        getContentPane().add(textFieldPorcentajeAdicional, gbc_textFieldPorcentajeAdicional);
+        textFieldCorreo.setColumns(10);
+        
+        //opcional
+        
+    	lblOpcional = new JLabel("(*) opcional");
+    	lblOpcional.setHorizontalAlignment(SwingConstants.CENTER);
+    	GridBagConstraints gbc_lblOpcional= new GridBagConstraints();
+    	gbc_lblOpcional.fill = GridBagConstraints.BOTH;
+    	gbc_lblOpcional.insets = new Insets(10, 10, 20, 10);
+    	gbc_lblOpcional.gridwidth = 2; 
+    	gbc_lblOpcional.gridx = 1;
+    	gbc_lblOpcional.gridy = 11;
+    	getContentPane().add(lblOpcional, gbc_lblOpcional);
+    	
+    	
+    	//botones
+    	
+        btnAceptar = new JButton("Aceptar");
+        /*btnAceptar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent arg0) {
+                cmdRegistroMedicoActionPerformed(arg0);
+            }
+        });*/
+        GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
+        gbc_btnAceptar.fill = GridBagConstraints.BOTH;
+        gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
+        gbc_btnAceptar.gridx = 1;
+        gbc_btnAceptar.gridy = 10;
+        getContentPane().add(btnAceptar, gbc_btnAceptar);
+      
+
+        
+        btnCancelar = new JButton("Cancelar");
+        GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
+        gbc_btnCancelar.fill = GridBagConstraints.BOTH;
+        gbc_btnCancelar.gridx = 2;
+        gbc_btnCancelar.gridy = 10;
+        getContentPane().add(btnCancelar, gbc_btnCancelar);
+    }
+}

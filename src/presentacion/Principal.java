@@ -30,6 +30,7 @@ import javax.swing.JTextField;
 public class Principal {
 
 	private JFrame frmSaludUy;
+	private RegistrarMedico regMedInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -93,7 +94,6 @@ public class Principal {
         
         JMenu menuConsultas = new JMenu("Consultas");
         menuBar.add(menuConsultas);
-        
         
     }
 }

@@ -3,6 +3,7 @@ package logica;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import datatypes.DTUsuario;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import java.util.ArrayList;

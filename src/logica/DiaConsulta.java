@@ -6,6 +6,7 @@ import datatypes.DTConsulta;
 
 import java.util.List;
 import java.time.LocalTime;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class DiaConsulta {

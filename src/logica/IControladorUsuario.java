@@ -15,7 +15,7 @@ public interface IControladorUsuario {
 	int altaMedico(String nickname,String nombre,String apellido,String correo,
 				   int registro,Mes licencia,int costoAdicional,String web,List<String> especialidades);
 	
-	List<DTPaciente> listarPacientes(); 
+	List<DTUsuario> listarPacientes(); 
 	
 	void altaReserva(String nicknamePaciente,String nicknameConsulta,LocalDate fecha,int nroPaciente,float costoReserva);
 	

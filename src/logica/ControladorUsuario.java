@@ -43,9 +43,9 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public List<DTPaciente> listarPacientes() {
+	public List<DTUsuario> listarPacientes() {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
-		List<DTPaciente> pacientes = hu.listarPacientes();
+		List<DTUsuario> pacientes = hu.listarPacientes();
 		return pacientes;
 	}
 

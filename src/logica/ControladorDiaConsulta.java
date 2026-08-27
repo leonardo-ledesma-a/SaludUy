@@ -48,8 +48,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 			return 2;
 		}
 		DiaSemana f = dc.getDia();
-		//aca deberiamos agarrar el dia de la fecha y comaprarlo con f
-		if (f != diaFecha) {
+		if (f.ordinal() != fecha.getDayOfWeek().ordinal()){
 			return 3;
 		}
 		float costoBase = dc.getCosto();

@@ -49,5 +49,12 @@ public class Especialidad{
 	    diasConsulta.add(dc);
 	}
 	
-	
+	public Medico existeMedico(String nick) {
+		for(Medico m : medicos) {
+			if(m.getNickname().equals(nick)) {
+				return m;
+			}
+		}
+		return null;
+	}
 }

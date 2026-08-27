@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
-
+import java.time.LocalDate;
 import datatypes.DTDiaConsulta;
 
 public class HandlerDiaConsulta {
@@ -41,10 +41,23 @@ public class HandlerDiaConsulta {
 		
 	}
 	
-	public DiaConsulta obtenerDiaConsulta(String nombre) {
-		return diasConsulta.get(nombre); //get(nombre) equivale a find(nombre)
+	public boolean existeNombreConsulta(String nom) {
+		for(DiaConsulta d : diasConsulta.values()) {
+			boolean encontrado= d.existeConsultaNombre(nom);
+			if( encontrado==true) {
+				return true;
+			}
+			
+		}
+		return false;
 	}
+
 	public boolean existe(String nombreDC) {
 		return diasConsulta.containsKey(nombreDC);
 	}
+	
+	public DiaConsulta getDiaConsulta(String nombreDia) {
+		return diasConsulta.get(nombreDia); //a traves de la clave el mapa devuelve el diaConsutla correspondiente
+	}
+	
 }

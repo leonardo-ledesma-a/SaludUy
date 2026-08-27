@@ -8,6 +8,8 @@ public class Reserva {
    		private int nroPaciente;
 		private float costo;
 		private boolean usaBeneficio;
+		private Paciente paciente;
+		private Consulta consulta;
 		
  	  public LocalDate getFecha() {return this.fecha; };
  	  
@@ -40,5 +42,8 @@ public class Reserva {
  		  DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio);
  		  return DT;
  	  };
+ 	  public String getNickPaciente() {
+ 		  return (paciente.getNickname());
+ 	  }
  	  
 };

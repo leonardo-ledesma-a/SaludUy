@@ -26,16 +26,19 @@ public class Medico extends Usuario {
 		this.costoAdicional = costoAdicional;
 		this.sitioWeb = sitioWeb;
 		this.especialidades = especialidades;
+		this.consultas= new ArrayList<>(); //inicializar lista vacia
 	}
 	
 	//contructor sin sitioweb
 	
-	Medico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional){
+	Medico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional,List<Especialidad> especialidades){ //faltaba especialidades
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;
 		this.sitioWeb = "";
+		this.especialidades=especialidades;
+		this.consultas= new ArrayList<>();
 	}
 	
 	//getters
@@ -68,12 +71,23 @@ public class Medico extends Usuario {
 	
 	
 	public List<DTConsulta> obtenerConsultas() {
-		List<DTConsulta> res;
+		List<DTConsulta> res= new ArrayList<>(); //inicializar lista
 		for (Consulta consulta : this.consultas) {
 			res.add(consulta.getDTConsulta());
 		}
 		return res;
 	}
 	
+	public boolean tieneEspecialidad(Especialidad e) {
+		for(Especialidad esp : especialidades) { //recorro la lista 
+			if(esp==e) {
+				return true;
+			}
+		}
+		return false;
+	}
 	
+	public void agregarConsulta(Consulta c) {
+		consultas.add(c);
+	}
 }

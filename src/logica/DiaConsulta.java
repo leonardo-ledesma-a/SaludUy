@@ -48,6 +48,8 @@ public DiaSemana getDia() {return dia;}
 
 public LocalTime getHoraInicio() {return horaInicio;}
 
+public Especialidad getEspecialidad() {return especialidad;}
+
 public float getCosto() {return costo;}
 
 public DTDiaConsulta getDTDiaConsulta() {
@@ -83,7 +85,8 @@ public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
 	boolean encontrado = false;
 	
 	while ((!encontrado) && (i < fin)){										//itera desde el inicio buscando la consulta con nombre nombreConsulta
-		encontrado = consultas.get(i).getNombre() == nombreConsulta;
+		encontrado = consultas.get(i).getNombre().equals(nombreConsulta);
+		i++;
 	}
 	
 	if (encontrado) {														//Si la encontró agrega la reserva a esa consulta;
@@ -94,5 +97,42 @@ public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
 	
 }
 
+public boolean existeConsultaNombre(String nombre) {
+	for(Consulta c : consultas) {
+		if(c.getNombre().equals(nombre)) {
+			return true;
+		}
+	}
+	return false;
+}
+public void agregarConsulta(Consulta c) {
+	consultas.add(c);
+}
+public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
+	Consulta c= new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
+	consultas.add(c);
+	return c;
+}
+public boolean existeMedicoEspecialidad(String nick) {
+	return especialidad.existeMedico(nick);
+}
+
+public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
+	int error = 0;
+	for (Consulta c : consultas) {
+		if (nombreConsulta.equals(c.getNombre())) {
+			boolean hayC = c.hayCupos();
+			if (hayC) {
+				boolean yaR = c.yaReservado(nicknamePaciente);
+				if (yaR) {
+					error = 2;
+				}
+			} else {
+				error = 1;
+			}
+		}
+	}
+	return error;
+}
 
 }

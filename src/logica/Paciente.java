@@ -3,7 +3,8 @@ package logica;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
-import datatypes.*;
+import datatypes.DTPaciente;
+import datatypes.DTReserva;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +16,7 @@ public class Paciente extends Usuario{
 	
 	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
+	
 	
 	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
 		super(nickname, nombre, apellido, correo);
@@ -51,8 +53,8 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(LocalDate fecha, int nroReserva, float costo) {
-		Reserva r = new Reserva(fecha, nroReserva, costo);
+	public Reserva crearReserva(LocalDate fecha, int nroReserva, float costo, boolean usaBeneficio) {
+		Reserva r = new Reserva(fecha, nroReserva, costo, usaBeneficio);
 		reservas.add(r);
 		return r;
 	}

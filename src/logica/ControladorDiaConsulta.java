@@ -42,20 +42,20 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 			return 1;
 		}
 		DiaConsulta dc= hd.getDiaConsulta(nomDiaConsulta);
-		Especialidad e= dc.getEspecialidad();
-		Medico m= dc.existeMedicoEspecialidad(nickMedico);
-		if(m==null) {
+		Medico m = dc.getEspecialidad().findMedico(nickMedico);
+		boolean contieneMedico = dc.getEspecialidad().existsMedico(nickMedico);
+		if(!contieneMedico) {
 			return 2;
 		}
-		DiaSemana f= dc.getDia();
+		DiaSemana f = dc.getDia();
 		//aca deberiamos agarrar el dia de la fecha y comaprarlo con f
-		if(f!=diaFecha) {
+		if (f != diaFecha) {
 			return 3;
 		}
-		float costoBase= dc.getCosto();
+		float costoBase = dc.getCosto();
 		float costoAdicional= m.getCostoAdicional();
 		float costoConsulta= costoBase+(costoBase*costoAdicional / 100);
-		Consulta c=dc.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta,m);
+		Consulta c = dc.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, m);
 		c.agregarConjuntoConsultas();
 		return 0;
 	}
@@ -74,9 +74,8 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		}
 		return false;
 	}
+
 	
-		
-		
 		
 		
 		// HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();

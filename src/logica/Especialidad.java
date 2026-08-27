@@ -54,7 +54,7 @@ public class Especialidad {
 		diasConsulta.put(dc.getNombre(), dc);
 	}
 
-	public boolean exists(String nick) {
+	public boolean existsMedico(String nick) {
 		return medicos.containsKey(nick);
 	}
 

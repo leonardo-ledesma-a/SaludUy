@@ -71,8 +71,8 @@ public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
 public void setCosto(float costo) {this.costo = costo;}
 
 
-public ArrayList<DTConsulta> obtenerConsultas(){
-	ArrayList<DTConsulta> res = new ArrayList<>();
+public List<DTConsulta> obtenerConsultas(){
+	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : this.consultas) {
 		res.add(consulta.getDTConsulta());
 	}
@@ -115,7 +115,7 @@ public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int n
 	return c;
 }
 public boolean existeMedicoEspecialidad(String nick) {
-	return especialidad.existeMedico(nick);
+	return especialidad.existsMedico(nick);
 }
 
 public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {

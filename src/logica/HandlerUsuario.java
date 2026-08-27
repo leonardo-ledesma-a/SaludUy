@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
 import datatypes.DTPaciente;
+import datatypes.DTUsuario;
 
 
 public class HandlerUsuario {
@@ -54,9 +55,9 @@ public void agregarMedico(Medico m) {
     users.put(m.getNickname(), m);
 }
 
-public List<DTPaciente> listarPacientes() {
+public List<DTUsuario> listarPacientes() {
 
-    List<DTPaciente> pacientes = new ArrayList<>();
+    List<DTUsuario> pacientes = new ArrayList<>();
 
     for (Usuario u : users.values()) {
 
@@ -64,7 +65,7 @@ public List<DTPaciente> listarPacientes() {
 
             Paciente p = (Paciente) u;
 
-            DTPaciente dtp = p.obtenerDTUsuario();
+            DTUsuario dtp = p.obtenerDTUsuario();
 
             pacientes.add(dtp);
         }

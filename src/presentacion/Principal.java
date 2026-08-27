@@ -37,8 +37,8 @@ public class Principal {
 	
 	
 	//dimensiones
-	private final int jframeX = 600;
-    private final int jframeY = 200;
+	private final int jframeX = 0;
+    private final int jframeY = 0;
     private final int jframeW = 1300;
     private final int jframeH = 800;
     

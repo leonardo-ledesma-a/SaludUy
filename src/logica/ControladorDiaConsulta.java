@@ -2,10 +2,11 @@ package logica;
 
 import java.time.LocalTime;
 
-import datatypes.DiaSemana;
 import java.time.LocalDate;
 import java.util.List;
 
+import excepciones.DiaConsultaRepetidoException;
+import datatypes.DiaSemana;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 
@@ -60,25 +61,28 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 
 	@Override
-	public boolean altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, Clinica c,
-			 Especialidad e) {
-		// TODO Auto-generated method stub
-		HandlerDiaConsulta hc = HandlerDiaConsulta.getInstance();
-		boolean existe = hc.existe(nombreDC);
-		if (!existe) {
-			DiaConsulta dc = new DiaConsulta(nombreDC, descripcion, dia, horaInicio, c, e);
-			c.add(dc);
-			e.add(dc);
-			return true;
+	public void altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, String clinica, String especialidad) 
+									throws DiaConsultaRepetidoException {
+		
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		
+		if (hdc.existe(nombreDC)) {
+			throw new DiaConsultaRepetidoException();
 		}
-		return false;
+		
+		HandlerClinica hc = HandlerClinica.getInstance();
+		Clinica objClinica = hc.buscarClinica(clinica);
+		
+		HandlerEspecialidades he = HandlerEspecialidades.getInstance();
+		Especialidad objEspecialidad = he.find(especialidad);
+		
+		DiaConsulta diaConsulta = new DiaConsulta(nombreDC, descripcion, dia, horaInicio, objClinica, objEspecialidad);
+		objClinica.add(diaConsulta);
+		objEspecialidad.add(diaConsulta);
+		hdc.add(diaConsulta);
+		
 	}
 
-	
-		
-		
-		// HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
-		//Clinica c = hc.buscarClinica(nombreClinica);
-		//c.altaDiaConsulta(nombreDC, nombreClinica, descripcion, dia, horaInicio, especialidad);//
+
 	}
 

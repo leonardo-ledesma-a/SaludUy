@@ -1,5 +1,7 @@
 package logica;
 import datatypes.DiaSemana;
+import excepciones.DiaConsultaRepetidoException;
+
 import java.time.LocalTime;
 
 import java.time.LocalDate;
@@ -9,9 +11,11 @@ import datatypes.DTConsulta;
 //import datatypes.DTConsultaMedico;
 
 public interface IControladorDiaConsulta {
+	
 	int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC);
-	boolean altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, Clinica c,
-			Especialidad e);
+	
+	void altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, String consulta,
+			String especialidad) throws DiaConsultaRepetidoException;
 	
 	List<DTDiaConsulta> listarDiasConsultas();
 	

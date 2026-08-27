@@ -3,10 +3,10 @@ package logica;
 import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
+import datatypes.DTDiaConsultaDetallado;
 import java.time.LocalDate;
 import java.util.List;
 import java.time.LocalTime;
-import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class DiaConsulta {
@@ -106,14 +106,17 @@ public boolean existeConsultaNombre(String nombre) {
 	}
 	return false;
 }
+
 public void agregarConsulta(Consulta c) {
 	consultas.add(c);
 }
+
 public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
 	Consulta c = new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
 	consultas.add(c);
 	return c;
 }
+
 public boolean existeMedicoEspecialidad(String nick) {
 	return especialidad.existsMedico(nick);
 }
@@ -134,6 +137,15 @@ public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
 		}
 	}
 	return error;
+}
+
+public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
+	List<DTConsulta> resultado = new ArrayList<>();
+	for (Consulta c : consultas) {
+		resultado.add(c.getDTConsulta());
+	}
+	
+	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado));
 }
 
 }

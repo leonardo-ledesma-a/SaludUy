@@ -2,10 +2,10 @@ package datatypes;
 
 	public abstract class DTUsuario {
 	
-	private String nickname;
-	private String nombre;
-	private String apellido;
-	private String correo;
+	private final String nickname;
+	private final String nombre;
+	private final String apellido;
+	private final String correo;
 	
 	DTUsuario(String nickname, String nombre, String apellido, String correo){
 		this.nickname = nickname;

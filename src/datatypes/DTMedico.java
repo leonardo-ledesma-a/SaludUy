@@ -3,10 +3,10 @@ package datatypes;
 
 public class DTMedico extends DTUsuario {
 
-	private int nroRegistro;
-	private Mes licencia;
-	private float costoAdicional;
-	private String sitioWeb;
+	private final int nroRegistro;
+	private final Mes licencia;
+	private final float costoAdicional;
+	private final String sitioWeb;
 	
 	public DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb){
 		super(nickname, nombre, apellido, correo);

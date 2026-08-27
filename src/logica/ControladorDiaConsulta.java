@@ -14,7 +14,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	@Override
 	public List<DTDiaConsulta> listarDiasConsultas() {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
-		return (hdc.obtenerDTDiasConsulta());
+		return (hdc.getDTDiasConsulta());
 	}
 	
 	

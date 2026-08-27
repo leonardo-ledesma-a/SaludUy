@@ -3,18 +3,18 @@ package datatypes;
 import java.time.LocalTime;
 
 public class DTDiaConsulta {
-	private String nombre;
-	private String descripcion;
-	private DiaSemana dia;
-	private LocalTime horaInicio;
-	private float costo;
+	private final String nombre;
+	private final String descripcion;
+	private final DiaSemana dia;
+	private final LocalTime horaInicio;
+	private final float costo;
 	
-	public DTDiaConsulta(String nom, String descrip,DiaSemana diaSem,LocalTime fechaAct,float cost) {
-		this.nombre=nom;
-		this.descripcion=descrip;
-		this.dia=diaSem;
-		this.horaInicio=fechaAct;
-		this.costo=cost;
+	public DTDiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio,float costo) {
+		this.nombre=nombre;
+		this.descripcion=descripcion;
+		this.dia=dia;
+		this.horaInicio=horaInicio;
+		this.costo=costo;
 	}
 	public String getNombre() {
 		return this.nombre;
@@ -22,7 +22,7 @@ public class DTDiaConsulta {
 	public String getDescripcion() {
 		return this.descripcion;
 	}
-	public DiaSemana getDiaSemana() {
+	public DiaSemana getDia() {
 		return this.dia;
 	}
 	public LocalTime getHoraInicio() {

@@ -4,11 +4,11 @@ package datatypes;
 import java.time.LocalDate;
 
 public class DTConsulta {
-	private String nombre;
-	private LocalDate fecha;
-	private int numSala;
-	private int nroDisp;
-	private float costo;
+	private final String nombre;
+	private final LocalDate fecha;
+	private final int numSala;
+	private final int nroDisp;
+	private final float costo;
 	
 	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
 		this.nombre=nombre;

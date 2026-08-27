@@ -7,7 +7,7 @@ public class DTPaciente extends DTUsuario{
 	private final LocalDate fechaNacimiento;
 	private final LocalDate fechaIngreso;
 	private final String ci;
-	private String antecedentes;
+	private final String antecedentes;
 	
 
 

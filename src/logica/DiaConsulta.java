@@ -3,7 +3,7 @@ package logica;
 import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
-
+import java.time.LocalDate;
 import java.util.List;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -109,7 +109,7 @@ public void agregarConsulta(Consulta c) {
 	consultas.add(c);
 }
 public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
-	Consulta c= new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
+	Consulta c = new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
 	consultas.add(c);
 	return c;
 }

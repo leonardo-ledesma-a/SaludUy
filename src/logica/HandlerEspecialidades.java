@@ -28,6 +28,9 @@ public class HandlerEspecialidades{
 	}
 	
 	public void crearEspecialidad(String nombre,int costo) {
+		if (this.find(nombre) != null) {
+			return;
+		}
 		Especialidad esp = new Especialidad(nombre,costo);
 		especialidades.put(nombre, esp);
 	}

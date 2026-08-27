@@ -74,6 +74,29 @@ public class ControladorUsuario implements IControladorUsuario{
 		Usuario u = hu.obtenerUsuario(nickname);
 		return u.obtenerDTUsuario();
 	}
+
+	@Override
+	public void editarPaciente(Paciente p,String nombre, String apellido, LocalDate fechaNacimiento, String ci,
+			LocalDate fechaIngreso, String antecedentes) {
+		p.setNombre(nombre);
+		p.setApellido(apellido);
+		p.setFechaNacimiento(fechaNacimiento);
+		p.setCi(ci);
+		p.setFechaIngreso(fechaIngreso);
+		p.setAntecedentes(antecedentes);		
+	}
+
+	@Override
+	public void editarMedico(Medico m,String nombre, String apellido, int registro, Mes licencia, int costoAdicional, String web,
+			List<Especialidad> especialidades) {
+		m.setNombre(nombre);
+		m.setApellido(apellido);
+		m.setNroRegistro(registro);
+		m.setLicencia(licencia);
+		m.setCostoAdicional(costoAdicional);
+		m.setSitioWeb(web);
+		m.setEspecialidades(especialidades);
+	}
 	
 	
 }

@@ -78,6 +78,10 @@ public class Medico extends Usuario {
 		return res;
 	}
 	
+	public void setEspecialidades(List<Especialidad> especialidades) {
+		this.especialidades = especialidades;
+	}
+	
 	public boolean tieneEspecialidad(Especialidad e) {
 		for(Especialidad esp : especialidades) { //recorro la lista 
 			if(esp==e) {

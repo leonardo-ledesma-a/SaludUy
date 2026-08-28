@@ -5,7 +5,11 @@ import java.time.LocalTime;
 import java.time.LocalDate;
 import java.util.List;
 
+import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
+import excepciones.FechaNoCoincideException;
+import excepciones.SinCuposDisponiblesException;
+import excepciones.MedicoNoTieneEspecialidadException;
 import datatypes.DiaSemana;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
@@ -36,28 +40,25 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	
 	
 	@Override
-	public int altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) {
+	public void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) 
+								throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
+		
 		HandlerDiaConsulta hd= HandlerDiaConsulta.getInstance();
-		boolean uno= hd.existeNombreConsulta(nombre);
-		if(uno==true) {
-			return 1;
-		}
-		DiaConsulta dc= hd.getDiaConsulta(nomDiaConsulta);
-		Medico m = dc.getEspecialidad().findMedico(nickMedico);
-		boolean contieneMedico = dc.getEspecialidad().existsMedico(nickMedico);
-		if(!contieneMedico) {
-			return 2;
-		}
-		DiaSemana f = dc.getDia();
-		if (f.ordinal() != fecha.getDayOfWeek().ordinal()){
-			return 3;
-		}
-		float costoBase = dc.getCosto();
-		float costoAdicional= m.getCostoAdicional();
-		float costoConsulta= costoBase+(costoBase*costoAdicional / 100);
-		Consulta c = dc.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, m);
+		if (hd.existeNombreConsulta(nombre)) {throw new ConsultaRepetidaException();}
+		
+		DiaConsulta diaConsulta = hd.getDiaConsulta(nomDiaConsulta);
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Medico medico = (Medico) hu.obtenerUsuario(nickMedico);
+		Especialidad especialidadDC = diaConsulta.getEspecialidad();
+		if (!medico.tieneEspecialidad(especialidadDC)){ throw new MedicoNoTieneEspecialidadException(especialidadDC.getNombre());}
+		
+		DiaSemana dia = diaConsulta.getDia();
+		if (dia.ordinal() != fecha.getDayOfWeek().ordinal()){ throw new FechaNoCoincideException(dia);}
+
+		
+		float costoConsulta = diaConsulta.getCosto() + (1 + (medico.getCostoAdicional()/100)) ;
+		Consulta c = diaConsulta.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, medico);
 		c.agregarConjuntoConsultas();
-		return 0;
 	}
 
 	@Override

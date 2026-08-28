@@ -13,6 +13,8 @@ import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 import javax.swing.JList;
 import javax.swing.DefaultListModel;
+import javax.swing.JScrollPane;
+import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
 
 public class ConsultarUsuario extends JInternalFrame {
@@ -39,132 +41,143 @@ public class ConsultarUsuario extends JInternalFrame {
     private JLabel lblCosto;
     private JLabel lblWeb;
     private JList<String> listaEspecialidad;
+    private JPanel panelContenido;
     
     
     public ConsultarUsuario(IControladorUsuario icu){
     	controladorU = icu;
     	
-    	setResizable(true);
+    	setResizable(false);
         setIconifiable(true);
         setMaximizable(true);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setClosable(true);
         setTitle("Consultar un Usuario");
-        setBounds(30, 30, 400, 280);
-        getContentPane().setLayout(null);
+        setBounds(30, 30, 450, 300); 
         
+        panelContenido = new JPanel();
+        panelContenido.setLayout(null);
+        panelContenido.setPreferredSize(new java.awt.Dimension(420, 700)); 
+        
+       
+        JScrollPane scrollPane = new JScrollPane(panelContenido);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        
+        setContentPane(scrollPane);
+    
         
         lblInfoUsuario = new JLabel("Información de Usuario");
         lblInfoUsuario.setBounds(165, 17, 180, 14);
-        getContentPane().add(lblInfoUsuario);
+        panelContenido.add(lblInfoUsuario);
         
         
         //NOMBRE
         lblNombre = new JLabel("Nombre:");
         lblNombre.setBounds(10, 61, 65, 14);
-        getContentPane().add(lblNombre);
+        panelContenido.add(lblNombre);
 
         textFieldNombre = new JTextField();
         textFieldNombre.setEditable(false);
         textFieldNombre.setBounds(110, 54, 271, 30);
-        getContentPane().add(textFieldNombre);
+        panelContenido.add(textFieldNombre);
         
         
         //APELLIDO
         lblApellido = new JLabel("Apellido:");
         lblApellido.setBounds(10, 103, 65, 14);
-        getContentPane().add(lblApellido);
+        panelContenido.add(lblApellido);
         
         textFieldApellido = new JTextField();
         textFieldApellido.setEditable(false);
         textFieldApellido.setBounds(110, 96, 271, 30);
-        getContentPane().add(textFieldApellido);
+        panelContenido.add(textFieldApellido);
         
         
         //CORREO
         lblCorreo = new JLabel("Correo:");
         lblCorreo.setBounds(10, 144, 65, 14);
-        getContentPane().add(lblCorreo);
+        panelContenido.add(lblCorreo);
         
         textFieldCorreo = new JTextField();
         textFieldCorreo.setEditable(false);
         textFieldCorreo.setBounds(110, 137, 271, 30);
-        getContentPane().add(textFieldCorreo);
+        panelContenido.add(textFieldCorreo);
         
         
         //TIPO
         lblTipo = new JLabel("Tipo:");
         lblTipo.setBounds(10, 186, 65, 14);
-        getContentPane().add(lblTipo);
+        panelContenido.add(lblTipo);
         
         textFieldTipo = new JTextField();
         textFieldTipo.setEditable(false);
         textFieldTipo.setBounds(110, 179, 271, 30);
-        getContentPane().add(textFieldTipo);
+        panelContenido.add(textFieldTipo);
         
         
         //REGISTRO
         lblRegistro = new JLabel("Registro:");
         lblRegistro.setBounds(10, 228, 65, 14);
-        getContentPane().add(lblRegistro);
+        panelContenido.add(lblRegistro);
         
         textFieldRegistro = new JTextField();
         textFieldRegistro.setEditable(false);
         textFieldRegistro.setBounds(110, 221, 271, 30);
-        getContentPane().add(textFieldRegistro);
+        panelContenido.add(textFieldRegistro);
         
         
         //LICENCIA
         lblLicencia = new JLabel("Licencia");
         lblLicencia.setBounds(10, 270, 65, 14);
-        getContentPane().add(lblLicencia);
+        panelContenido.add(lblLicencia);
         
         textFieldLicencia = new JTextField();
         textFieldLicencia.setEditable(false);
         textFieldLicencia.setBounds(110, 263, 271, 30);
-        getContentPane().add(textFieldLicencia);
+        panelContenido.add(textFieldLicencia);
         
         
         //ESPECIALIDADES
         lblEspecialidad = new JLabel("Especialidades:");
         lblEspecialidad.setBounds(10, 312, 100, 14);
-        getContentPane().add(lblEspecialidad);
+        panelContenido.add(lblEspecialidad);
          
         listaEspecialidad = new JList<String>();
         listaEspecialidad.setBounds(110, 305, 271, 30);
-        getContentPane().add(listaEspecialidad);
+        panelContenido.add(listaEspecialidad);
         
         
         //COSTO
         lblCosto = new JLabel("Costo:");
         lblCosto.setBounds(10, 354, 65, 14);
-        getContentPane().add(lblCosto);
+        panelContenido.add(lblCosto);
         
         textFieldCosto = new JTextField();
         textFieldCosto.setEditable(false);
         textFieldCosto.setBounds(110, 347, 271, 30);
-        getContentPane().add(textFieldCosto);
+        panelContenido.add(textFieldCosto);
         
         
         //WEB
         lblWeb = new JLabel("Web:");
         lblWeb.setBounds(10, 396, 65, 14);
-        getContentPane().add(lblWeb);
+        panelContenido.add(lblWeb);
         
         textFieldWeb = new JTextField();
         textFieldWeb.setEditable(false);
         textFieldWeb.setBounds(110, 389, 271, 30);
-        getContentPane().add(textFieldWeb);
+        panelContenido.add(textFieldWeb);
         
         
         //CONSULTAS
         lblConsulta = new JLabel("Consultas:");
         lblConsulta.setBounds(10, 438, 65, 14);
-        getContentPane().add(lblConsulta);
+        panelContenido.add(lblConsulta);
         
         listaConsultas = new JList<String>();
         listaConsultas.setBounds(110, 431, 271, 100);
-        getContentPane().add(listaConsultas);
+        panelContenido.add(listaConsultas);
          	
     }
     

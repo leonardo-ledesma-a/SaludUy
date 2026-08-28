@@ -106,6 +106,9 @@ public class Principal {
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
     	resConsInternalFrame.setVisible(false);
     	
+
+    	
+    	
         JMenuBar menuBar = new JMenuBar();
         frmSaludUy.setJMenuBar(menuBar);
         
@@ -133,11 +136,14 @@ public class Principal {
         AltaReserva popUpInternalFrame = new AltaReserva();
         frmSaludUy.getContentPane().add(popUpInternalFrame);
         popUpInternalFrame.setVisible(false);
-        
+    	
+        //Agregamos internal frame de "SeleccionarDiaReserva"
         SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(false);
+        
+    	resConsInternalFrame.setSelecDiaInternalFrame(selecDiaInternalFrame);
         
         VerConsultas consDCInternalFrame = new VerConsultas();
         frmSaludUy.getContentPane().add(consDCInternalFrame);
@@ -156,7 +162,7 @@ public class Principal {
         });
         
         //Ventana AltaClinica
-        AltaClinica altaClinica= new AltaClinica(ICC);
+        AltaClinica altaClinica = new AltaClinica(ICC);
         frmSaludUy.getContentPane().add(altaClinica);
         altaClinica.setVisible(false);
         JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
@@ -217,14 +223,13 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
-        
     }
+    
 
 
-	private void getIControladorEspecialidad() {
-		// TODO Auto-generated method stub
-		
-	}
+	private void getIControladorEspecialidad() {};
+	
+	
 }
 
 

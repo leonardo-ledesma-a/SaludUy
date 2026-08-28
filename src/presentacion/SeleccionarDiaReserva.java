@@ -11,6 +11,7 @@ import javax.swing.JSeparator;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+
 /**
  * Ventana (InternalFrame) para seleccionar el día de una reserva de consulta.
  * Extraída de Principal.java para aislar su responsabilidad.
@@ -113,4 +114,5 @@ public class SeleccionarDiaReserva extends JInternalFrame {
     public JList getListaDiaConsulta() {
         return listaDiaConsulta;
     }
+
 }

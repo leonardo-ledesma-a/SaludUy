@@ -93,8 +93,8 @@ public class Principal {
         JMenu menuSistema = new JMenu("Sistema");
         menuBar.add(menuSistema);
         
-        JMenu menuClinicas = new JMenu("Alta");
-        menuBar.add(menuClinicas);
+        JMenu menuAltas = new JMenu("Alta");
+        menuBar.add(menuAltas);
         
         JMenu menuUsuarios = new JMenu("Consultar");
         menuBar.add(menuUsuarios);
@@ -129,7 +129,7 @@ public class Principal {
         frmSaludUy.getContentPane().add(altaDiaConsulta);
         altaDiaConsulta.setVisible(false);
         JMenuItem menuAltaDiaConsulta = new JMenuItem("Alta Día Consulta");
-        menuClinicas.add(menuAltaDiaConsulta);
+        menuAltas.add(menuAltaDiaConsulta);
         menuAltaDiaConsulta.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 altaDiaConsulta.setVisible(true);
@@ -141,7 +141,7 @@ public class Principal {
         frmSaludUy.getContentPane().add(altaClinica);
         altaClinica.setVisible(false);
         JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
-        menuClinicas.add(menuAltaClinica);
+        menuAltas.add(menuAltaClinica);
         menuAltaClinica.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		altaClinica.setVisible(true);

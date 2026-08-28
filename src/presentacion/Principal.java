@@ -150,6 +150,14 @@ public class Principal {
         menuSistema.add(menuSalir);
         
         
+        JMenuItem consUsuarioMenuItem = new JMenuItem("Consultar Usuario");
+        consUsuarioMenuItem.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consUsrInternalFrame.setVisible(true);
+        	}
+        });
+        menuUsuarios.add(consUsuarioMenuItem);
+        
         JMenuItem mntmNewMenuItem = new JMenuItem("Reserva de consulta");
         mntmNewMenuItem.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {

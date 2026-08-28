@@ -212,7 +212,7 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_textFieldNombre.gridx = 1;
         gbc_textFieldNombre.gridy = 2;
         getContentPane().add(textFieldNombre, gbc_textFieldNombre);
-        textFieldNick.setColumns(10);
+        textFieldNombre.setColumns(10);
         
         //Apellido
         

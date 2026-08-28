@@ -240,7 +240,7 @@ public class RegistrarPaciente extends JInternalFrame {
         getContentPane().add(btnAceptar, gbc_btnAceptar);
        /* btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                cmdRegistroMedicoActionPerformed(arg0);
+                cmdRegistroPacienteActionPerformed(arg0);
             }
         });*/
         

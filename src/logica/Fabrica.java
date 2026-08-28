@@ -26,4 +26,9 @@ public class Fabrica {
 		IControladorClinica icc = new ControladorClinica();
 		return icc;
 	}
+	
+	public IControladorEspecialidad getIControladorEspecialidad() {
+		IControladorEspecialidad ice = new ControladorEspecialidad();
+		return ice;
+	}
 }

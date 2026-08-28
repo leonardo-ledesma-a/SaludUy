@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import logica.Fabrica;
 import logica.IControladorUsuario;
 import logica.IControladorDiaConsulta;
+import logica.IControladorEspecialidad;
 import logica.IControladorClinica;
 
 
@@ -33,10 +34,12 @@ public class Principal {
 
 	private JFrame frmSaludUy;
 	private RegistrarMedico regMedInternalFrame;
+	private RegistrarPaciente regPacInternalFrame;
 	private ConsultarUsuario consUsrInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
+	private IControladorEspecialidad ICE;
 	
 	private AltaDiaConsulta altaDiaConsulta;
 	
@@ -65,6 +68,25 @@ public class Principal {
     
     public Principal() {
         Initialize();
+        
+        Fabrica f = Fabrica.getInstance();
+    	ICU = f.getIControladorUsuario();
+    	ICDC = f.getIControladorDiaConsulta();
+    	ICC = f.getIControladorClinica();
+    	ICE = f.getIControladorEspecialidad();
+    	
+    	//Se crean las ventanas y se ocultan
+    	regMedInternalFrame = new RegistrarMedico(ICU, ICE);
+    	regMedInternalFrame.setVisible(false);
+    	
+    	regPacInternalFrame = new RegistrarPaciente(ICU);
+    	regMedInternalFrame.setVisible(false);
+    	
+    	//Se agregan las ventanas
+    	frmSaludUy.getContentPane().add(regMedInternalFrame);
+    	frmSaludUy.getContentPane().add(regPacInternalFrame);
+    	
+        
     }
     
     private void Initialize() {
@@ -73,10 +95,7 @@ public class Principal {
         frmSaludUy.setTitle("SaludUy");
         frmSaludUy.setBounds(jframeX, jframeY, jframeW, jframeH);
         frmSaludUy.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    	Fabrica f = Fabrica.getInstance();
-    	ICU = f.getIControladorUsuario();
-    	ICDC = f.getIControladorDiaConsulta();
-    	ICC = f.getIControladorClinica();
+    	
     	
     	
     	// Agregamos absolute layout
@@ -148,6 +167,29 @@ public class Principal {
         	}
         });
         
+        //Ventana AltaUsuario
+        
+        JMenuItem menuItemRegistrar = new JMenuItem("Registrar Usuario");
+        menuItemRegistrar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // Muestro el InternalFrame para registrar un usuario
+            	String[] opciones = {"Paciente", "Medico"};
+            	int opcion = JOptionPane.showOptionDialog(frmSaludUy, "¿Qué usuario desea registrar?", "Registrar Usuario", JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,opciones,null);
+            	switch(opcion) {
+            	case 0:
+            		//regPacInternalFrame.setVisible(true);
+            		break;
+            	case 1:
+            		regMedInternalFrame.setVisible(true);
+            		break;
+            	}
+            }
+        });
+        menuUsuarios.add(menuItemRegistrar);
+        
+        
+        
+        
         JMenuItem menuSalir = new JMenuItem("Salir");
         menuSalir.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -177,6 +219,12 @@ public class Principal {
         menuConsultas.add(mntmNewMenuItem);
         
     }
+
+
+	private void getIControladorEspecialidad() {
+		// TODO Auto-generated method stub
+		
+	}
 }
 
 

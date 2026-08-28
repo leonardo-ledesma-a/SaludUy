@@ -1,5 +1,6 @@
 package logica;
 
+import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTPaciente;
@@ -9,11 +10,11 @@ import java.util.List;
 
 public interface IControladorUsuario {
 	
-	int altaPaciente(String nickname,String nombre,String apellido,String correo,
-					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes);
+	void altaPaciente(String nickname,String nombre,String apellido,String correo,
+					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) throws UsuarioRepetidoException;
 	
-	int altaMedico(String nickname,String nombre,String apellido,String correo,
-				   int registro,Mes licencia,int costoAdicional,String web,List<String> especialidades);
+	void altaMedico(String nickname,String nombre,String apellido,String correo,
+				   int registro,Mes licencia,int costoAdicional,String web,List<String> especialidades) throws UsuarioRepetidoException;
 	
 	List<DTUsuario> listarPacientes(); 
 	

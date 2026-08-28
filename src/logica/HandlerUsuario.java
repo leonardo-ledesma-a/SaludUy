@@ -24,7 +24,7 @@ public static HandlerUsuario getInstance() {
     return instance;
 }
 
-public int existeNicknameCorreo(String nickname, String correo) {
+public int existeNicknameCorreo(String nickname, String correo) {	//0 = ok, 1 = nick repetido, 2 = correo repetido
 
     boolean existeNick = users.containsKey(nickname);
     boolean existeCorreo = false;

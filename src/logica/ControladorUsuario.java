@@ -8,39 +8,50 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.Mes;
+import excepciones.UsuarioRepetidoException;
 
 public class ControladorUsuario implements IControladorUsuario{
 	
 	@Override
-	public int altaPaciente(String nickname,String nombre,String apellido,String correo,
-			  				 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) {
+	public void altaPaciente(String nickname,String nombre,String apellido,String correo,
+			  				 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) throws UsuarioRepetidoException  {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
-		int error = hu.existeNicknameCorreo(nickname,correo);
-		if (error == 0 ) {
-			Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,fechaIngreso,ci,antecedentes);
-			hu.agregarPaciente(p);
+		
+		String excepcion = "";
+		int caso = hu.existeNicknameCorreo(nickname, correo);
+		if (caso == 1) {excepcion = "nickname";}
+		if (caso == 2) {excepcion = "correo";}
+		if (caso == 3) {excepcion = "nickname y correo";}
+		if (caso != 0) {throw new UsuarioRepetidoException(excepcion);}
+		
+		Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,fechaIngreso,ci,antecedentes);
+		hu.agregarPaciente(p);
 		}
-		return error;	
-	}
-
+	
+	
 	@Override
-	public int altaMedico(String nickname, String nombre, String apellido, String correo, int registro,
-						  Mes licencia, int costoAdicional, String web, List<String> especialidades) {
+	public void altaMedico(String nickname, String nombre, String apellido, String correo, int registro,
+						  Mes licencia, int costoAdicional, String web, List<String> especialidades) throws UsuarioRepetidoException{
+		
 		HandlerUsuario hu = HandlerUsuario.getInstance();
-		int error = hu.existeNicknameCorreo(nickname,correo);
-		if (error == 0) {
-			HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-			List<Especialidad> esp = new ArrayList<>() ;
-			for (String especialidad : especialidades) {
-				if (he.find(especialidad) != null) {
-					esp.add(he.find(especialidad));
+		String excepcion = "";
+		int caso = hu.existeNicknameCorreo(nickname, correo);
+		if (caso == 1) {excepcion = "nickname";}
+		if (caso == 2) {excepcion = "correo";}
+		if (caso == 3) {excepcion = "nickname y correo";}
+		if (caso != 0) {throw new UsuarioRepetidoException(excepcion);}
+		
+		HandlerEspecialidades he = HandlerEspecialidades.getInstance();
+		List<Especialidad> listaEspecialidades = new ArrayList<>() ;
+		for (String especialidad : especialidades) {
+			Especialidad objEspecialidad = he.find(especialidad);
+				if (objEspecialidad != null) {
+					listaEspecialidades.add(he.find(especialidad));
 				}
 			}
-			Medico m = new Medico(nickname,nombre,apellido,correo,registro,licencia,costoAdicional,web,esp);
+			Medico m = new Medico(nickname,nombre,apellido,correo,registro,licencia,costoAdicional,web, listaEspecialidades);
 			hu.agregarMedico(m);
 		}
-		return error;
-	}
 
 	@Override
 	public List<DTUsuario> listarPacientes() {

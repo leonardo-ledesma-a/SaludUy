@@ -101,6 +101,7 @@ public class Principal {
         popUpInternalFrame.setVisible(true);
         
         SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
+        selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(true);
         

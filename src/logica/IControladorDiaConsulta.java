@@ -1,6 +1,9 @@
 package logica;
 import datatypes.DiaSemana;
+import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
+import excepciones.FechaNoCoincideException;
+import excepciones.MedicoNoTieneEspecialidadException;
 
 import java.time.LocalTime;
 
@@ -23,5 +26,6 @@ public interface IControladorDiaConsulta {
 	
 //	DTConsultaMedico consultarConsulta(DTConsulta consulta); 
 	
-	int altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta);
+	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) 
+			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;
 }

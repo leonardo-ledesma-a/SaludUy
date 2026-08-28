@@ -19,7 +19,7 @@ public class ControladorClinica implements IControladorClinica{
 	@Override
 	public DTClinica seleccionarClinica(String nombreClinica) {
 		HandlerClinica hc = HandlerClinica.getInstance();
-		Clinica clinica = hc.buscarClinica(nombreClinica);
+		Clinica clinica = hc.getClinica(nombreClinica);
 		
 		return clinica.getDTClinica();
 	};

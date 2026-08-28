@@ -155,7 +155,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         
         //CERRAR
         btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(295, 260, 100, 23);
+        btnCerrar.setBounds(285, 260, 100, 23);
         
         btnCerrar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {

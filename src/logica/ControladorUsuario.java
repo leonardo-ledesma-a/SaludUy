@@ -30,8 +30,8 @@ public class ControladorUsuario implements IControladorUsuario{
 	
 	
 	@Override
-	public void altaMedico(String nickname, String nombre, String apellido, String correo, int registro,
-						  Mes licencia, int costoAdicional, String web, List<String> especialidades) throws UsuarioRepetidoException{
+	public void altaMedico(String nickname, String nombre, String apellido, String correo, String registro,
+						  Mes licencia, float costoAdicional, String web, List<String> especialidades) throws UsuarioRepetidoException{
 		
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		String excepcion = "";
@@ -98,7 +98,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public void editarMedico(Medico m,String nombre, String apellido, int registro, Mes licencia, int costoAdicional, String web,
+	public void editarMedico(Medico m,String nombre, String apellido, String registro, Mes licencia, int costoAdicional, String web,
 			List<Especialidad> especialidades) {
 		m.setNombre(nombre);
 		m.setApellido(apellido);

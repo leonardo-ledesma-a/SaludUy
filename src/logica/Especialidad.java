@@ -5,11 +5,11 @@ import java.util.Map;
 
 public class Especialidad {
 	private String nombre;
-	private int costo;
+	private float costo;
 	private Map<String, Medico> medicos;
 	private Map<String, DiaConsulta> diasConsulta;
 
-	public Especialidad(String nombre, int costo) {
+	public Especialidad(String nombre, float costo) {
 		this.costo = costo;
 		this.nombre = nombre;
 		medicos = new HashMap<>();
@@ -26,7 +26,7 @@ public class Especialidad {
 		this.nombre = nombre;
 	}
 
-	public int getCosto() {
+	public float getCosto() {
 		return costo;
 	}
 

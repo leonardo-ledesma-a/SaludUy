@@ -3,12 +3,12 @@ package datatypes;
 
 public class DTMedico extends DTUsuario {
 
-	private final int nroRegistro;
+	private final String nroRegistro;
 	private final Mes licencia;
 	private final float costoAdicional;
 	private final String sitioWeb;
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb){
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -16,7 +16,7 @@ public class DTMedico extends DTUsuario {
 		this.sitioWeb = sitioWeb;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional){
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -24,7 +24,7 @@ public class DTMedico extends DTUsuario {
 		this.sitioWeb = "";
 	}
 	
-	public int getNroRegistro() {return this.nroRegistro;}
+	public String getNroRegistro() {return this.nroRegistro;}
 	
 	public Mes getLicencia() {return this.licencia;}
 	

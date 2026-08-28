@@ -14,6 +14,7 @@ import logica.IControladorUsuario;
 import logica.IControladorDiaConsulta;
 import logica.IControladorClinica;
 
+
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JMenu;
@@ -31,6 +32,7 @@ public class Principal {
 
 	private JFrame frmSaludUy;
 	private RegistrarMedico regMedInternalFrame;
+	private ConsultarUsuario consUsrInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -72,6 +74,9 @@ public class Principal {
         frmSaludUy.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     	Fabrica f = Fabrica.getInstance();
     	ICU = f.getIControladorUsuario();
+    	ICDC = f.getIControladorDiaConsulta();
+    	ICC = f.getIControladorClinica();
+    	
     	
     	// Agregamos absolute layout
     	frmSaludUy.getContentPane().setLayout(null);
@@ -87,6 +92,7 @@ public class Principal {
         JMenu menuSistema = new JMenu("Sistema");
         menuBar.add(menuSistema);
         
+
         JMenu menuClinicas = new JMenu("Clinicas");
         menuBar.add(menuClinicas);
         
@@ -95,6 +101,11 @@ public class Principal {
         
         JMenu menuConsultas = new JMenu("Consultas");
         menuBar.add(menuConsultas);
+
+        ConsultarUsuario consUsrInternalFrame = new ConsultarUsuario(ICU);
+        frmSaludUy.getContentPane().add(consUsrInternalFrame);
+        consUsrInternalFrame.setVisible(true);
+
         
         
         //Agregamos popup de "AltaReserva"

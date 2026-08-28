@@ -3,6 +3,7 @@ package presentacion;
 import javax.swing.JInternalFrame;
 
 import java.util.Date;
+import java.util.List;
 
 import excepciones.UsuarioRepetidoException;
 import logica.IControladorUsuario;
@@ -11,6 +12,9 @@ import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+
+import datatypes.Mes;
+
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.GridBagLayout;
@@ -20,6 +24,11 @@ import java.awt.Insets;
 import javax.swing.JFrame;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
+import java.time.DateTimeException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.awt.event.ActionEvent;
 
 public class RegistrarPaciente extends JInternalFrame {
@@ -32,7 +41,8 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldCorreo;
     private JTextField textFieldCI;
     private JTextField textFieldAntecedentes;
-    private JFormattedTextField textFieldFecha; 
+    private JTextField textFieldFechaNacimiento; 
+    private JTextField textFieldFechaIngreso;
     
     private JLabel lblOpcional;
     private JLabel lblIngreseTitulo;
@@ -40,14 +50,95 @@ public class RegistrarPaciente extends JInternalFrame {
     private JLabel lblIngreseNombre;
     private JLabel lblIngreseApellido;
     private JLabel lblIngreseCorreo;
-    private JLabel lblIngreseFecha;
+    private JLabel lblIngreseFechaNacimiento;
+    private JLabel lblIngreseFechaIngreso;
     private JLabel lblIngreseCi;
     private JLabel lblIngreseAntecedentes;
     private JButton btnAceptar;
     private JButton btnCancelar;
+
+	
     
     
+    protected void cmdRegistroPacienteActionPerformed(ActionEvent arg0) {
+		
+    	if (checkFormulario()){
+        // Obtengo datos de los controles Swing
+    	String nickname = this.textFieldNick.getText();
+        String nombre = this.textFieldNombre.getText();
+        String apellido = this.textFieldApellido.getText();
+        String correo = this.textFieldCorreo.getText();
+        String ci = this.textFieldCI.getText();
+        String antecedentes = this.textFieldAntecedentes.getText();
+        LocalDate fechaNacimiento;
+        LocalDate fechaIngreso;
+        
+        
+        //Validar y guardar fechas
+        try{
+        	DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+        	fechaNacimiento = LocalDate.parse(textFieldFechaNacimiento.getText(), formato);
+        	fechaIngreso = LocalDate.parse(textFieldFechaIngreso.getText(), formato);
+        } catch (DateTimeParseException e) {
+        	JOptionPane.showMessageDialog(null, "Las fechas deben tener el formato dd/mm/aaaa y ser válidas.", "Error", JOptionPane.ERROR_MESSAGE);
+        	return;
+        }
+        
+        //Validar CI
+        try {
+            Integer.parseInt(ci);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "La CI debe ser un numero.", "Registrar Usuario",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        //Validar y crear paciente
+        try {
+        	controlUsr.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, ci , fechaIngreso, antecedentes);
+            JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario", JOptionPane.INFORMATION_MESSAGE);
+            limpiarFormulario();
+            setVisible(false);
+        
+        } catch (UsuarioRepetidoException e) {
+        	JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
+        }
+        }
+    	
+    }
     
+    	protected boolean checkFormulario() {
+    	
+    	String nickname = this.textFieldNick.getText();
+        String nombre = this.textFieldNombre.getText();
+        String apellido = this.textFieldApellido.getText();
+        String correo = this.textFieldCorreo.getText();
+        String ci = this.textFieldCI.getText();
+        String antecedentes = this.textFieldAntecedentes.getText();
+        String fechaNacimiento = this.textFieldFechaNacimiento.getText();
+    	String fechaIngreso =this.textFieldFechaIngreso.getText();
+        
+        if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
+        	|| correo.isBlank() || ci.isBlank() || antecedentes.isEmpty()
+        	|| fechaNacimiento.isBlank() || fechaIngreso.isBlank()) {
+        	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Registrar Medico",
+                    JOptionPane.ERROR_MESSAGE);
+        	return false;}
+        return true;
+    }
+    
+    	
+        private void limpiarFormulario() {
+        textFieldNick.setText("");
+        textFieldNombre.setText("");
+        textFieldApellido.setText("");
+        textFieldCorreo.setText("");
+        textFieldCI.setText("");
+        textFieldAntecedentes.setText("");
+        textFieldFechaNacimiento.setText("");
+        textFieldFechaIngreso.setText("");
+        
+    }
    
     
     public RegistrarPaciente(IControladorUsuario icu) {
@@ -168,24 +259,24 @@ public class RegistrarPaciente extends JInternalFrame {
         
         //Fecha
         
-        lblIngreseFecha = new JLabel("Fecha de Nacimiento: ");
-        lblIngreseFecha.setHorizontalAlignment(SwingConstants.RIGHT);
-        GridBagConstraints gbc_lblIngreseFecha = new GridBagConstraints();
-        gbc_lblIngreseFecha.fill = GridBagConstraints.BOTH;
-        gbc_lblIngreseFecha.insets = new Insets(0, 0, 5, 5);
-        gbc_lblIngreseFecha.gridx = 0;
-        gbc_lblIngreseFecha.gridy = 5;
-        getContentPane().add(lblIngreseFecha, gbc_lblIngreseFecha);
+        lblIngreseFechaNacimiento = new JLabel("Fecha de Nacimiento: ");
+        lblIngreseFechaNacimiento.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseFechaNacimiento = new GridBagConstraints();
+        gbc_lblIngreseFechaNacimiento.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseFechaNacimiento.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseFechaNacimiento.gridx = 0;
+        gbc_lblIngreseFechaNacimiento.gridy = 5;
+        getContentPane().add(lblIngreseFechaNacimiento, gbc_lblIngreseFechaNacimiento);
         
-        textFieldFecha = new JFormattedTextField(new SimpleDateFormat("dd/MM/yyyy"));
-        GridBagConstraints gbc_textFieldFecha = new GridBagConstraints();
-        gbc_textFieldFecha.gridwidth = 2;
-        gbc_textFieldFecha.fill = GridBagConstraints.BOTH;
-        gbc_textFieldFecha.insets = new Insets(0, 0, 5, 0);
-        gbc_textFieldFecha.gridx = 1;
-        gbc_textFieldFecha.gridy = 5;
-        getContentPane().add(textFieldFecha , gbc_textFieldFecha);
-        textFieldFecha.setColumns(10);
+        textFieldFechaNacimiento = new JTextField();
+        GridBagConstraints gbc_textFieldFechaNacimiento = new GridBagConstraints();
+        gbc_textFieldFechaNacimiento.gridwidth = 2;
+        gbc_textFieldFechaNacimiento.fill = GridBagConstraints.BOTH;
+        gbc_textFieldFechaNacimiento.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldFechaNacimiento.gridx = 1;
+        gbc_textFieldFechaNacimiento.gridy = 5;
+        getContentPane().add(textFieldFechaNacimiento , gbc_textFieldFechaNacimiento);
+        textFieldFechaNacimiento.setColumns(10);
         
         
         //CI
@@ -230,27 +321,56 @@ public class RegistrarPaciente extends JInternalFrame {
         getContentPane().add(textFieldAntecedentes, gbc_textFieldAntecedentes);
         textFieldAntecedentes.setColumns(10);
         
+        //FechaIngerso
+        
+        lblIngreseFechaIngreso = new JLabel("Fecha de Nacimiento: ");
+        lblIngreseFechaIngreso.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblIngreseFechaIngreso = new GridBagConstraints();
+        gbc_lblIngreseFechaIngreso.fill = GridBagConstraints.BOTH;
+        gbc_lblIngreseFechaIngreso.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseFechaIngreso.gridx = 0;
+        gbc_lblIngreseFechaIngreso.gridy = 8;
+        getContentPane().add(lblIngreseFechaIngreso, gbc_lblIngreseFechaIngreso);
+        
+        textFieldFechaIngreso = new JTextField();
+        GridBagConstraints gbc_textFieldFechaIngreso = new GridBagConstraints();
+        gbc_textFieldFechaIngreso.gridwidth = 2;
+        gbc_textFieldFechaIngreso.fill = GridBagConstraints.BOTH;
+        gbc_textFieldFechaIngreso.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldFechaIngreso.gridx = 1;
+        gbc_textFieldFechaIngreso.gridy = 8;
+        getContentPane().add(textFieldFechaIngreso , gbc_textFieldFechaIngreso);
+        textFieldFechaIngreso.setColumns(10);
+        
+        
+        
         
         btnAceptar = new JButton("Aceptar");
         GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
         gbc_btnAceptar.gridx = 1;
-        gbc_btnAceptar.gridy = 8;
+        gbc_btnAceptar.gridy = 9;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
-       /* btnAceptar.addActionListener(new ActionListener() {
+        btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 cmdRegistroPacienteActionPerformed(arg0);
             }
-        });*/
+        });
         
         
         
         btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                limpiarFormulario();
+                setVisible(false);
+            }
+        });
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 8;
+        gbc_btnCancelar.gridy = 9;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
 
         

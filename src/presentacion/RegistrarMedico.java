@@ -70,6 +70,8 @@ public class RegistrarMedico extends JInternalFrame{
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
         List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
+        
+        //Verificar y guardar porcentajeAdicional
         try {
         porAdicional = Float.parseFloat(this.textFieldPorcentajeAdicional.getText());
         } catch (NumberFormatException e) {
@@ -77,24 +79,20 @@ public class RegistrarMedico extends JInternalFrame{
         return;
         }
         
-        if (checkFormulario()) {
-            try {
-                controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, sitioWeb, especialidades);
-
-                // Muestro éxito de la operación
-                JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario",
-                        JOptionPane.INFORMATION_MESSAGE);
-
-            } catch (UsuarioRepetidoException e) {
-                // Muestro error de registro
-                JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
-            }
-
-            // Limpio el internal frame antes de cerrar la ventana
-            limpiarFormulario();
-            setVisible(false);
+        //Verificar y crear el Medico
+        try {
+        	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, sitioWeb, especialidades);
+        	// Muestro éxito de la operación
+        	JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario",JOptionPane.INFORMATION_MESSAGE);
+        	limpiarFormulario();
+        	setVisible(false);
+        } catch (UsuarioRepetidoException e) {
+        	// Muestro error de registro
+        	JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
+          }
+     
         }
-    }
+    
     
     	protected boolean checkFormulario() {
     	
@@ -106,10 +104,9 @@ public class RegistrarMedico extends JInternalFrame{
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
         String porAdicional = this.textFieldPorcentajeAdicional.getText();
-        //porcentaje adicional
         
         if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
-        	|| correo.isBlank() || nroRegistro.isBlank() || especialidades.isEmpty()
+        	|| correo.isBlank() || nroRegistro.isBlank() || especialidades.isEmpty() 
         	|| porAdicional.isBlank()) {
         	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Registrar Medico",
                     JOptionPane.ERROR_MESSAGE);
@@ -119,8 +116,8 @@ public class RegistrarMedico extends JInternalFrame{
     
     	
         private void limpiarFormulario() {
+        textFieldNick.setText("");	
         textFieldNombre.setText("");
-        textFieldApellido.setText("");
         textFieldApellido.setText("");
         textFieldCorreo.setText("");
         textFieldNroRegistro.setText("");
@@ -395,6 +392,12 @@ public class RegistrarMedico extends JInternalFrame{
 
         
         btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                limpiarFormulario();
+                setVisible(false);
+            }
+        });
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.gridx = 2;

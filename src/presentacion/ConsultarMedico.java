@@ -17,7 +17,8 @@ import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
 
-public class ConsultarUsuario extends JInternalFrame {
+@SuppressWarnings("serial")
+public class ConsultarMedico extends JInternalFrame {
 	private IControladorUsuario controladorU;
 	
     private JTextField textFieldNombre;
@@ -44,7 +45,7 @@ public class ConsultarUsuario extends JInternalFrame {
     private JPanel panelContenido;
     
     
-    public ConsultarUsuario(IControladorUsuario icu){
+    public ConsultarMedico(IControladorUsuario icu){
     	controladorU = icu;
     	
     	setResizable(false);
@@ -53,7 +54,7 @@ public class ConsultarUsuario extends JInternalFrame {
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setClosable(true);
         setTitle("Consultar un Usuario");
-        setBounds(30, 30, 450, 300); 
+        setBounds(30, 30, 450, 500); 
         
         addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
             @Override

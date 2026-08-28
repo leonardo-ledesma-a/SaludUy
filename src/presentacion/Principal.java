@@ -36,6 +36,7 @@ public class Principal {
 	private RegistrarMedico regMedInternalFrame;
 	private RegistrarPaciente regPacInternalFrame;
 	private ConsultarMedico consMedInternalFrame;
+	private ConsultarDiaDeConsulta consDConsInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -82,9 +83,13 @@ public class Principal {
     	regPacInternalFrame = new RegistrarPaciente(ICU);
     	regMedInternalFrame.setVisible(false);
     	
+    	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
+    	consDConsInternalFrame.setVisible(false);
+    	
     	//Se agregan las ventanas
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
+    	frmSaludUy.getContentPane().add(consDConsInternalFrame);
     	
         
     }
@@ -124,6 +129,17 @@ public class Principal {
 
         ConsultarMedico consUsrInternalFrame = new ConsultarMedico(ICU);
         frmSaludUy.getContentPane().add(consUsrInternalFrame);
+        
+        
+        
+      //Ventana ConsultarDiaDeConsulta
+        JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");
+        menuUsuarios.add(menuConsultarDiaConsulta);
+        menuConsultarDiaConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consDConsInternalFrame.setVisible(true);
+        	}
+        });
 
 
         consUsrInternalFrame.setVisible(false);

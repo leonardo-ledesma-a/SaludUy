@@ -190,7 +190,20 @@ public class ConsultarMedico extends JInternalFrame {
          	
     }
     
-    
+    private void llenarCampos(DTMedico dtm) {
+    	textFieldNombre.setText(dtm.getNombre());
+    	textFieldApellido.setText(dtm.getApellido());
+    	textFieldTipo.setText("Médico");
+    	textFieldCorreo.setText(dtm.getCorreo());
+    	textFieldRegistro.setText(dtm.getNroRegistro());
+    	textFieldLicencia.setText(dtm.getLicencia().toString());
+    	textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
+    	textFieldWeb.setText(dtm.getSitioWeb());    	
+    	
+    	listaEspecialidad.setModel(new DefaultListModel<String>());
+    	listaConsultas.setModel(new DefaultListModel<String>());
+    	
+    }
     
     private void limpiarFormulario() {
     	textFieldNombre.setText("");

@@ -2,12 +2,15 @@ package presentacion;
 
 import logica.IControladorUsuario;
 
+import java.util.List;
+
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.DefaultListModel;
 import javax.swing.SwingConstants;
+import javax.swing.JOptionPane;
 
 import java.awt.BorderLayout;
 
@@ -41,10 +44,16 @@ public class ListarUsuarios extends JInternalFrame {
 	}
 	
 	 public void cargarUsuarios() {
-         DefaultListModel<String> modeloLista;
-         modeloLista = new DefaultListModel<String>();
-         modeloLista.addAll(controladorU.listarUsuarios());
+         DefaultListModel<String> modeloLista = new DefaultListModel<String>();
+         List<String> usuarios = controladorU.listarUsuarios();
+         if (usuarios != null && !usuarios.isEmpty()) {
+             modeloLista.addAll(usuarios);
+         } else {
+             JOptionPane.showMessageDialog(this, "No hay usuarios para listar.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
+         }
          listaU.setModel(modeloLista);
      }
+	 
+	 
 	
 }

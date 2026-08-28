@@ -87,6 +87,12 @@ public class Principal {
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
     	
+    	listarUInternalFrame = new ListarUsuarios(ICU);
+    	listarUInternalFrame.setVisible(false);
+    	
+    	consMedInternalFrame = new ConsultarMedico(ICU);
+    	consMedInternalFrame.setVisible(false);
+    	
     	//Se agregan las ventanas
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
@@ -135,17 +141,6 @@ public class Principal {
         		consDConsInternalFrame.setVisible(true);
         	}
         });
-
-
-        ConsultarMedico consUsrInternalFrame = new ConsultarMedico(ICU);
-        frmSaludUy.getContentPane().add(consUsrInternalFrame);
-        consUsrInternalFrame.setVisible(false);
-        
-        ListarUsuarios listarUInternalFrame = new ListarUsuarios(ICU);
-        frmSaludUy.getContentPane().add(listarUInternalFrame);
-        listarUInternalFrame.setVisible(false);
-        
-        
         
         //Agregamos popup de "AltaReserva"
         AltaReserva popUpInternalFrame = new AltaReserva();
@@ -223,6 +218,7 @@ public class Principal {
         JMenuItem listarUMenuItem = new JMenuItem("Consultar Usuario");
         listarUMenuItem.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		listarUInternalFrame.cargarUsuarios();
         		listarUInternalFrame.setVisible(true);
         	}
         });

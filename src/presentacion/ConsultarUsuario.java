@@ -55,6 +55,14 @@ public class ConsultarUsuario extends JInternalFrame {
         setTitle("Consultar un Usuario");
         setBounds(30, 30, 450, 300); 
         
+        addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
+            @Override
+            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
+                limpiarFormulario();
+                setVisible(false);
+            }
+        });
+        
         panelContenido = new JPanel();
         panelContenido.setLayout(null);
         panelContenido.setPreferredSize(new java.awt.Dimension(420, 700)); 

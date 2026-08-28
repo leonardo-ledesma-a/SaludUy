@@ -35,7 +35,7 @@ public class Principal {
 	private JFrame frmSaludUy;
 	private RegistrarMedico regMedInternalFrame;
 	private RegistrarPaciente regPacInternalFrame;
-	private ConsultarUsuario consUsrInternalFrame;
+	private ConsultarMedico consMedInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -122,7 +122,7 @@ public class Principal {
         menuBar.add(menuConsultas);
 
 
-        ConsultarUsuario consUsrInternalFrame = new ConsultarUsuario(ICU);
+        ConsultarMedico consUsrInternalFrame = new ConsultarMedico(ICU);
         frmSaludUy.getContentPane().add(consUsrInternalFrame);
 
 

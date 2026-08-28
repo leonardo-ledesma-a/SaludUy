@@ -136,7 +136,17 @@ public class Principal {
             }
         });
         
-        
+        //Ventana AltaClinica
+        AltaClinica altaClinica= new AltaClinica(ICC);
+        frmSaludUy.getContentPane().add(altaClinica);
+        altaClinica.setVisible(false);
+        JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
+        menuClinicas.add(menuAltaClinica);
+        menuAltaClinica.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		altaClinica.setVisible(true);
+        	}
+        });
         
         JMenuItem menuSalir = new JMenuItem("Salir");
         menuSalir.addActionListener(new ActionListener() {

@@ -12,9 +12,7 @@ import java.awt.event.ActionListener;
 
 import datatypes.DiaSemana;
 import excepciones.DiaConsultaRepetidoException;
-import logica.Especialidad;
 import logica.IControladorDiaConsulta;
-import logica.Clinica;
 
 import java.time.LocalTime;
 import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
@@ -42,7 +40,6 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
     private JButton btnConfirmar;
     private JButton btnCerrar;
     
-    private JLabel lblMensaje;
     
     
 	public AltaDiaConsulta(IControladorDiaConsulta icdc) {

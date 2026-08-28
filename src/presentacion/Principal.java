@@ -43,6 +43,8 @@ public class Principal {
 	private IControladorEspecialidad ICE;
 	
 	private AltaDiaConsulta altaDiaConsulta;
+	private AltaClinica altaClinica;
+	private AltaConsulta altaConsulta;
 	
 	
 	//dimensiones
@@ -83,6 +85,16 @@ public class Principal {
     	regPacInternalFrame = new RegistrarPaciente(ICU);
     	regMedInternalFrame.setVisible(false);
     	
+    	altaDiaConsulta = new AltaDiaConsulta(ICDC);
+        altaDiaConsulta.setVisible(false);
+        
+        altaConsulta= new AltaConsulta(ICDC);
+        altaConsulta.setVisible(false);
+        
+    	
+    	altaClinica= new AltaClinica(ICC);
+        altaClinica.setVisible(false);
+    	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
     	
@@ -90,6 +102,7 @@ public class Principal {
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+        frmSaludUy.getContentPane().add(altaClinica);
     	
         
     }
@@ -160,9 +173,7 @@ public class Principal {
         consDCInternalFrame.setVisible(false);
         
         //Ventana AltaDiaConsulta:
-        altaDiaConsulta = new AltaDiaConsulta(ICDC);
         frmSaludUy.getContentPane().add(altaDiaConsulta);
-        altaDiaConsulta.setVisible(false);
         JMenuItem menuAltaDiaConsulta = new JMenuItem("Alta Día Consulta");
         menuAltas.add(menuAltaDiaConsulta);
         menuAltaDiaConsulta.addActionListener(new ActionListener() {
@@ -171,10 +182,16 @@ public class Principal {
             }
         });
         
-        //Ventana AltaClinica
-        AltaClinica altaClinica= new AltaClinica(ICC);
-        frmSaludUy.getContentPane().add(altaClinica);
-        altaClinica.setVisible(false);
+        //Ventana AltaConsulta:
+        JMenuItem menuAltaConsulta= new JMenuItem("Alta Consulta");
+        menuAltas.add(menuAltaConsulta);
+        menuAltaConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		altaConsulta.setVisible(true);
+        	}
+        });
+        
+        //Ventana AltaClinica:
         JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
         menuAltas.add(menuAltaClinica);
         menuAltaClinica.addActionListener(new ActionListener() {

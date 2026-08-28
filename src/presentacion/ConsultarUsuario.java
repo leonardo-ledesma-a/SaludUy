@@ -168,6 +168,8 @@ public class ConsultarUsuario extends JInternalFrame {
          	
     }
     
+    
+    
     private void limpiarFormulario() {
     	textFieldNombre.setText("");
     	textFieldApellido.setText("");

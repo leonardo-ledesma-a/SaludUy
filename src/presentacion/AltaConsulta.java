@@ -50,7 +50,7 @@ public class AltaConsulta extends JInternalFrame {
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
-        setBounds(10, 40, 430, 340);
+        setBounds(10, 40, 500, 340);
         getContentPane().setLayout(null);
         
         //DiasConsulta:
@@ -59,7 +59,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(lblDiasConsulta);
         
         diasConsulta= new JComboBox<DTDiaConsulta>();
-        diasConsulta.setBounds(150, 25, 240, 23);
+        diasConsulta.setBounds(200, 25, 240, 23);
         getContentPane().add(diasConsulta);
         
         //Medicos:
@@ -68,7 +68,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(lblMedicos);
         
         medicos= new JComboBox<DTMedico>();
-        medicos.setBounds(150, 65, 240, 23);
+        medicos.setBounds(200, 65, 240, 23);
         getContentPane().add(medicos);
         
         //Nombre:
@@ -77,7 +77,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(lblNombre);
         
         textFieldNombre= new JTextField();
-        textFieldNombre.setBounds(150, 105, 240, 23);
+        textFieldNombre.setBounds(200, 105, 240, 23);
         getContentPane().add(textFieldNombre);
         
         //Fecha:
@@ -86,30 +86,30 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(lblFecha);
         
         textFieldFecha= new JTextField();
-        textFieldFecha.setBounds(150,145,240,23);
+        textFieldFecha.setBounds(200,145,240,23);
         getContentPane().add(textFieldFecha);
         
         //NumSala:
         lblNumSala= new JLabel("Numero de Sala:");
-        lblFecha.setBounds(20,185,120,20);
+        lblNumSala.setBounds(20,185,120,20);
         getContentPane().add(lblNumSala);
         
         textFieldNumSala= new JTextField();
-        textFieldNumSala.setBounds(150,185,240,23);
+        textFieldNumSala.setBounds(200,185,240,23);
         getContentPane().add(textFieldNumSala);
         
         //CantNums:
         lblCantNums= new JLabel("Cantidad de Numeros:");
-        lblCantNums.setBounds(20,225,120,20);
+        lblCantNums.setBounds(20,225,160,20);
         getContentPane().add(lblCantNums);
         
         textFieldCantNums= new JTextField();
-        textFieldCantNums.setBounds(150,225,240,23);
+        textFieldCantNums.setBounds(200,225,240,23);
         getContentPane().add(textFieldCantNums);
         
         //Confirmar:
-        btnConfirmar= new JButton("Confirmar:");
-        btnConfirmar.setBounds(150, 260, 100, 23);
+        btnConfirmar= new JButton("Confirmar");
+        btnConfirmar.setBounds(210, 260, 100, 23);
         
         btnConfirmar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
@@ -170,7 +170,7 @@ public class AltaConsulta extends JInternalFrame {
                
         //Cerrar:
         btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(285, 260, 100, 23);
+        btnCerrar.setBounds(325, 260, 100, 23);
         
         btnCerrar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {

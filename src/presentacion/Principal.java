@@ -36,11 +36,9 @@ public class Principal {
 	private RegistrarMedico regMedInternalFrame;
 	private RegistrarPaciente regPacInternalFrame;
 	private ConsultarMedico consMedInternalFrame;
-<<<<<<< HEAD
 	private ListarUsuarios listarUInternalFrame;
-=======
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
->>>>>>> 6b486ca85ebaac8599fce520374bcb65e9b68aae
+
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -74,7 +72,6 @@ public class Principal {
     
     
     public Principal() {
-        Initialize();
         
         Fabrica f = Fabrica.getInstance();
     	ICU = f.getIControladorUsuario();
@@ -87,7 +84,7 @@ public class Principal {
     	regMedInternalFrame.setVisible(false);
     	
     	regPacInternalFrame = new RegistrarPaciente(ICU);
-    	regMedInternalFrame.setVisible(false);
+    	regPacInternalFrame.setVisible(false);
     	
     	altaDiaConsulta = new AltaDiaConsulta(ICDC);
         altaDiaConsulta.setVisible(false);
@@ -102,12 +99,9 @@ public class Principal {
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
     	
-    	//Se agregan las ventanas
-    	frmSaludUy.getContentPane().add(regMedInternalFrame);
-    	frmSaludUy.getContentPane().add(regPacInternalFrame);
-    	frmSaludUy.getContentPane().add(consDConsInternalFrame);
-        frmSaludUy.getContentPane().add(altaClinica);
-    	
+
+        
+        Initialize();
         
     }
     
@@ -117,6 +111,13 @@ public class Principal {
         frmSaludUy.setTitle("SaludUy");
         frmSaludUy.setBounds(jframeX, jframeY, jframeW, jframeH);
         frmSaludUy.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        
+    	//Se agregan las ventanas
+    	frmSaludUy.getContentPane().add(regPacInternalFrame);
+    	frmSaludUy.getContentPane().add(regPacInternalFrame);
+    	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+        frmSaludUy.getContentPane().add(altaClinica);
+        frmSaludUy.getContentPane().add(altaConsulta);
     	
     	
     	
@@ -157,7 +158,7 @@ public class Principal {
         frmSaludUy.getContentPane().add(consUsrInternalFrame);
         consUsrInternalFrame.setVisible(false);
         
-        ListarUsuarios listarUInternalFrame = new ListarUsuarios(ICU);
+        listarUInternalFrame = new ListarUsuarios(ICU);
         frmSaludUy.getContentPane().add(listarUInternalFrame);
         listarUInternalFrame.setVisible(false);
         

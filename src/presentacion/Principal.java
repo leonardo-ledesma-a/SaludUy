@@ -27,6 +27,7 @@ import javax.swing.JComboBox;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JTextField;
+import javax.swing.JButton;
 
 public class Principal {
 
@@ -84,7 +85,7 @@ public class Principal {
     	//Agregamos internal frame de "Reserva consulta"
     	ReservaConsulta resConsInternalFrame = new ReservaConsulta(ICU);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
-    	resConsInternalFrame.setVisible(true);
+    	resConsInternalFrame.setVisible(false);
     	
         JMenuBar menuBar = new JMenuBar();
         frmSaludUy.setJMenuBar(menuBar);
@@ -92,35 +93,36 @@ public class Principal {
         JMenu menuSistema = new JMenu("Sistema");
         menuBar.add(menuSistema);
         
-
-        JMenu menuClinicas = new JMenu("Clinicas");
+        JMenu menuClinicas = new JMenu("Alta");
         menuBar.add(menuClinicas);
         
-        JMenu menuUsuarios = new JMenu("Usuarios");
+        JMenu menuUsuarios = new JMenu("Consultar");
         menuBar.add(menuUsuarios);
         
-        JMenu menuConsultas = new JMenu("Consultas");
+        JMenu menuConsultas = new JMenu("Reservar");
         menuBar.add(menuConsultas);
+
 
         ConsultarUsuario consUsrInternalFrame = new ConsultarUsuario(ICU);
         frmSaludUy.getContentPane().add(consUsrInternalFrame);
-        consUsrInternalFrame.setVisible(true);
 
+
+        consUsrInternalFrame.setVisible(false);
         
         
         //Agregamos popup de "AltaReserva"
         AltaReserva popUpInternalFrame = new AltaReserva();
         frmSaludUy.getContentPane().add(popUpInternalFrame);
-        popUpInternalFrame.setVisible(true);
+        popUpInternalFrame.setVisible(false);
         
         SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
-        selecDiaInternalFrame.setVisible(true);
+        selecDiaInternalFrame.setVisible(false);
         
         VerConsultas consDCInternalFrame = new VerConsultas();
         frmSaludUy.getContentPane().add(consDCInternalFrame);
-        consDCInternalFrame.setVisible(true);
+        consDCInternalFrame.setVisible(false);
         
         //Ventana AltaDiaConsulta:
         altaDiaConsulta = new AltaDiaConsulta();
@@ -146,6 +148,15 @@ public class Principal {
         });
         
         menuSistema.add(menuSalir);
+        
+        
+        JMenuItem mntmNewMenuItem = new JMenuItem("Reserva de consulta");
+        mntmNewMenuItem.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		resConsInternalFrame.setVisible(true);
+        	}
+        });
+        menuConsultas.add(mntmNewMenuItem);
         
     }
 }

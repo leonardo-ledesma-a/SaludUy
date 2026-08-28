@@ -72,7 +72,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		}
 		
 		HandlerClinica hc = HandlerClinica.getInstance();
-		Clinica objClinica = hc.buscarClinica(clinica);
+		Clinica objClinica = hc.getClinica(clinica);
 		
 		HandlerEspecialidades he = HandlerEspecialidades.getInstance();
 		Especialidad objEspecialidad = he.find(especialidad);

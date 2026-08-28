@@ -112,8 +112,11 @@ public class Principal {
         frmSaludUy.setBounds(jframeX, jframeY, jframeW, jframeH);
         frmSaludUy.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         
+    	// Agregamos absolute layout
+    	frmSaludUy.getContentPane().setLayout(null);
+        
     	//Se agregan las ventanas
-    	frmSaludUy.getContentPane().add(regPacInternalFrame);
+    	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);
@@ -121,13 +124,15 @@ public class Principal {
     	
     	
     	
-    	// Agregamos absolute layout
-    	frmSaludUy.getContentPane().setLayout(null);
+
     	
     	//Agregamos internal frame de "Reserva consulta"
     	ReservaConsulta resConsInternalFrame = new ReservaConsulta(ICU);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
     	resConsInternalFrame.setVisible(false);
+    	
+
+    	
     	
         JMenuBar menuBar = new JMenuBar();
         frmSaludUy.setJMenuBar(menuBar);
@@ -168,11 +173,14 @@ public class Principal {
         AltaReserva popUpInternalFrame = new AltaReserva();
         frmSaludUy.getContentPane().add(popUpInternalFrame);
         popUpInternalFrame.setVisible(false);
-        
+    	
+        //Agregamos internal frame de "SeleccionarDiaReserva"
         SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(false);
+        
+    	resConsInternalFrame.setSelecDiaInternalFrame(selecDiaInternalFrame);
         
         VerConsultas consDCInternalFrame = new VerConsultas();
         frmSaludUy.getContentPane().add(consDCInternalFrame);
@@ -197,7 +205,9 @@ public class Principal {
         	}
         });
         
-        //Ventana AltaClinica:
+
+
+        //Ventana AltaClinica
         JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
         menuAltas.add(menuAltaClinica);
         menuAltaClinica.addActionListener(new ActionListener() {
@@ -256,14 +266,13 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
-        
     }
+    
 
 
-	private void getIControladorEspecialidad() {
-		// TODO Auto-generated method stub
-		
-	}
+	private void getIControladorEspecialidad() {};
+	
+	
 }
 
 

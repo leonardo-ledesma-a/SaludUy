@@ -200,6 +200,10 @@ public class ConsultarUsuario extends JInternalFrame {
     	textFieldLicencia.setText("");
     	textFieldCosto.setText("");
     	textFieldWeb.setText("");    	
+    	
+    	listaEspecialidad.setModel(new DefaultListModel<String>());
+    	listaConsultas.setModel(new DefaultListModel<String>());
+    	
     }
 	
 }

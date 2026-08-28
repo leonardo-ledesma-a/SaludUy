@@ -35,6 +35,8 @@ public class Principal {
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
 	
+	private AltaDiaConsulta altaDiaConsulta;
+	
 	
 	//dimensiones
 	private final int jframeX = 0;
@@ -85,6 +87,16 @@ public class Principal {
         JMenu menuSistema = new JMenu("Sistema");
         menuBar.add(menuSistema);
         
+        JMenu menuClinicas = new JMenu("Clinicas");
+        menuBar.add(menuClinicas);
+        
+        JMenu menuUsuarios = new JMenu("Usuarios");
+        menuBar.add(menuUsuarios);
+        
+        JMenu menuConsultas = new JMenu("Consultas");
+        menuBar.add(menuConsultas);
+        
+        
         //Agregamos popup de "AltaReserva"
         AltaReserva popUpInternalFrame = new AltaReserva();
         frmSaludUy.getContentPane().add(popUpInternalFrame);
@@ -99,6 +111,20 @@ public class Principal {
         frmSaludUy.getContentPane().add(consDCInternalFrame);
         consDCInternalFrame.setVisible(true);
         
+        //Ventana AltaDiaConsulta:
+        altaDiaConsulta = new AltaDiaConsulta();
+        frmSaludUy.getContentPane().add(altaDiaConsulta);
+        altaDiaConsulta.setVisible(false);
+        JMenuItem menuAltaDiaConsulta = new JMenuItem("Alta Día Consulta");
+        menuClinicas.add(menuAltaDiaConsulta);
+        menuAltaDiaConsulta.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                altaDiaConsulta.setVisible(true);
+            }
+        });
+        
+        
+        
         JMenuItem menuSalir = new JMenuItem("Salir");
         menuSalir.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -109,15 +135,6 @@ public class Principal {
         });
         
         menuSistema.add(menuSalir);
-        
-        JMenu menuClinicas = new JMenu("Clinicas");
-        menuBar.add(menuClinicas);
-        
-        JMenu menuUsuarios = new JMenu("Usuarios");
-        menuBar.add(menuUsuarios);
-        
-        JMenu menuConsultas = new JMenu("Consultas");
-        menuBar.add(menuConsultas);
         
     }
 }

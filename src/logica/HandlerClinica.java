@@ -14,7 +14,9 @@ private	static HandlerClinica instance;
 private	HashMap<String, Clinica> clinicas;
 
 
-private HandlerClinica() {};
+private HandlerClinica() {
+    clinicas = new HashMap<>();
+}
 public static HandlerClinica getInstance() {
 	if (instance == null) {
 		instance = new HandlerClinica();

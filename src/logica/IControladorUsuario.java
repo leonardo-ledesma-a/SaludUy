@@ -14,7 +14,7 @@ public interface IControladorUsuario {
 					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) throws UsuarioRepetidoException;
 	
 	void altaMedico(String nickname,String nombre,String apellido,String correo,
-				   int registro,Mes licencia,int costoAdicional,String web,List<String> especialidades) throws UsuarioRepetidoException;
+				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades) throws UsuarioRepetidoException;
 	
 	List<DTUsuario> listarPacientes(); 
 	
@@ -29,7 +29,7 @@ public interface IControladorUsuario {
 	void editarPaciente(Paciente p,String nombre,String apellido,LocalDate fechaNacimiento,String ci,
 				        LocalDate fechaIngreso,String antecedentes);
 	
-	void editarMedico(Medico m,String nombre,String apellido,int registro,
+	void editarMedico(Medico m,String nombre,String apellido,String registro,
 				      Mes licencia,int costoAdicional,String web,List<Especialidad> especialidades);
 	
 }

@@ -27,13 +27,17 @@ public class HandlerEspecialidades{
 		return especialidades.get(nombre);
 	}
 	
-	public void crearEspecialidad(String nombre,int costo) {
-		if (this.find(nombre) != null) {
-			return;
-		}
-		Especialidad esp = new Especialidad(nombre,costo);
-		especialidades.put(nombre, esp);
+	public boolean exists(String nombre) {
+		return especialidades.containsKey(nombre);
 	}
 	
-	
+	public String[] listarNombreEspecialidades() {
+		String[] lista = {};
+		int i = 0;
+		for (String nomEspecialidad  : especialidades.keySet()){
+			lista[i] = nomEspecialidad;
+			i++;
+		}
+		return lista;
+	}
 }

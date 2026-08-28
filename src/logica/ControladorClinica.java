@@ -26,12 +26,12 @@ public class ControladorClinica implements IControladorClinica{
 	
 	@Override
 	public void altaClinica(String nombreClinica, String descripcion, String direccion, float costoTicketMedicamento,
-			float costoOrdenConsulta) throws ClinicaRepetidaException {
+			float costoOrdenConsulta, String sitioWeb) throws ClinicaRepetidaException {
 			
 			HandlerClinica hc = HandlerClinica.getInstance();
 			if (hc.exists(nombreClinica)) {throw new ClinicaRepetidaException();}
 			
-			Clinica clinica = new Clinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta);
+			Clinica clinica = new Clinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta,sitioWeb);
 			hc.add(clinica);
 	
  }

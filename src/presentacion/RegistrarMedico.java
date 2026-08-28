@@ -2,8 +2,10 @@ package presentacion;
 
 import javax.swing.JInternalFrame;
 
+import excepciones.EspecialidadRepetidaException;
 import excepciones.UsuarioRepetidoException;
 import logica.IControladorUsuario;
+import logica.IControladorEspecialidad;
 import datatypes.Mes;
 
 import javax.swing.JList;
@@ -19,12 +21,13 @@ import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JFrame;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
 
 public class RegistrarMedico extends JInternalFrame{
 	
 	private IControladorUsuario controlUsr;
-	
+	private IControladorEspecialidad controlEsp;
 	private JTextField textFieldNick;
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
@@ -32,8 +35,10 @@ public class RegistrarMedico extends JInternalFrame{
     private JTextField textFieldNroRegistro;
     private JComboBox  comboBoxMesLicencia;
     private JTextField textFieldWeb;
-    private JList ListEspecialidades;
+    private JList<String> listEspecialidades;
     private JTextField textFieldPorcentajeAdicional;
+    
+    private String[] especialidadesDisponibles;
     
     private JLabel lblIngreseNroRegistro;
     private JLabel lblIngreseMesLicencia;
@@ -53,44 +58,80 @@ public class RegistrarMedico extends JInternalFrame{
     
     
     
-    /*protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
-
+    	protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
+    		
         // Obtengo datos de los controles Swing
+    	float porAdicional;
     	String nickname = this.textFieldNick.getText();
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
         String nroRegistro = this.textFieldNroRegistro.getText();
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
-        String sitiWeb = this.textFieldWeb.getText();
-        String
+        String sitioWeb = this.textFieldWeb.getText();
+        List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
         
-      
-        String
-
-        if (checkFormulario()) {
-            try {
-                controlUsr.registrarUsuario(nombreU, apellidoU, ciU);
-
-                // Muestro éxito de la operación
-                JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario",
-                        JOptionPane.INFORMATION_MESSAGE);
-
-            } catch (UsuarioRepetidoException e) {
-                // Muestro error de registro
-                JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
-            }
-
-            // Limpio el internal frame antes de cerrar la ventana
-            limpiarFormulario();
-            setVisible(false);
+        //Verificar y guardar porcentajeAdicional
+        try {
+        porAdicional = Float.parseFloat(this.textFieldPorcentajeAdicional.getText());
+        } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(null, "El porcentaje adicional debe ser un número.", "Error de formato", JOptionPane.ERROR_MESSAGE);
+        return;
         }
-    }*/
+        
+        //Verificar y crear el Medico
+        try {
+        	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, sitioWeb, especialidades);
+        	// Muestro éxito de la operación
+        	JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario",JOptionPane.INFORMATION_MESSAGE);
+        	limpiarFormulario();
+        	setVisible(false);
+        } catch (UsuarioRepetidoException e) {
+        	// Muestro error de registro
+        	JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
+          }
+     
+        }
     
     
-    public RegistrarMedico(IControladorUsuario icu) {
+    	protected boolean checkFormulario() {
+    	
+    	String nickname = this.textFieldNick.getText();
+        String nombre = this.textFieldNombre.getText();
+        String apellido = this.textFieldApellido.getText();
+        String correo = this.textFieldCorreo.getText();
+        String nroRegistro = this.textFieldNroRegistro.getText();
+        Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
+        List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
+        String porAdicional = this.textFieldPorcentajeAdicional.getText();
+        
+        if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
+        	|| correo.isBlank() || nroRegistro.isBlank() || especialidades.isEmpty() 
+        	|| porAdicional.isBlank()) {
+        	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Registrar Medico",
+                    JOptionPane.ERROR_MESSAGE);
+        	return false;}
+        return true;
+    }
+    
+    	
+        private void limpiarFormulario() {
+        textFieldNick.setText("");	
+        textFieldNombre.setText("");
+        textFieldApellido.setText("");
+        textFieldCorreo.setText("");
+        textFieldNroRegistro.setText("");
+        comboBoxMesLicencia.setSelectedItem(null);
+        listEspecialidades.clearSelection();
+        textFieldPorcentajeAdicional.setText("");
+        
+    }
+    
+    public RegistrarMedico(IControladorUsuario icu, IControladorEspecialidad ice) {
         // Se inicializa con el controlador de usuarios
         controlUsr = icu;
+        controlEsp = ice;
+        
 
         // Propiedades del JInternalFrame como dimensión, posición dentro del frame,
         // etc.
@@ -274,6 +315,7 @@ public class RegistrarMedico extends JInternalFrame{
         //Especialidades
         
         
+        String [] especialidadesDisponibles = controlEsp.getNombreEspecialidades();
         lblIngreseEspecialidades = new JLabel("Especialidades:");
         lblIngreseEspecialidades.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseEspecialidades= new GridBagConstraints();
@@ -284,15 +326,14 @@ public class RegistrarMedico extends JInternalFrame{
         getContentPane().add(lblIngreseEspecialidades, gbc_lblIngreseEspecialidades);
         
         
-        String opciones[] = {"hola", "como", "estas"}; 
-        ListEspecialidades = new JList<>(opciones);
+        listEspecialidades = new JList<String>(especialidadesDisponibles);
         GridBagConstraints gbc_textFieldEspecialidades= new GridBagConstraints();
         gbc_textFieldEspecialidades.gridwidth = 2;
         gbc_textFieldEspecialidades.fill = GridBagConstraints.BOTH;
         gbc_textFieldEspecialidades.insets = new Insets(0, 0, 5, 0);
         gbc_textFieldEspecialidades.gridx = 1;
         gbc_textFieldEspecialidades.gridy = 8;
-        getContentPane().add(ListEspecialidades, gbc_textFieldEspecialidades);
+        getContentPane().add(listEspecialidades, gbc_textFieldEspecialidades);
         textFieldCorreo.setColumns(10);
         
 
@@ -336,11 +377,11 @@ public class RegistrarMedico extends JInternalFrame{
     	//botones
     	
         btnAceptar = new JButton("Aceptar");
-        /*btnAceptar.addActionListener(new ActionListener() {
+        btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 cmdRegistroMedicoActionPerformed(arg0);
             }
-        });*/
+        });
         GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
@@ -351,10 +392,18 @@ public class RegistrarMedico extends JInternalFrame{
 
         
         btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                limpiarFormulario();
+                setVisible(false);
+            }
+        });
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.gridx = 2;
         gbc_btnCancelar.gridy = 10;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
+        
+        
     }
 }

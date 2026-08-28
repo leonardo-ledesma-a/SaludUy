@@ -9,17 +9,17 @@ import java.util.List;
 
 public class Medico extends Usuario {
 	
-	private int nroRegistro;
+	private String nroRegistro;
 	private Mes licencia;
 	private float costoAdicional;
 	private String sitioWeb;
-	
+
 	private List<Especialidad> especialidades;
 	private List<Consulta> consultas;
 	
 	//constructor
 	
-	Medico (String nickname, String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades){
+	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -31,7 +31,7 @@ public class Medico extends Usuario {
 	
 	//contructor sin sitioweb
 	
-	Medico (String nickname,String nombre, String apellido, String correo, int nroRegistro, Mes licencia, float costoAdicional,List<Especialidad> especialidades){ //faltaba especialidades
+	Medico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional,List<Especialidad> especialidades){ //faltaba especialidades
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -43,7 +43,7 @@ public class Medico extends Usuario {
 	
 	//getters
 	
-	public int getNroRegistro() {return this.nroRegistro;}
+	public String getNroRegistro() {return this.nroRegistro;}
 	
 	public Mes getLicencia() {return this.licencia;}
 	
@@ -53,7 +53,7 @@ public class Medico extends Usuario {
 	
 	//setters
 	
-	public void setNroRegistro(int nroRegistro) {this.nroRegistro = nroRegistro;}
+	public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
 	
 	public void setLicencia(Mes licencia) {this.licencia = licencia;}
 	

@@ -21,4 +21,9 @@ public class Fabrica {
 		IControladorDiaConsulta icdc = new ControladorDiaConsulta();
 		return icdc;
 	}
+	
+	public IControladorClinica getIControladorClinica() {
+		IControladorClinica icc = new ControladorClinica();
+		return icc;
+	}
 }

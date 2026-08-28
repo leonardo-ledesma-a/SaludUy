@@ -125,7 +125,7 @@ public class Principal {
         consDCInternalFrame.setVisible(false);
         
         //Ventana AltaDiaConsulta:
-        altaDiaConsulta = new AltaDiaConsulta();
+        altaDiaConsulta = new AltaDiaConsulta(ICDC);
         frmSaludUy.getContentPane().add(altaDiaConsulta);
         altaDiaConsulta.setVisible(false);
         JMenuItem menuAltaDiaConsulta = new JMenuItem("Alta Día Consulta");

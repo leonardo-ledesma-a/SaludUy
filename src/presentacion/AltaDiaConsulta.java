@@ -1,31 +1,165 @@
 package presentacion;
 
 import javax.swing.JInternalFrame;
+
 import javax.swing.JLabel;
+import javax.swing.JButton;
+import javax.swing.JTextField;
+import javax.swing.JComboBox;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.swing.JInternalFrame;
-import javax.swing.JLabel;
-import javax.swing.JButton;
+import datatypes.DiaSemana;
+import excepciones.DiaConsultaRepetidoException;
+import logica.Especialidad;
+import logica.IControladorDiaConsulta;
+import logica.Clinica;
+
+import java.time.LocalTime;
+import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
 
 public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ventana q se puede abrir dentro de la ventana principal
 	private static final long serialVersionUID = 1L; // identificador de version de la clase
+	private IControladorDiaConsulta ICDC;
 	
-	private JLabel lblMensaje;
-	private JButton btnCerrar;
 	
-	public AltaDiaConsulta() {
-		setTitle("Alta de Dia Consulta");
-        setBounds(472, 40, 311, 135);
+    private JLabel lblNombre;
+    private JLabel lblDescripcion;
+    private JLabel lblDia;
+    private JLabel lblHoraInicio;
+    private JLabel lblEspecialidad;
+    private JLabel lblClinica;
+
+    private JTextField textFieldNombre;
+    private JTextField textFieldDescripcion;
+    private JTextField textFieldHoraInicio;
+    
+    private JComboBox<DiaSemana> comboDia;
+    private JComboBox<String> comboClinica;
+    private JComboBox<String> comboEspecialidad;
+	
+    private JButton btnConfirmar;
+    private JButton btnCerrar;
+    
+    private JLabel lblMensaje;
+    
+    
+	public AltaDiaConsulta(IControladorDiaConsulta icdc) {
+		this.ICDC=icdc;
+		
+        setTitle("Alta de Dia Consulta");
+        setIconifiable(true);
+        setMaximizable(true);
+        setClosable(true);
+        setBounds(10, 40, 430, 340);
         getContentPane().setLayout(null);
         
-        lblMensaje= new JLabel("El Dia Consulta fue registrado con exito");
-        lblMensaje.setBounds(21, 24, 249, 14);
-        getContentPane().add(lblMensaje);
+        //Nombre:
+        lblNombre= new JLabel("Nombre:");
+        lblNombre.setBounds(20, 25, 120, 20);
+        getContentPane().add(lblNombre);
+        
+        textFieldNombre= new JTextField();
+        textFieldNombre.setBounds(150, 25, 240, 23);
+        getContentPane().add(textFieldNombre);
+        
+        //Descripcion:
+        lblDescripcion= new JLabel("Descripcion:");
+        lblDescripcion.setBounds(20, 65, 120, 20);
+        getContentPane().add(lblDescripcion);
+        
+        textFieldDescripcion= new JTextField();
+        textFieldDescripcion.setBounds(150, 65, 240, 23);
+        getContentPane().add(textFieldDescripcion);
+        
+        //Dia:
+        lblDia= new JLabel("Dia:");
+        lblDia.setBounds(20, 105, 120, 20);
+        getContentPane().add(lblDia);
+        
+        comboDia= new JComboBox<DiaSemana>(DiaSemana.values());
+        comboDia.setSelectedIndex(-1);  //para q no aparezca el primer valor al inicializar (lunes)
+        comboDia.setBounds(150, 105, 240, 23);
+        getContentPane().add(comboDia);
+       
+        //Hora Inicio:
+        lblHoraInicio= new JLabel ("Hora inicio:");
+        lblHoraInicio.setBounds(20, 145, 120, 20);
+        getContentPane().add(lblHoraInicio);
+        
+        textFieldHoraInicio= new JTextField();
+        textFieldHoraInicio.setBounds(150,145,240,23);
+        getContentPane().add(textFieldHoraInicio);
+        
+        //Especialidad
+        lblEspecialidad= new JLabel("Especialidad:");
+        lblEspecialidad.setBounds(20,185,120,20);
+        getContentPane().add(lblEspecialidad);
+        
+        comboEspecialidad= new JComboBox<String>();
+        comboEspecialidad.setBounds(150,185,240,23);
+        getContentPane().add(comboEspecialidad);
+        
+        
+        //Clinica:
+        lblClinica = new JLabel("Clinica:");
+        lblClinica.setBounds(20,225,120,20);
+        getContentPane().add(lblClinica);
+        
+        comboClinica= new JComboBox<String>();
+        comboClinica.setBounds(150,225,240,23);
+        getContentPane().add(comboClinica);
+
+        
+        
+        //CONFIRMAR:
+        btnConfirmar= new JButton("Confirmar");
+        btnConfirmar.setBounds(150, 260, 100, 23);
+        
+        btnConfirmar.addActionListener(new ActionListener(){
+        	  public void actionPerformed(ActionEvent e) {
+        		  //obtengo los datos:
+        		  String nombre= textFieldNombre.getText();
+        		  String descripcion= textFieldDescripcion.getText();
+        		  DiaSemana dia= (DiaSemana) comboDia.getSelectedItem();
+        		  String horaInicio= textFieldHoraInicio.getText();
+        		  String especialidad= (String) comboEspecialidad.getSelectedItem();
+        		  String clinica= (String) comboClinica.getSelectedItem();
+        		  //verifico que no falten datos:
+        		  if(nombre.isEmpty()||descripcion.isEmpty()||horaInicio.isEmpty()||dia==null||especialidad==null||clinica==null) {
+        			  JOptionPane.showMessageDialog(AltaDiaConsulta.this , "Debe completar todos los campos"); 
+        			  return;
+        		  }
+        		  //convertir la hora:
+        		  LocalTime hora;
+        	        try {
+        	        	hora = LocalTime.parse(textFieldHoraInicio.getText());
+        	        } 
+        	        catch (Exception ex) {
+        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this , "La hora debe tener formato HH:mm");
+        	            return;
+        	        }
+        	        try {
+        	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad);
+        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "El Día Consulta fue registrado con éxito");
+        	        
+        	        	
+        	        }
+        	        catch(DiaConsultaRepetidoException  ex){
+        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "Ya existe un Día Consulta con ese nombre");
+        	        	
+        	        }
+        	  }
+        	
+        });
+        getContentPane().add(btnConfirmar);
+        
+        
+        //CERRAR
         btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(21, 49, 254, 45);
+        btnCerrar.setBounds(295, 260, 100, 23);
+        
         btnCerrar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		setVisible(false);

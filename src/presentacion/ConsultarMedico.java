@@ -17,6 +17,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
 
+@SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
 	private IControladorUsuario controladorU;
 	

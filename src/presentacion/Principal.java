@@ -36,6 +36,7 @@ public class Principal {
 	private RegistrarMedico regMedInternalFrame;
 	private RegistrarPaciente regPacInternalFrame;
 	private ConsultarMedico consMedInternalFrame;
+	private ListarUsuarios listarUInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -124,9 +125,12 @@ public class Principal {
 
         ConsultarMedico consUsrInternalFrame = new ConsultarMedico(ICU);
         frmSaludUy.getContentPane().add(consUsrInternalFrame);
-
-
         consUsrInternalFrame.setVisible(false);
+        
+        ListarUsuarios listarUInternalFrame = new ListarUsuarios(ICU);
+        frmSaludUy.getContentPane().add(listarUInternalFrame);
+        listarUInternalFrame.setVisible(false);
+        
         
         
         //Agregamos popup de "AltaReserva"
@@ -202,13 +206,13 @@ public class Principal {
         menuSistema.add(menuSalir);
         
         
-        JMenuItem consUsuarioMenuItem = new JMenuItem("Consultar Usuario");
-        consUsuarioMenuItem.addActionListener(new ActionListener() {
+        JMenuItem listarUMenuItem = new JMenuItem("Consultar Usuario");
+        listarUMenuItem.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-        		consUsrInternalFrame.setVisible(true);
+        		listarUInternalFrame.setVisible(true);
         	}
         });
-        menuUsuarios.add(consUsuarioMenuItem);
+        menuUsuarios.add(listarUMenuItem);
         
         JMenuItem mntmNewMenuItem = new JMenuItem("Reserva de consulta");
         mntmNewMenuItem.addActionListener(new ActionListener() {

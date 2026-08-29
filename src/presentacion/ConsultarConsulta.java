@@ -4,6 +4,7 @@ import logica.IControladorDiaConsulta;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTReserva;
+import datatypes.DTConsultaMedico;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
@@ -16,6 +17,8 @@ import javax.swing.JScrollPane;
 import javax.swing.DefaultListModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import javax.swing.JComboBox;
 
@@ -39,7 +42,7 @@ public class ConsultarConsulta extends JInternalFrame {
 	private JLabel lblCosto;
 	private JLabel lblReservas;
 	private JLabel lblConsultas;
-	private JComboBox<String> comboConsultas;
+	private JComboBox<DTConsulta> comboConsultas;
 	private JList<DTReserva> listReservas;
 	private DefaultListModel<DTReserva> modeloReservas;
 	private JPanel panelContenido;
@@ -77,7 +80,7 @@ public class ConsultarConsulta extends JInternalFrame {
 		lblConsultas.setBounds(10, 104, 80, 14);
 		panelContenido.add(lblConsultas);
 		
-		comboConsultas = new JComboBox<String>();
+		comboConsultas = new JComboBox<DTConsulta>();
 		comboConsultas.setBounds(130, 96, 271, 30);
 		panelContenido.add(comboConsultas);
 		
@@ -153,7 +156,59 @@ public class ConsultarConsulta extends JInternalFrame {
 		scrollReservas.setBounds(130, 479, 271, 80);
 		panelContenido.add(scrollReservas);
 
-	}
+		
+		//Listener de seleccionar un dia de consulta
+		comboDiasConsulta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				comboConsultas.removeAllItems();
+				limpiarCampos();
+				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
+				if (dia == null) return;
+				for (DTConsulta c : controladorDC.listarConsultasDiaConsulta(dia.getNombre())) {
+					comboConsultas.addItem(c);
+				}
+				comboConsultas.setSelectedIndex(-1);
+			}
+		});
+		
+		
+		//Listener de seleccionar una consulta
+		comboConsultas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				DTConsulta c = (DTConsulta) comboConsultas.getSelectedItem();
+				if (c == null) {
+					limpiarCampos();
+					return;
+				}
+				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
+				if (dia == null) return;
+				
+				DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
+				textFieldNombre.setText(detalle.getNombre());
+				textFieldMedico.setText(detalle.getNombreMedico());
+				textFieldFecha.setText(detalle.getFecha().toString());
+				textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
+				textFieldNumDisp.setText(String.valueOf(detalle.getNroDisp()));
+				textFieldCosto.setText(String.valueOf(detalle.getCosto()));
+				
+				modeloReservas.removeAllElements();
+				for (DTReserva r : detalle.getDTReservas()) {
+					modeloReservas.addElement(r);
+				}
+			}
+		});
+		
+		
+		//Listener de seleccionar una reserva
+		listReservas.addListSelectionListener(new ListSelectionListener(){
+			public void valueChanged(ListSelectionEvent e) {
+				if (e.getValueIsAdjusting()) return;
+				DTReserva r = listReservas.getSelectedValue();
+				if (r == null) return;
+				//Abrir ConsularReservaDeConsulta con esta reserva r
+			}
+		});
+}
 	
 	public void cargarDias() {
 		comboDiasConsulta.removeAllItems();

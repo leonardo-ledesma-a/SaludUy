@@ -15,6 +15,8 @@ import javax.swing.JScrollPane;
 import javax.swing.DefaultListModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import javax.swing.JComboBox;
 
@@ -127,6 +129,39 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 		JScrollPane scrollConsultas = new JScrollPane(listConsultas);
 		scrollConsultas.setBounds(110, 369, 271, 80);
 		panelContenido.add(scrollConsultas);
+		
+		
+		//Listener de seleccionar un dia de consulta
+		comboDiasConsulta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
+				if (dia == null) {
+					limpiarCampos();
+					return;
+				}
+				textFieldNombre.setText(dia.getNombre());
+				textFieldDescripcion.setText(dia.getDescripcion());
+				textFieldDia.setText(String.valueOf(dia.getDia()));
+				textFieldHoraInicio.setText(String.valueOf(dia.getHoraInicio()));
+				textFieldCosto.setText(String.valueOf(dia.getCosto()));
+				
+				modeloConsultas.removeAllElements();
+				for (DTConsulta c : controladorDC.listarConsultasDiaConsulta(dia.getNombre())) {
+					modeloConsultas.addElement(c);
+				}
+			}
+		});
+		
+		
+		//Listener de seleccionar una consulta
+		listConsultas.addListSelectionListener(new ListSelectionListener() {
+			public void valueChanged(ListSelectionEvent e) {
+				if (e.getValueIsAdjusting()) return;
+				DTConsulta c = listConsultas.getSelectedValue();
+				if (c == null) return;
+				//abrir ConsultarConsulta con esta consulta c
+			}
+		});
 
 	}
 	

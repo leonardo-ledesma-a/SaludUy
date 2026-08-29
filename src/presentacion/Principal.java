@@ -38,6 +38,7 @@ public class Principal {
 	private ConsultarMedico consMedInternalFrame;
 	private ListarUsuarios listarUInternalFrame;
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
+	private ConsultarConsulta consConsInternalFrame;
 
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
@@ -99,6 +100,9 @@ public class Principal {
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
     	
+    	consConsInternalFrame = new ConsultarConsulta(ICDC);
+    	consConsInternalFrame.setVisible(false);
+    	
 
         
         Initialize();
@@ -119,6 +123,7 @@ public class Principal {
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+    	frmSaludUy.getContentPane().add(consConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
     	
@@ -154,7 +159,19 @@ public class Principal {
         menuUsuarios.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		consDConsInternalFrame.cargarDias();
         		consDConsInternalFrame.setVisible(true);
+        	}
+        });
+        
+        
+        //Ventana ConsultarConsulta
+        JMenuItem menuConsultarConsulta = new JMenuItem("Consultar Consulta");
+        menuUsuarios.add(menuConsultarConsulta);
+        menuConsultarConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consConsInternalFrame.cargarDias();
+        		consConsInternalFrame.setVisible(true);
         	}
         });
 

@@ -30,7 +30,8 @@ DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInic
 	this.horaInicio = horaInicio;	
 	this.clinica = clinica;	
 	this.especialidad = especialidad;
-	this.costo = clinica.getcostoConsulta()*(especialidad.getCosto());
+	float costoC = clinica.getcostoConsulta();
+	this.costo = (costoC + costoC * (especialidad.getCosto()/100));
 	this.consultas = new ArrayList<>();
 	
 }

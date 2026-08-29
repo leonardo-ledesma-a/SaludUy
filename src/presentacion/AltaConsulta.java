@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 import logica.IControladorDiaConsulta;
@@ -99,8 +100,8 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(textFieldNombre);
         
         //Fecha:
-        lblFecha= new JLabel("Fecha:");
-        lblFecha.setBounds(20, 145, 120, 20);
+        lblFecha= new JLabel("Fecha (DD/MM/AAAA):");
+        lblFecha.setBounds(20, 145, 140, 20);
         getContentPane().add(lblFecha);
         
         textFieldFecha= new JTextField();
@@ -152,7 +153,8 @@ public class AltaConsulta extends JInternalFrame {
             		int cantNums= Integer.parseInt(textoCantNums);
             		
             		//convierto el texto de fecha a localDate
-            		LocalDate fecha = LocalDate.parse(textoFecha);
+            		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            		LocalDate fecha = LocalDate.parse(textoFecha, formato);
             		
         			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta);
         			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito",
@@ -179,7 +181,7 @@ public class AltaConsulta extends JInternalFrame {
         					"Error",JOptionPane.ERROR_MESSAGE);	
         		}
         		catch(DateTimeParseException ex) {
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha debe tener formato AAAA-MM-DD",
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha debe tener formato DD/MM/AAAA",
         					"Error",JOptionPane.ERROR_MESSAGE);
         			
         		}

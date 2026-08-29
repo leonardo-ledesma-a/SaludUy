@@ -37,8 +37,8 @@ public class AltaEspecialidad extends JInternalFrame {
 		
 		try {
 			costoAd = Float.parseFloat(this.textFieldCosto.getText());
-			if(costoAd<=0) {
-				JOptionPane.showMessageDialog(AltaEspecialidad.this,"El costo Adicional debe ser mayor a cero.", "Error", JOptionPane.ERROR_MESSAGE);
+			if(costoAd<0) {
+				JOptionPane.showMessageDialog(AltaEspecialidad.this,"El costo Adicional debe ser mayor o igual a cero.", "Error", JOptionPane.ERROR_MESSAGE);
 				return;
 			}
 		} catch (NumberFormatException e) {

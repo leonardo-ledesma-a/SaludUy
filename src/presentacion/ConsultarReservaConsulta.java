@@ -4,6 +4,7 @@ import logica.IControladorUsuario;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 
+import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -110,16 +111,17 @@ public class ConsultarReservaConsulta extends JInternalFrame {
 		                    "Debe seleccionar una Reserva");
 		                return;
 	            }
-	            mostrarDetalleReserva(r);
+	            mostrarDetalleReserva(ConsultarReservaConsulta.this, r);
 	            }
 	    });
 	}
 	    
 	//funcion
-	public void mostrarDetalleReserva(DTReserva r) {
-		String msg = "Fecha: " + r.getFecha() + "\nNúmero de Paciente: " + r.getNroPaciente() + "\nCosto: " +
-				r.getCosto() + "\nUsa beneficio: " + (r.getUsaBeneficio() ? "Si" : "No");
-		JOptionPane.showMessageDialog(this, msg, "Reserva", JOptionPane.INFORMATION_MESSAGE);
+	public void mostrarDetalleReserva(java.awt.Component padre, DTReserva r) {
+		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		String msg = "Fecha: " + r.getFecha().format(formato) + "\nNúmero de Paciente: " + r.getNroPaciente() + 
+				"\nCosto: $" + r.getCosto() + "\nUsa beneficio: " + (r.getUsaBeneficio() ? "Si" : "No");
+		JOptionPane.showMessageDialog(padre, msg, "Reserva", JOptionPane.INFORMATION_MESSAGE);
 	}
 	
 	

@@ -6,6 +6,7 @@ import datatypes.DTDiaConsulta;
 import datatypes.DTReserva;
 import datatypes.DTConsultaMedico;
 
+import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -155,7 +156,7 @@ public class ConsultarConsulta extends JInternalFrame {
 					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una reserva");
 					return;
 				}
-				ventanaReserva.mostrarDetalleReserva(r);
+				ventanaReserva.mostrarDetalleReserva(ConsultarConsulta.this, r);
 			}
 		});
 		
@@ -168,8 +169,9 @@ public class ConsultarConsulta extends JInternalFrame {
 	
 	
 	public void mostrarDetalleConsulta(java.awt.Component padre, DTConsultaMedico detalle) {
-		String msg = "Nombre: " + detalle.getNombre() + "\nMedico: " + detalle.getNombreMedico() + "\nFecha: " + detalle.getFecha() +
-				"\nNúmero de Sala: " + detalle.getNumSala() + "\nNúmeros Disponibles: " + detalle.getNroDisp() + "\nCosto: " + detalle.getCosto();
+		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		String msg = "Nombre: " + detalle.getNombre() + "\nMedico: " + detalle.getNombreMedico() + "\nFecha: " + detalle.getFecha().format(formato) +
+				"\nNúmero de Sala: " + detalle.getNumSala() + "\nNúmeros Disponibles: " + detalle.getNroDisp() + "\nCosto: $" + detalle.getCosto();
 		JOptionPane.showMessageDialog(padre, msg, "Consulta", JOptionPane.INFORMATION_MESSAGE);
 	}
 	

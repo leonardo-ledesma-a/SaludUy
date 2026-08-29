@@ -96,7 +96,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	            
 	            String msg = "Nombre: " + dia.getNombre() + "\nDescripcion: " + dia.getDescripcion() + 
 	            		"\nDia: " + dia.getDia() + "\nHora de Inicio: " + dia.getHoraInicio() +
-	            		"\nCosto: " + dia.getCosto();
+	            		"\nCosto: $" + dia.getCosto();
 	            JOptionPane.showMessageDialog(ConsultarDiaDeConsulta.this, msg,
 	                "Dia de Consulta", JOptionPane.INFORMATION_MESSAGE);
 	            

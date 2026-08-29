@@ -29,6 +29,8 @@ import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JTextField;
 import javax.swing.JButton;
+import java.util.List;
+
 
 public class Principal {
 
@@ -38,13 +40,15 @@ public class Principal {
 	private ConsultarMedico consMedInternalFrame;
 	private ListarUsuarios listarUInternalFrame;
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
+
+	
 	private ConsultarConsulta consConsInternalFrame;
 
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
 	private IControladorEspecialidad ICE;
-	
+	private SeleccionarDiaReserva selecDiaInternalFrame;
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
 	private AltaConsulta altaConsulta;
@@ -73,7 +77,7 @@ public class Principal {
     
     
     public Principal() {
-        
+
         Fabrica f = Fabrica.getInstance();
     	ICU = f.getIControladorUsuario();
     	ICDC = f.getIControladorDiaConsulta();
@@ -90,7 +94,7 @@ public class Principal {
     	altaDiaConsulta = new AltaDiaConsulta(ICDC);
         altaDiaConsulta.setVisible(false);
         
-        altaConsulta= new AltaConsulta(ICDC);
+        altaConsulta = new AltaConsulta(ICDC);
         altaConsulta.setVisible(false);
         
     	
@@ -192,7 +196,7 @@ public class Principal {
         popUpInternalFrame.setVisible(false);
     	
         //Agregamos internal frame de "SeleccionarDiaReserva"
-        SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
+        selecDiaInternalFrame = new SeleccionarDiaReserva();
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(false);
@@ -235,7 +239,7 @@ public class Principal {
         
         //Ventana AltaUsuario
         
-        JMenuItem menuItemRegistrar = new JMenuItem("Registrar Usuario");
+        JMenuItem menuItemRegistrar = new JMenuItem("Alta Usuario");
         menuItemRegistrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // Muestro el InternalFrame para registrar un usuario
@@ -251,7 +255,7 @@ public class Principal {
             	}
             }
         });
-        menuUsuarios.add(menuItemRegistrar);
+        menuAltas.add(menuItemRegistrar);
         
         
         
@@ -283,9 +287,14 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
+        //Se agregan los días cargados en el sistema
+        selecDiaInternalFrame.agregarDias(ICDC.listarDiasConsultas());
     }
     
-
+     
+ 
+     
+    
 
 	private void getIControladorEspecialidad() {};
 	

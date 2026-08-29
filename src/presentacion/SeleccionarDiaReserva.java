@@ -11,6 +11,13 @@ import javax.swing.JSeparator;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
+import logica.IControladorDiaConsulta;
+import datatypes.DTDiaConsulta;
+import java.util.List;
+import java.util.Iterator;
 
 
 /**
@@ -26,6 +33,7 @@ public class SeleccionarDiaReserva extends JInternalFrame {
     private JInternalFrame consDCInternalFrame;
     private JButton btnAceptar;
     private JButton btnCerrar;
+    private JComboBox comboBoxDiaConsulta;
 
     public SeleccionarDiaReserva() {
 
@@ -44,8 +52,8 @@ public class SeleccionarDiaReserva extends JInternalFrame {
         separator.setBounds(167, 91, 1, 2);
         getContentPane().add(separator);
 
-        JLabel notaDiaReserva = new JLabel("<html>NOTA: Luego de seleccionar el día de consulta, deberá seleccionar una consulta entre<br>las disponibles.</html>");
-        notaDiaReserva.setBounds(10, 47, 424, 50);
+        JLabel notaDiaReserva = new JLabel("<html>NOTA: Luego de seleccionar el día de consulta, deberá seleccionar una consulta entre las disponibles.</html>");
+        notaDiaReserva.setBounds(10, 47, 424, 55);
         getContentPane().add(notaDiaReserva);
 
         btnAceptar = new JButton("Aceptar");
@@ -70,16 +78,30 @@ public class SeleccionarDiaReserva extends JInternalFrame {
         lblNewLabel.setBounds(10, 104, 442, 14);
         getContentPane().add(lblNewLabel);
         
-        JComboBox comboBox = new JComboBox();
-        comboBox.setBounds(138, 18, 296, 22);
-        getContentPane().add(comboBox);
+       comboBoxDiaConsulta = new JComboBox();
+       comboBoxDiaConsulta.setBounds(160, 18, 274, 22);
+       getContentPane().add(comboBoxDiaConsulta);
     }
 
     /**
      * Inyecta la ventana de consultas disponibles, usada por el botón "Buscar".
      */
-    public void setConsDCInternalFrame(JInternalFrame consDCInternalFrame) {
+    public void setConsDCInternalFrame(AltaReserva consDCInternalFrame) {
         this.consDCInternalFrame = consDCInternalFrame;
     }
-
+    
+    public void agregarDias(List<DTDiaConsulta> DTDia) {
+    	Iterator<DTDiaConsulta> it = DTDia.iterator();
+    	DefaultComboBoxModel dias = new DefaultComboBoxModel();
+    	while (it.hasNext()) {
+    		DTDiaConsulta entry = it.next();
+    		dias.addElement(entry);
+    		
+    	}
+    	comboBoxDiaConsulta.setModel(dias);
+    }
 }
+
+
+
+

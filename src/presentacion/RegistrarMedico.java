@@ -277,6 +277,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_lblIngreseMesLicencia.gridx = 0;
         gbc_lblIngreseMesLicencia.gridy = 6;
         getContentPane().add(lblIngreseMesLicencia, gbc_lblIngreseMesLicencia);
+
         
         
         
@@ -289,6 +290,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_comboBoxMesLicencia.gridy = 6;
         getContentPane().add(comboBoxMesLicencia, gbc_comboBoxMesLicencia);
         textFieldCorreo.setColumns(10);
+        comboBoxMesLicencia.setSelectedIndex(-1);
         
         //lblIngres
         

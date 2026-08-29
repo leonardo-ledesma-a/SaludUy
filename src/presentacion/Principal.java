@@ -29,6 +29,9 @@ import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JTextField;
 import javax.swing.JButton;
+import java.util.List;
+import datatypes;
+
 
 public class Principal {
 
@@ -36,16 +39,13 @@ public class Principal {
 	private RegistrarMedico regMedInternalFrame;
 	private RegistrarPaciente regPacInternalFrame;
 	private ConsultarMedico consMedInternalFrame;
-<<<<<<< HEAD
 	private ListarUsuarios listarUInternalFrame;
-=======
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
->>>>>>> 6b486ca85ebaac8599fce520374bcb65e9b68aae
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
 	private IControladorEspecialidad ICE;
-	
+	private SeleccionarDiaReserva selecDiaInternalFrame;
 	private AltaDiaConsulta altaDiaConsulta;
 	
 	
@@ -72,13 +72,15 @@ public class Principal {
     
     
     public Principal() {
-        Initialize();
-        
         Fabrica f = Fabrica.getInstance();
     	ICU = f.getIControladorUsuario();
     	ICDC = f.getIControladorDiaConsulta();
     	ICC = f.getIControladorClinica();
     	ICE = f.getIControladorEspecialidad();
+    	
+    	Initialize();
+        
+
     	
     	//Se crean las ventanas y se ocultan
     	regMedInternalFrame = new RegistrarMedico(ICU, ICE);
@@ -159,7 +161,7 @@ public class Principal {
         popUpInternalFrame.setVisible(false);
     	
         //Agregamos internal frame de "SeleccionarDiaReserva"
-        SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
+        selecDiaInternalFrame = new SeleccionarDiaReserva();
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(false);
@@ -244,9 +246,14 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
+        //Se agregan los días cargados en el sistema
+        selecDiaInternalFrame.agregarDias(ICDC.listarDiasConsultas());
     }
     
-
+     
+ 
+     
+    
 
 	private void getIControladorEspecialidad() {};
 	

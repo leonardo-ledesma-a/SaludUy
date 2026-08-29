@@ -89,7 +89,7 @@ public class Principal {
     	consDConsInternalFrame.setVisible(false);
     
     	consMedInternalFrame = new ConsultarMedico(ICU);
-    	consMedInternalFrame.setVisible(false);
+    	consMedInternalFrame.setVisible(true);
     	
     	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);

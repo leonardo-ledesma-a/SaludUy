@@ -21,6 +21,7 @@ import java.awt.event.MouseEvent;
 @SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
 	private IControladorUsuario controladorU;
+	//private ConsultarConsulta ventanaConsulta;
 	
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
@@ -155,61 +156,59 @@ public class ConsultarMedico extends JInternalFrame {
         panelContenido.add(listaEspecialidad);
         
         JScrollPane scrollEspecialidad = new JScrollPane(listaEspecialidad);
-        scrollEspecialidad.setBounds(110, 431, 271, 100);
+        scrollEspecialidad.setBounds(110, 305, 271, 100);
         panelContenido.add(scrollEspecialidad);
         
         
         //COSTO
         lblCosto = new JLabel("Costo:");
-        lblCosto.setBounds(10, 354, 65, 14);
+        lblCosto.setBounds(10, 424, 65, 14);
         panelContenido.add(lblCosto);
         
         textFieldCosto = new JTextField();
         textFieldCosto.setEditable(false);
-        textFieldCosto.setBounds(110, 347, 271, 30);
+        textFieldCosto.setBounds(110, 417, 271, 30);
         panelContenido.add(textFieldCosto);
         
         
         //WEB
         lblWeb = new JLabel("Web:");
-        lblWeb.setBounds(10, 396, 65, 14);
+        lblWeb.setBounds(10, 466, 65, 14);
         panelContenido.add(lblWeb);
         
         textFieldWeb = new JTextField();
         textFieldWeb.setEditable(false);
-        textFieldWeb.setBounds(110, 389, 271, 30);
+        textFieldWeb.setBounds(110,459, 271, 30);
         panelContenido.add(textFieldWeb);
         
         
         //CONSULTAS
         lblConsulta = new JLabel("Consultas:");
-        lblConsulta.setBounds(10, 438, 65, 14);
+        lblConsulta.setBounds(10, 508, 65, 14);
         panelContenido.add(lblConsulta);
   
         listaConsultas = new JList<DTConsulta>();
         modeloLConsulta = new DefaultListModel<>();
         listaConsultas.setModel(modeloLConsulta);
-        listaConsultas.setBounds(110, 431, 271, 100);
+        listaConsultas.setBounds(110, 501, 271, 100);
         panelContenido.add(listaConsultas);
         
         JScrollPane scrollConsultas = new JScrollPane(listaConsultas);
-        scrollConsultas.setBounds(110, 431, 271, 100);
+        scrollConsultas.setBounds(110, 501, 271, 100);
         panelContenido.add(scrollConsultas);
         
-        listaConsultas.addMouseListener(new MouseAdapter() {
+        /*listaConsultas.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2) {
                     DTConsulta consultaSeleccionada = listaConsultas.getSelectedValue();
                     if (consultaSeleccionada != null) {
-                       //Cambiar nombre a ventana que ejecuta el caso de uso Consultar Consulta 
-                    	/*DetalleConsulta ventanaConsulta = new DetalleConsulta();
                         ventanaConsulta.llenarCampos(consultaSeleccionada);
                         getDesktopPane().add(ventanaConsulta);
-                        ventanaConsulta.setVisible(true);*/
+                        ventanaConsulta.setVisible(true);
                     }
                 }
             }
-        });
+        });*/
          	
     }
     

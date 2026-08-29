@@ -29,6 +29,8 @@ import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JTextField;
 import javax.swing.JButton;
+import java.util.List;
+
 
 public class Principal {
 
@@ -39,11 +41,14 @@ public class Principal {
 	private ListarUsuarios listarUInternalFrame;
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
 
+	
+	private ConsultarConsulta consConsInternalFrame;
+
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
 	private IControladorEspecialidad ICE;
-	
+	private SeleccionarDiaReserva selecDiaInternalFrame;
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
 	private AltaConsulta altaConsulta;
@@ -73,7 +78,7 @@ public class Principal {
     
     
     public Principal() {
-        
+
         Fabrica f = Fabrica.getInstance();
     	ICU = f.getIControladorUsuario();
     	ICDC = f.getIControladorDiaConsulta();
@@ -90,7 +95,7 @@ public class Principal {
     	altaDiaConsulta = new AltaDiaConsulta(ICDC);
         altaDiaConsulta.setVisible(false);
         
-        altaConsulta= new AltaConsulta(ICDC);
+        altaConsulta = new AltaConsulta(ICDC);
         altaConsulta.setVisible(false);
         
     	
@@ -102,6 +107,9 @@ public class Principal {
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
+    	
+    	consConsInternalFrame = new ConsultarConsulta(ICDC);
+    	consConsInternalFrame.setVisible(false);
     	
 
         
@@ -123,6 +131,7 @@ public class Principal {
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+    	frmSaludUy.getContentPane().add(consConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
         frmSaludUy.getContentPane().add(consultaClinica);
@@ -153,10 +162,12 @@ public class Principal {
         menuUsuarios.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		consDConsInternalFrame.cargarDias();
         		consDConsInternalFrame.setVisible(true);
         	}
         });
         
+        //consutar clinica
         JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
         menuUsuarios.add(menuClinica);
         menuClinica.addActionListener(new ActionListener() {
@@ -165,6 +176,17 @@ public class Principal {
                 consultaClinica.cargarClinicas();
                 consultaClinica.setVisible(true);
             }
+        });
+        
+        //Ventana ConsultarConsulta
+        JMenuItem menuConsultarConsulta = new JMenuItem("Consultar Consulta");
+        menuUsuarios.add(menuConsultarConsulta);
+        menuConsultarConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consConsInternalFrame.cargarDias();
+        		consConsInternalFrame.setVisible(true);
+        	}
+
         });
 
 
@@ -184,7 +206,7 @@ public class Principal {
         popUpInternalFrame.setVisible(false);
     	
         //Agregamos internal frame de "SeleccionarDiaReserva"
-        SeleccionarDiaReserva selecDiaInternalFrame = new SeleccionarDiaReserva();
+        selecDiaInternalFrame = new SeleccionarDiaReserva();
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(false);
@@ -275,9 +297,14 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
+        //Se agregan los días cargados en el sistema
+        selecDiaInternalFrame.agregarDias(ICDC.listarDiasConsultas());
     }
     
-
+     
+ 
+     
+    
 
 	private void getIControladorEspecialidad() {};
 	

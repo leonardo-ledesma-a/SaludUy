@@ -1,5 +1,6 @@
 package logica;
 import datatypes.DiaSemana;
+import datatypes.DTConsultaMedico;
 import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
 import excepciones.FechaNoCoincideException;
@@ -28,4 +29,6 @@ public interface IControladorDiaConsulta {
 	
 	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) 
 			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;
+	
+	DTConsultaMedico seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta);
 }

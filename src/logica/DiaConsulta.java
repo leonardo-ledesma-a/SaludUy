@@ -4,6 +4,7 @@ import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsultaDetallado;
+import datatypes.DTConsultaMedico;
 import java.time.LocalDate;
 import java.util.List;
 import java.time.LocalTime;
@@ -71,7 +72,7 @@ public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
 public void setCosto(float costo) {this.costo = costo;}
 
 
-public List<DTConsulta> obtenerConsultas(){
+public List<DTConsulta> getConsultas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : this.consultas) {
 		res.add(consulta.getDTConsulta());
@@ -146,6 +147,15 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	}
 	
 	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado));
+}
+
+public DTConsultaMedico getConsultaMedico(String nombreConsulta) {
+	for (Consulta c :consultas) {
+		if (nombreConsulta.equals(c.getNombre())) {
+			return (c.getConsultaMedico());
+		}
+	}
+	return null;
 }
 
 }

@@ -35,7 +35,6 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	private JLabel lblHoraInicio;
 	private JLabel lblCosto;
 	private JLabel lblConsultas;
-	private JButton btnCerrar;
 	private JList<DTConsulta> listConsultas;
 	private DefaultListModel<DTConsulta> modeloConsultas;
 	private JPanel panelContenido;
@@ -64,7 +63,6 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 		panelContenido.add(lblDiasConsulta);
 		
 		comboDiasConsulta = new JComboBox<DTDiaConsulta>();
-		comboDiasConsulta.setEditable(false);
 		comboDiasConsulta.setBounds(110, 32, 271, 30);
 		panelContenido.add(comboDiasConsulta);
 		

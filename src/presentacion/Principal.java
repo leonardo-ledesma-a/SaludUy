@@ -218,7 +218,7 @@ public class Principal {
         
         //Ventana AltaUsuario
         
-        JMenuItem menuItemRegistrar = new JMenuItem("Registrar Usuario");
+        JMenuItem menuItemRegistrar = new JMenuItem("Alta Usuario");
         menuItemRegistrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // Muestro el InternalFrame para registrar un usuario
@@ -234,7 +234,7 @@ public class Principal {
             	}
             }
         });
-        menuUsuarios.add(menuItemRegistrar);
+        menuAltas.add(menuItemRegistrar);
         
         
         

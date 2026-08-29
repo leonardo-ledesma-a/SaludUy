@@ -10,41 +10,26 @@ import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JButton;
-import javax.swing.JTextField;
 import javax.swing.JOptionPane;
-import javax.swing.JList;
-import javax.swing.JScrollPane;
-import javax.swing.DefaultListModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-
 import javax.swing.JComboBox;
 
 
 public class ConsultarConsulta extends JInternalFrame {
 	private IControladorDiaConsulta controladorDC;
+	private ConsultarReservaConsulta ventanaReserva;
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
-	private JTextField textFieldNombre;
-	private JTextField textFieldMedico;
-	private JTextField textFieldFecha;
-	private JTextField textFieldNumSala;
-	private JTextField textFieldNumDisp;
-	private JTextField textFieldCosto;
+	private JComboBox<DTConsulta> comboConsultas;
+	private JComboBox<DTReserva> comboReservas;
 	private JLabel lblDiasConsulta;
-	private JLabel lblNombre;
-	private JLabel lblMedico;
-	private JLabel lblFecha;
-	private JLabel lblNumSala;
-	private JLabel lblNumDisp;
-	private JLabel lblCosto;
 	private JLabel lblReservas;
 	private JLabel lblConsultas;
-	private JComboBox<DTConsulta> comboConsultas;
-	private JList<DTReserva> listReservas;
-	private DefaultListModel<DTReserva> modeloReservas;
+	private JButton btnConsultarDia;
+	private JButton btnConsultarConsulta;
+	private JButton btnConsultarReserva;
+	private JButton btnCerrar;
 	private JPanel panelContenido;
 	
 	
@@ -56,159 +41,137 @@ public class ConsultarConsulta extends JInternalFrame {
 		setMaximizable(true);
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
-		setTitle("Consultar Consulta");
-		setBounds(30, 30, 450, 620);
+		setTitle("Consultar una Consulta");
+		setBounds(30, 30, 450, 350);
 		
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
-		
 		getContentPane().add(panelContenido);
 		
 		
 		//DIASCONSULTAS
 		lblDiasConsulta = new JLabel("Dias de Consulta:");
-		lblDiasConsulta.setBounds(10, 40, 180, 14);
+		lblDiasConsulta.setBounds(20, 30, 110, 20);
 		panelContenido.add(lblDiasConsulta);
 		
 		comboDiasConsulta = new JComboBox<DTDiaConsulta>();
-		comboDiasConsulta.setBounds(130, 32, 271, 30);
+		comboDiasConsulta.setBounds(140, 28, 250, 25);
 		panelContenido.add(comboDiasConsulta);
 		
+		btnConsultarDia = new JButton("Consultar");
+		btnConsultarDia.setBounds(20, 62, 110, 25);
+		panelContenido.add(btnConsultarDia);
 		
 		//CONSULTAS
 		lblConsultas = new JLabel("Consultas:");
-		lblConsultas.setBounds(10, 104, 80, 14);
+		lblConsultas.setBounds(20, 110, 110, 20);
 		panelContenido.add(lblConsultas);
 		
 		comboConsultas = new JComboBox<DTConsulta>();
-		comboConsultas.setBounds(130, 96, 271, 30);
+		comboConsultas.setBounds(140, 108, 250, 25);
+		comboConsultas.setEnabled(false);
 		panelContenido.add(comboConsultas);
 		
+		btnConsultarConsulta = new JButton("Consultar");
+		btnConsultarConsulta.setBounds(20, 142, 110, 25);
+		btnConsultarConsulta.setEnabled(false);
+		panelContenido.add(btnConsultarConsulta);
 		
-		//NOMBRE
-		lblNombre = new JLabel("Nombre:");
-		lblNombre.setBounds(10, 236, 65, 14);
-		panelContenido.add(lblNombre);
 		
-		textFieldNombre = new JTextField();
-		textFieldNombre.setEditable(false);
-		textFieldNombre.setBounds(130, 228, 271, 30);
-		panelContenido.add(textFieldNombre);
-		
-		//MEDICO
-		lblMedico =new JLabel("Medico:");
-		lblMedico.setBounds(10, 166, 65, 14);
-		panelContenido.add(lblMedico);
-		
-		textFieldMedico = new JTextField();
-		textFieldMedico.setEditable(false);
-		textFieldMedico.setBounds(130, 158, 271, 30);
-		panelContenido.add(textFieldMedico);
-		
-		//FECHA
-		lblFecha = new JLabel("Fecha:");
-		lblFecha.setBounds(10, 300, 80, 14);
-		panelContenido.add(lblFecha);
-		
-		textFieldFecha = new JTextField();
-		textFieldFecha.setEditable(false);
-		textFieldFecha.setBounds(130, 292, 271, 30);
-		panelContenido.add(textFieldFecha);
-		
-		//NUMSALA
-		lblNumSala = new JLabel("Número de Sala:");
-		lblNumSala.setBounds(10, 341, 100, 14);
-		panelContenido.add(lblNumSala);
-		
-		textFieldNumSala= new JTextField();
-		textFieldNumSala.setEditable(false);
-		textFieldNumSala.setBounds(130, 333, 271, 30);
-		panelContenido.add(textFieldNumSala);
-		
-		//NUMDISP
-		lblNumDisp = new JLabel("Números Disponibles:");
-		lblNumDisp.setBounds(10, 382, 130, 14);
-		panelContenido.add(lblNumDisp);
-		
-		textFieldNumDisp= new JTextField();
-		textFieldNumDisp.setEditable(false);
-		textFieldNumDisp.setBounds(130, 374, 271, 30);
-		panelContenido.add(textFieldNumDisp);
-		
-		//COSTO
-		lblCosto = new JLabel("Costo:");
-		lblCosto.setBounds(10, 431, 36, 14);
-		panelContenido.add(lblCosto);
-		
-		textFieldCosto = new JTextField();
-		textFieldCosto.setEditable(false);
-		textFieldCosto.setBounds(130, 423, 271, 30);
-		panelContenido.add(textFieldCosto);
 		
 		//RESERVAS
-		lblReservas = new JLabel("Reservas:");
-		lblReservas.setBounds(10, 495, 65, 14);
+		lblReservas = new JLabel("Reserva:");
+		lblReservas.setBounds(20, 190, 110, 20);
 		panelContenido.add(lblReservas);
 		
-		modeloReservas = new DefaultListModel<DTReserva>();
-		listReservas= new JList<DTReserva>(modeloReservas);
-		JScrollPane scrollReservas = new JScrollPane(listReservas);
-		scrollReservas.setBounds(130, 479, 271, 80);
-		panelContenido.add(scrollReservas);
+		comboReservas = new JComboBox<DTReserva>();
+		comboReservas.setBounds(140, 188, 250, 25);
+		comboReservas.setEnabled(false);
+		panelContenido.add(comboReservas);
+		
+		btnConsultarReserva = new JButton("Consultar");
+		btnConsultarReserva.setBounds(20, 222, 110, 25);
+		btnConsultarReserva.setEnabled(false);
+		panelContenido.add(btnConsultarReserva);
+		
+		//CERRAR
+		btnCerrar = new JButton("Cerrar");
+		btnCerrar.setBounds(280, 222, 110, 25);
+		btnCerrar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				setVisible(false);
+			}
+		});
+		panelContenido.add(btnCerrar);
 
 		
-		//Listener de seleccionar un dia de consulta
-		comboDiasConsulta.addActionListener(new ActionListener() {
+		btnConsultarDia.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				comboConsultas.removeAllItems();
-				limpiarCampos();
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
-				if (dia == null) return;
+				//se fija si selecciona un dia de consulta y sino tira un mensaje
+				if (dia == null) {
+					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar un día de consulta");
+					return;
+				}
+				comboConsultas.removeAllItems();
 				for (DTConsulta c : controladorDC.listarConsultasDiaConsulta(dia.getNombre())) {
 					comboConsultas.addItem(c);
 				}
 				comboConsultas.setSelectedIndex(-1);
+				comboConsultas.setEnabled(true);
+				btnConsultarConsulta.setEnabled(true);
 			}
 		});
 		
 		
-		//Listener de seleccionar una consulta
-		comboConsultas.addActionListener(new ActionListener() {
+		btnConsultarConsulta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				DTConsulta c = (DTConsulta) comboConsultas.getSelectedItem();
+				//se fija si selecciona una consulta y sino tira un mensaje
 				if (c == null) {
-					limpiarCampos();
+					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una consulta");
 					return;
 				}
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
-				if (dia == null) return;
-				
 				DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
-				textFieldNombre.setText(detalle.getNombre());
-				textFieldMedico.setText(detalle.getNombreMedico());
-				textFieldFecha.setText(detalle.getFecha().toString());
-				textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
-				textFieldNumDisp.setText(String.valueOf(detalle.getNroDisp()));
-				textFieldCosto.setText(String.valueOf(detalle.getCosto()));
+				mostrarDetalleConsulta(detalle);
 				
-				modeloReservas.removeAllElements();
+				comboReservas.removeAllItems();
 				for (DTReserva r : detalle.getDTReservas()) {
-					modeloReservas.addElement(r);
+					comboReservas.addItem(r);
 				}
+				comboReservas.setSelectedIndex(-1);
+				comboReservas.setEnabled(true);
+				btnConsultarReserva.setEnabled(true);
 			}
 		});
 		
 		
-		//Listener de seleccionar una reserva
-		listReservas.addListSelectionListener(new ListSelectionListener(){
-			public void valueChanged(ListSelectionEvent e) {
-				if (e.getValueIsAdjusting()) return;
-				DTReserva r = listReservas.getSelectedValue();
-				if (r == null) return;
-				//Abrir ConsularReservaDeConsulta con esta reserva r
+		btnConsultarReserva.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				DTReserva r = (DTReserva) comboReservas.getSelectedItem();
+				//se fija si selecciona un reserva y sino tira un mensaje
+				if (r == null) {
+					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una reserva");
+					return;
+				}
+				ventanaReserva.mostrarDetalleReserva(r);
 			}
 		});
-}
+		
+	}
+	
+	//setea la ventana que mostraría el detalle de la reserva
+	public void setVentanaReserva(ConsultarReservaConsulta v) {
+		this.ventanaReserva = v;
+	}
+	
+	
+	public void mostrarDetalleConsulta(DTConsultaMedico detalle) {
+		String msg = "Nombre: " + detalle.getNombre() + "\nMedico: " + detalle.getNombreMedico() + "\nFecha: " + detalle.getFecha() +
+				"\nNúmero de Sala: " + detalle.getNumSala() + "\nNúmeros Disponibles: " + detalle.getNroDisp() + "\nCosto: " + detalle.getCosto();
+		JOptionPane.showMessageDialog(ConsultarConsulta.this, msg, "Consulta", JOptionPane.INFORMATION_MESSAGE);
+	}
 	
 	public void cargarDias() {
 		comboDiasConsulta.removeAllItems();
@@ -216,17 +179,13 @@ public class ConsultarConsulta extends JInternalFrame {
 			comboDiasConsulta.addItem(dtdc);
 		}
 		comboDiasConsulta.setSelectedIndex(-1);
-		limpiarCampos();
+		comboConsultas.removeAllItems();
+		comboConsultas.setEnabled(false);
+		btnConsultarConsulta.setEnabled(false);
+		comboReservas.removeAllItems();
+		comboReservas.setEnabled(false);
+		btnConsultarReserva.setEnabled(false);
 	}
 	
-	private void limpiarCampos() {
-		textFieldNombre.setText("");
-		textFieldFecha.setText("");
-		textFieldNumSala.setText("");
-		textFieldNumDisp.setText("");
-		textFieldCosto.setText("");
-		textFieldMedico.setText("");
-		modeloReservas.removeAllElements();
-	}
 	
 }

@@ -17,6 +17,8 @@ import javax.swing.SwingConstants;
 import excepciones.EspecialidadRepetidaException;
 import logica.IControladorEspecialidad;
 
+import java.awt.Dimension;
+
 public class AltaEspecialidad extends JInternalFrame {
 
 	private IControladorEspecialidad controlEsp;
@@ -106,16 +108,17 @@ public class AltaEspecialidad extends JInternalFrame {
         lblIngreseCosto.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseCosto = new GridBagConstraints();
         gbc_lblIngreseCosto.fill = GridBagConstraints.BOTH;
-        gbc_lblIngreseNombre.gridwidth = 1;
+        gbc_lblIngreseCosto.gridwidth = 1;;
         gbc_lblIngreseCosto.gridx = 0;
         gbc_lblIngreseCosto.gridy = 2;
-        gbc_lblIngreseCosto.insets = new Insets(0, 0, 5, 5);
+        gbc_lblIngreseCosto.insets = new Insets(10, 0, 5, 5);
         getContentPane().add(lblIngreseCosto, gbc_lblIngreseCosto);
         
         textFieldCosto = new JTextField();
         GridBagConstraints gbc_textFieldCosto = new GridBagConstraints();
         gbc_textFieldCosto.gridwidth = 2;
         gbc_textFieldCosto.fill = GridBagConstraints.BOTH;
+        gbc_textFieldCosto.insets = new Insets(10, 0, 5, 0);
         gbc_textFieldCosto.gridx = 1;
         gbc_textFieldCosto.gridy = 2;
         getContentPane().add(textFieldCosto, gbc_textFieldCosto);
@@ -130,7 +133,7 @@ public class AltaEspecialidad extends JInternalFrame {
         
         GridBagConstraints gbc_btnAceptar = new GridBagConstraints();
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
-        gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
+        gbc_btnAceptar.insets= new Insets(10,0,0,3);
         gbc_btnAceptar.gridx = 1;
         gbc_btnAceptar.gridy = 3;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
@@ -146,10 +149,14 @@ public class AltaEspecialidad extends JInternalFrame {
         });
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
+        gbc_btnCancelar.insets = new Insets(10, 3, 0, 0);
         gbc_btnCancelar.gridx = 2;
         gbc_btnCancelar.gridy = 3;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
         
+        
+        btnAceptar.setPreferredSize(new Dimension(95, 30));
+        btnCancelar.setPreferredSize(new Dimension(95, 30));
 	}
 
 	

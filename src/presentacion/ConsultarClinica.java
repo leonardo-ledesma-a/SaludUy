@@ -5,12 +5,12 @@ import javax.swing.JOptionPane;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
 import javax.swing.JInternalFrame;
+
 import logica.IControladorClinica;
-import javax.swing.JOptionPane;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import datatypes.DTClinica;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class ConsultarClinica extends JInternalFrame{
 	private static final long serialVersionUID = 1L;

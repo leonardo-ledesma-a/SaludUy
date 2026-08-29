@@ -92,10 +92,10 @@ public class Principal {
     	regPacInternalFrame = new RegistrarPaciente(ICU);
     	regPacInternalFrame.setVisible(false);
     	
-    	altaDiaConsulta = new AltaDiaConsulta(ICDC);
+    	altaDiaConsulta = new AltaDiaConsulta(ICDC,ICC,ICE);
         altaDiaConsulta.setVisible(false);
         
-        altaConsulta = new AltaConsulta(ICDC);
+        altaConsulta = new AltaConsulta(ICDC,ICU);
         altaConsulta.setVisible(false);
         
     	
@@ -167,7 +167,7 @@ public class Principal {
         	}
         });
         
-        //consutar clinica
+        //consultar clinica
         JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
         menuUsuarios.add(menuClinica);
         menuClinica.addActionListener(new ActionListener() {
@@ -223,6 +223,8 @@ public class Principal {
         menuAltas.add(menuAltaDiaConsulta);
         menuAltaDiaConsulta.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+            	altaDiaConsulta.cargarClinicas();
+            	altaDiaConsulta.cargarEspecialidades();
                 altaDiaConsulta.setVisible(true);
             }
         });
@@ -232,6 +234,8 @@ public class Principal {
         menuAltas.add(menuAltaConsulta);
         menuAltaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		altaConsulta.cargarDiasConsulta();
+        		altaConsulta.cargarMedicos();
         		altaConsulta.setVisible(true);
         	}
         });

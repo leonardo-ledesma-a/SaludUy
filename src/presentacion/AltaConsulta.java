@@ -3,28 +3,31 @@ package presentacion;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 import javax.swing.JOptionPane;
 import javax.swing.JButton;
-import logica.IControladorDiaConsulta;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
+import logica.IControladorDiaConsulta;
+import logica.IControladorUsuario;
 
 import excepciones.ConsultaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
-import java.time.format.DateTimeParseException;
 
 import datatypes.DTDiaConsulta;
-import datatypes.DTMedico;
+import datatypes.DTUsuario;
 
 
 public class AltaConsulta extends JInternalFrame {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta ICDC;
+	private IControladorUsuario ICU;
 	
 	private JLabel lblDiasConsulta;
 	private JLabel lblMedicos;
@@ -33,8 +36,8 @@ public class AltaConsulta extends JInternalFrame {
 	private JLabel lblNumSala;
 	private JLabel lblCantNums;
 	
-	private JComboBox<DTDiaConsulta>diasConsulta;
-	private JComboBox<DTMedico>medicos;
+	private JComboBox<String>diasConsulta;
+	private JComboBox<String>medicos;
 	
 	private JTextField textFieldNombre;
 	private JTextField textFieldFecha;
@@ -43,9 +46,24 @@ public class AltaConsulta extends JInternalFrame {
 	
     private JButton btnConfirmar;
     private JButton btnCerrar;
+    
+    public void cargarDiasConsulta() {
+    	diasConsulta.removeAllItems();
+    	for(DTDiaConsulta ddc : ICDC.listarDiasConsultas()) {
+       		diasConsulta.addItem(ddc.getNombre());
+    	}
+    }
+    public void cargarMedicos() {
+    	medicos.removeAllItems();
+    	for(DTUsuario med : ICU.listarMedicos()) {
+    		medicos.addItem(med.getNickname());
+    	}
+    }
 	
-	public AltaConsulta(IControladorDiaConsulta icdc) {
+	public AltaConsulta(IControladorDiaConsulta icdc, IControladorUsuario icu) {
 		this.ICDC=icdc;
+		this.ICU=icu;
+		
         setTitle("Alta Consulta");
         setIconifiable(true);
         setMaximizable(true);
@@ -58,7 +76,7 @@ public class AltaConsulta extends JInternalFrame {
         lblDiasConsulta.setBounds(20, 25, 120, 20);
         getContentPane().add(lblDiasConsulta);
         
-        diasConsulta= new JComboBox<DTDiaConsulta>();
+        diasConsulta= new JComboBox<String>();
         diasConsulta.setBounds(200, 25, 240, 23);
         getContentPane().add(diasConsulta);
         
@@ -67,7 +85,7 @@ public class AltaConsulta extends JInternalFrame {
         lblMedicos.setBounds(20, 65, 120, 20);
         getContentPane().add(lblMedicos);
         
-        medicos= new JComboBox<DTMedico>();
+        medicos= new JComboBox<String>();
         medicos.setBounds(200, 65, 240, 23);
         getContentPane().add(medicos);
         
@@ -114,8 +132,8 @@ public class AltaConsulta extends JInternalFrame {
         btnConfirmar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		//obtengo datos:
-        		DTDiaConsulta diaConsulta= (DTDiaConsulta) diasConsulta.getSelectedItem();
-        		DTMedico medico=(DTMedico)medicos.getSelectedItem();
+        		String diaConsulta= (String)diasConsulta.getSelectedItem();
+        		String medico= (String)medicos.getSelectedItem();
         		String nombre= textFieldNombre.getText();
         		String textoFecha= textFieldFecha.getText();
         		String textoNumSala= textFieldNumSala.getText();
@@ -133,15 +151,10 @@ public class AltaConsulta extends JInternalFrame {
             		int numSala= Integer.parseInt(textoNumSala);
             		int cantNums= Integer.parseInt(textoCantNums);
             		
-            		//obtengo el nombre del dia consulta
-            		String nomDiaConsulta=diaConsulta.getNombre();
-            		//obtengo el nick del medico
-            		String nickMedico=medico.getNickname();
-            		
             		//convierto el texto de fecha a localDate
             		LocalDate fecha = LocalDate.parse(textoFecha);
             		
-        			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, nickMedico, nomDiaConsulta);
+        			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta);
         			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito",
         					"Alta Consulta",JOptionPane.INFORMATION_MESSAGE);
         			

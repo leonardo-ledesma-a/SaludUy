@@ -2,25 +2,34 @@ package presentacion;
 
 import javax.swing.JInternalFrame;
 
+
+
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
 
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+
 import datatypes.DiaSemana;
-import excepciones.DiaConsultaRepetidoException;
+
 import logica.IControladorDiaConsulta;
+import logica.IControladorClinica;
+import logica.IControladorEspecialidad;
 
 import java.time.LocalTime;
 import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
 
+import excepciones.DiaConsultaRepetidoException;
+
 public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ventana q se puede abrir dentro de la ventana principal
 	private static final long serialVersionUID = 1L; // identificador de version de la clase
 	private IControladorDiaConsulta ICDC;
-	
+	private IControladorClinica ICC;
+	private IControladorEspecialidad ICE;
 	
     private JLabel lblNombre;
     private JLabel lblDescripcion;
@@ -40,10 +49,27 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
     private JButton btnConfirmar;
     private JButton btnCerrar;
     
+    //actualizo clinicas q hayan sido dadas de alta durante la ejecucion del programa
+    public void cargarClinicas() {
+    	comboClinica.removeAllItems();
+    	for(String nombre : ICC.listarNombreClinicas()) {
+    		comboClinica.addItem(nombre); //additem para agregar una opcion en la combobox
+    	}
+    	comboClinica.setSelectedIndex(-1);
+    }
     
+    public void cargarEspecialidades() {
+    	comboEspecialidad.removeAllItems();
+    	for(String nombre : ICE.getNombreEspecialidades()) {
+    		comboEspecialidad.addItem(nombre);
+    	}
+    	comboEspecialidad.setSelectedIndex(-1);
+    }
     
-	public AltaDiaConsulta(IControladorDiaConsulta icdc) {
+	public AltaDiaConsulta(IControladorDiaConsulta icdc, IControladorClinica icc, IControladorEspecialidad ice) {
 		this.ICDC=icdc;
+		this.ICC=icc;
+		this.ICE=ice;
 		
         setTitle("Alta de Dia Consulta");
         setIconifiable(true);

@@ -74,6 +74,25 @@ public List<DTUsuario> listarPacientes() {
     return pacientes;
 }
 
+public List<DTUsuario> listarMedicos(){
+
+    List<DTUsuario> medicos = new ArrayList<>();
+
+    for (Usuario u : users.values()) {
+
+        if (u instanceof Medico) {
+
+            Medico m = (Medico) u;
+
+            DTUsuario dtp = m.obtenerDTUsuario();
+
+            medicos.add(dtp);
+        }
+    }
+
+    return medicos;
+}
+
 public List<String> listarUsuarios(){
 	List<String> usuarios = new ArrayList<>();
 	for (Usuario u : users.values()) {

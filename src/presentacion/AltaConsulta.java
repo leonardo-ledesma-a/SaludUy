@@ -1,0 +1,189 @@
+package presentacion;
+
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
+import javax.swing.JButton;
+import logica.IControladorDiaConsulta;
+import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
+
+import javax.swing.JTextField;
+import javax.swing.JComboBox;
+import java.time.LocalDate;
+
+import excepciones.ConsultaRepetidaException;
+import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.FechaNoCoincideException;
+import java.time.format.DateTimeParseException;
+
+import datatypes.DTDiaConsulta;
+import datatypes.DTMedico;
+
+
+public class AltaConsulta extends JInternalFrame {
+	private static final long serialVersionUID = 1L;
+	private IControladorDiaConsulta ICDC;
+	
+	private JLabel lblDiasConsulta;
+	private JLabel lblMedicos;
+	private JLabel lblNombre;
+	private JLabel lblFecha;
+	private JLabel lblNumSala;
+	private JLabel lblCantNums;
+	
+	private JComboBox<DTDiaConsulta>diasConsulta;
+	private JComboBox<DTMedico>medicos;
+	
+	private JTextField textFieldNombre;
+	private JTextField textFieldFecha;
+	private JTextField textFieldNumSala;
+	private JTextField textFieldCantNums;
+	
+    private JButton btnConfirmar;
+    private JButton btnCerrar;
+	
+	public AltaConsulta(IControladorDiaConsulta icdc) {
+		this.ICDC=icdc;
+        setTitle("Alta Consulta");
+        setIconifiable(true);
+        setMaximizable(true);
+        setClosable(true);
+        setBounds(10, 40, 500, 340);
+        getContentPane().setLayout(null);
+        
+        //DiasConsulta:
+        lblDiasConsulta= new JLabel("Dia Consulta:");
+        lblDiasConsulta.setBounds(20, 25, 120, 20);
+        getContentPane().add(lblDiasConsulta);
+        
+        diasConsulta= new JComboBox<DTDiaConsulta>();
+        diasConsulta.setBounds(200, 25, 240, 23);
+        getContentPane().add(diasConsulta);
+        
+        //Medicos:
+        lblMedicos= new JLabel("Medico:");
+        lblMedicos.setBounds(20, 65, 120, 20);
+        getContentPane().add(lblMedicos);
+        
+        medicos= new JComboBox<DTMedico>();
+        medicos.setBounds(200, 65, 240, 23);
+        getContentPane().add(medicos);
+        
+        //Nombre:
+        lblNombre= new JLabel("Nombre:");
+        lblNombre.setBounds(20, 105, 120, 20);
+        getContentPane().add(lblNombre);
+        
+        textFieldNombre= new JTextField();
+        textFieldNombre.setBounds(200, 105, 240, 23);
+        getContentPane().add(textFieldNombre);
+        
+        //Fecha:
+        lblFecha= new JLabel("Fecha:");
+        lblFecha.setBounds(20, 145, 120, 20);
+        getContentPane().add(lblFecha);
+        
+        textFieldFecha= new JTextField();
+        textFieldFecha.setBounds(200,145,240,23);
+        getContentPane().add(textFieldFecha);
+        
+        //NumSala:
+        lblNumSala= new JLabel("Numero de Sala:");
+        lblNumSala.setBounds(20,185,120,20);
+        getContentPane().add(lblNumSala);
+        
+        textFieldNumSala= new JTextField();
+        textFieldNumSala.setBounds(200,185,240,23);
+        getContentPane().add(textFieldNumSala);
+        
+        //CantNums:
+        lblCantNums= new JLabel("Cantidad de Numeros:");
+        lblCantNums.setBounds(20,225,160,20);
+        getContentPane().add(lblCantNums);
+        
+        textFieldCantNums= new JTextField();
+        textFieldCantNums.setBounds(200,225,240,23);
+        getContentPane().add(textFieldCantNums);
+        
+        //Confirmar:
+        btnConfirmar= new JButton("Confirmar");
+        btnConfirmar.setBounds(210, 270, 100, 23);
+        
+        btnConfirmar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		//obtengo datos:
+        		DTDiaConsulta diaConsulta= (DTDiaConsulta) diasConsulta.getSelectedItem();
+        		DTMedico medico=(DTMedico)medicos.getSelectedItem();
+        		String nombre= textFieldNombre.getText();
+        		String textoFecha= textFieldFecha.getText();
+        		String textoNumSala= textFieldNumSala.getText();
+        		String textoCantNums= textFieldCantNums.getText();
+        		
+        		//reviso que no falte nada:
+        		if(diaConsulta==null||medico==null||nombre.isEmpty() ||textoFecha.isEmpty()||textoNumSala.isEmpty()||textoCantNums.isEmpty()) {
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "Debe completar todos los campos");
+        			return;
+        		}
+        	
+        		
+        		try {
+               		//convierto los textos a int 
+            		int numSala= Integer.parseInt(textoNumSala);
+            		int cantNums= Integer.parseInt(textoCantNums);
+            		
+            		//obtengo el nombre del dia consulta
+            		String nomDiaConsulta=diaConsulta.getNombre();
+            		//obtengo el nick del medico
+            		String nickMedico=medico.getNickname();
+            		
+            		//convierto el texto de fecha a localDate
+            		LocalDate fecha = LocalDate.parse(textoFecha);
+            		
+        			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, nickMedico, nomDiaConsulta);
+        			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito");
+        			
+        		} catch(ConsultaRepetidaException ex){
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "Ya existe una consulta con ese nombre");
+        			
+        		}
+        		catch(MedicoNoTieneEspecialidadException ex){
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "EL medico no posee la especialidad seleccionada");
+        			
+        		}
+        		catch(FechaNoCoincideException ex) {
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha no coincide con el dia del dia de consulta");
+        		}
+        		catch(NumberFormatException ex) {
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "Número de sala y cantidad de números deben ser enteros");	
+        		}
+        		catch(DateTimeParseException ex) {
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha debe tener formato AAAA-MM-DD");
+        			
+        		}
+        		
+        	}
+        	
+        });
+        getContentPane().add(btnConfirmar);
+               
+        //Cerrar:
+        btnCerrar= new JButton("Cerrar");
+        btnCerrar.setBounds(325, 270, 100, 23);
+        
+        btnCerrar.addActionListener(new ActionListener(){
+        	public void actionPerformed(ActionEvent e) {
+        		setVisible(false);
+        	}
+        });
+        getContentPane().add(btnCerrar);
+        
+        
+        
+		
+	}
+	
+	
+
+}

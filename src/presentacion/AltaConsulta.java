@@ -109,7 +109,7 @@ public class AltaConsulta extends JInternalFrame {
         
         //Confirmar:
         btnConfirmar= new JButton("Confirmar");
-        btnConfirmar.setBounds(210, 260, 100, 23);
+        btnConfirmar.setBounds(210, 270, 100, 23);
         
         btnConfirmar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
@@ -170,7 +170,7 @@ public class AltaConsulta extends JInternalFrame {
                
         //Cerrar:
         btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(325, 260, 100, 23);
+        btnCerrar.setBounds(325, 270, 100, 23);
         
         btnCerrar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {

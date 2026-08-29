@@ -110,7 +110,7 @@ public class Principal {
     	consDConsInternalFrame.setVisible(false);
     
     	consMedInternalFrame = new ConsultarMedico(ICU);
-    	consMedInternalFrame.setVisible(true);
+    	consMedInternalFrame.setVisible(false);
     	
     	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);
@@ -122,17 +122,11 @@ public class Principal {
     	consConsInternalFrame = new ConsultarConsulta(ICDC);
     	consConsInternalFrame.setVisible(false);
     	consDConsInternalFrame.setVentanaConsulta(consConsInternalFrame);
-    	//Se agregan las ventanas
-    	frmSaludUy.getContentPane().add(regMedInternalFrame);
-    	frmSaludUy.getContentPane().add(regPacInternalFrame);
-    	frmSaludUy.getContentPane().add(consDConsInternalFrame);
-    	frmSaludUy.getContentPane().add(listarUInternalFrame);
-    	frmSaludUy.getContentPane().add(consMedInternalFrame);
     	
     	consResConsInternalFrame = new ConsultarReservaConsulta(ICU);
     	consResConsInternalFrame.setVisible(false);
     	consConsInternalFrame.setVentanaReserva(consResConsInternalFrame);
-
+    	
         
         Initialize();
         
@@ -158,7 +152,10 @@ public class Principal {
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
         frmSaludUy.getContentPane().add(consultaClinica);
-    		
+    	frmSaludUy.getContentPane().add(listarUInternalFrame);
+    	frmSaludUy.getContentPane().add(consMedInternalFrame);	
+    	frmSaludUy.getContentPane().add(consPacInternalFrame);
+    	
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);

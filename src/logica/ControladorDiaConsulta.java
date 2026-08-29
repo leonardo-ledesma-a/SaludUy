@@ -28,9 +28,12 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	public List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta){
 		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
+		if (dc != null) {
 		return (dc.getConsultas());
 	}
-	
+	return null;
+	}
+
 	
 	@Override
 	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {

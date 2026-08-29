@@ -48,13 +48,11 @@ public class Principal {
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
 	private IControladorEspecialidad ICE;
-	private SeleccionarDiaReserva selecDiaInternalFrame;
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
 	private AltaConsulta altaConsulta;
 	private ConsultarClinica consultaClinica;
-	
-	
+	private ReservaConsulta resConsInternalFrame;
 	//dimensiones
 	private final int jframeX = 0;
     private final int jframeY = 0;
@@ -110,7 +108,7 @@ public class Principal {
     	
     	consConsInternalFrame = new ConsultarConsulta(ICDC);
     	consConsInternalFrame.setVisible(false);
-    	
+    
 
         
         Initialize();
@@ -135,10 +133,9 @@ public class Principal {
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
         frmSaludUy.getContentPane().add(consultaClinica);
-    	
     		
     	//Agregamos internal frame de "Reserva consulta"
-    	ReservaConsulta resConsInternalFrame = new ReservaConsulta(ICU);
+    	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
     	resConsInternalFrame.setVisible(false);
     		
@@ -197,25 +194,6 @@ public class Principal {
         listarUInternalFrame = new ListarUsuarios(ICU);
         frmSaludUy.getContentPane().add(listarUInternalFrame);
         listarUInternalFrame.setVisible(false);
-        
-        
-        
-        //Agregamos popup de "AltaReserva"
-        AltaReserva popUpInternalFrame = new AltaReserva();
-        frmSaludUy.getContentPane().add(popUpInternalFrame);
-        popUpInternalFrame.setVisible(false);
-    	
-        //Agregamos internal frame de "SeleccionarDiaReserva"
-        selecDiaInternalFrame = new SeleccionarDiaReserva(ICDC);
-        selecDiaInternalFrame.setLocation(10, 284);
-        frmSaludUy.getContentPane().add(selecDiaInternalFrame);
-        selecDiaInternalFrame.setVisible(false);
-        
-    	resConsInternalFrame.setSelecDiaInternalFrame(selecDiaInternalFrame);
-        
-        VerConsultas consDCInternalFrame = new VerConsultas();
-        frmSaludUy.getContentPane().add(consDCInternalFrame);
-        consDCInternalFrame.setVisible(false);
         
         //Ventana AltaDiaConsulta:
         frmSaludUy.getContentPane().add(altaDiaConsulta);
@@ -301,19 +279,17 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
-        //Se agregan los días cargados en el sistema
-        selecDiaInternalFrame.agregarDias(ICDC.listarDiasConsultas());
         
-    }
-    
-     
- 
-     
-    
+        //Se agregan los días cargados en el sistema
+        resConsInternalFrame.agregarDias(ICDC.listarDiasConsultas());
+        String dia = resConsInternalFrame.DiaSeleccionado();
+        if (dia != null) {
+        resConsInternalFrame.añadirConsultas(ICDC.listarConsultasDiaConsulta(dia));
+        }
+        resConsInternalFrame.agregarPacientes(ICU.listarPacientes());
+    }	
+    	
 
-	private void getIControladorEspecialidad() {};
-	
-	
 }
 
 

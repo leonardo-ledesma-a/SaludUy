@@ -2,12 +2,21 @@ package presentacion;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import logica.IControladorUsuario;
-
+import datatypes.DTConsulta;
+import datatypes.DTDiaConsulta;
+import datatypes.DTPaciente;
+import javax.swing.JComboBox;
+import logica.IControladorDiaConsulta;
+import datatypes.DTConsulta;
+import datatypes.DTDiaConsulta;
+import datatypes.DTUsuario;
 /**
  * Ventana (InternalFrame) para la reserva de consultas.
  * Extraída de Principal.java para aislar su responsabilidad.
@@ -17,39 +26,34 @@ import logica.IControladorUsuario;
 public class ReservaConsulta extends JInternalFrame {
 
     private IControladorUsuario ICU;
-
-    // Referencias a otras ventanas que se abren desde acá.
-    // Se inyectan luego de construir el objeto (ver setters más abajo),
-    // porque en Principal se crean después que esta ventana.
-    private SeleccionarDiaReserva selecDiaInternalFrame;
-    private JInternalFrame busPacInternalFrame;
-
+    private IControladorDiaConsulta ICDC;
     private JLabel lblSeleccioneDia;
     private JLabel lblSeleccionePaciente;
     private JButton btnCerrar;
     private JButton btnAltaReserva;
-    private JButton btnSeleccionarDia;
-    private JButton btnSeleccionarPaciente;
+    private JComboBox<DTDiaConsulta> comboBoxDiaConsulta;
+    private JComboBox<DTConsulta> comboBoxConsulta;
+    private JComboBox<DTUsuario> comboBoxPaciente;
 
-    public ReservaConsulta(IControladorUsuario icu) {
+    public ReservaConsulta(IControladorUsuario icu, IControladorDiaConsulta icdc) {
         this.ICU = icu;
-        
+        ICDC = icdc;
         setTitle("Reserva consulta");
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
-        setBounds(10, 40, 416, 197);
+        setBounds(10, 40, 570, 217);
         getContentPane().setLayout(null);
-        lblSeleccioneDia = new JLabel("Seleccione día para consulta:");
+        lblSeleccioneDia = new JLabel("Seleccione día consulta:");
         lblSeleccioneDia.setBounds(10, 28, 171, 14);
         getContentPane().add(lblSeleccioneDia);
 
         lblSeleccionePaciente = new JLabel("Seleccione paciente:");
-        lblSeleccionePaciente.setBounds(10, 73, 252, 14);
+        lblSeleccionePaciente.setBounds(10, 106, 103, 14);
         getContentPane().add(lblSeleccionePaciente);
         
         btnCerrar = new JButton("Cerrar");
-        btnCerrar.setBounds(301, 126, 89, 23);
+        btnCerrar.setBounds(455, 152, 89, 23);
         btnCerrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 setVisible(false);
@@ -58,51 +62,86 @@ public class ReservaConsulta extends JInternalFrame {
         getContentPane().add(btnCerrar);
 
         btnAltaReserva = new JButton("Alta reserva");
-        btnAltaReserva.setBounds(151, 126, 140, 23);
+        btnAltaReserva.setBounds(306, 152, 140, 23);
         btnAltaReserva.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent e) {}});
+
             	
-            }
-        });
+
+       
         getContentPane().add(btnAltaReserva);
         
-       
-        
-        btnSeleccionarDia = new JButton("Seleccionar día");
-        btnSeleccionarDia.setBounds(205, 24, 164, 23);
-        btnSeleccionarDia.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                if (selecDiaInternalFrame != null) {
-                    selecDiaInternalFrame.setVisible(true);
-                }
-            }
+        comboBoxDiaConsulta = new JComboBox<DTDiaConsulta>();
+        comboBoxDiaConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		DTDiaConsulta seleccionado = (DTDiaConsulta) comboBoxDiaConsulta.getSelectedItem();
+        		if (seleccionado != null) {
+        		  comboBoxConsulta.setEnabled(true);
+        		}
+        	}
         });
-        getContentPane().add(btnSeleccionarDia);
+        comboBoxDiaConsulta.setBounds(178, 24, 366, 22);
+        getContentPane().add(comboBoxDiaConsulta);
         
+        JLabel lblSeleccioneConsulta = new JLabel("Seleccione consulta:");
+        lblSeleccioneConsulta.setBounds(10, 68, 117, 14);
+        getContentPane().add(lblSeleccioneConsulta);
         
+        comboBoxConsulta = new JComboBox<DTConsulta>();
+        comboBoxConsulta.setEnabled(false);
+        comboBoxConsulta.setBounds(178, 64, 366, 22);
+        getContentPane().add(comboBoxConsulta);
         
-        btnSeleccionarPaciente = new JButton("Seleccionar paciente");
-        btnSeleccionarPaciente.setBounds(205, 69, 164, 23);
-        btnSeleccionarPaciente.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                if (busPacInternalFrame != null) {
-                    busPacInternalFrame.setVisible(true);
-                }
-            }
-        });
-        getContentPane().add(btnSeleccionarPaciente);
+        comboBoxPaciente = new JComboBox<DTUsuario>();
+        comboBoxPaciente.setBounds(178, 102, 366, 22);
+        getContentPane().add(comboBoxPaciente);
     }
     /**
      * Inyecta la ventana de selección de día, usada por el botón "Seleccionar día".
      */
-    public void setSelecDiaInternalFrame(SeleccionarDiaReserva selecDiaInternalFrame) {
-        this.selecDiaInternalFrame = selecDiaInternalFrame;
+    public void agregarDias(List<DTDiaConsulta> DTDia) {
+    	DefaultComboBoxModel<DTDiaConsulta> dias = new DefaultComboBoxModel<>();
+    	dias.addAll(DTDia);
+    	comboBoxDiaConsulta.setModel(dias);
+    }    
+
+    public String DiaSeleccionado(){
+    	DTDiaConsulta DT = (DTDiaConsulta) comboBoxDiaConsulta.getSelectedItem();
+    	if (DT != null) {
+    	return DT.getNombre();
+    	}
+    	return null;
+    	
     }
     
-    /**
-     * Inyecta la ventana de búsqueda de paciente, usada por el botón "Seleccionar paciente".
-     */
-    public void setBusPacInternalFrame(JInternalFrame busPacInternalFrame) {
-        this.busPacInternalFrame = busPacInternalFrame;
+public boolean NoTieneConsultas(DTDiaConsulta dt) {
+	    if (dt != null)
+	    {
+    	return ICDC.listarConsultasDiaConsulta(dt.getNombre()).isEmpty();
+    	
     }
+	    return true;
+}
+
+public void agregarPacientes(List<DTUsuario> pacientes) {
+	DefaultComboBoxModel<DTUsuario> listapacientes = new DefaultComboBoxModel<DTUsuario>();
+	listapacientes.addAll(pacientes);
+	comboBoxPaciente.setModel(listapacientes);
+	
+}
+public boolean hayItemSeleccionado() {
+	return (comboBoxPaciente.getSelectedItem() == null);
+}
+public DTPaciente getPacienteSeleccionado() {
+	DTPaciente dt = (DTPaciente) comboBoxPaciente.getSelectedItem();
+	return dt;
+}
+
+public void añadirConsultas(List<DTConsulta> ListaConsultas) {
+	DefaultComboBoxModel<DTConsulta> consultas = new DefaultComboBoxModel<>();
+	consultas.addAll(ListaConsultas);
+	comboBoxConsulta.setModel(consultas);
+}
+
+    
 }

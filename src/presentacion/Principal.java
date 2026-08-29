@@ -40,6 +40,10 @@ public class Principal {
 	private ConsultarMedico consMedInternalFrame;
 	private ListarUsuarios listarUInternalFrame;
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
+
+	
+	private ConsultarConsulta consConsInternalFrame;
+
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -48,6 +52,7 @@ public class Principal {
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
 	private AltaConsulta altaConsulta;
+	private ConsultarClinica consultaClinica;
 	
 	
 	//dimensiones
@@ -87,18 +92,24 @@ public class Principal {
     	regPacInternalFrame = new RegistrarPaciente(ICU);
     	regPacInternalFrame.setVisible(false);
     	
-    	altaDiaConsulta = new AltaDiaConsulta(ICDC);
+    	altaDiaConsulta = new AltaDiaConsulta(ICDC,ICC,ICE);
         altaDiaConsulta.setVisible(false);
         
-        altaConsulta = new AltaConsulta(ICDC);
+        altaConsulta = new AltaConsulta(ICDC,ICU);
         altaConsulta.setVisible(false);
         
     	
     	altaClinica= new AltaClinica(ICC);
         altaClinica.setVisible(false);
+        
+        consultaClinica= new ConsultarClinica(ICC);
+        consultaClinica.setVisible(false);
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
+    	
+    	consConsInternalFrame = new ConsultarConsulta(ICDC);
+    	consConsInternalFrame.setVisible(false);
     	
 
         
@@ -120,21 +131,17 @@ public class Principal {
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+    	frmSaludUy.getContentPane().add(consConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
+        frmSaludUy.getContentPane().add(consultaClinica);
     	
-    	
-    	
-
-    	
+    		
     	//Agregamos internal frame de "Reserva consulta"
     	ReservaConsulta resConsInternalFrame = new ReservaConsulta(ICU);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
     	resConsInternalFrame.setVisible(false);
-    	
-
-    	
-    	
+    		
         JMenuBar menuBar = new JMenuBar();
         frmSaludUy.setJMenuBar(menuBar);
         
@@ -155,8 +162,31 @@ public class Principal {
         menuUsuarios.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		consDConsInternalFrame.cargarDias();
         		consDConsInternalFrame.setVisible(true);
         	}
+        });
+        
+        //consultar clinica
+        JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
+        menuUsuarios.add(menuClinica);
+        menuClinica.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+
+                consultaClinica.cargarClinicas();
+                consultaClinica.setVisible(true);
+            }
+        });
+        
+        //Ventana ConsultarConsulta
+        JMenuItem menuConsultarConsulta = new JMenuItem("Consultar Consulta");
+        menuUsuarios.add(menuConsultarConsulta);
+        menuConsultarConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		consConsInternalFrame.cargarDias();
+        		consConsInternalFrame.setVisible(true);
+        	}
+
         });
 
 
@@ -193,6 +223,8 @@ public class Principal {
         menuAltas.add(menuAltaDiaConsulta);
         menuAltaDiaConsulta.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+            	altaDiaConsulta.cargarClinicas();
+            	altaDiaConsulta.cargarEspecialidades();
                 altaDiaConsulta.setVisible(true);
             }
         });
@@ -202,6 +234,8 @@ public class Principal {
         menuAltas.add(menuAltaConsulta);
         menuAltaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		altaConsulta.cargarDiasConsulta();
+        		altaConsulta.cargarMedicos();
         		altaConsulta.setVisible(true);
         	}
         });

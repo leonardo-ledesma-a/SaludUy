@@ -18,6 +18,8 @@ public interface IControladorUsuario {
 	
 	List<DTUsuario> listarPacientes(); 
 	
+	List<DTUsuario> listarMedicos();
+	
 	void altaReserva(String nicknamePaciente,String nicknameConsulta,LocalDate fecha,int nroPaciente,float costoReserva);
 	
 	List<DTReserva> listarReservas(String nickname);

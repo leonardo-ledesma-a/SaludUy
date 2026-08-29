@@ -59,6 +59,13 @@ public class ControladorUsuario implements IControladorUsuario{
 		List<DTUsuario> pacientes = hu.listarPacientes();
 		return pacientes;
 	}
+	
+	@Override
+	public List<DTUsuario> listarMedicos(){
+		HandlerUsuario hu= HandlerUsuario.getInstance();
+		List<DTUsuario> medicos= hu.listarMedicos();
+		return medicos;
+	}
 
 	@Override
 	public void altaReserva(String nicknamePaciente, String nicknameConsulta, LocalDate fecha, int nroPaciente,

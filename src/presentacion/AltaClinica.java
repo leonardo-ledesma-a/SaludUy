@@ -116,17 +116,18 @@ public class AltaClinica extends JInternalFrame {
         			return;
         			
         		}
-        		else { //convierto a float
-        			float costoTicket= Float.parseFloat(costoTicketTexto);
-        			float costoOrden= Float.parseFloat(costoTicketTexto);
+        		else { 
         			try {
+        				//convierto a float
+            			float costoTicket= Float.parseFloat(costoTicketTexto);
+            			float costoOrden= Float.parseFloat(costoOrdenTexto);
         	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden,Web);
-        	        	JOptionPane.showMessageDialog(AltaClinica.this, "La Clinica fue registrada con éxito");
-        	        
+        	        	JOptionPane.showMessageDialog(AltaClinica.this,"La Clinica fue registrada con exito",
+        	        		    "AltaClinica",JOptionPane.INFORMATION_MESSAGE);
         	        	
-        	        }
-        	        catch(ClinicaRepetidaException  ex){
-        	        	JOptionPane.showMessageDialog(AltaClinica.this, "Ya existe una Clinica con ese nombre");
+        			}catch(ClinicaRepetidaException  ex){
+        	        	JOptionPane.showMessageDialog(AltaClinica.this, "Ya existe una Clinica con ese nombre",
+        	        			"Error",JOptionPane.ERROR_MESSAGE);
         	        	
         	        }
         		}        			

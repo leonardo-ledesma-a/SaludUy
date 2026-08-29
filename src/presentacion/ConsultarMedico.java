@@ -1,9 +1,7 @@
 package presentacion;
 
 import logica.IControladorUsuario;
-import datatypes.DTUsuario;
 import datatypes.DTMedico;
-import datatypes.DTPaciente;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
@@ -38,10 +36,12 @@ public class ConsultarMedico extends JInternalFrame {
     private JLabel lblTipo;
     private JLabel lblConsulta;
     private JList<String> listaConsultas;
+    private DefaultListModel<String> modeloLConsulta;
     private JLabel lblInfoUsuario;
     private JLabel lblCosto;
     private JLabel lblWeb;
     private JList<String> listaEspecialidad;
+    private DefaultListModel<String> modeloLEspecialidad;
     private JPanel panelContenido;
     
     
@@ -51,18 +51,11 @@ public class ConsultarMedico extends JInternalFrame {
     	setResizable(false);
         setIconifiable(true);
         setMaximizable(true);
-        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consultar un Usuario");
         setBounds(30, 30, 450, 500); 
         
-        addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
-            @Override
-            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
-                limpiarFormulario();
-                setVisible(false);
-            }
-        });
         
         panelContenido = new JPanel();
         panelContenido.setLayout(null);
@@ -153,6 +146,8 @@ public class ConsultarMedico extends JInternalFrame {
         panelContenido.add(lblEspecialidad);
          
         listaEspecialidad = new JList<String>();
+        modeloLEspecialidad = new DefaultListModel<String>();
+        listaEspecialidad.setModel(modeloLEspecialidad);
         listaEspecialidad.setBounds(110, 305, 271, 30);
         panelContenido.add(listaEspecialidad);
         
@@ -190,7 +185,7 @@ public class ConsultarMedico extends JInternalFrame {
          	
     }
     
-    private void llenarCampos(DTMedico dtm) {
+    public void llenarCampos(DTMedico dtm) {
     	textFieldNombre.setText(dtm.getNombre());
     	textFieldApellido.setText(dtm.getApellido());
     	textFieldTipo.setText("Médico");
@@ -199,24 +194,8 @@ public class ConsultarMedico extends JInternalFrame {
     	textFieldLicencia.setText(dtm.getLicencia().toString());
     	textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
     	textFieldWeb.setText(dtm.getSitioWeb());    	
-    	
-    	listaEspecialidad.setModel(new DefaultListModel<String>());
-    	listaConsultas.setModel(new DefaultListModel<String>());
-    	
-    }
-    
-    private void limpiarFormulario() {
-    	textFieldNombre.setText("");
-    	textFieldApellido.setText("");
-    	textFieldTipo.setText("");
-    	textFieldCorreo.setText("");
-    	textFieldRegistro.setText("");
-    	textFieldLicencia.setText("");
-    	textFieldCosto.setText("");
-    	textFieldWeb.setText("");    	
-    	
-    	listaEspecialidad.setModel(new DefaultListModel<String>());
-    	listaConsultas.setModel(new DefaultListModel<String>());
+    	//modeloLEspecialidad.addAll(dtm.getEspecialidades());
+    	//modeloLConsulta.addAll(dtm.getConsulta());
     	
     }
 	

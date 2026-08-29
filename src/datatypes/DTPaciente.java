@@ -19,6 +19,8 @@ public class DTPaciente extends DTUsuario{
 		this.antecedentes = antecedentes;
 	}
 	
+	//AÑADIR CONSTRUCTOR CON RESERVAS
+	
 	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
 	public LocalDate getFechaIngreso() { return fechaIngreso; }

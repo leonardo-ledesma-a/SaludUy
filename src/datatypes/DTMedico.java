@@ -1,5 +1,7 @@
 package datatypes;
 
+import java.util.List;
+
 
 public class DTMedico extends DTUsuario {
 
@@ -16,14 +18,14 @@ public class DTMedico extends DTUsuario {
 		this.sitioWeb = sitioWeb;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional){
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, List<String> especialidades){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;
 		this.sitioWeb = "";
 	}
-	
+
 	public String getNroRegistro() {return this.nroRegistro;}
 	
 	public Mes getLicencia() {return this.licencia;}

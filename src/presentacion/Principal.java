@@ -36,6 +36,7 @@ public class Principal {
 	private RegistrarMedico regMedInternalFrame;
 	private RegistrarPaciente regPacInternalFrame;
 	private ConsultarMedico consMedInternalFrame;
+	private ConsultarPaciente consPacInternalFrame;
 	private ListarUsuarios listarUInternalFrame;
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
 	private IControladorUsuario ICU;
@@ -86,17 +87,23 @@ public class Principal {
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
-    	
-    	listarUInternalFrame = new ListarUsuarios(ICU);
-    	listarUInternalFrame.setVisible(false);
-    	
+    
     	consMedInternalFrame = new ConsultarMedico(ICU);
     	consMedInternalFrame.setVisible(false);
+    	
+    	consPacInternalFrame = new ConsultarPaciente(ICU);
+    	consPacInternalFrame.setVisible(false);
+    	
+    	listarUInternalFrame = new ListarUsuarios(ICU);
+    	listarUInternalFrame.setConsultaUsuarios(consMedInternalFrame, consPacInternalFrame);
+    	listarUInternalFrame.setVisible(false);
     	
     	//Se agregan las ventanas
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+    	frmSaludUy.getContentPane().add(listarUInternalFrame);
+    	frmSaludUy.getContentPane().add(consMedInternalFrame);
     	
         
     }
@@ -133,7 +140,7 @@ public class Principal {
         JMenu menuConsultas = new JMenu("Reservar");
         menuBar.add(menuConsultas);
         
-      //Ventana ConsultarDiaDeConsulta
+        //Ventana ConsultarDiaDeConsulta
         JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");
         menuUsuarios.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
@@ -214,12 +221,13 @@ public class Principal {
         
         menuSistema.add(menuSalir);
         
-        
+        //Consultar Usuario
         JMenuItem listarUMenuItem = new JMenuItem("Consultar Usuario");
         listarUMenuItem.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
-        		listarUInternalFrame.cargarUsuarios();
+        		if(listarUInternalFrame.cargarUsuarios()) {
         		listarUInternalFrame.setVisible(true);
+        		}
         	}
         });
         menuUsuarios.add(listarUMenuItem);

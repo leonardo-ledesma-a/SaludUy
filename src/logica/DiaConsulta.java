@@ -31,6 +31,7 @@ DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInic
 	this.clinica = clinica;	
 	this.especialidad = especialidad;
 	this.costo = clinica.getcostoConsulta()*(especialidad.getCosto());
+	this.consultas = new ArrayList<>();
 	
 }
 

@@ -33,4 +33,8 @@ public class DTConsulta {
 	public float getCosto() {
 		return costo;
 	}
+	@Override
+	public String toString() {
+		return this.nombre;
+	}
 }

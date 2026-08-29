@@ -22,6 +22,7 @@ public class Clinica {
 		    this.sitioWeb = sitioWeb;
 		    this.costoTicket = costoTicket;
 		    this.costoConsulta = costoConsulta;
+		    this.diasconsulta = new HashMap<>();
 
 	};
 	public Clinica(String nombre, String descripcion,
@@ -31,6 +32,7 @@ public class Clinica {
 		    this.direccion = direccion;
 		    this.costoTicket = costoTicket;
 		    this.costoConsulta = costoConsulta;
+		    this.diasconsulta = new HashMap<>();
 	};
 	public Clinica(Clinica obj1){
 		this.nombre = obj1.nombre;
@@ -39,6 +41,7 @@ public class Clinica {
 		this.sitioWeb = obj1.sitioWeb;
 		this.costoTicket = obj1.costoTicket;
 		this.costoConsulta = obj1.costoConsulta;
+		this.diasconsulta = new HashMap<>();
 	};
 	public String getNombre() {
 		return nombre;

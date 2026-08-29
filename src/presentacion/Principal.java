@@ -298,6 +298,7 @@ public class Principal {
             		//regPacInternalFrame.setVisible(true);
             		break;
             	case 1:
+            		regMedInternalFrame.cargarEspecialidades();
             		regMedInternalFrame.setVisible(true);
             		break;
             	}

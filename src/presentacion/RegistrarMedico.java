@@ -406,4 +406,8 @@ public class RegistrarMedico extends JInternalFrame{
         
         
     }
+    
+    public void cargarEspecialidades() {
+    	listEspecialidades.setListData(controlEsp.getNombreEspecialidades());
+    }
 }

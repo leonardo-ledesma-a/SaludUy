@@ -32,7 +32,7 @@ public class HandlerEspecialidades{
 	}
 	
 	public String[] listarNombreEspecialidades() {
-		String[] lista = {};
+		String[] lista = new String[especialidades.size()];
 		int i = 0;
 		for (String nomEspecialidad  : especialidades.keySet()){
 			lista[i] = nomEspecialidad;

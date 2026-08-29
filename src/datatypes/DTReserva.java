@@ -24,4 +24,9 @@ public class DTReserva{
 	public float getCosto() { return costo; }
 		
 	public boolean getUsaBeneficio() { return usaBeneficio; }
+	
+	@Override
+	public String toString() {
+		return ("Nro Paciente: " + nroPaciente + "\nFecha: " + fecha);
+	}
 }

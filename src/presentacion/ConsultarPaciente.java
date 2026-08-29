@@ -142,6 +142,7 @@ public class ConsultarPaciente extends JInternalFrame {
         panelContenido.add(lblCI);
          
         textFieldCI = new JTextField();
+        textFieldCI.setEditable(false);
         textFieldCI.setBounds(110, 305, 271, 30);
         panelContenido.add(textFieldCI);
         

@@ -176,7 +176,7 @@ public class Principal {
         popUpInternalFrame.setVisible(false);
     	
         //Agregamos internal frame de "SeleccionarDiaReserva"
-        selecDiaInternalFrame = new SeleccionarDiaReserva();
+        selecDiaInternalFrame = new SeleccionarDiaReserva(ICDC);
         selecDiaInternalFrame.setLocation(10, 284);
         frmSaludUy.getContentPane().add(selecDiaInternalFrame);
         selecDiaInternalFrame.setVisible(false);
@@ -269,6 +269,7 @@ public class Principal {
         menuConsultas.add(mntmNewMenuItem);
         //Se agregan los días cargados en el sistema
         selecDiaInternalFrame.agregarDias(ICDC.listarDiasConsultas());
+        
     }
     
      

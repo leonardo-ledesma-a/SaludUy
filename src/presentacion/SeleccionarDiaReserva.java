@@ -18,7 +18,9 @@ import logica.IControladorDiaConsulta;
 import datatypes.DTDiaConsulta;
 import java.util.List;
 import java.util.Iterator;
-
+import excepciones.SinCuposDisponiblesException;
+import datatypes.DTConsulta;
+import logica.IControladorDiaConsulta;
 
 /**
  * Ventana (InternalFrame) para seleccionar el día de una reserva de consulta.
@@ -34,9 +36,10 @@ public class SeleccionarDiaReserva extends JInternalFrame {
     private JButton btnAceptar;
     private JButton btnCerrar;
     private JComboBox comboBoxDiaConsulta;
+    private IControladorDiaConsulta ICDC;
 
-    public SeleccionarDiaReserva() {
-
+    public SeleccionarDiaReserva(IControladorDiaConsulta ICDC) {
+    	this.ICDC = ICDC;
         setTitle("Seleccionar día reserva");
         setClosable(true);
         setMaximizable(true);
@@ -55,32 +58,53 @@ public class SeleccionarDiaReserva extends JInternalFrame {
         JLabel notaDiaReserva = new JLabel("<html>NOTA: Luego de seleccionar el día de consulta, deberá seleccionar una consulta entre las disponibles.</html>");
         notaDiaReserva.setBounds(10, 47, 424, 55);
         getContentPane().add(notaDiaReserva);
-
         btnAceptar = new JButton("Aceptar");
         btnAceptar.setBounds(229, 129, 96, 20);
-        btnAceptar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                // TODO: lógica de confirmación de día seleccionado
-            }
-        });
+
         getContentPane().add(btnAceptar);
 
         btnCerrar = new JButton("Cerrar");
         btnCerrar.setBounds(338, 130, 96, 19);
-        btnCerrar.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                setVisible(false);
-            }
-        });
+
         getContentPane().add(btnCerrar);
         
-        JLabel lblNewLabel = new JLabel("ERROR: El día seleccionado no tiene consultas disponibles.");
-        lblNewLabel.setBounds(10, 104, 442, 14);
-        getContentPane().add(lblNewLabel);
-        
+        JLabel JLabelErrorDiaConsulta = new JLabel("ERROR: El día seleccionado no tiene consultas disponibles.");
+        JLabelErrorDiaConsulta.setBounds(10, 104, 442, 14);
+        getContentPane().add(JLabelErrorDiaConsulta);
+        JLabelErrorDiaConsulta.setVisible(false);
        comboBoxDiaConsulta = new JComboBox();
        comboBoxDiaConsulta.setBounds(160, 18, 274, 22);
        getContentPane().add(comboBoxDiaConsulta);
+       
+       JLabel JLabelPorfavor = new JLabel("Por favor, seleccione un día de consulta.");
+       JLabelPorfavor.setBounds(10, 104, 424, 14);
+       getContentPane().add(JLabelPorfavor);
+       JLabelPorfavor.setVisible(false);
+      
+       
+       btnAceptar.addActionListener(new ActionListener() {
+           public void actionPerformed(ActionEvent e) {
+              DTDiaConsulta seleccionado = (DTDiaConsulta) comboBoxDiaConsulta.getSelectedItem();
+              if (seleccionado == null) {
+               JLabelPorfavor.setVisible(true);
+           	   JLabelErrorDiaConsulta.setVisible(false);
+           	   
+              }
+              else if (NoTieneConsultas(seleccionado)) {
+               JLabelPorfavor.setVisible(false);
+           	   JLabelErrorDiaConsulta.setVisible(true);
+              }
+           }
+       });
+       
+       btnCerrar.addActionListener(new ActionListener() {
+           public void actionPerformed(ActionEvent e) {
+        	   JLabelPorfavor.setVisible(false);
+           	   JLabelErrorDiaConsulta.setVisible(false);
+               setVisible(false);
+           }
+       });
+
     }
 
     /**
@@ -99,6 +123,12 @@ public class SeleccionarDiaReserva extends JInternalFrame {
     		
     	}
     	comboBoxDiaConsulta.setModel(dias);
+    }    
+
+
+    
+public boolean NoTieneConsultas(DTDiaConsulta dt) {
+    	return ICDC.listarConsultasDiaConsulta(dt.getNombre()).isEmpty();
     }
 }
 

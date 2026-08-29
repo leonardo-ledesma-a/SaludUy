@@ -181,6 +181,7 @@ public class ConsultarMedico extends JInternalFrame {
         panelContenido.add(lblConsulta);
         
         listaConsultas = new JList<String>();
+        modeloLConsulta = new DefaultListModel<DTConsulta>();
         listaConsultas.setBounds(110, 431, 271, 100);
         panelContenido.add(listaConsultas);
          	

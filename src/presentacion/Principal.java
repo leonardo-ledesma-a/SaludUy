@@ -80,10 +80,6 @@ public class Principal {
     	ICC = f.getIControladorClinica();
     	ICE = f.getIControladorEspecialidad();
     	
-    	Initialize();
-        
-
-    	
     	//Se crean las ventanas y se ocultan
     	regMedInternalFrame = new RegistrarMedico(ICU, ICE);
     	regMedInternalFrame.setVisible(false);

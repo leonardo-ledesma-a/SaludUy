@@ -22,7 +22,7 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, List<String> especialidades){
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional){
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;

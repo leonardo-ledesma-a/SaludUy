@@ -221,9 +221,14 @@ public class ConsultarMedico extends JInternalFrame {
     	textFieldLicencia.setText(dtm.getLicencia().toString());
     	textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
     	textFieldWeb.setText(dtm.getSitioWeb());    	
-    	modeloLEspecialidad.addAll(dtm.getEspecialidades());
-    	modeloLConsulta.addAll(dtm.getConsultas());
-    	
+    	modeloLEspecialidad.clear();
+        if (dtm.getEspecialidades() != null) {
+            modeloLEspecialidad.addAll(dtm.getEspecialidades());
+        }
+        modeloLConsulta.clear();
+        if (dtm.getConsultas() != null) {
+            modeloLConsulta.addAll(dtm.getConsultas());
+        }    	
     }
 	
 }

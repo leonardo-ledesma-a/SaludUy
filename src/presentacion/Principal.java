@@ -229,16 +229,7 @@ public class Principal {
         	}
         });
 
-
-        ConsultarMedico consUsrInternalFrame = new ConsultarMedico(ICU);
-        frmSaludUy.getContentPane().add(consUsrInternalFrame);
-        consUsrInternalFrame.setVisible(false);
-        
-        listarUInternalFrame = new ListarUsuarios(ICU);
-        frmSaludUy.getContentPane().add(listarUInternalFrame);
-        listarUInternalFrame.setVisible(false);
-        
-        
+              
         //Ventana AltaDiaConsulta:
         frmSaludUy.getContentPane().add(altaDiaConsulta);
         JMenuItem menuAltaDiaConsulta = new JMenuItem("Alta Día Consulta");

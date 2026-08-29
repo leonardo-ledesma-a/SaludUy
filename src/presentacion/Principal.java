@@ -50,6 +50,7 @@ public class Principal {
 	private IControladorDiaConsulta ICDC;
 	private IControladorEspecialidad ICE;
 	private SeleccionarDiaReserva selecDiaInternalFrame;
+	private AltaEspecialidad altaEspInternalFrame;
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
 	private AltaConsulta altaConsulta;
@@ -92,6 +93,9 @@ public class Principal {
     	
     	regPacInternalFrame = new RegistrarPaciente(ICU);
     	regPacInternalFrame.setVisible(false);
+    	
+    	altaEspInternalFrame = new AltaEspecialidad(ICE);
+    	altaEspInternalFrame.setVisible(false);
     	
     	altaDiaConsulta = new AltaDiaConsulta(ICDC,ICC,ICE);
         altaDiaConsulta.setVisible(false);
@@ -137,6 +141,7 @@ public class Principal {
     	//Se agregan las ventanas
     	frmSaludUy.getContentPane().add(regMedInternalFrame);
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
+    	frmSaludUy.getContentPane().add(altaEspInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
     	frmSaludUy.getContentPane().add(consConsInternalFrame);
     	frmSaludUy.getContentPane().add(consResConsInternalFrame);
@@ -164,6 +169,16 @@ public class Principal {
         
         JMenu menuConsultas = new JMenu("Reservar");
         menuBar.add(menuConsultas);
+        
+        //Ventana AltaEspecialidad
+        JMenuItem menuAltaEspecialidad = new JMenuItem("Alta Especialidad");
+        menuAltas.add(menuAltaEspecialidad);
+        menuAltaEspecialidad.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		altaEspInternalFrame.setVisible(true);
+        	}
+        });
+        
         
       //Ventana ConsultarDiaDeConsulta
         JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");

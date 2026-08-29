@@ -142,24 +142,30 @@ public class AltaConsulta extends JInternalFrame {
             		LocalDate fecha = LocalDate.parse(textoFecha);
             		
         			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, nickMedico, nomDiaConsulta);
-        			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito");
+        			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito",
+        					"Alta Consulta",JOptionPane.INFORMATION_MESSAGE);
         			
         		} catch(ConsultaRepetidaException ex){
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "Ya existe una consulta con ese nombre");
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "Ya existe una consulta con ese nombre", 
+        					"Error",JOptionPane.ERROR_MESSAGE);
         			
         		}
         		catch(MedicoNoTieneEspecialidadException ex){
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "EL medico no posee la especialidad seleccionada");
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "EL medico no posee la especialidad seleccionada",
+        					"Error",JOptionPane.ERROR_MESSAGE);
         			
         		}
         		catch(FechaNoCoincideException ex) {
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha no coincide con el dia del dia de consulta");
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha no coincide con el dia del dia de consulta",
+        					"Error",JOptionPane.ERROR_MESSAGE);
         		}
         		catch(NumberFormatException ex) {
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "Número de sala y cantidad de números deben ser enteros");	
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "Número de sala y cantidad de números deben ser enteros",
+        					"Error",JOptionPane.ERROR_MESSAGE);	
         		}
         		catch(DateTimeParseException ex) {
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha debe tener formato AAAA-MM-DD");
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha debe tener formato AAAA-MM-DD",
+        					"Error",JOptionPane.ERROR_MESSAGE);
         			
         		}
         		

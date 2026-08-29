@@ -134,17 +134,20 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	        	hora = LocalTime.parse(textFieldHoraInicio.getText());
         	        } 
         	        catch (Exception ex) {
-        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this , "La hora debe tener formato HH:mm");
+        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this , "La hora debe tener formato HH:mm",
+        	        			"Error",JOptionPane.ERROR_MESSAGE);
         	            return;
         	        }
         	        try {
         	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad);
-        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "El Día Consulta fue registrado con éxito");
+        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "El Día Consulta fue registrado con éxito",
+        	        			"Alta Dia Consulta",JOptionPane.INFORMATION_MESSAGE);
         	        
         	        	
         	        }
         	        catch(DiaConsultaRepetidoException  ex){
-        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "Ya existe un Día Consulta con ese nombre");
+        	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "Ya existe un Día Consulta con ese nombre",
+        	        			"Error",JOptionPane.ERROR_MESSAGE);
         	        	
         	        }
         	  }

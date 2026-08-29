@@ -15,6 +15,8 @@ import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 @SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
@@ -36,7 +38,7 @@ public class ConsultarMedico extends JInternalFrame {
     private JLabel lblApellido;
     private JLabel lblTipo;
     private JLabel lblConsulta;
-    private JList<String> listaConsultas;
+    private JList<DTConsulta> listaConsultas;
     private DefaultListModel<DTConsulta> modeloLConsulta;
     private JLabel lblInfoUsuario;
     private JLabel lblCosto;
@@ -152,6 +154,10 @@ public class ConsultarMedico extends JInternalFrame {
         listaEspecialidad.setBounds(110, 305, 271, 30);
         panelContenido.add(listaEspecialidad);
         
+        JScrollPane scrollEspecialidad = new JScrollPane(listaEspecialidad);
+        scrollEspecialidad.setBounds(110, 431, 271, 100);
+        panelContenido.add(scrollEspecialidad);
+        
         
         //COSTO
         lblCosto = new JLabel("Costo:");
@@ -179,11 +185,31 @@ public class ConsultarMedico extends JInternalFrame {
         lblConsulta = new JLabel("Consultas:");
         lblConsulta.setBounds(10, 438, 65, 14);
         panelContenido.add(lblConsulta);
-        
-        listaConsultas = new JList<String>();
-        modeloLConsulta = new DefaultListModel<DTConsulta>();
+  
+        listaConsultas = new JList<DTConsulta>();
+        modeloLConsulta = new DefaultListModel<>();
+        listaConsultas.setModel(modeloLConsulta);
         listaConsultas.setBounds(110, 431, 271, 100);
         panelContenido.add(listaConsultas);
+        
+        JScrollPane scrollConsultas = new JScrollPane(listaConsultas);
+        scrollConsultas.setBounds(110, 431, 271, 100);
+        panelContenido.add(scrollConsultas);
+        
+        listaConsultas.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    DTConsulta consultaSeleccionada = listaConsultas.getSelectedValue();
+                    if (consultaSeleccionada != null) {
+                       //Cambiar nombre a ventana que ejecuta el caso de uso Consultar Consulta 
+                    	/*DetalleConsulta ventanaConsulta = new DetalleConsulta();
+                        ventanaConsulta.llenarCampos(consultaSeleccionada);
+                        getDesktopPane().add(ventanaConsulta);
+                        ventanaConsulta.setVisible(true);*/
+                    }
+                }
+            }
+        });
          	
     }
     

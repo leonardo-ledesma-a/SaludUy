@@ -86,10 +86,7 @@ public class ListarUsuarios extends JInternalFrame {
                 	cnsPaciente.setVisible(true);
                 }
             }
-        });
-        
-        
-            
+        });     
 	}
 	
 	public void setConsultaUsuarios(ConsultarMedico cnsMedico, ConsultarPaciente cnsPaciente) {

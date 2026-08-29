@@ -121,7 +121,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	            }
 	            DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
 	            DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(),c.getNombre());
-	            ventanaConsulta.mostrarDetalleConsulta(detalle);
+	            ventanaConsulta.mostrarDetalleConsulta(ConsultarDiaDeConsulta.this, detalle);
 	        }
 	    });
 	}

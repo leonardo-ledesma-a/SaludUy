@@ -134,7 +134,7 @@ public class ConsultarConsulta extends JInternalFrame {
 				}
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
 				DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
-				mostrarDetalleConsulta(detalle);
+				mostrarDetalleConsulta(ConsultarConsulta.this, detalle);
 				
 				comboReservas.removeAllItems();
 				for (DTReserva r : detalle.getDTReservas()) {
@@ -167,10 +167,10 @@ public class ConsultarConsulta extends JInternalFrame {
 	}
 	
 	
-	public void mostrarDetalleConsulta(DTConsultaMedico detalle) {
+	public void mostrarDetalleConsulta(java.awt.Component padre, DTConsultaMedico detalle) {
 		String msg = "Nombre: " + detalle.getNombre() + "\nMedico: " + detalle.getNombreMedico() + "\nFecha: " + detalle.getFecha() +
 				"\nNúmero de Sala: " + detalle.getNumSala() + "\nNúmeros Disponibles: " + detalle.getNroDisp() + "\nCosto: " + detalle.getCosto();
-		JOptionPane.showMessageDialog(ConsultarConsulta.this, msg, "Consulta", JOptionPane.INFORMATION_MESSAGE);
+		JOptionPane.showMessageDialog(padre, msg, "Consulta", JOptionPane.INFORMATION_MESSAGE);
 	}
 	
 	public void cargarDias() {

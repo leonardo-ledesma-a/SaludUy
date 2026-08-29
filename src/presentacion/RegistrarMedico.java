@@ -59,7 +59,10 @@ public class RegistrarMedico extends JInternalFrame{
     
     
     	protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
-    		
+    	
+    	if (!checkFormulario()) {
+    		return;
+    	}
         // Obtengo datos de los controles Swing
     	float porAdicional;
     	String nickname = this.textFieldNick.getText();

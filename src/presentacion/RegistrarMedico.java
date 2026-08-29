@@ -59,7 +59,10 @@ public class RegistrarMedico extends JInternalFrame{
     
     
     	protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
-    		
+    	
+    	if (!checkFormulario()) {
+    		return;
+    	}
         // Obtengo datos de los controles Swing
     	float porAdicional;
     	String nickname = this.textFieldNick.getText();
@@ -277,6 +280,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_lblIngreseMesLicencia.gridx = 0;
         gbc_lblIngreseMesLicencia.gridy = 6;
         getContentPane().add(lblIngreseMesLicencia, gbc_lblIngreseMesLicencia);
+
         
         
         
@@ -289,6 +293,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_comboBoxMesLicencia.gridy = 6;
         getContentPane().add(comboBoxMesLicencia, gbc_comboBoxMesLicencia);
         textFieldCorreo.setColumns(10);
+        comboBoxMesLicencia.setSelectedIndex(-1);
         
         //lblIngres
         
@@ -405,5 +410,9 @@ public class RegistrarMedico extends JInternalFrame{
         getContentPane().add(btnCancelar, gbc_btnCancelar);
         
         
+    }
+    
+    public void cargarEspecialidades() {
+    	listEspecialidades.setListData(controlEsp.getNombreEspecialidades());
     }
 }

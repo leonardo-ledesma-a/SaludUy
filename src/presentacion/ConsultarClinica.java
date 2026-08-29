@@ -65,7 +65,7 @@ public class ConsultarClinica extends JInternalFrame{
 				}
 				JOptionPane.showMessageDialog(ConsultarClinica.this, "Nombre: "+ clinica.getNombre()+"\nDescripcion: "+ clinica.getDescripcion()+
 				"\nDireccion: "+ clinica.getDireccion()+ "\nSitioWeb: "+ clinica.getSitioWeb()+ "\nCosto del Ticket: "+ clinica.getCostoTicket()+
-				"\nCosto de Consulta: "+ clinica.getCostoConsulta(),
+				"\nCosto de Consulta: $"+ clinica.getCostoConsulta(),
 				"Consulta Clinica",JOptionPane.INFORMATION_MESSAGE); //INFORMATION MESSAGE SALE UN TICK
 				
 			}

@@ -124,6 +124,8 @@ public class AltaClinica extends JInternalFrame {
         	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden,Web);
         	        	JOptionPane.showMessageDialog(AltaClinica.this,"La Clinica fue registrada con exito",
         	        		    "AltaClinica",JOptionPane.INFORMATION_MESSAGE);
+        	        	limpiarCampos();
+        	        	setVisible(false);
         	        	
         			}catch(ClinicaRepetidaException  ex){
         	        	JOptionPane.showMessageDialog(AltaClinica.this, "Ya existe una Clinica con ese nombre",
@@ -144,9 +146,21 @@ public class AltaClinica extends JInternalFrame {
         
         btnCerrar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		limpiarCampos();
         		setVisible(false);
         	}
         });
         getContentPane().add(btnCerrar);     
     }
+    
+  //Limpiar los campos de texto
+  	public void limpiarCampos() {
+  		textFieldNombre.setText("");
+  		textFieldDescripcion.setText("");
+  		textFieldDireccion.setText("");
+  		textFieldCostoTicketMedicamento.setText("");
+  		textFieldCostoOrdenConsulta.setText("");
+  		textFieldSitioWeb.setText("");
+  	}
+  	
 }

@@ -23,5 +23,10 @@ package datatypes;
 	 public String getApellido() {return this.apellido;}
 	 
 	 public String getCorreo() {return this.correo;}
+	 
+	 @Override
+	 public String toString() {
+		 return this.nickname;
+	 }
 	
 }

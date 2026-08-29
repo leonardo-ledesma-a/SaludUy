@@ -18,6 +18,7 @@ import javax.swing.JComboBox;
 
 
 public class ConsultarConsulta extends JInternalFrame {
+	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
 	private ConsultarReservaConsulta ventanaReserva;
 	
@@ -111,7 +112,7 @@ public class ConsultarConsulta extends JInternalFrame {
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
 				//se fija si selecciona un dia de consulta y sino tira un mensaje
 				if (dia == null) {
-					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar un día de consulta");
+					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar un día de consulta", "Error", JOptionPane.WARNING_MESSAGE);
 					return;
 				}
 				comboConsultas.removeAllItems();
@@ -130,7 +131,7 @@ public class ConsultarConsulta extends JInternalFrame {
 				DTConsulta c = (DTConsulta) comboConsultas.getSelectedItem();
 				//se fija si selecciona una consulta y sino tira un mensaje
 				if (c == null) {
-					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una consulta");
+					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una consulta", "Error", JOptionPane.WARNING_MESSAGE);
 					return;
 				}
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
@@ -153,7 +154,7 @@ public class ConsultarConsulta extends JInternalFrame {
 				DTReserva r = (DTReserva) comboReservas.getSelectedItem();
 				//se fija si selecciona un reserva y sino tira un mensaje
 				if (r == null) {
-					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una reserva");
+					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una reserva", "Error", JOptionPane.WARNING_MESSAGE);
 					return;
 				}
 				ventanaReserva.mostrarDetalleReserva(ConsultarConsulta.this, r);

@@ -100,7 +100,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(textFieldNombre);
         
         //Fecha:
-        lblFecha= new JLabel("Fecha (DD/MM/AAAA):");
+        lblFecha= new JLabel("Fecha :");
         lblFecha.setBounds(20, 145, 140, 20);
         getContentPane().add(lblFecha);
         

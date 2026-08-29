@@ -16,6 +16,7 @@ import javax.swing.JComboBox;
 
 
 public class ConsultarReservaConsulta extends JInternalFrame {
+	private static final long serialVersionUID = 1L;
 	private IControladorUsuario controladorU;
 	
 	private JComboBox<DTUsuario> comboPacientes;
@@ -89,7 +90,7 @@ public class ConsultarReservaConsulta extends JInternalFrame {
 	        	//se fija si se selecciona algún paciente, y si no tira un mensaje
 	        	if (u == null) {
 	        		JOptionPane.showMessageDialog(ConsultarReservaConsulta.this,
-		                    "Debe seleccionar Paciente");
+		                    "Debe seleccionar Paciente", "Error", JOptionPane.WARNING_MESSAGE);
 		                return;
 	        	}
 	            comboReservas.removeAllItems();
@@ -108,7 +109,7 @@ public class ConsultarReservaConsulta extends JInternalFrame {
 	            //se fija si selecciona una reserva y si no tira un mensaje
 	            if (r == null) {
 	            	JOptionPane.showMessageDialog(ConsultarReservaConsulta.this,
-		                    "Debe seleccionar una Reserva");
+		                    "Debe seleccionar una Reserva", "Error", JOptionPane.WARNING_MESSAGE);
 		                return;
 	            }
 	            mostrarDetalleReserva(ConsultarReservaConsulta.this, r);

@@ -16,6 +16,7 @@ import javax.swing.JComboBox;
 
 
 public class ConsultarDiaDeConsulta extends JInternalFrame {
+	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
 	private ConsultarConsulta ventanaConsulta;
 	
@@ -90,7 +91,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	            //se fija si se selecciona algún día de consulta, y si no tira un mensaje
 	            if (dia == null) {
 	                JOptionPane.showMessageDialog(ConsultarDiaDeConsulta.this,
-	                    "Debe seleccionar un día de consulta");
+	                    "Debe seleccionar un día de consulta", "Error", JOptionPane.WARNING_MESSAGE);
 	                return;
 	            }
 	            
@@ -116,7 +117,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	          //se fija si selecciona una consulta y sino tira un mensaje
 	            if (c == null) {
 	                JOptionPane.showMessageDialog(ConsultarDiaDeConsulta.this,
-	                    "Debe seleccionar una consulta");
+	                    "Debe seleccionar una consulta", "Error", JOptionPane.WARNING_MESSAGE);
 	                return;
 	            }
 	            DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();

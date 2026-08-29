@@ -295,7 +295,7 @@ public class Principal {
             	int opcion = JOptionPane.showOptionDialog(frmSaludUy, "¿Qué usuario desea registrar?", "Registrar Usuario", JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,opciones,null);
             	switch(opcion) {
             	case 0:
-            		//regPacInternalFrame.setVisible(true);
+            		regPacInternalFrame.setVisible(true);
             		break;
             	case 1:
             		regMedInternalFrame.cargarEspecialidades();

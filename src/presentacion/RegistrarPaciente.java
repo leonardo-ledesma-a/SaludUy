@@ -257,7 +257,7 @@ public class RegistrarPaciente extends JInternalFrame {
         getContentPane().add(textFieldCorreo, gbc_textFieldCorreo);
         textFieldCorreo.setColumns(10);
         
-        //Fecha
+        //FechaNacimiento
         
         lblIngreseFechaNacimiento = new JLabel("Fecha de Nacimiento: ");
         lblIngreseFechaNacimiento.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -323,7 +323,7 @@ public class RegistrarPaciente extends JInternalFrame {
         
         //FechaIngerso
         
-        lblIngreseFechaIngreso = new JLabel("Fecha de Nacimiento: ");
+        lblIngreseFechaIngreso = new JLabel("Fecha de Ingreso: ");
         lblIngreseFechaIngreso.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseFechaIngreso = new GridBagConstraints();
         gbc_lblIngreseFechaIngreso.fill = GridBagConstraints.BOTH;

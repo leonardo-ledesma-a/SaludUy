@@ -51,6 +51,14 @@ public class Medico extends Usuario {
 	
 	public String getSitioWeb() {return this.sitioWeb;}
 	
+	public List<String> getEspecialidades() {
+		List<String> listaEs = new ArrayList<>();
+		for(Especialidad es : especialidades) {
+			listaEs.add(es.getNombre());
+		}
+		return listaEs;
+	}
+	
 	//setters
 	
 	public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}

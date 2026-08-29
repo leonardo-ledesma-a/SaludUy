@@ -78,6 +78,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(lblDiasConsulta);
         
         diasConsulta= new JComboBox<String>();
+        diasConsulta.setSelectedIndex(-1);
         diasConsulta.setBounds(200, 25, 240, 23);
         getContentPane().add(diasConsulta);
         
@@ -87,6 +88,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(lblMedicos);
         
         medicos= new JComboBox<String>();
+        medicos.setSelectedIndex(-1);
         medicos.setBounds(200, 65, 240, 23);
         getContentPane().add(medicos);
         

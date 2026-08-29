@@ -177,13 +177,6 @@ public class AltaConsulta extends JInternalFrame {
         		setVisible(false);
         	}
         });
-        getContentPane().add(btnCerrar);
-        
-        
-        
-		
+        getContentPane().add(btnCerrar);    
 	}
-	
-	
-
 }

@@ -47,6 +47,7 @@ public class Principal {
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
 	private AltaConsulta altaConsulta;
+	private ConsultarClinica consultaClinica;
 	
 	
 	//dimensiones
@@ -95,6 +96,9 @@ public class Principal {
     	
     	altaClinica= new AltaClinica(ICC);
         altaClinica.setVisible(false);
+        
+        consultaClinica= new ConsultarClinica(ICC);
+        consultaClinica.setVisible(false);
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
@@ -121,19 +125,14 @@ public class Principal {
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
+        frmSaludUy.getContentPane().add(consultaClinica);
     	
-    	
-    	
-
-    	
+    		
     	//Agregamos internal frame de "Reserva consulta"
     	ReservaConsulta resConsInternalFrame = new ReservaConsulta(ICU);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
     	resConsInternalFrame.setVisible(false);
-    	
-
-    	
-    	
+    		
         JMenuBar menuBar = new JMenuBar();
         frmSaludUy.setJMenuBar(menuBar);
         
@@ -156,6 +155,16 @@ public class Principal {
         	public void actionPerformed(ActionEvent e) {
         		consDConsInternalFrame.setVisible(true);
         	}
+        });
+        
+        JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
+        menuUsuarios.add(menuClinica);
+        menuClinica.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+
+                consultaClinica.cargarClinicas();
+                consultaClinica.setVisible(true);
+            }
         });
 
 

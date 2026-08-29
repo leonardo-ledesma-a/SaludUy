@@ -118,7 +118,7 @@ public class AltaClinica extends JInternalFrame {
         		}
         		else { //convierto a float
         			float costoTicket= Float.parseFloat(costoTicketTexto);
-        			float costoOrden= Float.parseFloat(costoTicketTexto);
+        			float costoOrden= Float.parseFloat(costoOrdenTexto);
         			try {
         	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden,Web);
         	        	JOptionPane.showMessageDialog(AltaClinica.this, "La Clinica fue registrada con éxito");

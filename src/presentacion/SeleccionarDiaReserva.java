@@ -94,8 +94,13 @@ public class SeleccionarDiaReserva extends JInternalFrame {
                JLabelPorfavor.setVisible(false);
            	   JLabelErrorDiaConsulta.setVisible(true);
               }
+              else if (!NoTieneConsultas(seleccionado))
+              {
+            	  consDCInternalFrame.setVisible(true);
+              }
+              }
            }
-       });
+       );
        
        btnCerrar.addActionListener(new ActionListener() {
            public void actionPerformed(ActionEvent e) {

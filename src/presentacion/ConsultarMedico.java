@@ -2,6 +2,7 @@ package presentacion;
 
 import logica.IControladorUsuario;
 import datatypes.DTMedico;
+import datatypes.DTConsulta;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
@@ -36,7 +37,7 @@ public class ConsultarMedico extends JInternalFrame {
     private JLabel lblTipo;
     private JLabel lblConsulta;
     private JList<String> listaConsultas;
-    private DefaultListModel<String> modeloLConsulta;
+    private DefaultListModel<DTConsulta> modeloLConsulta;
     private JLabel lblInfoUsuario;
     private JLabel lblCosto;
     private JLabel lblWeb;
@@ -194,8 +195,8 @@ public class ConsultarMedico extends JInternalFrame {
     	textFieldLicencia.setText(dtm.getLicencia().toString());
     	textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
     	textFieldWeb.setText(dtm.getSitioWeb());    	
-    	//modeloLEspecialidad.addAll(dtm.getEspecialidades());
-    	//modeloLConsulta.addAll(dtm.getConsulta());
+    	modeloLEspecialidad.addAll(dtm.getEspecialidades());
+    	modeloLConsulta.addAll(dtm.getConsultas());
     	
     }
 	

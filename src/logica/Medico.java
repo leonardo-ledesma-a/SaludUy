@@ -59,7 +59,6 @@ public class Medico extends Usuario {
 		return listaEs;
 	}
 	
-	
 	//setters
 	
 	public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}

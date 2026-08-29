@@ -168,7 +168,8 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad);
         	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "El Día Consulta fue registrado con éxito",
         	        			"Alta Dia Consulta",JOptionPane.INFORMATION_MESSAGE);
-        	        
+        	        	limpiarCampos();
+        	        	setVisible(false);
         	        	
         	        }
         	        catch(DiaConsultaRepetidoException  ex){
@@ -188,12 +189,22 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         
         btnCerrar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
+        		limpiarCampos();
         		setVisible(false);
         		
         	}
         });
         getContentPane().add(btnCerrar);
-		
+	}
+	
+	//Limpiar los campos de texto
+	public void limpiarCampos() {
+		textFieldNombre.setText("");
+		textFieldDescripcion.setText("");
+		textFieldHoraInicio.setText("");
+		comboDia.setSelectedIndex(-1);
+		comboEspecialidad.setSelectedIndex(-1);
+		comboClinica.setSelectedIndex(-1);
 	}
 	
 

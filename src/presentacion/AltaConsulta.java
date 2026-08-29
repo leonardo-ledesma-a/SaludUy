@@ -157,6 +157,8 @@ public class AltaConsulta extends JInternalFrame {
         			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta);
         			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito",
         					"Alta Consulta",JOptionPane.INFORMATION_MESSAGE);
+        			limpiarCampos();
+        			setVisible(false);
         			
         		} catch(ConsultaRepetidaException ex){
         			JOptionPane.showMessageDialog(AltaConsulta.this, "Ya existe una consulta con ese nombre", 
@@ -193,9 +195,20 @@ public class AltaConsulta extends JInternalFrame {
         
         btnCerrar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
+        		limpiarCampos();
         		setVisible(false);
         	}
         });
         getContentPane().add(btnCerrar);    
 	}
+	
+	//Limpiar los campos de texto
+  	public void limpiarCampos() {
+  		textFieldNombre.setText("");
+  		textFieldFecha.setText("");
+  		textFieldNumSala.setText("");
+  		textFieldCantNums.setText("");
+  		diasConsulta.setSelectedIndex(-1);
+  		medicos.setSelectedIndex(-1);
+  	}
 }

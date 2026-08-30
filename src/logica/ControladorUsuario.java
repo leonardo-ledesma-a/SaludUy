@@ -68,13 +68,17 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public boolean altaReserva(String nicknamePaciente, String nicknameConsulta, LocalDate fecha, int nroPaciente,
+	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha, int nroPaciente,
 			float costoReserva) {
 		HandlerUsuario hp = HandlerUsuario.getInstance();
-		Paciente p = (Paciente) hp.obtenerUsuario(nicknameConsulta);
+		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
 		Reserva r = p.crearReserva(fecha, nroPaciente, costoReserva, false);
+		if (r != null)
+		{
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
-		return hdc.agregarReservaConsulta(r, nicknameConsulta);
+		return hdc.agregarReservaConsulta(r, nombreConsulta);
+		}
+		return false;
 	}
 
 	@Override

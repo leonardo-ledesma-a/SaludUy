@@ -104,4 +104,22 @@ public List<String> listarUsuarios(){
 public Usuario obtenerUsuario(String nickname) {
     return users.get(nickname);
 }
+
+
+public Usuario obtenerPaciente(String nickname) {
+	Usuario p = users.get(nickname);
+	if (p instanceof Paciente) {
+		return p;
+	}
+	return null;
+}
+
+
+public Usuario obtenerMedico(String nickname) {
+	Usuario m = users.get(nickname);
+	if (m instanceof Medico) {
+		return m;
+	}
+	return null;
+}
 }

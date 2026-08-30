@@ -71,7 +71,7 @@ public class ReservaConsulta extends JInternalFrame {
             public void actionPerformed(ActionEvent e) {
             	DTUsuario dt = getPacienteSeleccionado();
             	DTConsulta dtc = getConsultaSeleccionada();
-            	boolean altaExitosa = ICU.altaReserva(dt.getNombre(), dtc.getNombre(), dtc.getFecha(), dtc.getNroDisp()-dtc.getNroActual()+1, dtc.getCosto()); 
+            	boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getNroDisp()-dtc.getNroActual()+1, dtc.getCosto()); 
             	if (altaExitosa) {
             		JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
             	}

@@ -18,7 +18,6 @@ public class Paciente extends Usuario{
 	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
 	
-	
 	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
 		super(nickname, nombre, apellido, correo);
 		this.fechaNacimiento = fechaNacimiento;
@@ -54,12 +53,19 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(LocalDate fecha, int nroReserva, float costo, boolean usaBeneficio) {
-		Reserva r = new Reserva(fecha, nroReserva, costo, usaBeneficio);
-		reservas.add(r);
-		return r;
+	public Reserva crearReserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) {
+		Reserva re;
+		for (Reserva r: reservas)
+		{
+		if (r.getFecha().equals(fecha)) {
+			return null;
+		}
+	
 	}
-
+		re = new Reserva(fecha, nroPaciente, costo, usaBeneficio);
+		reservas.add(re);
+		return re;
+	}
 
 	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
 		return beneficiosPorAnio;

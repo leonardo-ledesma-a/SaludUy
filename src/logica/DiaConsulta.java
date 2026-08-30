@@ -83,22 +83,21 @@ public List<DTConsulta> getConsultas(){
 }
 
 public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
-	
-	int fin = this.consultas.size();
-	int i = 0;
-	boolean encontrado = false;
-	
-	while ((!encontrado) && (i < fin)){										//itera desde el inicio buscando la consulta con nombre nombreConsulta
-		encontrado = consultas.get(i).getNombre().equals(nombreConsulta);
-		i++;
-	}
-	
-	if (encontrado) {														//Si la encontró agrega la reserva a esa consulta;
-		consultas.get(i).agregarReserva(reserva);
-	}
-	
-	return encontrado;
-	
+
+    int fin = this.consultas.size();
+    int i = 0;
+    boolean encontrado = false;
+
+    while ((!encontrado) && (i < fin)){
+        encontrado = consultas.get(i).getNombre().equals(nombreConsulta);
+        i++;
+    }
+
+    if (encontrado) {
+        consultas.get(i - 1).agregarReserva(reserva);
+    }
+
+    return encontrado;
 }
 
 public boolean existeConsultaNombre(String nombre) {

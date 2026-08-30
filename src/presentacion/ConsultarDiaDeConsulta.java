@@ -13,6 +13,9 @@ import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JComboBox;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 
 public class ConsultarDiaDeConsulta extends JInternalFrame {
@@ -142,7 +145,12 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	
 	public void cargarDias() {
 	    comboDiasConsulta.removeAllItems();
-	    for (DTDiaConsulta dtdc : controladorDC.listarDiasConsultas()) {
+	    
+	    //Para que los días de consulta se muestren en el orden de la semana
+	    List<DTDiaConsulta> dias = new ArrayList<>(controladorDC.listarDiasConsultas());
+	    dias.sort(Comparator.comparing(DTDiaConsulta::getDia));
+	    
+	    for (DTDiaConsulta dtdc : dias) {
 	        comboDiasConsulta.addItem(dtdc);
 	    }
 	    comboDiasConsulta.setSelectedIndex(-1);

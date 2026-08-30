@@ -1,0 +1,128 @@
+package presentacion;
+
+import datatypes.DTConsultaMedico;
+
+import java.time.format.DateTimeFormatter;
+import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JButton;
+import javax.swing.JTextField;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+
+public class DetalleConsulta extends JInternalFrame {
+	private static final long serialVersionUID = 1L;
+
+	private JTextField textFieldNombre;
+	private JTextField textFieldMedico;
+	private JTextField textFieldFecha;
+	private JTextField textFieldNumSala;
+	private JTextField textFieldNroDisp;
+	private JTextField textFieldCosto;
+	private JLabel lblNombre;
+	private JLabel lblMedico;
+	private JLabel lblFecha;
+	private JLabel lblNumSala;
+	private JLabel lblNroDisp;
+	private JLabel lblCosto;
+	private JButton btnCerrar;
+	private JPanel panelContenido;
+
+
+	public DetalleConsulta() {
+		setResizable(false);
+		setIconifiable(true);
+		setMaximizable(true);
+		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
+		setClosable(true);
+		setTitle("Detalle de la Consulta");
+		setBounds(560, 100, 460, 330);
+
+		panelContenido = new JPanel();
+		panelContenido.setLayout(null);
+		getContentPane().add(panelContenido);
+
+		//NOMBRE
+		lblNombre = new JLabel("Nombre: ");
+		lblNombre.setBounds(20, 25, 140, 20);
+		panelContenido.add(lblNombre);
+
+		textFieldNombre = new JTextField();
+		textFieldNombre.setEditable(false);
+		textFieldNombre.setBounds(170, 23, 250, 25);
+		panelContenido.add(textFieldNombre);
+
+		//MEDICO
+		lblMedico = new JLabel("Medico: ");
+		lblMedico.setBounds(20, 65, 140, 20);
+		panelContenido.add(lblMedico);
+
+		textFieldMedico = new JTextField();
+		textFieldMedico.setEditable(false);
+		textFieldMedico.setBounds(170, 63, 250, 25);
+		panelContenido.add(textFieldMedico);
+
+		//FECHA
+		lblFecha = new JLabel("Fecha: ");
+		lblFecha.setBounds(20, 105, 140, 20);
+		panelContenido.add(lblFecha);
+
+		textFieldFecha = new JTextField();
+		textFieldFecha.setEditable(false);
+		textFieldFecha.setBounds(170, 103, 250, 25);
+		panelContenido.add(textFieldFecha);
+
+		//NUMSALA
+		lblNumSala = new JLabel("Número de Sala: ");
+		lblNumSala.setBounds(20, 145, 140, 20);
+		panelContenido.add(lblNumSala);
+
+		textFieldNumSala = new JTextField();
+		textFieldNumSala.setEditable(false);
+		textFieldNumSala.setBounds(170, 143, 250, 25);
+		panelContenido.add(textFieldNumSala);
+
+		//NRODISP
+		lblNroDisp = new JLabel("Números Disponibles: ");
+		lblNroDisp.setBounds(20, 185, 140, 20);
+		panelContenido.add(lblNroDisp);
+
+		textFieldNroDisp = new JTextField();
+		textFieldNroDisp.setEditable(false);
+		textFieldNroDisp.setBounds(170, 183, 250, 25);
+		panelContenido.add(textFieldNroDisp);
+
+		//COSTO
+		lblCosto = new JLabel("Costo: ");
+		lblCosto.setBounds(20, 225, 140, 20);
+		panelContenido.add(lblCosto);
+
+		textFieldCosto = new JTextField();
+		textFieldCosto.setEditable(false);
+		textFieldCosto.setBounds(170, 223, 250, 25);
+		panelContenido.add(textFieldCosto);
+
+		//CERRAR
+		btnCerrar = new JButton("Cerrar");
+		btnCerrar.setBounds(310, 262, 110, 25);
+		btnCerrar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				setVisible(false);
+			}
+		});
+		panelContenido.add(btnCerrar);
+	}
+
+
+	public void mostrarConsulta(DTConsultaMedico detalle) {
+		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		textFieldNombre.setText(detalle.getNombre());
+		textFieldMedico.setText(detalle.getNombreMedico());
+		textFieldFecha.setText(detalle.getFecha().format(formato));
+		textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
+		textFieldNroDisp.setText(String.valueOf(detalle.getNroDisp()));
+		textFieldCosto.setText("$" + detalle.getCosto());
+	}
+}

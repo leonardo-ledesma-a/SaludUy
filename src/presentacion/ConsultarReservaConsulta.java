@@ -18,6 +18,7 @@ import javax.swing.JComboBox;
 public class ConsultarReservaConsulta extends JInternalFrame {
 	private static final long serialVersionUID = 1L;
 	private IControladorUsuario controladorU;
+	private DetalleReserva ventanaDetalleRes;
 	
 	private JComboBox<DTUsuario> comboPacientes;
 	private JComboBox<DTReserva> comboReservas;
@@ -112,11 +113,17 @@ public class ConsultarReservaConsulta extends JInternalFrame {
 		                    "Debe seleccionar una Reserva", "Error", JOptionPane.WARNING_MESSAGE);
 		                return;
 	            }
-	            mostrarDetalleReserva(ConsultarReservaConsulta.this, r);
+	            ventanaDetalleRes.mostrarReserva(r);
+	            ventanaDetalleRes.setVisible(true);
+	            ventanaDetalleRes.toFront();
 	            }
 	    });
 	}
-	    
+	   
+	public void setVentanaDetalleRes(DetalleReserva v) {
+		this.ventanaDetalleRes = v;
+	}
+	
 	//funcion
 	public void mostrarDetalleReserva(java.awt.Component padre, DTReserva r) {
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");

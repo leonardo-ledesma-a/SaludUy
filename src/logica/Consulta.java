@@ -16,12 +16,17 @@ public class Consulta {
 	private String nombre;
 	private LocalDate fecha;
 	private int numSala;
+	static private int contador = 0;
 	private int nroDisp;
+	private int nroActual;
 	private float costo;
 	private Medico medico;
 	private Map<Integer,Reserva> reservas; //usar Integer en el map
+	private DiaConsulta diaConsulta;
 	
 	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico) {
+		contador++;
+		this.nroActual = contador;
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
@@ -31,8 +36,21 @@ public class Consulta {
 		reservas= new HashMap<>();
 	}
 	
-	public String getNicknMedico() {
+	public String getNickMedico() {
 		return medico.getNickname();
+	}
+	
+
+	public int getnroActual() {
+		return this.nroActual;
+	}
+	
+	public static int getContador() {
+		return contador;
+	}
+	
+	public String getNombreDiaConsulta() {
+		return diaConsulta.getNombre();
 	}
 	
 	public List<DTReserva> getDTReservas(){
@@ -46,7 +64,7 @@ public class Consulta {
 	}
 	
 	public DTConsulta getDTConsulta() {
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo);
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual);
 		return res;
 	}
 	
@@ -88,7 +106,9 @@ public class Consulta {
 	
 	public void agregarReserva(Reserva r) {
 		reservas.put(r.getNroPaciente(), r);
+		r.setConsulta(this);
 	}
+	
 	public void agregarConjuntoConsultas() {
 		medico.agregarConsulta(this);
 	}

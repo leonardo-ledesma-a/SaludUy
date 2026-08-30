@@ -15,12 +15,15 @@ import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JComboBox;
-
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 public class ConsultarConsulta extends JInternalFrame {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
-	private ConsultarReservaConsulta ventanaReserva;
+	private DetalleConsulta ventanaDetalleCons;
+	private DetalleReserva ventanaDetalleRes;
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
 	private JComboBox<DTConsulta> comboConsultas;
@@ -136,7 +139,10 @@ public class ConsultarConsulta extends JInternalFrame {
 				}
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
 				DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
-				mostrarDetalleConsulta(ConsultarConsulta.this, detalle);
+				ventanaDetalleCons.mostrarConsulta(detalle);
+				ventanaDetalleCons.setVisible(true);
+				ventanaDetalleCons.toFront();
+				
 				
 				comboReservas.removeAllItems();
 				for (DTReserva r : detalle.getDTReservas()) {
@@ -157,16 +163,22 @@ public class ConsultarConsulta extends JInternalFrame {
 					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una reserva", "Error", JOptionPane.WARNING_MESSAGE);
 					return;
 				}
-				ventanaReserva.mostrarDetalleReserva(ConsultarConsulta.this, r);
+				ventanaDetalleRes.mostrarReserva(r);
+				ventanaDetalleRes.setVisible(true);
+				ventanaDetalleRes.toFront();
 			}
 		});
 		
 	}
 	
-	//setea la ventana que mostraría el detalle de la reserva
-	public void setVentanaReserva(ConsultarReservaConsulta v) {
-		this.ventanaReserva = v;
+	public void setVentanaDetalleCons(DetalleConsulta v) {
+		this.ventanaDetalleCons = v;
 	}
+	
+	public void setVentanaDetalleRes(DetalleReserva v) {
+		this.ventanaDetalleRes = v;
+	}
+	
 	
 	
 	public void mostrarDetalleConsulta(java.awt.Component padre, DTConsultaMedico detalle) {
@@ -178,7 +190,12 @@ public class ConsultarConsulta extends JInternalFrame {
 	
 	public void cargarDias() {
 		comboDiasConsulta.removeAllItems();
-		for (DTDiaConsulta dtdc : controladorDC.listarDiasConsultas()) {
+		
+		//Para que los días de consulta se muestren en el orden de la semana
+		List<DTDiaConsulta> dias = new ArrayList<>(controladorDC.listarDiasConsultas());
+		dias.sort(Comparator.comparing(DTDiaConsulta::getDia));
+		
+		for (DTDiaConsulta dtdc : dias) {
 			comboDiasConsulta.addItem(dtdc);
 		}
 		comboDiasConsulta.setSelectedIndex(-1);

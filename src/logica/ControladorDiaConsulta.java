@@ -28,9 +28,12 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	public List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta){
 		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
+		if (dc != null) {
 		return (dc.getConsultas());
 	}
-	
+	return null;
+	}
+
 	
 	@Override
 	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {
@@ -57,7 +60,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		if (dia.ordinal() != fecha.getDayOfWeek().ordinal()){ throw new FechaNoCoincideException(dia);}
 
 		
-		float costoConsulta = diaConsulta.getCosto() + (1 + (medico.getCostoAdicional()/100)) ;
+		float costoConsulta = diaConsulta.getCosto() * (1 + (medico.getCostoAdicional()/100)) ;
 		Consulta c = diaConsulta.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, medico);
 		c.agregarConjuntoConsultas();
 	}

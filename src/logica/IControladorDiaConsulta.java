@@ -18,7 +18,7 @@ public interface IControladorDiaConsulta {
 	
 	int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC);
 	
-	void altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, String consulta,
+	void altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, String clinica,
 			String especialidad) throws DiaConsultaRepetidoException;
 	
 	List<DTDiaConsulta> listarDiasConsultas();

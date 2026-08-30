@@ -1,6 +1,7 @@
 package datatypes;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class DTPaciente extends DTUsuario{
 	
@@ -8,16 +9,30 @@ public class DTPaciente extends DTUsuario{
 	private final LocalDate fechaIngreso;
 	private final String ci;
 	private final String antecedentes;
+	private final List<DTReserva> reservas;
 	
 
 
+	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, List<DTReserva> reservas) {
+		super(nickname, nombre, apellido, correo);
+		this.fechaNacimiento = fechaNacimiento;
+		this.fechaIngreso = fechaIngreso;
+		this.ci = ci;
+		this.antecedentes = antecedentes;
+		this.reservas = reservas;
+	}
+	
 	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
 		super(nickname, nombre, apellido, correo);
 		this.fechaNacimiento = fechaNacimiento;
 		this.fechaIngreso = fechaIngreso;
 		this.ci = ci;
 		this.antecedentes = antecedentes;
+		this.reservas = null;
 	}
+	
+	
+	//AÑADIR CONSTRUCTOR CON RESERVAS
 	
 	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
@@ -26,5 +41,7 @@ public class DTPaciente extends DTUsuario{
 	public String getCi() { return ci; }
 	
 	public String getAntecedentes() { return antecedentes; }
+	
+	public List<DTReserva> getReservas() { return reservas; }
 	
 }

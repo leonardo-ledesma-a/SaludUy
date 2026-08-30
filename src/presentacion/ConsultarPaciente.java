@@ -2,6 +2,7 @@ package presentacion;
 
 import logica.IControladorUsuario;
 import datatypes.DTPaciente;
+import datatypes.DTReserva;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
@@ -35,10 +36,11 @@ public class ConsultarPaciente extends JInternalFrame {
     private JLabel lblApellido;
     private JLabel lblTipo;
     private JLabel lblReservas;
-    private JList<String> listaReservas;
+    private JList<DTReserva> listaReservas;
     private JLabel lblInfoUsuario;
     private JLabel lblAntecedentes;
     private JPanel panelContenido;
+    private DefaultListModel<DTReserva> modeloLReservas; 
     
     
     public ConsultarPaciente(IControladorUsuario icu){
@@ -163,9 +165,11 @@ public class ConsultarPaciente extends JInternalFrame {
         lblReservas.setBounds(10, 396, 65, 14);
         panelContenido.add(lblReservas);
         
-        listaReservas = new JList<String>();
+        listaReservas = new JList<DTReserva>();
         listaReservas.setBounds(125, 389, 271, 100);
         panelContenido.add(listaReservas);
+        modeloLReservas = new DefaultListModel<>();
+        listaReservas.setModel(modeloLReservas);
         
         JScrollPane scrollReservas = new JScrollPane(listaReservas);
         scrollReservas.setBounds(125, 389, 271, 100);
@@ -182,8 +186,10 @@ public class ConsultarPaciente extends JInternalFrame {
     	textFieldFechaIngreso.setText(dtp.getFechaIngreso().toString());
     	textFieldCI.setText(dtp.getCi());
     	textFieldAntecedentes.setText(dtp.getAntecedentes());    	
-    	
-    	listaReservas.setModel(new DefaultListModel<String>());
+    	modeloLReservas.clear();
+    	if(dtp.getReservas() != null) {
+    		modeloLReservas.addAll(dtp.getReservas());
+    	}
     }
     
 }

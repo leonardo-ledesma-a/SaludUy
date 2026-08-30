@@ -11,7 +11,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.Iterator;
 
 public class DiaConsulta {
 
@@ -86,29 +85,16 @@ public List<DTConsulta> getConsultas(){
 }
 
 public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
-	Consulta entry = null;
-     Iterator<Consulta> it = consultas.values().iterator();
-    boolean encontrado = false;
-
-    while ((!encontrado) && it.hasNext()){
-    	entry = it.next();
-        encontrado = entry.getNombre().equals(nombreConsulta);
-    }
-
-    if (encontrado) {
-        entry.agregarReserva(reserva);
-    }
-
-    return encontrado;
-}
-
-public boolean existeConsultaNombre(String nombre) {
-	for(Consulta c : consultas.values()) {
-		if(c.getNombre().equals(nombre)) {
-			return true;
-		}
+	Consulta c = consultas.get(nombreConsulta);
+	if (c != null) {
+		c.agregarReserva(reserva);
+		return true;
 	}
 	return false;
+}
+
+public boolean existeConsultaNombre(String nombreConsulta) {
+	return consultas.containsKey(nombreConsulta);
 }
 
 public void agregarConsulta(Consulta c) {
@@ -126,21 +112,17 @@ public boolean existeMedicoEspecialidad(String nick) {
 }
 
 public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
-	int error = 0;
-	for (Consulta c : consultas.values()) {
-		if (nombreConsulta.equals(c.getNombre())) {
-			boolean hayC = c.hayCupos();
-			if (hayC) {
-				boolean yaR = c.yaReservado(nicknamePaciente);
-				if (yaR) {
-					error = 2;
-				}
-			} else {
-				error = 1;
-			}
-		}
+	Consulta c = consultas.get(nombreConsulta);
+	if (c == null) {
+		return 0;
 	}
-	return error;
+	if (!c.hayCupos()) {
+		return 1;
+	}
+	if (c.yaReservado(nicknamePaciente)) {
+		return 2;
+	}
+	return 0;
 }
 
 public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
@@ -153,10 +135,9 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 }
 
 public DTConsultaMedico getConsultaMedico(String nombreConsulta) {
-	for (Consulta c :consultas.values()) {
-		if (nombreConsulta.equals(c.getNombre())) {
-			return (c.getConsultaMedico());
-		}
+	Consulta c = consultas.get(nombreConsulta);
+	if (c != null) {
+		return c.getConsultaMedico();
 	}
 	return null;
 }

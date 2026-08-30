@@ -22,9 +22,10 @@ public class HandlerDiaConsulta {
 	
 	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 
 		for(DiaConsulta d : diasConsulta.values()) {
-			return d.existeConsulta(r, nomConsulta);
-
+			if(d.existeConsulta(r, nomConsulta)) {
+				return true;
 			}
+		}
 		return false;
 		}
 	

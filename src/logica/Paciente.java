@@ -62,7 +62,7 @@ public class Paciente extends Usuario{
 		}
 	
 	}
-		re = new Reserva(fecha, nroPaciente, costo, usaBeneficio);
+		re = new Reserva(fecha, nroPaciente, costo, usaBeneficio, this);
 		reservas.add(re);
 		return re;
 	}

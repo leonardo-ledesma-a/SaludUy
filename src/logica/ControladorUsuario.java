@@ -73,8 +73,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		HandlerUsuario hp = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
 		Reserva r = p.crearReserva(fecha, nroPaciente, costoReserva, false);
-		if (r != null)
-		{
+		if (r != null) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		return hdc.agregarReservaConsulta(r, nombreConsulta);
 		}

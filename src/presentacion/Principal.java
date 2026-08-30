@@ -14,6 +14,7 @@ import logica.IControladorUsuario;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
 import logica.IControladorClinica;
+import logica.CargaDatos;
 
 
 import javax.swing.ImageIcon;
@@ -305,6 +306,17 @@ public class Principal {
         });
         menuAltas.add(menuItemRegistrar);
         
+        
+        //Item de cargar datos
+        JMenuItem menuCargarDatos = new JMenuItem("Cargar Datos de Prueba");
+        menuCargarDatos.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		CargaDatos.cargar();
+        		JOptionPane.showMessageDialog(frmSaludUy, "Datos cargados con éxito", "Carga de Datos", JOptionPane.INFORMATION_MESSAGE);
+        	}
+        });
+        
+        menuSistema.add(menuCargarDatos);
         
         
         

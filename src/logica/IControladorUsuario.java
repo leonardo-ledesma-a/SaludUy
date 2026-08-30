@@ -20,7 +20,7 @@ public interface IControladorUsuario {
 	
 	List<DTUsuario> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nicknameConsulta,LocalDate fecha,int nroPaciente,float costoReserva);
+	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,int nroPaciente,float costoReserva);
 	
 	List<DTReserva> listarReservas(String nickname);
 	

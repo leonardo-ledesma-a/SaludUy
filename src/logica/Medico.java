@@ -73,7 +73,8 @@ public class Medico extends Usuario {
 	
 	@Override
 	public DTUsuario obtenerDTUsuario() {
-		DTUsuario dtu = new DTMedico(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.nroRegistro, this.licencia, this.costoAdicional, this.sitioWeb);
+		DTUsuario dtu = new DTMedico(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.nroRegistro, this.licencia, this.costoAdicional, this.sitioWeb, 
+									this.obtenerConsultas(),this.getEspecialidades());
 		return dtu;
 		}
 	

@@ -312,6 +312,7 @@ public class Principal {
         menuCargarDatos.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		CargaDatos.cargar();
+        		menuCargarDatos.setEnabled(false);
         		JOptionPane.showMessageDialog(frmSaludUy, "Datos cargados con éxito", "Carga de Datos", JOptionPane.INFORMATION_MESSAGE);
         	}
         });

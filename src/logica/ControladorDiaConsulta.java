@@ -60,7 +60,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		if (dia.ordinal() != fecha.getDayOfWeek().ordinal()){ throw new FechaNoCoincideException(dia);}
 
 		
-		float costoConsulta = diaConsulta.getCosto() + (1 + (medico.getCostoAdicional()/100)) ;
+		float costoConsulta = diaConsulta.getCosto() * (1 + (medico.getCostoAdicional()/100)) ;
 		Consulta c = diaConsulta.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, medico);
 		c.agregarConjuntoConsultas();
 	}

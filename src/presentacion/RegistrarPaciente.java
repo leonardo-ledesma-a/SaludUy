@@ -32,7 +32,7 @@ import java.time.format.ResolverStyle;
 import java.awt.event.ActionEvent;
 
 public class RegistrarPaciente extends JInternalFrame {
-	
+	private static final long serialVersionUID = 1L;
 	private IControladorUsuario controlUsr;
 	
 	private JTextField textFieldNick;
@@ -81,6 +81,18 @@ public class RegistrarPaciente extends JInternalFrame {
         	fechaIngreso = LocalDate.parse(textFieldFechaIngreso.getText(), formato);
         } catch (DateTimeParseException e) {
         	JOptionPane.showMessageDialog(null, "Las fechas deben tener el formato dd/mm/aaaa y ser válidas.", "Error", JOptionPane.ERROR_MESSAGE);
+        	return;
+        }
+        
+        //Validar que la fecha de ingreso sea posterior a la fecha de nacimiento
+        if (fechaIngreso.isBefore(fechaNacimiento)) {
+        	JOptionPane.showMessageDialog(this, "La fecha de ingreso debe ser posterior o igual a la fecha de nacimiento", "Error", JOptionPane.WARNING_MESSAGE);
+        	return;
+        }
+        
+        //Validar que la fecha de nacimiento y la de ingresos no sean futuras al día presente
+        if (fechaNacimiento.isAfter(LocalDate.now()) || fechaIngreso.isAfter(LocalDate.now())) {
+        	JOptionPane.showMessageDialog(this, "Las fechas ingresadas no pueden ser futuras", "Error", JOptionPane.WARNING_MESSAGE);
         	return;
         }
         

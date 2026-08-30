@@ -1,10 +1,12 @@
 package datatypes;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class DTReserva{
 		
 	private final LocalDate fecha;
+	private static final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	private final int nroPaciente;
 	private final float costo;
 	private final boolean usaBeneficio;
@@ -35,6 +37,6 @@ public class DTReserva{
 	
 	@Override
 	public String toString() {
-		return (nombreConsulta + " " +  fecha);
+		return (nicknamePaciente + " " + nombreConsulta + " " +  fecha.format(formato));
 	}
 }

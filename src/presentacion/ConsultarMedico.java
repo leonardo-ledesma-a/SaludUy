@@ -1,9 +1,8 @@
 package presentacion;
 
 import logica.IControladorUsuario;
-import datatypes.DTUsuario;
 import datatypes.DTMedico;
-import datatypes.DTPaciente;
+import datatypes.DTConsulta;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
@@ -16,10 +15,13 @@ import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 @SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
 	private IControladorUsuario controladorU;
+	//private ConsultarConsulta ventanaConsulta;
 	
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
@@ -37,11 +39,13 @@ public class ConsultarMedico extends JInternalFrame {
     private JLabel lblApellido;
     private JLabel lblTipo;
     private JLabel lblConsulta;
-    private JList<String> listaConsultas;
+    private JList<DTConsulta> listaConsultas;
+    private DefaultListModel<DTConsulta> modeloLConsulta;
     private JLabel lblInfoUsuario;
     private JLabel lblCosto;
     private JLabel lblWeb;
     private JList<String> listaEspecialidad;
+    private DefaultListModel<String> modeloLEspecialidad;
     private JPanel panelContenido;
     
     
@@ -51,18 +55,11 @@ public class ConsultarMedico extends JInternalFrame {
     	setResizable(false);
         setIconifiable(true);
         setMaximizable(true);
-        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consultar un Usuario");
         setBounds(30, 30, 450, 500); 
         
-        addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
-            @Override
-            public void internalFrameClosing(javax.swing.event.InternalFrameEvent e) {
-                limpiarFormulario();
-                setVisible(false);
-            }
-        });
         
         panelContenido = new JPanel();
         panelContenido.setLayout(null);
@@ -72,7 +69,7 @@ public class ConsultarMedico extends JInternalFrame {
         JScrollPane scrollPane = new JScrollPane(panelContenido);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        
+        scrollPane.getVerticalScrollBar().setUnitIncrement(15);
         setContentPane(scrollPane);
     
         
@@ -137,7 +134,7 @@ public class ConsultarMedico extends JInternalFrame {
         
         
         //LICENCIA
-        lblLicencia = new JLabel("Licencia");
+        lblLicencia = new JLabel("Licencia:");
         lblLicencia.setBounds(10, 270, 65, 14);
         panelContenido.add(lblLicencia);
         
@@ -153,54 +150,85 @@ public class ConsultarMedico extends JInternalFrame {
         panelContenido.add(lblEspecialidad);
          
         listaEspecialidad = new JList<String>();
+        modeloLEspecialidad = new DefaultListModel<String>();
+        listaEspecialidad.setModel(modeloLEspecialidad);
         listaEspecialidad.setBounds(110, 305, 271, 30);
         panelContenido.add(listaEspecialidad);
+        
+        JScrollPane scrollEspecialidad = new JScrollPane(listaEspecialidad);
+        scrollEspecialidad.setBounds(110, 305, 271, 100);
+        panelContenido.add(scrollEspecialidad);
         
         
         //COSTO
         lblCosto = new JLabel("Costo:");
-        lblCosto.setBounds(10, 354, 65, 14);
+        lblCosto.setBounds(10, 424, 65, 14);
         panelContenido.add(lblCosto);
         
         textFieldCosto = new JTextField();
         textFieldCosto.setEditable(false);
-        textFieldCosto.setBounds(110, 347, 271, 30);
+        textFieldCosto.setBounds(110, 417, 271, 30);
         panelContenido.add(textFieldCosto);
         
         
         //WEB
         lblWeb = new JLabel("Web:");
-        lblWeb.setBounds(10, 396, 65, 14);
+        lblWeb.setBounds(10, 466, 65, 14);
         panelContenido.add(lblWeb);
         
         textFieldWeb = new JTextField();
         textFieldWeb.setEditable(false);
-        textFieldWeb.setBounds(110, 389, 271, 30);
+        textFieldWeb.setBounds(110,459, 271, 30);
         panelContenido.add(textFieldWeb);
         
         
         //CONSULTAS
         lblConsulta = new JLabel("Consultas:");
-        lblConsulta.setBounds(10, 438, 65, 14);
+        lblConsulta.setBounds(10, 508, 65, 14);
         panelContenido.add(lblConsulta);
-        
-        listaConsultas = new JList<String>();
-        listaConsultas.setBounds(110, 431, 271, 100);
+  
+        listaConsultas = new JList<DTConsulta>();
+        modeloLConsulta = new DefaultListModel<>();
+        listaConsultas.setModel(modeloLConsulta);
+        listaConsultas.setBounds(110, 501, 271, 100);
         panelContenido.add(listaConsultas);
+        
+        JScrollPane scrollConsultas = new JScrollPane(listaConsultas);
+        scrollConsultas.setBounds(110, 501, 271, 100);
+        panelContenido.add(scrollConsultas);
+        
+        /*listaConsultas.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    DTConsulta consultaSeleccionada = listaConsultas.getSelectedValue();
+                    if (consultaSeleccionada != null) {
+                        ventanaConsulta.llenarCampos(consultaSeleccionada);
+                        getDesktopPane().add(ventanaConsulta);
+                        ventanaConsulta.setVisible(true);
+                    }
+                }
+            }
+        });*/
          	
     }
     
-    
-    
-    private void limpiarFormulario() {
-    	textFieldNombre.setText("");
-    	textFieldApellido.setText("");
-    	textFieldTipo.setText("");
-    	textFieldCorreo.setText("");
-    	textFieldRegistro.setText("");
-    	textFieldLicencia.setText("");
-    	textFieldCosto.setText("");
-    	textFieldWeb.setText("");    	
+    public void llenarCampos(DTMedico dtm) {
+    	textFieldNombre.setText(dtm.getNombre());
+    	textFieldApellido.setText(dtm.getApellido());
+    	textFieldTipo.setText("Médico");
+    	textFieldCorreo.setText(dtm.getCorreo());
+    	textFieldRegistro.setText(dtm.getNroRegistro());
+    	textFieldLicencia.setText(dtm.getLicencia().toString());
+    	textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
+    	textFieldWeb.setText(dtm.getSitioWeb());    	
+    	modeloLEspecialidad.clear();
+        if (dtm.getEspecialidades() != null) {
+            modeloLEspecialidad.addAll(dtm.getEspecialidades());
+        }
+        modeloLConsulta.clear();
+        if (dtm.getConsultas() != null) {
+            modeloLConsulta.addAll(dtm.getConsultas());
+        }    	
     }
 	
 }

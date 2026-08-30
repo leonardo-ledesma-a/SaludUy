@@ -22,6 +22,7 @@ public class Consulta {
 	private float costo;
 	private Medico medico;
 	private Map<Integer,Reserva> reservas; //usar Integer en el map
+	private DiaConsulta diaConsulta;
 	
 	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico) {
 		contador++;
@@ -39,12 +40,17 @@ public class Consulta {
 		return medico.getNickname();
 	}
 	
+
 	public int getnroActual() {
 		return this.nroActual;
 	}
 	
 	public static int getContador() {
 		return contador;
+	}
+	
+	public String getNombreDiaConsulta() {
+		return diaConsulta.getNombre();
 	}
 	
 	public List<DTReserva> getDTReservas(){

@@ -40,7 +40,7 @@ public class Paciente extends Usuario{
 	
 	@Override 
 	public DTUsuario obtenerDTUsuario() {
-		DTUsuario dtu = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes);
+		DTUsuario dtu = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes, this.obtenerReservas());
 		return dtu;
 	}
 	

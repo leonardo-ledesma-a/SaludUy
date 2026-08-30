@@ -308,18 +308,13 @@ public class Principal {
         JMenuItem mntmNewMenuItem = new JMenuItem("Reserva de consulta");
         mntmNewMenuItem.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		resConsInternalFrame.agregarDias();
         		resConsInternalFrame.setVisible(true);
+        		resConsInternalFrame.agregarPacientes();
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
         
-        //Se agregan los días cargados en el sistema
-        resConsInternalFrame.agregarDias(ICDC.listarDiasConsultas());
-        String dia = resConsInternalFrame.DiaSeleccionado();
-        if (dia != null) {
-        resConsInternalFrame.añadirConsultas(ICDC.listarConsultasDiaConsulta(dia));
-        }
-        resConsInternalFrame.agregarPacientes(ICU.listarPacientes());
     }	
     	
 

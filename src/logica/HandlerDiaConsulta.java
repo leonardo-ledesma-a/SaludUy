@@ -20,16 +20,14 @@ public class HandlerDiaConsulta {
 		return instance;
 	}
 	
-	public void agregarReservaConsulta(Reserva r, String nomConsulta){ 
-		boolean existe=false;
+	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 
 		for(DiaConsulta d : diasConsulta.values()) {
-			existe = d.existeConsulta(r, nomConsulta);
-			if (existe) {
-				break;
+			return d.existeConsulta(r, nomConsulta);
+
 			}
-		
+		return false;
 		}
-	}
+	
 	public List<DTDiaConsulta> getDTDiasConsulta(){
 		List<DTDiaConsulta> dias= new ArrayList<>();
 		for(DiaConsulta d : diasConsulta.values()) {
@@ -43,8 +41,8 @@ public class HandlerDiaConsulta {
 	
 	public boolean existeNombreConsulta(String nom) {
 		for(DiaConsulta d : diasConsulta.values()) {
-			boolean encontrado= d.existeConsultaNombre(nom);
-			if( encontrado==true) {
+			boolean encontrado = d.existeConsultaNombre(nom);
+			if (encontrado == true) {
 				return true;
 			}
 			

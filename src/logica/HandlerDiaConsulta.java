@@ -62,4 +62,7 @@ public class HandlerDiaConsulta {
 	public void add(DiaConsulta dc) {
 		diasConsulta.put(dc.getNombre(), dc);
 	}
+	public void limpiarInstancia() {
+		instance = null;
+	}
 }

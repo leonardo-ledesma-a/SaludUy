@@ -75,9 +75,11 @@ public class ReservaConsulta extends JInternalFrame {
             	if (altaExitosa) {
             		JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
             		comboBoxConsulta.removeItem(dtc);
+            		setVisible(false);
+            		return;
             	}
             	else {
-            		JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una consulta para el día seleccionado", "ERROR", JOptionPane.ERROR_MESSAGE);
+            		JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una reserva para la consulta seleccionada", "ERROR", JOptionPane.ERROR_MESSAGE);
             	}
             }});
        
@@ -132,15 +134,6 @@ public class ReservaConsulta extends JInternalFrame {
     	return null;
     	
     }
-    
-public boolean NoTieneConsultas(DTDiaConsulta dt) {
-	    if (dt != null)
-	    {
-    	return ICDC.listarConsultasDiaConsulta(dt.getNombre()).isEmpty();
-    	
-    }
-	    return true;
-}
 
 public void agregarPacientes() {
 	List<DTUsuario> pacientes = ICU.listarPacientes();
@@ -149,9 +142,7 @@ public void agregarPacientes() {
 	comboBoxPaciente.setModel(listapacientes);
 	
 }
-public boolean hayItemSeleccionado() {
-	return (comboBoxPaciente.getSelectedItem() == null);
-}
+
 public DTPaciente getPacienteSeleccionado() {
 	DTPaciente dt = (DTPaciente) comboBoxPaciente.getSelectedItem();
 	return dt;

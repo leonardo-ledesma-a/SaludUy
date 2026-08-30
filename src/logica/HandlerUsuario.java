@@ -122,4 +122,7 @@ public Usuario obtenerMedico(String nickname) {
 	}
 	return null;
 }
+public void limpiarInstancia() {
+	instance = null;
+}
 }

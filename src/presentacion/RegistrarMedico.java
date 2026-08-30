@@ -74,14 +74,21 @@ public class RegistrarMedico extends JInternalFrame{
         String sitioWeb = this.textFieldWeb.getText();
         List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
         
+        
+
         //Verificar y guardar porcentajeAdicional
         try {
         porAdicional = Float.parseFloat(this.textFieldPorcentajeAdicional.getText());
+		if(porAdicional < 0) {
+			JOptionPane.showMessageDialog(null,"El porcentaje adicional debe ser mayor o igual a cero.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
         } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(null, "El porcentaje adicional debe ser un número.", "Error de formato", JOptionPane.ERROR_MESSAGE);
         return;
         }
         
+
         //Verificar y crear el Medico
         try {
         	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, sitioWeb, especialidades);

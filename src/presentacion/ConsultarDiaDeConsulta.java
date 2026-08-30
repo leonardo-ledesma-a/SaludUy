@@ -18,7 +18,8 @@ import javax.swing.JComboBox;
 public class ConsultarDiaDeConsulta extends JInternalFrame {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
-	private ConsultarConsulta ventanaConsulta;
+	private DetalleDiaConsulta ventanaDetalleDia;
+	private DetalleConsulta ventanaDetalleCons;
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
 	private JLabel lblDiasConsulta;
@@ -95,11 +96,9 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	                return;
 	            }
 	            
-	            String msg = "Nombre: " + dia.getNombre() + "\nDescripcion: " + dia.getDescripcion() + 
-	            		"\nDia: " + dia.getDia() + "\nHora de Inicio: " + dia.getHoraInicio() +
-	            		"\nCosto: $" + dia.getCosto();
-	            JOptionPane.showMessageDialog(ConsultarDiaDeConsulta.this, msg,
-	                "Dia de Consulta", JOptionPane.INFORMATION_MESSAGE);
+	            ventanaDetalleDia.mostrarDia(dia);
+	            ventanaDetalleDia.setVisible(true);
+	            ventanaDetalleDia.toFront();
 	            
 	            comboConsultas.removeAllItems();
 	            for (DTConsulta c : controladorDC.listarConsultasDiaConsulta(dia.getNombre())) {
@@ -122,16 +121,23 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	            }
 	            DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
 	            DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(),c.getNombre());
-	            ventanaConsulta.mostrarDetalleConsulta(ConsultarDiaDeConsulta.this, detalle);
+	            ventanaDetalleCons.mostrarConsulta(detalle);
+	            ventanaDetalleCons.setVisible(true);
+	            ventanaDetalleCons.toFront();
+	            
 	        }
 	    });
 	}
 	    
 	
-	//setea la ventana que mostraría el detalle de la consulta
-	public void setVentanaConsulta(ConsultarConsulta v) {
-		this.ventanaConsulta = v;
+	public void setVentanaDetalleDia(DetalleDiaConsulta v) {
+		this.ventanaDetalleDia = v;
 	}
+	
+	public void setVentanaDetalleCons(DetalleConsulta v) {
+		this.ventanaDetalleCons = v;
+	}
+	
 	
 	
 	public void cargarDias() {

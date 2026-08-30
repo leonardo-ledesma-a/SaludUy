@@ -41,6 +41,9 @@ public class Principal {
 	private ConsultarPaciente consPacInternalFrame;
 	private ListarUsuarios listarUInternalFrame;
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
+	private DetalleDiaConsulta detalleDiaInternalFrame;
+	private DetalleConsulta detalleConsInternalFrame;
+	private DetalleReserva detalleResInternalFrame;
 	private ConsultarConsulta consConsInternalFrame;
 	private ConsultarReservaConsulta consResConsInternalFrame;
 	private IControladorUsuario ICU;
@@ -108,12 +111,25 @@ public class Principal {
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
-    
+    	
+    	detalleDiaInternalFrame = new DetalleDiaConsulta();
+    	detalleDiaInternalFrame.setVisible(false);
+    	consDConsInternalFrame.setVentanaDetalleDia(detalleDiaInternalFrame);
+    	
+    	detalleConsInternalFrame = new DetalleConsulta();
+    	detalleConsInternalFrame.setVisible(false);
+    	consDConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
+    	
+    	detalleResInternalFrame = new DetalleReserva();
+    	detalleResInternalFrame.setVisible(false);
+    	
+    	
     	consMedInternalFrame = new ConsultarMedico(ICU);
     	consMedInternalFrame.setVisible(false);
     	
     	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);
+    	
     	
     	listarUInternalFrame = new ListarUsuarios(ICU);
     	listarUInternalFrame.setConsultaUsuarios(consMedInternalFrame, consPacInternalFrame);
@@ -121,11 +137,12 @@ public class Principal {
     	
     	consConsInternalFrame = new ConsultarConsulta(ICDC);
     	consConsInternalFrame.setVisible(false);
-    	consDConsInternalFrame.setVentanaConsulta(consConsInternalFrame);
+    	consConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
+    	consConsInternalFrame.setVentanaDetalleRes(detalleResInternalFrame);
     	
     	consResConsInternalFrame = new ConsultarReservaConsulta(ICU);
     	consResConsInternalFrame.setVisible(false);
-    	consConsInternalFrame.setVentanaReserva(consResConsInternalFrame);
+    	consResConsInternalFrame.setVentanaDetalleRes(detalleResInternalFrame);
     	
         
         Initialize();
@@ -147,6 +164,9 @@ public class Principal {
     	frmSaludUy.getContentPane().add(regPacInternalFrame);
     	frmSaludUy.getContentPane().add(altaEspInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
+    	frmSaludUy.getContentPane().add(detalleDiaInternalFrame);
+    	frmSaludUy.getContentPane().add(detalleConsInternalFrame);
+    	frmSaludUy.getContentPane().add(detalleResInternalFrame);
     	frmSaludUy.getContentPane().add(consConsInternalFrame);
     	frmSaludUy.getContentPane().add(consResConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);

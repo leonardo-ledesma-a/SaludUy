@@ -50,7 +50,7 @@ public class ConsultarPaciente extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consultar un Usuario");
-        setBounds(30, 30, 450, 500); 
+        setBounds(30, 30, 500, 500); 
         
         
         panelContenido = new JPanel();
@@ -66,7 +66,7 @@ public class ConsultarPaciente extends JInternalFrame {
     
         
         lblInfoUsuario = new JLabel("Información de Usuario");
-        lblInfoUsuario.setBounds(165, 17, 180, 14);
+        lblInfoUsuario.setBounds(185, 17, 180, 14);
         panelContenido.add(lblInfoUsuario);
         
         
@@ -77,7 +77,7 @@ public class ConsultarPaciente extends JInternalFrame {
 
         textFieldNombre = new JTextField();
         textFieldNombre.setEditable(false);
-        textFieldNombre.setBounds(110, 54, 271, 30);
+        textFieldNombre.setBounds(125, 54, 271, 30);
         panelContenido.add(textFieldNombre);
         
         
@@ -88,7 +88,7 @@ public class ConsultarPaciente extends JInternalFrame {
         
         textFieldApellido = new JTextField();
         textFieldApellido.setEditable(false);
-        textFieldApellido.setBounds(110, 96, 271, 30);
+        textFieldApellido.setBounds(125, 96, 271, 30);
         panelContenido.add(textFieldApellido);
         
         
@@ -99,7 +99,7 @@ public class ConsultarPaciente extends JInternalFrame {
         
         textFieldCorreo = new JTextField();
         textFieldCorreo.setEditable(false);
-        textFieldCorreo.setBounds(110, 137, 271, 30);
+        textFieldCorreo.setBounds(125, 137, 271, 30);
         panelContenido.add(textFieldCorreo);
         
         
@@ -110,29 +110,29 @@ public class ConsultarPaciente extends JInternalFrame {
         
         textFieldTipo = new JTextField();
         textFieldTipo.setEditable(false);
-        textFieldTipo.setBounds(110, 179, 271, 30);
+        textFieldTipo.setBounds(125, 179, 271, 30);
         panelContenido.add(textFieldTipo);
         
         
         //FECHA NACIMIENTO
         lblFechaNacimiento = new JLabel("Fecha Nacimiento:");
-        lblFechaNacimiento.setBounds(10, 228, 65, 14);
+        lblFechaNacimiento.setBounds(10, 228, 200, 14);
         panelContenido.add(lblFechaNacimiento);
         
         textFieldFechaNacimiento = new JTextField();
         textFieldFechaNacimiento.setEditable(false);
-        textFieldFechaNacimiento.setBounds(110, 221, 271, 30);
+        textFieldFechaNacimiento.setBounds(125, 221, 271, 30);
         panelContenido.add(textFieldFechaNacimiento);
         
         
         //FECHA INGRESO
-        lblFechaIngreso = new JLabel("Fecha Ingreso");
-        lblFechaIngreso.setBounds(10, 270, 65, 14);
+        lblFechaIngreso = new JLabel("Fecha Ingreso:");
+        lblFechaIngreso.setBounds(10, 270, 100, 14);
         panelContenido.add(lblFechaIngreso);
         
         textFieldFechaIngreso = new JTextField();
         textFieldFechaIngreso.setEditable(false);
-        textFieldFechaIngreso.setBounds(110, 263, 271, 30);
+        textFieldFechaIngreso.setBounds(125, 263, 271, 30);
         panelContenido.add(textFieldFechaIngreso);
         
         
@@ -143,18 +143,18 @@ public class ConsultarPaciente extends JInternalFrame {
          
         textFieldCI = new JTextField();
         textFieldCI.setEditable(false);
-        textFieldCI.setBounds(110, 305, 271, 30);
+        textFieldCI.setBounds(125, 305, 271, 30);
         panelContenido.add(textFieldCI);
         
         
         //ANTECEDENTES
         lblAntecedentes = new JLabel("Antecedentes:");
-        lblAntecedentes.setBounds(10, 354, 65, 14);
+        lblAntecedentes.setBounds(10, 354, 100, 14);
         panelContenido.add(lblAntecedentes);
         
         textFieldAntecedentes = new JTextField();
         textFieldAntecedentes.setEditable(false);
-        textFieldAntecedentes.setBounds(110, 347, 271, 30);
+        textFieldAntecedentes.setBounds(125, 347, 271, 30);
         panelContenido.add(textFieldAntecedentes);
                 
         
@@ -164,8 +164,12 @@ public class ConsultarPaciente extends JInternalFrame {
         panelContenido.add(lblReservas);
         
         listaReservas = new JList<String>();
-        listaReservas.setBounds(110, 389, 271, 100);
+        listaReservas.setBounds(125, 389, 271, 100);
         panelContenido.add(listaReservas);
+        
+        JScrollPane scrollReservas = new JScrollPane(listaReservas);
+        scrollReservas.setBounds(125, 389, 271, 100);
+        panelContenido.add(scrollReservas);
          	
     }
     

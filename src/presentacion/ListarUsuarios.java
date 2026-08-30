@@ -69,7 +69,7 @@ public class ListarUsuarios extends JInternalFrame {
         btnEleccion.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String usuarioSeleccionado = listaU.getSelectedValue();
-                
+                setVisible(false);
                 if (usuarioSeleccionado == null) {
                     JOptionPane.showMessageDialog(ListarUsuarios.this, "Seleccione un usuario", "Aviso", JOptionPane.WARNING_MESSAGE);
                     return;

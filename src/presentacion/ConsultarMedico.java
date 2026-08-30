@@ -134,7 +134,7 @@ public class ConsultarMedico extends JInternalFrame {
         
         
         //LICENCIA
-        lblLicencia = new JLabel("Licencia");
+        lblLicencia = new JLabel("Licencia:");
         lblLicencia.setBounds(10, 270, 65, 14);
         panelContenido.add(lblLicencia);
         

@@ -22,6 +22,16 @@ public class DTPaciente extends DTUsuario{
 		this.reservas = reservas;
 	}
 	
+	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
+		super(nickname, nombre, apellido, correo);
+		this.fechaNacimiento = fechaNacimiento;
+		this.fechaIngreso = fechaIngreso;
+		this.ci = ci;
+		this.antecedentes = antecedentes;
+		this.reservas = null;
+	}
+	
+	
 	//AÑADIR CONSTRUCTOR CON RESERVAS
 	
 	public LocalDate getFechaNacimiento() { return fechaNacimiento; }

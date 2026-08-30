@@ -313,6 +313,7 @@ public class Principal {
         JMenuItem mntmNewMenuItem = new JMenuItem("Reserva de consulta");
         mntmNewMenuItem.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
+        		
         		resConsInternalFrame.agregarDias();
         		resConsInternalFrame.setVisible(true);
         		resConsInternalFrame.agregarPacientes();

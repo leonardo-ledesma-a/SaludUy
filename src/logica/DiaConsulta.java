@@ -9,6 +9,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.Iterator;
 
 public class DiaConsulta {
 
@@ -21,7 +24,7 @@ private float costo;
 
 private Clinica clinica;
 private Especialidad especialidad;
-private List<Consulta> consultas;
+private Map<String, Consulta> consultas;
 
 DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, Clinica clinica, Especialidad especialidad){
 	this.nombre = nombre;
@@ -32,7 +35,7 @@ DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInic
 	this.especialidad = especialidad;
 	float costoC = clinica.getcostoConsulta();
 	this.costo = (costoC + costoC * (especialidad.getCosto()/100));
-	this.consultas = new ArrayList<>();
+	this.consultas = new HashMap<>();
 	
 }
 
@@ -76,32 +79,31 @@ public void setCosto(float costo) {this.costo = costo;}
 
 public List<DTConsulta> getConsultas(){
 	List<DTConsulta> res = new ArrayList<>();
-	for (Consulta consulta : this.consultas) {
+	for (Consulta consulta : consultas.values()) {
 		res.add(consulta.getDTConsulta());
 	}
 	return res;
 }
 
 public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
-
-    int fin = this.consultas.size();
-    int i = 0;
+	Consulta entry = null;
+     Iterator<Consulta> it = consultas.values().iterator();
     boolean encontrado = false;
 
-    while ((!encontrado) && (i < fin)){
-        encontrado = consultas.get(i).getNombre().equals(nombreConsulta);
-        i++;
+    while ((!encontrado) && it.hasNext()){
+    	entry = it.next();
+        encontrado = entry.getNombre().equals(nombreConsulta);
     }
 
     if (encontrado) {
-        consultas.get(i - 1).agregarReserva(reserva);
+        entry.agregarReserva(reserva);
     }
 
     return encontrado;
 }
 
 public boolean existeConsultaNombre(String nombre) {
-	for(Consulta c : consultas) {
+	for(Consulta c : consultas.values()) {
 		if(c.getNombre().equals(nombre)) {
 			return true;
 		}
@@ -110,12 +112,12 @@ public boolean existeConsultaNombre(String nombre) {
 }
 
 public void agregarConsulta(Consulta c) {
-	consultas.add(c);
+	consultas.put(c.getNombre(), c);
 }
 
 public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
 	Consulta c = new Consulta(nombre,fecha,numSala,nroDisp,costo,m);
-	consultas.add(c);
+	consultas.put(nombre, c);
 	return c;
 }
 
@@ -125,7 +127,7 @@ public boolean existeMedicoEspecialidad(String nick) {
 
 public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
 	int error = 0;
-	for (Consulta c : consultas) {
+	for (Consulta c : consultas.values()) {
 		if (nombreConsulta.equals(c.getNombre())) {
 			boolean hayC = c.hayCupos();
 			if (hayC) {
@@ -143,7 +145,7 @@ public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
 
 public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	List<DTConsulta> resultado = new ArrayList<>();
-	for (Consulta c : consultas) {
+	for (Consulta c : consultas.values()) {
 		resultado.add(c.getDTConsulta());
 	}
 	
@@ -151,7 +153,7 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 }
 
 public DTConsultaMedico getConsultaMedico(String nombreConsulta) {
-	for (Consulta c :consultas) {
+	for (Consulta c :consultas.values()) {
 		if (nombreConsulta.equals(c.getNombre())) {
 			return (c.getConsultaMedico());
 		}

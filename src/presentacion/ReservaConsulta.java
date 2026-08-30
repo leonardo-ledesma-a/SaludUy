@@ -74,6 +74,7 @@ public class ReservaConsulta extends JInternalFrame {
             	boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getNroDisp()-dtc.getNroActual()+1, dtc.getCosto()); 
             	if (altaExitosa) {
             		JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
+            		comboBoxConsulta.removeItem(dtc);
             	}
             	else {
             		JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una consulta para el día seleccionado", "ERROR", JOptionPane.ERROR_MESSAGE);
@@ -167,5 +168,5 @@ public DTConsulta getConsultaSeleccionada() {
 	DTConsulta dtc = (DTConsulta) comboBoxConsulta.getSelectedItem();
 	return dtc;
 }
-    
+
 }

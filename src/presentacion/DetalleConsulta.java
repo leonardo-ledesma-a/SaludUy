@@ -172,6 +172,10 @@ public class DetalleConsulta extends JInternalFrame {
 		});
 		panelContenido.add(btnCerrar);
 	}
+	
+	public void setVentanaReserva(DetalleReserva dtr) {
+		this.ventanaReserva = dtr;
+	}
 
 
 	public void mostrarConsulta(DTConsulta detalle) {

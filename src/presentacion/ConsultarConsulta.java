@@ -3,7 +3,6 @@ package presentacion;
 import logica.IControladorDiaConsulta;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
-import datatypes.DTReserva;
 
 import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
@@ -22,7 +21,6 @@ public class ConsultarConsulta extends JInternalFrame {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
 	private DetalleConsulta ventanaDetalleCons;
-	private DetalleReserva ventanaDetalleRes;
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
 	private JComboBox<DTConsulta> comboConsultas;
@@ -130,9 +128,6 @@ public class ConsultarConsulta extends JInternalFrame {
 		this.ventanaDetalleCons = v;
 	}
 	
-	public void setVentanaDetalleRes(DetalleReserva v) {
-		this.ventanaDetalleRes = v;
-	}
 	
 	
 	

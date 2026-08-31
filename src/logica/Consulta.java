@@ -72,6 +72,10 @@ public class Consulta {
 	public String getNombre() {
 		return nombre;
 	}
+	
+	public DiaConsulta getDiaConsulta() {
+		return diaConsulta;
+	}
 /*	public LocalDate getFecha() {
 		return fecha;
 	}

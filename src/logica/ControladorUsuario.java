@@ -4,7 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import datatypes.DTPaciente;
+import excepciones.EspecialidadEnUsoException;
+
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.Mes;
@@ -123,18 +124,39 @@ public class ControladorUsuario implements IControladorUsuario{
 	    p.setAntecedentes(antecedentes);
 	}	
 	
-	/*
+
 	@Override
-	public void editarMedico(Medico m,String nombre, String apellido, String registro, Mes licencia, int costoAdicional, String web,
-			List<Especialidad> especialidades) {
-		m.setNombre(nombre);
-		m.setApellido(apellido);
-		m.setNroRegistro(registro);
-		m.setLicencia(licencia);
-		m.setCostoAdicional(costoAdicional);
-		m.setSitioWeb(web);
-		m.setEspecialidades(especialidades);
-	}*/
-	
-	
+	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
+	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
+	    HandlerUsuario hu = HandlerUsuario.getInstance();
+	    Usuario u = hu.obtenerMedico(nickname);
+	    Medico m = (Medico) u;
+	    
+	    HandlerEspecialidades he = HandlerEspecialidades.getInstance();
+	    List<String> especialidadesActuales = m.getEspecialidades();
+	    for (String especialidadVieja : especialidadesActuales) {
+	        if (!especialidades.contains(especialidadVieja)) {
+	            Especialidad objEspecialidadVieja = he.find(especialidadVieja);
+	            if (objEspecialidadVieja != null && m.tieneConsultaConEspecialidad(objEspecialidadVieja)) {
+	                throw new EspecialidadEnUsoException(especialidadVieja);
+	            }
+	        }
+	    }
+	    
+	    List<Especialidad> listaEspecialidades = new ArrayList<>();
+	    for (String especialidad : especialidades) {
+	        Especialidad objEspecialidad = he.find(especialidad);
+	        if (objEspecialidad != null) {
+	            listaEspecialidades.add(objEspecialidad);
+	        }
+	    
+	    }
+	    m.setNombre(nombre);
+	    m.setApellido(apellido);
+	    m.setNroRegistro(registro);
+	    m.setLicencia(licencia);
+	    m.setCostoAdicional(costoAdicional);
+	    m.setSitioWeb(web);
+	    m.setEspecialidades(listaEspecialidades);
+	}
 }

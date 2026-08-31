@@ -6,9 +6,9 @@ import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
-import datatypes.DTPaciente;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.EspecialidadEnUsoException;
 
 public interface IControladorUsuario {
 	
@@ -33,7 +33,7 @@ public interface IControladorUsuario {
 	void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento, 
             LocalDate fechaIngreso, String ci, String antecedentes);	
 	
-	/*void editarMedico(Medico m,String nombre,String apellido,String registro,
-				      Mes licencia,int costoAdicional,String web,List<Especialidad> especialidades);*/
+	void editarMedico(String nickname,String nombre,String apellido,String registro,
+				      Mes licencia,float costoAdicional,String web,List<String> especialidades) throws EspecialidadEnUsoException;
 	
 }

@@ -130,7 +130,7 @@ public class Principal {
     	consDConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
     	detalleConsInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
-    	consMedInternalFrame = new ConsultarMedico(ICU);
+    	consMedInternalFrame = new ConsultarMedico(ICU,ICE);
     	consMedInternalFrame.setVisible(false);
     	consMedInternalFrame.setVentanaConsulta(detalleConsInternalFrame);
     	
@@ -359,7 +359,6 @@ public class Principal {
         	}
         });
         menuConsultas.add(mntmNewMenuItem);
-        
     }	
     	
 

@@ -21,7 +21,7 @@ import java.awt.event.MouseEvent;
 @SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
 	private IControladorUsuario controladorU;
-	//private ConsultarConsulta ventanaConsulta;
+	private DetalleConsulta ventanaConsulta;
 	
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
@@ -197,13 +197,12 @@ public class ConsultarMedico extends JInternalFrame {
         scrollConsultas.setBounds(110, 501, 271, 100);
         panelContenido.add(scrollConsultas);
         
-        /*listaConsultas.addMouseListener(new MouseAdapter() {
+       /* listaConsultas.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2) {
                     DTConsulta consultaSeleccionada = listaConsultas.getSelectedValue();
                     if (consultaSeleccionada != null) {
-                        ventanaConsulta.llenarCampos(consultaSeleccionada);
-                        getDesktopPane().add(ventanaConsulta);
+                        ventanaConsulta.mostrarConsulta();
                         ventanaConsulta.setVisible(true);
                     }
                 }
@@ -211,6 +210,8 @@ public class ConsultarMedico extends JInternalFrame {
         });*/
          	
     }
+    
+   // public void set
     
     public void llenarCampos(DTMedico dtm) {
     	textFieldNombre.setText(dtm.getNombre());

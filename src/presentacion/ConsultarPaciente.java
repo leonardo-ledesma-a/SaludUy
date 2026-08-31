@@ -1,6 +1,7 @@
 package presentacion;
 
 import logica.IControladorUsuario;
+import datatypes.DTConsulta;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 
@@ -15,10 +16,14 @@ import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.time.format.DateTimeFormatter;
 
 @SuppressWarnings("serial")
 public class ConsultarPaciente extends JInternalFrame {
 	private IControladorUsuario controladorU;
+	private DetalleReserva ventanaReserva;
 	
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
@@ -174,7 +179,23 @@ public class ConsultarPaciente extends JInternalFrame {
         JScrollPane scrollReservas = new JScrollPane(listaReservas);
         scrollReservas.setBounds(125, 389, 271, 100);
         panelContenido.add(scrollReservas);
+        
+        listaReservas.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    DTReserva reservaSeleccionada = listaReservas.getSelectedValue();
+                    if (reservaSeleccionada != null) {
+                        ventanaReserva.mostrarReserva(reservaSeleccionada);
+                        ventanaReserva.setVisible(true);
+                    }
+                }
+            }
+        });
          	
+    }
+    
+    public void setVentanaReserva(DetalleReserva dtr) {
+    	this.ventanaReserva = dtr;
     }
     
     public void llenarCampos(DTPaciente dtp) {
@@ -182,8 +203,9 @@ public class ConsultarPaciente extends JInternalFrame {
     	textFieldApellido.setText(dtp.getApellido());
     	textFieldTipo.setText("Paciente");
     	textFieldCorreo.setText(dtp.getCorreo());
-    	textFieldFechaNacimiento.setText(dtp.getFechaNacimiento().toString());
-    	textFieldFechaIngreso.setText(dtp.getFechaIngreso().toString());
+    	DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    	textFieldFechaNacimiento.setText(dtp.getFechaNacimiento().format(formato));
+    	textFieldFechaIngreso.setText(dtp.getFechaIngreso().format(formato));
     	textFieldCI.setText(dtp.getCi());
     	textFieldAntecedentes.setText(dtp.getAntecedentes());    	
     	modeloLReservas.clear();

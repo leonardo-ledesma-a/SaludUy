@@ -78,6 +78,7 @@ public class ListarUsuarios extends JInternalFrame {
                 if (dtu instanceof DTMedico) {
                 	DTMedico dtm = (DTMedico) dtu;
                 	cnsMedico.llenarCampos(dtm);
+                	//cnsMedico.
                 	cnsMedico.setVisible(true);
                 	return;
                 } else {

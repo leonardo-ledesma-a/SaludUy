@@ -135,7 +135,7 @@ public class Principal {
     	
     	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);
-    	
+    	consPacInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
     	listarUInternalFrame = new ListarUsuarios(ICU);
     	listarUInternalFrame.setConsultaUsuarios(consMedInternalFrame, consPacInternalFrame);

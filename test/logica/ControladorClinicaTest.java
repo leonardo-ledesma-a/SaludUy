@@ -40,6 +40,10 @@ class ControladorClinicaTest {
 		controlador.altaClinica("d", "a", "a", 10, 10, null);
 		assertEquals(4, controlador.listarNombreClinicas().size());
 	}
+	@Test
+	void testLinkWeb() throws ClinicaRepetidaException {
+		controlador.altaClinica("a", "a", "a", 0, 0, "a");
+	}
 }
  	
 

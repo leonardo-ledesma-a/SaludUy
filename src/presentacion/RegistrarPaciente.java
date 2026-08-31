@@ -58,7 +58,7 @@ public class RegistrarPaciente extends JInternalFrame {
     private JButton btnCancelar;
 
 	
-    
+   
     
     protected void cmdRegistroPacienteActionPerformed(ActionEvent arg0) {
 		
@@ -86,13 +86,13 @@ public class RegistrarPaciente extends JInternalFrame {
         
         //Validar que la fecha de ingreso sea posterior a la fecha de nacimiento
         if (fechaIngreso.isBefore(fechaNacimiento)) {
-        	JOptionPane.showMessageDialog(this, "La fecha de ingreso debe ser posterior o igual a la fecha de nacimiento", "Error", JOptionPane.WARNING_MESSAGE);
+        	JOptionPane.showMessageDialog(this, "La fecha de ingreso debe ser posterior o igual a la fecha de nacimiento.", "Error", JOptionPane.WARNING_MESSAGE);
         	return;
         }
         
         //Validar que la fecha de nacimiento y la de ingresos no sean futuras al día presente
         if (fechaNacimiento.isAfter(LocalDate.now()) || fechaIngreso.isAfter(LocalDate.now())) {
-        	JOptionPane.showMessageDialog(this, "Las fechas ingresadas no pueden ser futuras", "Error", JOptionPane.WARNING_MESSAGE);
+        	JOptionPane.showMessageDialog(this, "Las fechas ingresadas no pueden ser futuras.", "Error", JOptionPane.WARNING_MESSAGE);
         	return;
         }
         
@@ -100,7 +100,7 @@ public class RegistrarPaciente extends JInternalFrame {
         try {
             Integer.parseInt(ci);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "La CI debe ser un numero.", "Registrar Usuario",
+            JOptionPane.showMessageDialog(this, "La CI debe ser un número.", "Alta Usuario",
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -108,12 +108,12 @@ public class RegistrarPaciente extends JInternalFrame {
         //Validar y crear paciente
         try {
         	controlUsr.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, ci , fechaIngreso, antecedentes);
-            JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario", JOptionPane.INFORMATION_MESSAGE);
             limpiarFormulario();
             setVisible(false);
         
         } catch (UsuarioRepetidoException e) {
-        	JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
+        	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
         }
         }
     	
@@ -133,7 +133,7 @@ public class RegistrarPaciente extends JInternalFrame {
         if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
         	|| correo.isBlank() || ci.isBlank() || antecedentes.isEmpty()
         	|| fechaNacimiento.isBlank() || fechaIngreso.isBlank()) {
-        	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Registrar Medico",
+        	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Alta Usuario",
                     JOptionPane.ERROR_MESSAGE);
         	return false;}
         return true;
@@ -159,12 +159,12 @@ public class RegistrarPaciente extends JInternalFrame {
 
         // Propiedades del JInternalFrame como dimensión, posición dentro del frame,
         // etc.
-        setResizable(true);
+        setResizable(false);
         setIconifiable(true);
         setMaximizable(true);
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
-        setTitle("Registrar un Paciente");
+        setTitle("Alta de Paciente");
         setBounds(10, 40, 575, 430);
         
         GridBagLayout gridBagLayout = new GridBagLayout();

@@ -18,17 +18,9 @@ import logica.IControladorDiaConsulta;
 import datatypes.DTUsuario;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
-/**
- * Ventana (InternalFrame) para la reserva de consultas.
- * Extraída de Principal.java para aislar su responsabilidad.
- *
- * @author TProg2017
- */
+
 public class ReservaConsulta extends JInternalFrame {
 
-    /**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
     private IControladorDiaConsulta ICDC;
@@ -77,14 +69,11 @@ public class ReservaConsulta extends JInternalFrame {
                 DTUsuario dt = getPacienteSeleccionado();
                 DTConsulta dtc = getConsultaSeleccionada();
                 try {
-                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), 
-                                                            dtc.getNroDisp() - dtc.getNroActual() + 1, dtc.getCosto());
+                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getCosto());
                     if (altaExitosa) {
                         JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
                         comboBoxConsulta.removeItem(dtc);
                         setVisible(false);
-                    } else {
-                        JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una reserva para la consulta seleccionada", "ERROR", JOptionPane.ERROR_MESSAGE);
                     }
                 } catch (PacienteYaTieneReservaException ex) {
                     JOptionPane.showMessageDialog(ReservaConsulta.this, ex.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);

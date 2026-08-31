@@ -20,7 +20,7 @@ public class HandlerDiaConsulta {
 		return instance;
 	}
 	
-	public boolean hayCuposConsulta(String nomConsulta) throws SinCuposDisponiblesException {
+	public boolean hayCuposConsulta(String nomConsulta) {
 		
 		for (DiaConsulta d: diasConsulta.values()) {
 			if (d.existeConsultaNombre (nomConsulta)) {
@@ -76,6 +76,16 @@ public class HandlerDiaConsulta {
 	
 	public void add(DiaConsulta dc) {
 		diasConsulta.put(dc.getNombre(), dc);
+	}
+	public int getNroActualConsulta(String nombreConsulta) {
+		for(DiaConsulta d : diasConsulta.values()){
+			Consulta encontrado = d.getConsulta(nombreConsulta);
+			if ( encontrado != null ) {
+				return encontrado.getNroActual();
+				
+			}
+		}
+		return 0;
 	}
 	public void limpiarInstancia() {
 		instance = null;

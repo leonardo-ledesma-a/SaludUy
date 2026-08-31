@@ -20,12 +20,15 @@ import javax.swing.SwingConstants;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.GridBagLayout;
+import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JFrame;
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.awt.event.ActionEvent;
+import java.awt.Color;
+import javax.swing.border.LineBorder;
 
 public class RegistrarMedico extends JInternalFrame{
 	private static final long serialVersionUID = 1L;
@@ -97,12 +100,12 @@ public class RegistrarMedico extends JInternalFrame{
         try {
         	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, sitioWeb, especialidades);
         	// Muestro éxito de la operación
-        	JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Registrar Usuario",JOptionPane.INFORMATION_MESSAGE);
+        	JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario",JOptionPane.INFORMATION_MESSAGE);
         	limpiarFormulario();
         	setVisible(false);
         } catch (UsuarioRepetidoException e) {
         	// Muestro error de registro
-        	JOptionPane.showMessageDialog(this, e.getMessage(), "Registrar Usuario", JOptionPane.ERROR_MESSAGE);
+        	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
           }
      
         }
@@ -121,8 +124,8 @@ public class RegistrarMedico extends JInternalFrame{
         
         if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
         	|| correo.isBlank() || nroRegistro.isBlank() || especialidades.isEmpty() 
-        	|| porAdicional.isBlank()) {
-        	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Registrar Medico",
+        	|| porAdicional.isBlank() || mesLicencia == null) {
+        	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos.", "Alta Medico",
                     JOptionPane.ERROR_MESSAGE);
         	return false;}
         return true;
@@ -151,14 +154,14 @@ public class RegistrarMedico extends JInternalFrame{
 
         // Propiedades del JInternalFrame como dimensión, posición dentro del frame,
         // etc.
-        setResizable(true);
+        setResizable(false);
         setIconifiable(true);
         setMaximizable(true);
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
-        setTitle("Registrar un Medico");
+        setTitle("Alta de Médico");
         setBounds(10, 40, 575, 430);
-        
+       
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0, 0, 0 };
         gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 60 };
@@ -166,7 +169,7 @@ public class RegistrarMedico extends JInternalFrame{
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
         getContentPane().setLayout(gridBagLayout);
         
-        lblIngreseTitulo = new JLabel("Datos del Medico:");
+        lblIngreseTitulo = new JLabel("Datos del Médico:");
         lblIngreseTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         GridBagConstraints gbc_lblIngreseTitulo = new GridBagConstraints();
         gbc_lblIngreseTitulo.fill = GridBagConstraints.BOTH;

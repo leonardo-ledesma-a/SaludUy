@@ -31,12 +31,12 @@ public class Paciente extends Usuario{
 	}
 	
 
-	/* public LocalDate getFechaNacimiento() { return fechaNacimiento; }
+	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
-	public LocalDate getFechaIngreso() { return fechaIngreso; }
+	/* public LocalDate getFechaIngreso() { return fechaIngreso; }
 	
 	public String getCi() { return ci; }
-	
+
 	public String getAntecedentes() { return antecedentes; } */
 	
 	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }

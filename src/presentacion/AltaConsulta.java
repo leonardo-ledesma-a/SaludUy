@@ -175,7 +175,7 @@ public class AltaConsulta extends JInternalFrame {
         			
         		}
         		catch(FechaNoCoincideException ex) {
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha no coincide con el dia del dia de consulta",
+        			JOptionPane.showMessageDialog(AltaConsulta.this, ex.getMessage(),
         					"Error",JOptionPane.ERROR_MESSAGE);
         		}
         		catch(NumberFormatException ex) {

@@ -88,11 +88,11 @@ public class ListarUsuarios extends JInternalFrame {
         btnEleccion.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String usuarioSeleccionado = listaU.getSelectedValue();
-                setVisible(false);
                 if (usuarioSeleccionado == null) {
                     JOptionPane.showMessageDialog(ListarUsuarios.this, "Seleccione un usuario", "Aviso", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
+                setVisible(false);
                 DTUsuario dtu = icu.seleccionarUsuario(usuarioSeleccionado);
                 if (dtu instanceof DTMedico) {
                 	DTMedico dtm = (DTMedico) dtu;

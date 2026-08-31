@@ -1,5 +1,6 @@
 package logica;
 
+import excepciones.PacienteYaTieneReservaException;
 import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;
@@ -20,7 +21,7 @@ public interface IControladorUsuario {
 	
 	List<DTUsuario> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,int nroPaciente,float costoReserva);
+	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,int nroPaciente,float costoReserva) throws PacienteYaTieneReservaException;
 	
 	List<DTReserva> listarReservas(String nickname);
 	

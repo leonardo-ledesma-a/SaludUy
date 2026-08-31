@@ -8,6 +8,7 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import java.util.ArrayList;
 import java.util.List;
+import excepciones.PacienteYaTieneReservaException;
 
 public class Paciente extends Usuario{
 	private LocalDate fechaNacimiento;
@@ -53,12 +54,12 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) {
+	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) throws PacienteYaTieneReservaException {
 		Reserva re;
 		for (Reserva r: reservas)
 		{
 		if (r.getNombreConsulta() == nombreConsulta) {
-			return null;
+			throw new PacienteYaTieneReservaException();
 		}
 	
 	}

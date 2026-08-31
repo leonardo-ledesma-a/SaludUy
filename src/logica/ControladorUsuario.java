@@ -8,6 +8,7 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.Mes;
+import excepciones.PacienteYaTieneReservaException;
 import excepciones.UsuarioRepetidoException;
 
 public class ControladorUsuario implements IControladorUsuario{
@@ -69,15 +70,12 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha, int nroPaciente,
-			float costoReserva) {
+			float costoReserva) throws PacienteYaTieneReservaException {
 		HandlerUsuario hp = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
 		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, false);
-		if (r != null) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		return hdc.agregarReservaConsulta(r, nombreConsulta);
-		}
-		return false;
 	}
 
 	@Override

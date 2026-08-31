@@ -13,7 +13,6 @@ public class Clinica {
 	private float costoConsulta;
 	private HashMap<String, DiaConsulta> diasconsulta;
 
-	public Clinica() {};
 	public Clinica(String nombre, String descripcion,
 			String direccion, float costoTicket, float costoConsulta,String sitioWeb){
 		    this.nombre = nombre;

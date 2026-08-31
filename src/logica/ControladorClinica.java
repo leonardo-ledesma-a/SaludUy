@@ -29,7 +29,7 @@ public class ControladorClinica implements IControladorClinica{
 	        throw new ClinicaRepetidaException();
 	    }
 	    Clinica clinica;
-	    if (sitioWeb == null) {
+	    if (sitioWeb != null) {
 	        clinica = new Clinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb);
 	    } else {
 	        clinica = new Clinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta);

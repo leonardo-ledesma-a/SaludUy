@@ -67,6 +67,10 @@ public class ReservaConsulta extends JInternalFrame {
 
         btnAltaReserva = new JButton("Alta reserva");
         btnAltaReserva.setBounds(306, 152, 140, 23);
+        btnAltaReserva.setEnabled(false);
+        
+
+    	
         btnAltaReserva.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
             	DTUsuario dt = getPacienteSeleccionado();
@@ -82,7 +86,14 @@ public class ReservaConsulta extends JInternalFrame {
             		JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una reserva para la consulta seleccionada", "ERROR", JOptionPane.ERROR_MESSAGE);
             	}
             }});
-       
+        
+        ActionListener verificarBoton = new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                boolean consultaSeleccionada = comboBoxConsulta.getSelectedItem() != null;
+                boolean pacienteSeleccionado = comboBoxPaciente.getSelectedItem() != null;
+                btnAltaReserva.setEnabled(consultaSeleccionada && pacienteSeleccionado);
+            }
+        };
         getContentPane().add(btnAltaReserva);
         
         comboBoxDiaConsulta = new JComboBox<DTDiaConsulta>();
@@ -110,11 +121,17 @@ public class ReservaConsulta extends JInternalFrame {
         });
         comboBoxConsulta.setEnabled(false);
         comboBoxConsulta.setBounds(178, 64, 366, 22);
+        comboBoxConsulta.addActionListener(verificarBoton);
         getContentPane().add(comboBoxConsulta);
         
         comboBoxPaciente = new JComboBox<DTUsuario>();
+        
         comboBoxPaciente.setBounds(178, 102, 366, 22);
+        comboBoxPaciente.addActionListener(verificarBoton);
         getContentPane().add(comboBoxPaciente);
+        
+        
+
     }
     /**
      * Inyecta la ventana de selección de día, usada por el botón "Seleccionar día".

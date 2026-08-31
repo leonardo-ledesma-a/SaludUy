@@ -2,6 +2,7 @@ package presentacion;
 
 import datatypes.DTMedico;
 import datatypes.DTConsulta;
+import logica.IControladorUsuario;
 
 import javax.swing.DefaultListCellRenderer;
 import java.awt.Component;
@@ -47,9 +48,11 @@ public class ConsultarMedico extends JInternalFrame {
     private JList<String> listaEspecialidad;
     private DefaultListModel<String> modeloLEspecialidad;
     private JPanel panelContenido;
+    private IControladorUsuario controladorU;
     
     
-    public ConsultarMedico(){
+    public ConsultarMedico(IControladorUsuario ICU){
+    	controladorU = ICU;
     	
     	setResizable(false);
         setIconifiable(true);

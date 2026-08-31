@@ -69,7 +69,7 @@ public class Paciente extends Usuario{
 		return re;
 	}
 
-/*	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
+	/*public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
 		return beneficiosPorAnio;
 	}
 
@@ -86,7 +86,7 @@ public class Paciente extends Usuario{
 
 	public void setReservas(List<Reserva> reservas) {
 		this.reservas = reservas;
-	}
+	}*/
 
 
 	public void setAntecedentes(String antecedentes) {
@@ -106,7 +106,7 @@ public class Paciente extends Usuario{
 
 	public void setCi(String ci) {
 		this.ci = ci;
-	}*/
+	}
 	
 	
 }

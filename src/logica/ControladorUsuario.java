@@ -109,17 +109,21 @@ public class ControladorUsuario implements IControladorUsuario{
 		return u.obtenerDTUsuario();
 	}
 
-	/*@Override
-	public void editarPaciente(Paciente p,String nombre, String apellido, LocalDate fechaNacimiento, String ci,
-			LocalDate fechaIngreso, String antecedentes) {
-		p.setNombre(nombre);
-		p.setApellido(apellido);
-		p.setFechaNacimiento(fechaNacimiento);
-		p.setCi(ci);
-		p.setFechaIngreso(fechaIngreso);
-		p.setAntecedentes(antecedentes);		
-	}
-
+	@Override
+	public void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento,
+	                            LocalDate fechaIngreso, String ci, String antecedentes) {
+	    HandlerUsuario hu = HandlerUsuario.getInstance();
+	    Usuario u = hu.obtenerPaciente(nickname);
+	    Paciente p = (Paciente) u;
+	    p.setNombre(nombre);
+	    p.setApellido(apellido);
+	    p.setFechaNacimiento(fechaNacimiento);
+	    p.setCi(ci);
+	    p.setFechaIngreso(fechaIngreso);
+	    p.setAntecedentes(antecedentes);
+	}	
+	
+	/*
 	@Override
 	public void editarMedico(Medico m,String nombre, String apellido, String registro, Mes licencia, int costoAdicional, String web,
 			List<Especialidad> especialidades) {

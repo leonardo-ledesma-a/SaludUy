@@ -114,13 +114,13 @@ public Usuario obtenerPaciente(String nickname) {
 }
 
 
-/*public Usuario obtenerMedico(String nickname) {
+public Usuario obtenerMedico(String nickname) {
 	Usuario m = users.get(nickname);
 	if (m instanceof Medico) {
 		return m;
 	}
 	return null;
-}*/
+}
 
 public void limpiarInstancia() {
 	instance = null;

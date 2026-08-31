@@ -130,11 +130,11 @@ public class Principal {
     	consDConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
     	detalleConsInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
-    	consMedInternalFrame = new ConsultarMedico();
+    	consMedInternalFrame = new ConsultarMedico(ICU);
     	consMedInternalFrame.setVisible(false);
     	consMedInternalFrame.setVentanaConsulta(detalleConsInternalFrame);
     	
-    	consPacInternalFrame = new ConsultarPaciente();
+    	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);
     	consPacInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	

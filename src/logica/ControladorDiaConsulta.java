@@ -8,7 +8,6 @@ import java.util.List;
 import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
 import excepciones.FechaNoCoincideException;
-import excepciones.SinCuposDisponiblesException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import datatypes.DiaSemana;
 import datatypes.DTConsulta;

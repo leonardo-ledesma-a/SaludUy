@@ -171,8 +171,8 @@ public class Principal {
     	frmSaludUy.getContentPane().add(altaEspInternalFrame);
     	frmSaludUy.getContentPane().add(consDConsInternalFrame);
     	frmSaludUy.getContentPane().add(detalleDiaInternalFrame);
-    	frmSaludUy.getContentPane().add(detalleConsInternalFrame);
     	frmSaludUy.getContentPane().add(detalleResInternalFrame);
+    	frmSaludUy.getContentPane().add(detalleConsInternalFrame);
     	frmSaludUy.getContentPane().add(consConsInternalFrame);
     	frmSaludUy.getContentPane().add(consResConsInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);

@@ -4,7 +4,6 @@ import excepciones.PacienteYaTieneReservaException;
 import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;
-import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import java.util.List;

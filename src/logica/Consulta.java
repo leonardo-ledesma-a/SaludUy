@@ -16,7 +16,6 @@ public class Consulta {
 	private String nombre;
 	private LocalDate fecha;
 	private int numSala;
-	static private int contador = 0;
 	private int nroDisp;
 	private int nroActual;
 	private float costo;
@@ -24,16 +23,16 @@ public class Consulta {
 	private Map<Integer,Reserva> reservas; //usar Integer en el map
 	private DiaConsulta diaConsulta;
 	
-	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico) {
-		contador++;
-		this.nroActual = contador;
+	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta) {
+		this.nroActual = 1;
 		this.nombre=nombre;
 		this.fecha=fecha;
-		this.numSala=numSala;
-		this.nroDisp=nroDisp;
+		this.numSala = numSala;
+		this.nroDisp = nroDisp;
 		this.costo=costo;
 		this.medico=medico;
-		reservas= new HashMap<>();
+		this.reservas= new HashMap<>();
+		this.diaConsulta = diaConsulta;
 	}
 	
 	/* public String getNickMedico() {
@@ -98,6 +97,8 @@ public class Consulta {
 	
 	public void agregarReserva(Reserva r) {
 		reservas.put(r.getNroPaciente(), r);
+		nroActual++;
+		nroDisp--;
 		r.setConsulta(this);
 	}
 	

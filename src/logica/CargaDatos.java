@@ -9,6 +9,9 @@ import java.time.LocalTime;
 
 public class CargaDatos {
 	
+	private CargaDatos() {
+	}
+	
 	public static void cargar() {
 		Fabrica f = Fabrica.getInstance();
 		IControladorEspecialidad ICE = f.getIControladorEspecialidad();

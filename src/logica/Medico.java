@@ -31,7 +31,7 @@ public class Medico extends Usuario {
 	
 	//contructor sin sitioweb
 	
-	Medico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional,List<Especialidad> especialidades){ //faltaba especialidades
+/*	Medico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional,List<Especialidad> especialidades){ //faltaba especialidades
 		super(nickname, nombre, apellido, correo);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -39,17 +39,17 @@ public class Medico extends Usuario {
 		this.sitioWeb = "";
 		this.especialidades=especialidades;
 		this.consultas= new ArrayList<>();
-	}
+	}*/
 	
 	//getters
 	
-	public String getNroRegistro() {return this.nroRegistro;}
+	/*public String getNroRegistro() {return this.nroRegistro;}*/
 	
-	public Mes getLicencia() {return this.licencia;}
+	/*public Mes getLicencia() {return this.licencia;}*/
 	
 	public float getCostoAdicional() {return this.costoAdicional;}
 	
-	public String getSitioWeb() {return this.sitioWeb;}
+	/*public String getSitioWeb() {return this.sitioWeb;}*/
 	
 	public List<String> getEspecialidades() {
 		List<String> listaEs = new ArrayList<>();
@@ -61,13 +61,13 @@ public class Medico extends Usuario {
 	
 	//setters
 	
-	public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
+	/* public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
 	
 	public void setLicencia(Mes licencia) {this.licencia = licencia;}
 	
 	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;}
 	
-	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;}
+	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;} */
 	
 	
 	
@@ -87,9 +87,9 @@ public class Medico extends Usuario {
 		return res;
 	}
 	
-	public void setEspecialidades(List<Especialidad> especialidades) {
+	/*public void setEspecialidades(List<Especialidad> especialidades) {
 		this.especialidades = especialidades;
-	}
+	} */
 	
 	public boolean tieneEspecialidad(Especialidad e) {
 		for(Especialidad esp : especialidades) { //recorro la lista 

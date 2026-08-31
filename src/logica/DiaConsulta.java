@@ -47,11 +47,11 @@ public void asociarDiaConsultaEspecialidad() {
 
 public String getNombre() {return nombre;}
 
-public String getDescripcion() {return descripcion;}
+/* public String getDescripcion() {return descripcion;} */
 
 public DiaSemana getDia() {return dia;}
 
-public LocalTime getHoraInicio() {return horaInicio;}
+/* public LocalTime getHoraInicio() {return horaInicio;} */
 
 public Especialidad getEspecialidad() {return especialidad;}
 
@@ -64,7 +64,7 @@ public DTDiaConsulta getDTDiaConsulta() {
 
 //setters 
 
-public void setNombre(String nombre) {this.nombre = nombre;}
+/* public void setNombre(String nombre) {this.nombre = nombre;}
 
 public void setDescripcion(String descripcion) {this.descripcion = descripcion;}
 
@@ -72,7 +72,7 @@ public void setDia(DiaSemana dia) {this.dia = dia;}
 
 public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
 
-public void setCosto(float costo) {this.costo = costo;}
+public void setCosto(float costo) {this.costo = costo;} */
 
 
 public List<DTConsulta> getConsultas(){
@@ -106,11 +106,11 @@ public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int n
 	return c;
 }
 
-public boolean existeMedicoEspecialidad(String nick) {
+/* public boolean existeMedicoEspecialidad(String nick) {
 	return especialidad.existsMedico(nick);
-}
+}*/ /* es excepcion */
 
-public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
+/* public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);
 	if (c == null) {
 		return 0;
@@ -122,16 +122,16 @@ public int disponibleReserva(String nicknamePaciente, String nombreConsulta) {
 		return 2;
 	}
 	return 0;
-}
+} */ /* Es una excepcion */
 
-public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
+/*public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	List<DTConsulta> resultado = new ArrayList<>();
 	for (Consulta c : consultas.values()) {
 		resultado.add(c.getDTConsulta());
 	}
 	
 	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado));
-}
+}*/ //comentado por que creo que no se usa
 
 public DTConsulta getConsultaMedico(String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);

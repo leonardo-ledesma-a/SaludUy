@@ -30,7 +30,7 @@ public class Especialidad {
 		return costo;
 	}
 
-	public void setCosto(int costo) {
+/*	public void setCosto(int costo) {
 		this.costo = costo;
 	}
 
@@ -48,8 +48,8 @@ public class Especialidad {
 
 	public void setDiasConsulta(Map<String, DiaConsulta> diasConsulta) {
 		this.diasConsulta = diasConsulta;
-	}
-
+	} 
+*/
 	public void add(DiaConsulta dc) {
 		diasConsulta.put(dc.getNombre(), dc);
 	}

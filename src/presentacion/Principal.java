@@ -52,6 +52,7 @@ public class Principal {
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
 	private IControladorEspecialidad ICE;
+	private AltaBeneficioAnual altaBenAnInternalFrame;
 	private AltaEspecialidad altaEspInternalFrame;
 	private AltaDiaConsulta altaDiaConsulta;
 	private AltaClinica altaClinica;
@@ -97,6 +98,9 @@ public class Principal {
     	
     	altaEspInternalFrame = new AltaEspecialidad(ICE);
     	altaEspInternalFrame.setVisible(false);
+    	
+    	altaBenAnInternalFrame = new AltaBeneficioAnual(ICU);
+    	altaBenAnInternalFrame.setVisible(false);
     	
     	altaDiaConsulta = new AltaDiaConsulta(ICDC,ICC,ICE);
         altaDiaConsulta.setVisible(false);
@@ -175,6 +179,7 @@ public class Principal {
     	frmSaludUy.getContentPane().add(detalleConsInternalFrame);
     	frmSaludUy.getContentPane().add(consConsInternalFrame);
     	frmSaludUy.getContentPane().add(consResConsInternalFrame);
+    	frmSaludUy.getContentPane().add(altaBenAnInternalFrame);
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
         frmSaludUy.getContentPane().add(consultaClinica);
@@ -212,6 +217,15 @@ public class Principal {
         	}
         });
         
+        //Ventana AltaBeneficioAnual
+        JMenuItem menuAltaBeneficioAnual = new JMenuItem("Alta Beneficio Anual");
+        menuAltas.add(menuAltaBeneficioAnual);
+        menuAltaBeneficioAnual.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		altaBenAnInternalFrame.cargarPacientes();
+        		altaBenAnInternalFrame.setVisible(true);
+        	}
+        });
         
         //Ventana ConsultarDiaDeConsulta
         JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");

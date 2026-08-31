@@ -28,10 +28,10 @@ public interface IControladorUsuario {
 	
 	DTUsuario seleccionarUsuario(String nickname);
 	
-	void editarPaciente(Paciente p,String nombre,String apellido,LocalDate fechaNacimiento,String ci,
+	/*void editarPaciente(Paciente p,String nombre,String apellido,LocalDate fechaNacimiento,String ci,
 				        LocalDate fechaIngreso,String antecedentes);
 	
 	void editarMedico(Medico m,String nombre,String apellido,String registro,
-				      Mes licencia,int costoAdicional,String web,List<Especialidad> especialidades);
+				      Mes licencia,int costoAdicional,String web,List<Especialidad> especialidades);*/
 	
 }

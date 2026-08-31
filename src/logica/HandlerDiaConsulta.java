@@ -77,6 +77,16 @@ public class HandlerDiaConsulta {
 	public void add(DiaConsulta dc) {
 		diasConsulta.put(dc.getNombre(), dc);
 	}
+	public int getNroActualConsulta(String nombreConsulta) {
+		for(DiaConsulta d : diasConsulta.values()){
+			Consulta encontrado = d.getConsulta(nombreConsulta);
+			if ( encontrado != null ) {
+				return encontrado.getNroActual();
+				
+			}
+		}
+		return 0;
+	}
 	public void limpiarInstancia() {
 		instance = null;
 	}

@@ -55,11 +55,11 @@ public class CargaDatos {
 			ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
 			
 			//RESERVAS
-			ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1, 1656f);
-			ICU.altaReserva("mar.fernandez", "Cardiología 240826", LocalDate.of(2026, 7, 27), 2, 1324.8f);
-			ICU.altaReserva("s.lopez", "Pediatría 080926", LocalDate.of(2026, 8, 27), 1, 1097.25f);
-			ICU.altaReserva("lgomez", "Pediatría 080926", LocalDate.of(2026, 8, 28), 2, 1097.25f);
-			ICU.altaReserva("mar.fernandez", "Medicina General 090926", LocalDate.of(2026, 8, 29), 1, 1056f);
+			ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f);
+			ICU.altaReserva("mar.fernandez", "Cardiología 240826", LocalDate.of(2026, 7, 27), 1324.8f);
+			ICU.altaReserva("s.lopez", "Pediatría 080926", LocalDate.of(2026, 8, 27),1097.25f);
+			ICU.altaReserva("lgomez", "Pediatría 080926", LocalDate.of(2026, 8, 28),1097.25f);
+			ICU.altaReserva("mar.fernandez", "Medicina General 090926", LocalDate.of(2026, 8, 29),1056f);
 		}
 		catch (Exception e) {
 			e.printStackTrace();

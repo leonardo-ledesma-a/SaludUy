@@ -45,6 +45,10 @@ public void asociarDiaConsultaEspecialidad() {
 	especialidad.add(this);
 }
 
+public Consulta getConsulta(String nombreConsulta) {
+	return consultas.get(nombreConsulta);
+}
+
 public String getNombre() {return nombre;}
 
 /* public String getDescripcion() {return descripcion;} */

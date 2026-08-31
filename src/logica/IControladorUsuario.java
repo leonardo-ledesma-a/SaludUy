@@ -21,7 +21,7 @@ public interface IControladorUsuario {
 	
 	List<DTUsuario> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,int nroPaciente,float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
+	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
 	
 	List<DTReserva> listarReservas(String nickname);
 	

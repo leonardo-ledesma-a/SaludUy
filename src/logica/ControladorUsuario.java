@@ -70,7 +70,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha, int nroPaciente,
+	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha,
 			float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
 		
 		HandlerUsuario hp = HandlerUsuario.getInstance();
@@ -79,6 +79,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		if (!hdc.hayCuposConsulta(nombreConsulta)) {
 		throw new SinCuposDisponiblesException();
 		}
+		int nroPaciente = hdc.getNroActualConsulta(nombreConsulta);
 		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, false);
 		return hdc.agregarReservaConsulta(r, nombreConsulta);
 		

@@ -216,7 +216,7 @@ class ControladorUsuarioTest {
 	
 	//ALTA RESERVA
 	@Test
-		void testAltaReserva() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException {
+		void testAltaReserva() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -238,7 +238,7 @@ class ControladorUsuarioTest {
 	
 	//Falta arreglar el throw en alta reserva
 	@Test
-		void testAltaReservaConsultaRepetida() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException {
+		void testAltaReservaConsultaRepetida() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);

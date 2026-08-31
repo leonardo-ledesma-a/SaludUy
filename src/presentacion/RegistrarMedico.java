@@ -14,7 +14,6 @@ import javax.swing.JScrollPane;
 import javax.swing.BoxLayout;
 import java.util.ArrayList;
 import javax.swing.JComboBox;
-import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -38,7 +37,7 @@ public class RegistrarMedico extends JInternalFrame{
     private JTextField textFieldApellido;
     private JTextField textFieldCorreo;
     private JTextField textFieldNroRegistro;
-    private JComboBox  comboBoxMesLicencia;
+    private JComboBox<Mes>  comboBoxMesLicencia;
     private JTextField textFieldWeb;
     private JPanel panelEspecialidades;
     private List<JCheckBox> checkBoxEspecialidades;

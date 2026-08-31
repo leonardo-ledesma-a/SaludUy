@@ -1,9 +1,7 @@
 package presentacion;
 
-import logica.IControladorUsuario;
 import datatypes.DTMedico;
 import datatypes.DTConsulta;
-import datatypes.DTReserva;
 
 import javax.swing.DefaultListCellRenderer;
 import java.awt.Component;
@@ -11,24 +9,18 @@ import java.awt.Color;
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JButton;
 import javax.swing.JTextField;
-import javax.swing.JOptionPane;
 import javax.swing.JList;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 @SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
-	private IControladorUsuario controladorU;
 	private DetalleConsulta ventanaConsulta;
 	
     private JTextField textFieldNombre;
@@ -57,8 +49,7 @@ public class ConsultarMedico extends JInternalFrame {
     private JPanel panelContenido;
     
     
-    public ConsultarMedico(IControladorUsuario icu){
-    	controladorU = icu;
+    public ConsultarMedico(){
     	
     	setResizable(false);
         setIconifiable(true);

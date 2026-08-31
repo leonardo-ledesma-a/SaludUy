@@ -1,7 +1,5 @@
 package presentacion;
 
-import logica.IControladorUsuario;
-import datatypes.DTConsulta;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 
@@ -11,9 +9,7 @@ import java.awt.Color;
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JButton;
 import javax.swing.JTextField;
-import javax.swing.JOptionPane;
 import javax.swing.JList;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
@@ -21,16 +17,12 @@ import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.format.DateTimeFormatter;
 
 @SuppressWarnings("serial")
 public class ConsultarPaciente extends JInternalFrame {
-	private IControladorUsuario controladorU;
 	private DetalleReserva ventanaReserva;
 	
     private JTextField textFieldNombre;
@@ -56,8 +48,7 @@ public class ConsultarPaciente extends JInternalFrame {
     private DefaultListModel<DTReserva> modeloLReservas; 
     
     
-    public ConsultarPaciente(IControladorUsuario icu){
-    	controladorU = icu;
+    public ConsultarPaciente(){
     	
     	setResizable(false);
         setIconifiable(true);
@@ -217,7 +208,6 @@ public class ConsultarPaciente extends JInternalFrame {
         JScrollPane scrollAntecedentes = new JScrollPane(textAreaAntecedentes);
         scrollAntecedentes.setBounds(125, 459, 271, 80);
         panelContenido.add(scrollAntecedentes);
-        panelContenido.add(textAreaAntecedentes);
          	
     }
     

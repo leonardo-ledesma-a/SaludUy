@@ -33,12 +33,12 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 
 	
-	@Override
+	/*@Override
 	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDC);
 		return (dc.disponibleReserva(nicknameP, nombreC));
-	}
+	}*/
 	
 	
 	@Override

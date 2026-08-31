@@ -1,0 +1,252 @@
+package logica;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.List;
+
+import datatypes.DTDiaConsulta;
+import datatypes.DTConsulta;
+import datatypes.DiaSemana;
+import datatypes.Mes;
+import excepciones.UsuarioRepetidoException;
+import excepciones.EspecialidadRepetidaException;
+import excepciones.ClinicaRepetidaException;
+import excepciones.DiaConsultaRepetidoException;
+import excepciones.ConsultaRepetidaException;
+import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.FechaNoCoincideException;
+
+class ControladorDiaConsultaTest {
+
+	@BeforeEach
+	void setUp() {
+		HandlerUsuario.getInstance().limpiarInstancia();
+		HandlerDiaConsulta.getInstance().limpiarInstancia();
+		HandlerClinica.getInstance().limpiarInstancia();
+		HandlerEspecialidades.getInstance().limpiarInstancia();
+	}
+
+	//ALTA DIA CONSULTA
+	@Test
+	void testAltaDiaConsulta() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+
+		List<DTDiaConsulta> lista = ICD.listarDiasConsultas();
+		assertNotNull(lista);
+		assertEquals(1, lista.size());
+		assertEquals("Cardiología - Lunes", lista.get(0).getNombre());
+	}
+
+	@Test
+	void testAltaDiaConsultaNombreRepetido() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+
+		assertThrows(DiaConsultaRepetidoException.class, () -> {
+			ICD.altaDiaConsulta("Cardiología - Lunes", "Otra descripción", DiaSemana.Martes, LocalTime.parse("10:00"), "Hospital Británico", "Cardiología");
+		});
+	}
+
+	//ALTA CONSULTA
+	@Test
+	void testAltaConsulta() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"));
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+
+		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
+		assertNotNull(lista);
+		assertEquals(1, lista.size());
+		assertEquals("Cardiología 240826", lista.get(0).getNombre());
+	}
+
+	@Test
+	void testAltaConsultaNombreRepetido() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"));
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+
+		assertThrows(ConsultaRepetidaException.class, () -> {
+			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+		});
+	}
+
+	@Test
+	void testAltaConsultaMedicoNoTieneEspecialidad() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+		ICE.crearEspecialidad("Pediatría", 10);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("bsilva", "Bruno", "Silva", "bruno.silva@hospital.com", "REG1002", Mes.Julio, 5f, "", Arrays.asList("Pediatría"));
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+
+		assertThrows(MedicoNoTieneEspecialidadException.class, () -> {
+			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "bsilva", "Cardiología - Lunes");
+		});
+	}
+
+	@Test
+	void testAltaConsultaFechaNoCoincide() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"));
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		//Día de consulta es Lunes
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+
+		assertThrows(FechaNoCoincideException.class, () -> {
+			//25/08/2026 es un martes, no coincide con el día de consulta (Lunes)
+			ICD.altaConsulta("Cardiología 250826", LocalDate.of(2026, 8, 25), 101, 3, "ana.perez", "Cardiología - Lunes");
+		});
+	}
+
+	//LISTAR DIAS CONSULTA
+	@Test
+	void testListarDiasConsultas() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+		ICE.crearEspecialidad("Pediatría", 10);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+		ICC.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, "https://www.casmu.com.uy/");
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+		ICD.altaDiaConsulta("Pediatría - Martes", "Atención pediátrica semanal", DiaSemana.Martes, LocalTime.parse("14:00"), "CASMU", "Pediatría");
+
+		List<DTDiaConsulta> lista = ICD.listarDiasConsultas();
+		assertNotNull(lista);
+		assertEquals(2, lista.size());
+	}
+
+	@Test
+	void testListarDiasConsultasVacio() {
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		List<DTDiaConsulta> lista = ICD.listarDiasConsultas();
+		assertNotNull(lista);
+		assertTrue(lista.isEmpty());
+	}
+
+	//LISTAR CONSULTAS DE UN DIA
+	@Test
+	void testListarConsultasDiaConsulta() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"));
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+
+		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
+		assertNotNull(lista);
+		assertEquals(2, lista.size());
+	}
+
+	@Test
+	void testListarConsultasDiaConsultaVacio() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+
+		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
+		assertNull(lista);
+	}
+
+	//SELECCIONAR CONSULTA MEDICO
+	@Test
+	void testSeleccionarConsultaMedico() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"));
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+
+		DTConsulta dtc = ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
+		assertNotNull(dtc);
+		assertEquals("Cardiología 240826", dtc.getNombre());
+		assertEquals("Ana", dtc.getNombreMedico());
+	}
+
+	@Test
+	void testSeleccionarConsultaMedicoInexistente() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+
+		DTConsulta dtc = ICD.seleccionarConsultaMedico("Cardiología - Lunes", "No Existe");
+		assertNull(dtc);
+	}
+}

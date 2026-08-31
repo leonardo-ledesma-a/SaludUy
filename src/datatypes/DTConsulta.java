@@ -26,14 +26,14 @@ public class DTConsulta {
 		this.nombreMedico = nombreMedico;
 	}
 	
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
+	/*public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
 		this.nroDisp=nroDisp;
 		this.costo=costo;
 		this.nroActual = 0;
-	}
+	}*/
 	public int getNroActual() {
 		return nroActual;
 	}

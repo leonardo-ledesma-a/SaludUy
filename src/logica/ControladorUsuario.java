@@ -101,7 +101,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		return u.obtenerDTUsuario();
 	}
 
-	@Override
+	/*@Override
 	public void editarPaciente(Paciente p,String nombre, String apellido, LocalDate fechaNacimiento, String ci,
 			LocalDate fechaIngreso, String antecedentes) {
 		p.setNombre(nombre);
@@ -122,7 +122,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		m.setCostoAdicional(costoAdicional);
 		m.setSitioWeb(web);
 		m.setEspecialidades(especialidades);
-	}
+	}*/
 	
 	
 }

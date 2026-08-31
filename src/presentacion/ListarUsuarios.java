@@ -5,8 +5,12 @@ import datatypes.DTUsuario;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 
-import java.util.List;
 
+import java.util.List;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.BorderFactory;
+import java.awt.Component;
+import java.awt.Color;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
@@ -51,6 +55,21 @@ public class ListarUsuarios extends JInternalFrame {
         	);
         
         listaU = new JList<String>();
+        listaU.setCellRenderer(new DefaultListCellRenderer() {
+        @Override
+        public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                    boolean isSelected, boolean cellHasFocus) {
+                
+        	Component lineas = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);   
+            ((javax.swing.JComponent) lineas).setBorder(
+                    BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY), 
+                    BorderFactory.createEmptyBorder(5, 8, 5, 8) 
+                    )
+                );
+                return lineas;
+            }
+        });
         JScrollPane scrollPane = new JScrollPane(listaU);
         getContentPane().add(scrollPane, BorderLayout.CENTER);
         

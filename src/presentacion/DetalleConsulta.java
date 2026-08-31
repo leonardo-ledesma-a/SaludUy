@@ -1,15 +1,27 @@
 package presentacion;
 
 import datatypes.DTConsulta;
+import datatypes.DTReserva;
 
 import java.time.format.DateTimeFormatter;
+
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.BorderFactory;
+import java.awt.Component;
+import java.awt.Color;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JTextField;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 
 public class DetalleConsulta extends JInternalFrame {
@@ -27,9 +39,12 @@ public class DetalleConsulta extends JInternalFrame {
 	private JLabel lblNumSala;
 	private JLabel lblNroDisp;
 	private JLabel lblCosto;
+	private JLabel lblReservas;
 	private JButton btnCerrar;
 	private JPanel panelContenido;
-
+	private JList<DTReserva> listaReservas;
+	private DefaultListModel<DTReserva> modeloLReservas;
+	private DetalleReserva ventanaReserva;
 
 	public DetalleConsulta() {
 		setResizable(false);
@@ -103,6 +118,49 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldCosto.setEditable(false);
 		textFieldCosto.setBounds(170, 223, 250, 25);
 		panelContenido.add(textFieldCosto);
+		
+		//RESERVAS
+        lblReservas = new JLabel("Reservas:");
+        lblReservas.setBounds(10, 354, 65, 14);
+        panelContenido.add(lblReservas);
+        
+        listaReservas = new JList<DTReserva>();
+        listaReservas.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                        boolean isSelected, boolean cellHasFocus) {
+                    
+            	Component lineas = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);   
+                ((javax.swing.JComponent) lineas).setBorder(
+                        BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY), 
+                        BorderFactory.createEmptyBorder(5, 8, 5, 8) 
+                        )
+                    );
+                    return lineas;
+                }
+            });
+        listaReservas.setBounds(125, 347, 271, 100);
+        panelContenido.add(listaReservas);
+        modeloLReservas = new DefaultListModel<>();
+        listaReservas.setModel(modeloLReservas);
+        
+        JScrollPane scrollReservas = new JScrollPane(listaReservas);
+        scrollReservas.setBounds(125, 347, 271, 100);
+        panelContenido.add(scrollReservas);
+        
+        listaReservas.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    DTReserva reservaSeleccionada = listaReservas.getSelectedValue();
+                    if (reservaSeleccionada != null) {
+                        ventanaReserva.mostrarReserva(reservaSeleccionada);
+                        ventanaReserva.setVisible(true);
+                    }
+                }
+            }
+        });
+		
 
 		//CERRAR
 		btnCerrar = new JButton("Cerrar");

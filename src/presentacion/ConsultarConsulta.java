@@ -26,13 +26,10 @@ public class ConsultarConsulta extends JInternalFrame {
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
 	private JComboBox<DTConsulta> comboConsultas;
-	private JComboBox<DTReserva> comboReservas;
 	private JLabel lblDiasConsulta;
-	private JLabel lblReservas;
 	private JLabel lblConsultas;
 	private JButton btnConsultarDia;
 	private JButton btnConsultarConsulta;
-	private JButton btnConsultarReserva;
 	private JButton btnCerrar;
 	private JPanel panelContenido;
 	
@@ -46,7 +43,7 @@ public class ConsultarConsulta extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Consultar una Consulta");
-		setBounds(30, 30, 450, 350);
+		setBounds(30, 30, 450, 250);
 		
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
@@ -81,26 +78,9 @@ public class ConsultarConsulta extends JInternalFrame {
 		btnConsultarConsulta.setEnabled(false);
 		panelContenido.add(btnConsultarConsulta);
 		
-		
-		
-		//RESERVAS
-		lblReservas = new JLabel("Reserva:");
-		lblReservas.setBounds(20, 190, 110, 20);
-		panelContenido.add(lblReservas);
-		
-		comboReservas = new JComboBox<DTReserva>();
-		comboReservas.setBounds(140, 188, 250, 25);
-		comboReservas.setEnabled(false);
-		panelContenido.add(comboReservas);
-		
-		btnConsultarReserva = new JButton("Consultar");
-		btnConsultarReserva.setBounds(20, 222, 110, 25);
-		btnConsultarReserva.setEnabled(false);
-		panelContenido.add(btnConsultarReserva);
-		
 		//CERRAR
 		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(280, 222, 110, 25);
+		btnCerrar.setBounds(320, 180, 110, 25);
 		btnCerrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
@@ -141,30 +121,6 @@ public class ConsultarConsulta extends JInternalFrame {
 				ventanaDetalleCons.mostrarConsulta(detalle);
 				ventanaDetalleCons.setVisible(true);
 				ventanaDetalleCons.toFront();
-				
-				
-				comboReservas.removeAllItems();
-				for (DTReserva r : detalle.getReservas()) {
-					comboReservas.addItem(r);
-				}
-				comboReservas.setSelectedIndex(-1);
-				comboReservas.setEnabled(true);
-				btnConsultarReserva.setEnabled(true);
-			}
-		});
-		
-		
-		btnConsultarReserva.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				DTReserva r = (DTReserva) comboReservas.getSelectedItem();
-				//se fija si selecciona un reserva y sino tira un mensaje
-				if (r == null) {
-					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una reserva", "Error", JOptionPane.WARNING_MESSAGE);
-					return;
-				}
-				ventanaDetalleRes.mostrarReserva(r);
-				ventanaDetalleRes.setVisible(true);
-				ventanaDetalleRes.toFront();
 			}
 		});
 		
@@ -201,9 +157,6 @@ public class ConsultarConsulta extends JInternalFrame {
 		comboConsultas.removeAllItems();
 		comboConsultas.setEnabled(false);
 		btnConsultarConsulta.setEnabled(false);
-		comboReservas.removeAllItems();
-		comboReservas.setEnabled(false);
-		btnConsultarReserva.setEnabled(false);
 	}
 	
 	

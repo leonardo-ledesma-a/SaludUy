@@ -96,6 +96,9 @@ public class ControladorUsuario implements IControladorUsuario{
 	public DTUsuario seleccionarUsuario(String nickname) {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Usuario u = hu.obtenerUsuario(nickname);
+		if (u == null) {
+			return null;
+		}
 		return u.obtenerDTUsuario();
 	}
 

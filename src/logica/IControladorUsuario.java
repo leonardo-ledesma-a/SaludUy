@@ -38,5 +38,5 @@ public interface IControladorUsuario {
 	
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
 	
-	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets)
+	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets);
 }

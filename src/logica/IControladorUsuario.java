@@ -8,6 +8,7 @@ import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.BeneficioAnualRepetidoException;
 
 public interface IControladorUsuario {
 	
@@ -35,4 +36,7 @@ public interface IControladorUsuario {
 	void editarMedico(Medico m,String nombre,String apellido,String registro,
 				      Mes licencia,int costoAdicional,String web,List<Especialidad> especialidades);*/
 	
+	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
+	
+	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets)
 }

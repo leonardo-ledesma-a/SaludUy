@@ -1,27 +1,26 @@
 package logica;
 
 public class BeneficioAnual {
-	private int anio;
-	private int tickets;
-	private int consultas;
+	private final int anio;
+	private int cantidadOrdenes;
+	private int cantidadTickets;
 	private final Paciente paciente;
 	
-	public BeneficioAnual(int anio, int tickets, int consultas, Paciente paciente) {
+	public BeneficioAnual(int anio, int cantOrdenes, int cantTickets, Paciente paciente) {
 		this.anio = anio;
-		this.tickets = tickets;
-		this.consultas = consultas;
+		this.cantidadOrdenes = cantOrdenes;
+		this.cantidadTickets = cantTickets;
 		this.paciente = paciente;
 	}
 	
 	public int getAnio() { return anio; }
-	public void setAnio(int anio) { this.anio = anio; }
 	
-	public int getTickets() { return tickets; }
-	public void setTickets(int tickets) { this.tickets = tickets; }
+	public int getCantidadOrdenes() { return cantidadOrdenes; }
+	public void setCantidadOrdenes(int cantOrdenes) { this.cantidadOrdenes = cantOrdenes; }
 	
-	public int getConsultas() { return consultas; }
-	public void setConsultas(int consultas) { this.consultas = consultas; }
+	public int getCantidadTickets() { return cantidadTickets; }
+	public void setCantidadTickets(int cantTickets) { this.cantidadTickets = cantTickets; }
 	
-	public Paciente getPaciente(Paciente paciente) { return this.paciente;}
+	public Paciente getPaciente() { return this.paciente;}
 	
 }

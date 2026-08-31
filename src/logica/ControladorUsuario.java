@@ -11,6 +11,7 @@ import datatypes.Mes;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioRepetidoException;
+import excepciones.BeneficioAnualRepetidoException;
 
 public class ControladorUsuario implements IControladorUsuario{
 	
@@ -131,5 +132,21 @@ public class ControladorUsuario implements IControladorUsuario{
 		m.setEspecialidades(especialidades);
 	}*/
 	
+	@Override
+	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerPaciente(nicknamePaciente);
+		if (p.tieneBeneficio(anio)) {
+			throw new BeneficioAnualRepetidoException(anio); 
+		}
+		p.crearBeneficioAnual(anio, cantOrdenes, cantTickets);
+	}
+	
+	@Override
+	public void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerPaciente(nicknamePaciente);
+		p.editarBeneficioAnual(anio, cantOrdenes, cantTickets);
+	}
 	
 }

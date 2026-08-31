@@ -5,6 +5,9 @@ import datatypes.DTMedico;
 import datatypes.DTConsulta;
 import datatypes.DTReserva;
 
+import javax.swing.DefaultListCellRenderer;
+import java.awt.Component;
+import java.awt.Color;
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -12,9 +15,13 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 import javax.swing.JList;
+import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
+
+import java.awt.Color;
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -151,6 +158,21 @@ public class ConsultarMedico extends JInternalFrame {
         panelContenido.add(lblEspecialidad);
          
         listaEspecialidad = new JList<String>();
+        listaEspecialidad.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                        boolean isSelected, boolean cellHasFocus) {
+                    
+            	Component lineas = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);   
+                ((javax.swing.JComponent) lineas).setBorder(
+                        BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY), 
+                        BorderFactory.createEmptyBorder(5, 8, 5, 8) 
+                        )
+                    );
+                    return lineas;
+                }
+            });
         modeloLEspecialidad = new DefaultListModel<String>();
         listaEspecialidad.setModel(modeloLEspecialidad);
         listaEspecialidad.setBounds(110, 305, 271, 30);
@@ -189,6 +211,21 @@ public class ConsultarMedico extends JInternalFrame {
         panelContenido.add(lblConsulta);
   
         listaConsultas = new JList<DTConsulta>();
+        listaConsultas.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                        boolean isSelected, boolean cellHasFocus) {
+                    
+            	Component lineas = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);   
+                ((javax.swing.JComponent) lineas).setBorder(
+                        BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY), 
+                        BorderFactory.createEmptyBorder(5, 8, 5, 8) 
+                        )
+                    );
+                    return lineas;
+                }
+            });
         modeloLConsulta = new DefaultListModel<>();
         listaConsultas.setModel(modeloLConsulta);
         listaConsultas.setBounds(110, 501, 271, 100);

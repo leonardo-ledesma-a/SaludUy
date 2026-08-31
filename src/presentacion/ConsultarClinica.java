@@ -8,6 +8,7 @@ import javax.swing.JInternalFrame;
 
 import logica.IControladorClinica;
 import datatypes.DTClinica;
+import datatypes.DTConsulta;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,6 +20,8 @@ public class ConsultarClinica extends JInternalFrame{
 	private JLabel lblClinica;
 	private JComboBox<String>clinicas;
 	private JButton btnConsultar;
+	
+	private DetalleClinica ventanaDetalleClinica; 
 	
 	public void cargarClinicas() {
 	    clinicas.removeAllItems();
@@ -51,31 +54,29 @@ public class ConsultarClinica extends JInternalFrame{
 		btnConsultar.setBounds(10, 65, 120, 20);
 		
 		btnConsultar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				//obtengo clinica selecc
-				String nombreClinica = (String) clinicas.getSelectedItem();
+		    public void actionPerformed(ActionEvent e) {
 
-				DTClinica clinica = ICC.seleccionarClinica(nombreClinica);
-				
-				//verifico que este seleccionada una clinica
-				if(clinica==null) {
-					JOptionPane.showMessageDialog(ConsultarClinica.this, "Debe seleccionar una Clinica",
-							"Error",JOptionPane.ERROR_MESSAGE); //ERROR MESSAGE UNA EQUIS
-					return;
-				}
-				JOptionPane.showMessageDialog(ConsultarClinica.this, "Nombre: "+ clinica.getNombre()+"\nDescripcion: "+ clinica.getDescripcion()+
-				"\nDireccion: "+ clinica.getDireccion()+ "\nSitioWeb: "+ clinica.getSitioWeb()+ "\nCosto del Ticket: "+ clinica.getCostoTicket()+
-				"\nCosto de Consulta: $"+ clinica.getCostoConsulta(),
-				"Consulta Clinica",JOptionPane.INFORMATION_MESSAGE); //INFORMATION MESSAGE SALE UN TICK
-				
-			}
-			
+		        String nombreClinica = (String) clinicas.getSelectedItem();
+
+		        if (nombreClinica == null) {
+		        	JOptionPane.showMessageDialog(ConsultarClinica.this,"Debe seleccionar una Clinica","Error",JOptionPane.WARNING_MESSAGE);
+		            return;
+		        }
+
+		        DTClinica clinica = ICC.seleccionarClinica(nombreClinica);
+
+		        ventanaDetalleClinica.mostrarClinica(clinica);
+		        ventanaDetalleClinica.setVisible(true);
+		        ventanaDetalleClinica.toFront();
+		    }
 		});
 		getContentPane().add(btnConsultar);
 
 	
 	}
 		
-	
+	public void setVentanaDetalleClinica(DetalleClinica c) {
+		this.ventanaDetalleClinica= c;
+	}
 
 }

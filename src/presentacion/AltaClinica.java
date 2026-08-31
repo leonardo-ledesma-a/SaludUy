@@ -112,15 +112,18 @@ public class AltaClinica extends JInternalFrame {
         		String Web= textFieldSitioWeb.getText();
         		//verifico que no falte lo necesario
         		if(nombre.isEmpty()||descripcion.isEmpty()||direccion.isEmpty()||costoTicketTexto.isEmpty()||costoOrdenTexto.isEmpty()) {
-        			JOptionPane.showMessageDialog(AltaClinica.this,"Debe completar todos los campos obligatorios");
-        			return;
-        			
+        			JOptionPane.showMessageDialog(AltaClinica.this,"Debe completar todos los campos obligatorios","Error",JOptionPane.ERROR_MESSAGE);
+        			return;        			
         		}
         		else { 
         			try {
         				//convierto a float
             			float costoTicket= Float.parseFloat(costoTicketTexto);
             			float costoOrden= Float.parseFloat(costoOrdenTexto);
+                		if(costoTicket<0 || costoOrden<0) {
+                			JOptionPane.showMessageDialog(AltaClinica.this, "Debe Ingresar costos mayores o iguales a cero","Error" ,JOptionPane.ERROR_MESSAGE);
+                			return;
+                		}
         	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden,Web);
         	        	JOptionPane.showMessageDialog(AltaClinica.this,"La Clinica fue registrada con exito",
         	        		    "AltaClinica",JOptionPane.INFORMATION_MESSAGE);

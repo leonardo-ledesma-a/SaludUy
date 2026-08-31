@@ -44,6 +44,7 @@ public class Principal {
 	private ConsultarDiaDeConsulta consDConsInternalFrame;
 	private DetalleDiaConsulta detalleDiaInternalFrame;
 	private DetalleConsulta detalleConsInternalFrame;
+	private DetalleClinica detalleClinica;
 	private DetalleReserva detalleResInternalFrame;
 	private ConsultarConsulta consConsInternalFrame;
 	private ConsultarReservaConsulta consResConsInternalFrame;
@@ -109,6 +110,10 @@ public class Principal {
         
         consultaClinica= new ConsultarClinica(ICC);
         consultaClinica.setVisible(false);
+        
+        detalleClinica = new DetalleClinica();
+        detalleClinica.setVisible(false);
+        consultaClinica.setVentanaDetalleClinica(detalleClinica);
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
@@ -173,6 +178,7 @@ public class Principal {
         frmSaludUy.getContentPane().add(altaClinica);
         frmSaludUy.getContentPane().add(altaConsulta);
         frmSaludUy.getContentPane().add(consultaClinica);
+        frmSaludUy.getContentPane().add(detalleClinica);
     	frmSaludUy.getContentPane().add(listarUInternalFrame);
     	frmSaludUy.getContentPane().add(consMedInternalFrame);	
     	frmSaludUy.getContentPane().add(consPacInternalFrame);

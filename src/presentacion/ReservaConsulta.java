@@ -16,6 +16,7 @@ import datatypes.DTPaciente;
 import javax.swing.JComboBox;
 import logica.IControladorDiaConsulta;
 import datatypes.DTUsuario;
+import excepciones.PacienteYaTieneReservaException;
 /**
  * Ventana (InternalFrame) para la reserva de consultas.
  * Extraída de Principal.java para aislar su responsabilidad.
@@ -72,19 +73,23 @@ public class ReservaConsulta extends JInternalFrame {
     	
         btnAltaReserva.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-            	DTUsuario dt = getPacienteSeleccionado();
-            	DTConsulta dtc = getConsultaSeleccionada();
-            	boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getNroDisp()-dtc.getNroActual()+1, dtc.getCosto()); 
-            	if (altaExitosa) {
-            		JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
-            		comboBoxConsulta.removeItem(dtc);
-            		setVisible(false);
-            		return;
-            	}
-            	else {
-            		JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una reserva para la consulta seleccionada", "ERROR", JOptionPane.ERROR_MESSAGE);
-            	}
-            }});
+                DTUsuario dt = getPacienteSeleccionado();
+                DTConsulta dtc = getConsultaSeleccionada();
+                try {
+                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), 
+                                                            dtc.getNroDisp() - dtc.getNroActual() + 1, dtc.getCosto());
+                    if (altaExitosa) {
+                        JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
+                        comboBoxConsulta.removeItem(dtc);
+                        setVisible(false);
+                    } else {
+                        JOptionPane.showMessageDialog(ReservaConsulta.this, "El usuario ya tiene una reserva para la consulta seleccionada", "ERROR", JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (PacienteYaTieneReservaException ex) {
+                    JOptionPane.showMessageDialog(ReservaConsulta.this, ex.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
         
         ActionListener verificarBoton = new ActionListener() {
             public void actionPerformed(ActionEvent e) {

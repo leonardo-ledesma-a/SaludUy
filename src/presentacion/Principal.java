@@ -122,13 +122,13 @@ public class Principal {
     	detalleDiaInternalFrame.setVisible(false);
     	consDConsInternalFrame.setVentanaDetalleDia(detalleDiaInternalFrame);
     	
-    	detalleConsInternalFrame = new DetalleConsulta();
-    	detalleConsInternalFrame.setVisible(false);
-    	consDConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
-    	
     	detalleResInternalFrame = new DetalleReserva();
     	detalleResInternalFrame.setVisible(false);
     	
+    	detalleConsInternalFrame = new DetalleConsulta();
+    	detalleConsInternalFrame.setVisible(false);
+    	consDConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
+    	detalleConsInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
     	consMedInternalFrame = new ConsultarMedico();
     	consMedInternalFrame.setVisible(false);
@@ -145,7 +145,6 @@ public class Principal {
     	consConsInternalFrame = new ConsultarConsulta(ICDC);
     	consConsInternalFrame.setVisible(false);
     	consConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
-    	consConsInternalFrame.setVentanaDetalleRes(detalleResInternalFrame);
     	
     	consResConsInternalFrame = new ConsultarReservaConsulta(ICU);
     	consResConsInternalFrame.setVisible(false);

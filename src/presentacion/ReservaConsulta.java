@@ -18,17 +18,9 @@ import logica.IControladorDiaConsulta;
 import datatypes.DTUsuario;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
-/**
- * Ventana (InternalFrame) para la reserva de consultas.
- * Extraída de Principal.java para aislar su responsabilidad.
- *
- * @author TProg2017
- */
+
 public class ReservaConsulta extends JInternalFrame {
 
-    /**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
     private IControladorDiaConsulta ICDC;

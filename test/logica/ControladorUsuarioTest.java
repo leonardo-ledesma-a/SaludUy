@@ -21,6 +21,7 @@ import excepciones.ConsultaRepetidaException;
 import excepciones.ClinicaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
+import excepciones.PacienteYaTieneReservaException;
 
 class ControladorUsuarioTest {
 	
@@ -216,7 +217,7 @@ class ControladorUsuarioTest {
 	
 	//ALTA RESERVA
 	@Test
-		void testAltaReserva() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException {
+		void testAltaReserva() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -238,7 +239,7 @@ class ControladorUsuarioTest {
 	
 	//Falta arreglar el throw en alta reserva
 	@Test
-		void testAltaReservaConsultaRepetida() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException {
+		void testAltaReservaConsultaRepetida() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -261,4 +262,18 @@ class ControladorUsuarioTest {
 		}
 	
 	//SELECCIONAR USUARIO
+	@Test
+		void testSeleccionarUsuario() throws UsuarioRepetidoException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			DTUsuario dtu = ICU.seleccionarUsuario("lgomez");
+			assertEquals("lgomez", dtu.getNickname());
+	}
+	
+	@Test
+		void testSeleccionarUsuarioVacio() throws UsuarioRepetidoException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			DTUsuario dtu = ICU.seleccionarUsuario("lgomez");
+			assertNull(dtu);
+		}
 }

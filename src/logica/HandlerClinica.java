@@ -47,4 +47,8 @@ public void add(Clinica clinica) {
 	clinicas.put(clinica.getNombre(),clinica);
 }
 
+public void limpiarInstancia() {
+	instance = null;
+}
+
 }

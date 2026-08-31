@@ -8,7 +8,11 @@ import logica.IControladorUsuario;
 import logica.IControladorEspecialidad;
 import datatypes.Mes;
 
-import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JCheckBox;
+import javax.swing.JScrollPane;
+import javax.swing.BoxLayout;
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
@@ -36,10 +40,10 @@ public class RegistrarMedico extends JInternalFrame{
     private JTextField textFieldNroRegistro;
     private JComboBox  comboBoxMesLicencia;
     private JTextField textFieldWeb;
-    private JList<String> listEspecialidades;
+    private JPanel panelEspecialidades;
+    private List<JCheckBox> checkBoxEspecialidades;
     private JTextField textFieldPorcentajeAdicional;
     
-    private String[] especialidadesDisponibles;
     
     private JLabel lblIngreseNroRegistro;
     private JLabel lblIngreseMesLicencia;
@@ -73,7 +77,7 @@ public class RegistrarMedico extends JInternalFrame{
         String nroRegistro = this.textFieldNroRegistro.getText();
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
-        List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
+        List<String> especialidades = getEspecialidadesSeleccionadas();
         
         
 
@@ -113,7 +117,7 @@ public class RegistrarMedico extends JInternalFrame{
         String correo = this.textFieldCorreo.getText();
         String nroRegistro = this.textFieldNroRegistro.getText();
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
-        List<String> especialidades = this.listEspecialidades.getSelectedValuesList();
+        List<String> especialidades = this.getEspecialidadesSeleccionadas();
         String porAdicional = this.textFieldPorcentajeAdicional.getText();
         
         if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
@@ -133,8 +137,10 @@ public class RegistrarMedico extends JInternalFrame{
         textFieldCorreo.setText("");
         textFieldNroRegistro.setText("");
         comboBoxMesLicencia.setSelectedItem(null);
-        listEspecialidades.clearSelection();
         textFieldPorcentajeAdicional.setText("");
+        for (JCheckBox check : checkBoxEspecialidades) {
+        	check.setSelected(false);
+        }
         
     }
     
@@ -156,7 +162,7 @@ public class RegistrarMedico extends JInternalFrame{
         
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0, 0, 0 };
-        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 30 };
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 60 };
         gridBagLayout.columnWeights = new double[] { 0.5, 0.5, 0.5, 0.5, Double.MIN_VALUE };
         gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
         getContentPane().setLayout(gridBagLayout);
@@ -328,7 +334,6 @@ public class RegistrarMedico extends JInternalFrame{
         //Especialidades
         
         
-        String [] especialidadesDisponibles = controlEsp.getNombreEspecialidades();
         lblIngreseEspecialidades = new JLabel("Especialidades:");
         lblIngreseEspecialidades.setHorizontalAlignment(SwingConstants.RIGHT);
         GridBagConstraints gbc_lblIngreseEspecialidades= new GridBagConstraints();
@@ -339,14 +344,18 @@ public class RegistrarMedico extends JInternalFrame{
         getContentPane().add(lblIngreseEspecialidades, gbc_lblIngreseEspecialidades);
         
         
-        listEspecialidades = new JList<String>(especialidadesDisponibles);
+        panelEspecialidades = new JPanel();
+        panelEspecialidades.setLayout(new BoxLayout(panelEspecialidades, BoxLayout.Y_AXIS));
+        checkBoxEspecialidades = new ArrayList<JCheckBox>();
+        
+        JScrollPane scrollEspecialidades = new JScrollPane(panelEspecialidades);
         GridBagConstraints gbc_textFieldEspecialidades= new GridBagConstraints();
         gbc_textFieldEspecialidades.gridwidth = 2;
         gbc_textFieldEspecialidades.fill = GridBagConstraints.BOTH;
         gbc_textFieldEspecialidades.insets = new Insets(0, 0, 5, 0);
         gbc_textFieldEspecialidades.gridx = 1;
         gbc_textFieldEspecialidades.gridy = 8;
-        getContentPane().add(listEspecialidades, gbc_textFieldEspecialidades);
+        getContentPane().add(scrollEspecialidades, gbc_textFieldEspecialidades);
         textFieldCorreo.setColumns(10);
         
 
@@ -421,6 +430,24 @@ public class RegistrarMedico extends JInternalFrame{
     }
     
     public void cargarEspecialidades() {
-    	listEspecialidades.setListData(controlEsp.getNombreEspecialidades());
+    	panelEspecialidades.removeAll();
+    	checkBoxEspecialidades.clear();
+    	for (String nombre : controlEsp.getNombreEspecialidades()) {
+    		JCheckBox check = new JCheckBox(nombre);
+    		checkBoxEspecialidades.add(check);
+    		panelEspecialidades.add(check);
+    	}
+    	panelEspecialidades.revalidate();
+    	panelEspecialidades.repaint();
+    }
+    
+    public List<String> getEspecialidadesSeleccionadas() {
+    	List<String> res = new ArrayList<String>();
+    	for (JCheckBox check : checkBoxEspecialidades) {
+    		if (check.isSelected()) {
+    			res.add(check.getText());
+    		}
+    	}
+    	return res;
     }
 }

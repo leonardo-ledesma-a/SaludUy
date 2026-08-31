@@ -40,4 +40,7 @@ public class HandlerEspecialidades{
 		}
 		return lista;
 	}
+	public void limpiarInstancia() {
+		instance = null;
+	}
 }

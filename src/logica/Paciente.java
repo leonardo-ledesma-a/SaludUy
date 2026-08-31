@@ -28,7 +28,7 @@ public class Paciente extends Usuario{
 		this.beneficiosPorAnio = new HashMap<>();
 	}
 	
-	
+
 	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
 	public LocalDate getFechaIngreso() { return fechaIngreso; }
@@ -53,11 +53,11 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) {
+	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) {
 		Reserva re;
 		for (Reserva r: reservas)
 		{
-		if (r.getFecha().equals(fecha)) {
+		if (r.getNombreConsulta() == nombreConsulta) {
 			return null;
 		}
 	

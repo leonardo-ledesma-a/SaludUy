@@ -72,7 +72,7 @@ public class ControladorUsuario implements IControladorUsuario{
 			float costoReserva) {
 		HandlerUsuario hp = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
-		Reserva r = p.crearReserva(fecha, nroPaciente, costoReserva, false);
+		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, false);
 		if (r != null) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		return hdc.agregarReservaConsulta(r, nombreConsulta);

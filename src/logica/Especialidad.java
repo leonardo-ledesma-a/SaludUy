@@ -16,15 +16,15 @@ public class Especialidad {
 		diasConsulta = new HashMap<>();
 	}
 
-	public Especialidad() {}
+	/* public Especialidad() {}*/
 
 	public String getNombre() {
 		return nombre;
 	}
 
-	public void setNombre(String nombre) {
+/*	public void setNombre(String nombre) {
 		this.nombre = nombre;
-	}
+	}*/
 
 	public float getCosto() {
 		return costo;
@@ -54,13 +54,13 @@ public class Especialidad {
 		diasConsulta.put(dc.getNombre(), dc);
 	}
 
-	public boolean existsMedico(String nick) {
+/*	public boolean existsMedico(String nick) {
 		return medicos.containsKey(nick);
 	}
 
 	public Medico findMedico(String nick) {
 		return medicos.get(nick);
-	}
+	}*/
 }
 
 

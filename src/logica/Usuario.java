@@ -29,9 +29,9 @@ abstract class Usuario {
 	
 	//setters
 	 
-	 public void setNombre(String nombre) {this.nombre = nombre;}
+/*	 public void setNombre(String nombre) {this.nombre = nombre;}
 
-	 public void setApellido(String apellido) {this.apellido = apellido;}
+	 public void setApellido(String apellido) {this.apellido = apellido;}*/
 
 	
 	//metodos

@@ -96,9 +96,9 @@ public boolean existeConsultaNombre(String nombreConsulta) {
 	return consultas.containsKey(nombreConsulta);
 }
 
-public void agregarConsulta(Consulta c) {
+/*public void agregarConsulta(Consulta c) {
 	consultas.put(c.getNombre(), c);
-}
+}*/
 
 public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
 	Consulta c = new Consulta(nombre,fecha,numSala,nroDisp,costo,m);

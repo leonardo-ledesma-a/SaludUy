@@ -36,7 +36,7 @@ public class Consulta {
 		reservas= new HashMap<>();
 	}
 	
-	public String getNickMedico() {
+	/* public String getNickMedico() {
 		return medico.getNickname();
 	}
 	
@@ -51,7 +51,7 @@ public class Consulta {
 	
 	public String getNombreDiaConsulta() {
 		return diaConsulta.getNombre();
-	}
+	} */
 	
 	public List<DTReserva> getDTReservas(){
 		List<DTReserva> reservs= new ArrayList<>();
@@ -73,7 +73,7 @@ public class Consulta {
 	public String getNombre() {
 		return nombre;
 	}
-	public LocalDate getFecha() {
+/*	public LocalDate getFecha() {
 		return fecha;
 	}
 	public int getNumSala() {
@@ -87,14 +87,14 @@ public class Consulta {
 	}
 	public Medico getMedico() {
 		return medico;
-	}
+	} 
 	public List<Reserva> getReservas(){
 		List<Reserva> reservs= new ArrayList<>();
 		for(Reserva r : reservas.values()) {
 			reservs.add(r);
 		}
 		return reservs;
-	}
+	}*/
 	
 	public void agregarReserva(Reserva r) {
 		reservas.put(r.getNroPaciente(), r);
@@ -105,17 +105,17 @@ public class Consulta {
 		medico.agregarConsulta(this);
 	}
 	
-	public boolean hayCupos() {
+/*	public boolean hayCupos() {
 		return (nroDisp > 0);
-	}
+	}*/
 	
 
-public boolean yaReservado(String nicknamePaciente) {
+/* public boolean yaReservado(String nicknamePaciente) {
 		for (Reserva r : reservas.values()) {
 			if (nicknamePaciente.equals(r.getNickPaciente())) {
 				return true;
 			}
 		}
 		return false;
-	}
+	} */
 }

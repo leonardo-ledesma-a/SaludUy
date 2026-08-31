@@ -61,7 +61,7 @@ public class Clinica {
 	public float getcostoConsulta() {
 		return costoConsulta;
 	};
-	public void setNombre(String nombre) {
+/*	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	};
 	public void setDescripcion(String descripcion) {
@@ -78,7 +78,7 @@ public class Clinica {
 	};
 	public void setsitioWeb(String sitioWeb) {
 		this.sitioWeb = sitioWeb;
-	}
+	}*/
 	public void add(DiaConsulta dia) {
 		this.diasconsulta.put(dia.getNombre(), dia);
 	}
@@ -90,11 +90,11 @@ public class Clinica {
 		return DT;
 		
 	}
-	public boolean altaDiaConsulta(String nombreDC, String nombreClinica, 
+	/* public boolean altaDiaConsulta(String nombreDC, String nombreClinica, 
 			String descripcion, DiaSemana dia, LocalTime horaInicio, String especialidad) {
 		return false;
 	};
 	public boolean exists(String nombreDiaConsulta) {
 		return diasconsulta.containsKey(nombreDiaConsulta);
-	}
+	}*/
 }

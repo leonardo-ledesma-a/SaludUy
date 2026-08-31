@@ -11,15 +11,15 @@ public class Reserva {
 	private Paciente paciente;
 	private Consulta consulta;
 
-	public LocalDate getFecha() {
+/*	public LocalDate getFecha() {
 		return this.fecha;
-	};
+	};*/
 
 	public int getNroPaciente() {
 		return this.nroPaciente;
 	}
 
-	public float getCosto() {
+/*	public float getCosto() {
 		return this.costo;
 	}
 
@@ -53,14 +53,14 @@ public class Reserva {
 	
 	public void setPaciente(Paciente paciente) {
 		this.paciente = paciente;
-	}
+	}*/
 	
 	public void setConsulta(Consulta consulta) {
 		this.consulta = consulta;
 	}
 
-	public Reserva() {
-	};
+	/*public Reserva() {
+	};*/
 
 	public Reserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio, Paciente paciente) {
 		this.fecha = fecha;
@@ -70,20 +70,20 @@ public class Reserva {
 		this.paciente = paciente;
 	};
 
-	Reserva(Reserva obj) {
+/*	Reserva(Reserva obj) {
 		this.fecha = obj.fecha;
 		this.nroPaciente = obj.nroPaciente;
 		this.costo = obj.costo;
-	};
+	};*/
 
 	public DTReserva getDTReserva() {
 		DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre());
 		return DT;
 	};
 
-	public String getNickPaciente() {
+	 public String getNickPaciente() {
 		return (paciente.getNickname());
-	}
+	} 
 	
 	public String getNombreConsulta() {
 		return (consulta.getNombre());

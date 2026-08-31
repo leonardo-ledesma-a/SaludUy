@@ -31,4 +31,7 @@ public class Fabrica {
 		IControladorEspecialidad ice = new ControladorEspecialidad();
 		return ice;
 	}
+	public void limpiarInstancia() {
+		instance = null;
+	}
 }

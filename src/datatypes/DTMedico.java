@@ -53,7 +53,7 @@ public class DTMedico extends DTUsuario {
 	public List<DTConsulta> getConsultas() {
 		return consultas;
 	}
-
+	
 	public List<String> getEspecialidades() {
 		return especialidades;
 	}

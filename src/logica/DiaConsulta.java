@@ -4,7 +4,6 @@ import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsultaDetallado;
-import datatypes.DTConsultaMedico;
 import java.time.LocalDate;
 import java.util.List;
 import java.time.LocalTime;
@@ -134,10 +133,10 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado));
 }
 
-public DTConsultaMedico getConsultaMedico(String nombreConsulta) {
+public DTConsulta getConsultaMedico(String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);
 	if (c != null) {
-		return c.getConsultaMedico();
+		return c.getDTConsulta();
 	}
 	return null;
 }

@@ -3,6 +3,7 @@ package presentacion;
 import logica.IControladorUsuario;
 import datatypes.DTMedico;
 import datatypes.DTConsulta;
+import datatypes.DTReserva;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JFrame;
@@ -197,21 +198,23 @@ public class ConsultarMedico extends JInternalFrame {
         scrollConsultas.setBounds(110, 501, 271, 100);
         panelContenido.add(scrollConsultas);
         
-       /* listaConsultas.addMouseListener(new MouseAdapter() {
+       listaConsultas.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2) {
                     DTConsulta consultaSeleccionada = listaConsultas.getSelectedValue();
                     if (consultaSeleccionada != null) {
-                        ventanaConsulta.mostrarConsulta();
+                        ventanaConsulta.mostrarConsulta(consultaSeleccionada);
                         ventanaConsulta.setVisible(true);
                     }
                 }
             }
-        });*/
+        });
          	
     }
     
-   // public void set
+    public void setVentanaConsulta (DetalleConsulta dtc) {
+    	this.ventanaConsulta = dtc;
+	}	
     
     public void llenarCampos(DTMedico dtm) {
     	textFieldNombre.setText(dtm.getNombre());

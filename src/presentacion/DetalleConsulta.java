@@ -1,6 +1,6 @@
 package presentacion;
 
-import datatypes.DTConsultaMedico;
+import datatypes.DTConsulta;
 
 import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
@@ -116,7 +116,7 @@ public class DetalleConsulta extends JInternalFrame {
 	}
 
 
-	public void mostrarConsulta(DTConsultaMedico detalle) {
+	public void mostrarConsulta(DTConsulta detalle) {
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		textFieldNombre.setText(detalle.getNombre());
 		textFieldMedico.setText(detalle.getNombreMedico());

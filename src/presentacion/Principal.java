@@ -132,6 +132,7 @@ public class Principal {
     	
     	consMedInternalFrame = new ConsultarMedico(ICU);
     	consMedInternalFrame.setVisible(false);
+    	consMedInternalFrame.setVentanaConsulta(detalleConsInternalFrame);
     	
     	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);

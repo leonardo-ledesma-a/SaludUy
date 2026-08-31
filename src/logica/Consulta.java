@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 import datatypes.DTReserva;
 import datatypes.DTConsulta;
-import datatypes.DTConsultaMedico;
+
 
 
 public class Consulta {
@@ -64,17 +64,9 @@ public class Consulta {
 	}
 	
 	public DTConsulta getDTConsulta() {
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual);
-		return res;
-	}
-	
-	public DTConsultaMedico getConsultaMedico() {
+		List<DTReserva> reservas = this.getDTReservas();
 		String nombreMedico = medico.getNombre();
-		List<DTReserva> listReservas = new ArrayList<>();
-		for (Reserva r : reservas.values()) {
-			listReservas.add(r.getDTReserva());
-		}
-		DTConsultaMedico res = new DTConsultaMedico(nombre,fecha,numSala,nroDisp,costo,nombreMedico,listReservas);
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico);
 		return res;
 	}
 	

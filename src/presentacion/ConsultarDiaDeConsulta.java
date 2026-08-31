@@ -3,7 +3,6 @@ package presentacion;
 import logica.IControladorDiaConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
-import datatypes.DTConsultaMedico;
 
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
@@ -123,7 +122,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	                return;
 	            }
 	            DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
-	            DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(),c.getNombre());
+	            DTConsulta detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(),c.getNombre());
 	            ventanaDetalleCons.mostrarConsulta(detalle);
 	            ventanaDetalleCons.setVisible(true);
 	            ventanaDetalleCons.toFront();

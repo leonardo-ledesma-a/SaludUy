@@ -4,7 +4,6 @@ import logica.IControladorDiaConsulta;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTReserva;
-import datatypes.DTConsultaMedico;
 
 import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
@@ -138,14 +137,14 @@ public class ConsultarConsulta extends JInternalFrame {
 					return;
 				}
 				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
-				DTConsultaMedico detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
+				DTConsulta detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
 				ventanaDetalleCons.mostrarConsulta(detalle);
 				ventanaDetalleCons.setVisible(true);
 				ventanaDetalleCons.toFront();
 				
 				
 				comboReservas.removeAllItems();
-				for (DTReserva r : detalle.getDTReservas()) {
+				for (DTReserva r : detalle.getReservas()) {
 					comboReservas.addItem(r);
 				}
 				comboReservas.setSelectedIndex(-1);
@@ -181,7 +180,7 @@ public class ConsultarConsulta extends JInternalFrame {
 	
 	
 	
-	public void mostrarDetalleConsulta(java.awt.Component padre, DTConsultaMedico detalle) {
+	public void mostrarDetalleConsulta(java.awt.Component padre, DTConsulta detalle) {
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		String msg = "Nombre: " + detalle.getNombre() + "\nMedico: " + detalle.getNombreMedico() + "\nFecha: " + detalle.getFecha().format(formato) +
 				"\nNúmero de Sala: " + detalle.getNumSala() + "\nNúmeros Disponibles: " + detalle.getNroDisp() + "\nCosto: $" + detalle.getCosto();

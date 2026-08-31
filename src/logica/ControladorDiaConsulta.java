@@ -12,7 +12,6 @@ import excepciones.SinCuposDisponiblesException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import datatypes.DiaSemana;
 import datatypes.DTConsulta;
-import datatypes.DTConsultaMedico;
 import datatypes.DTDiaConsulta;
 
 public class ControladorDiaConsulta implements IControladorDiaConsulta {
@@ -89,10 +88,10 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 
 	@Override
-	public DTConsultaMedico seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta) {
+	public DTConsulta seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDiaConsulta);
-		DTConsultaMedico dtcm = dc.getConsultaMedico(nombreConsulta);
+		DTConsulta dtcm = dc.getConsultaMedico(nombreConsulta);
 		return dtcm;
 	}
 

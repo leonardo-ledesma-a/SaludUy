@@ -2,6 +2,7 @@ package datatypes;
 
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class DTConsulta {
 	private final String nombre;
@@ -10,15 +11,19 @@ public class DTConsulta {
 	private final int nroDisp;
 	private final float costo;
 	private final int nroActual;
+	private List<DTReserva> reservas;
+	private String nombreMedico;
 	
 
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador) {
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
 		this.nroDisp=nroDisp;
 		this.costo=costo;
 		this.nroActual = contador;
+		this.reservas = reservas;
+		this.nombreMedico = nombreMedico;
 	}
 	
 	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
@@ -47,6 +52,12 @@ public class DTConsulta {
 	}
 	public float getCosto() {
 		return costo;
+	}
+	public List<DTReserva> getReservas() {
+		return reservas;
+	}
+	public String getNombreMedico() {
+		return nombreMedico;
 	}
 	@Override
 	public String toString() {

@@ -22,6 +22,6 @@ public class BeneficioAnual {
 	public int getConsultas() { return consultas; }
 	public void setConsultas(int consultas) { this.consultas = consultas; }
 	
-	public Paciente getPaciente(Paciente paciente) { return paciente;}
+	public Paciente getPaciente(Paciente paciente) { return this.paciente;}
 	
 }

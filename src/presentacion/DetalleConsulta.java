@@ -53,7 +53,7 @@ public class DetalleConsulta extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Detalle de la Consulta");
-		setBounds(560, 100, 460, 330);
+		setBounds(560, 100, 450, 450);
 
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
@@ -121,7 +121,7 @@ public class DetalleConsulta extends JInternalFrame {
 		
 		//RESERVAS
         lblReservas = new JLabel("Reservas:");
-        lblReservas.setBounds(10, 354, 65, 14);
+        lblReservas.setBounds(20, 265, 140, 20);
         panelContenido.add(lblReservas);
         
         listaReservas = new JList<DTReserva>();
@@ -140,13 +140,13 @@ public class DetalleConsulta extends JInternalFrame {
                     return lineas;
                 }
             });
-        listaReservas.setBounds(125, 347, 271, 100);
+        listaReservas.setBounds(170, 263, 250, 100);
         panelContenido.add(listaReservas);
         modeloLReservas = new DefaultListModel<>();
         listaReservas.setModel(modeloLReservas);
         
         JScrollPane scrollReservas = new JScrollPane(listaReservas);
-        scrollReservas.setBounds(125, 347, 271, 100);
+        scrollReservas.setBounds(170, 263, 250, 100);
         panelContenido.add(scrollReservas);
         
         listaReservas.addMouseListener(new MouseAdapter() {
@@ -164,7 +164,7 @@ public class DetalleConsulta extends JInternalFrame {
 
 		//CERRAR
 		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(310, 262, 110, 25);
+		btnCerrar.setBounds(310, 377, 110, 25);
 		btnCerrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
@@ -182,5 +182,8 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
 		textFieldNroDisp.setText(String.valueOf(detalle.getNroDisp()));
 		textFieldCosto.setText("$" + detalle.getCosto());
+		if (detalle.getReservas() != null) {
+			modeloLReservas.addAll(detalle.getReservas());
+		}
 	}
 }

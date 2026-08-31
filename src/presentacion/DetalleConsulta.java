@@ -156,6 +156,7 @@ public class DetalleConsulta extends JInternalFrame {
                     if (reservaSeleccionada != null) {
                         ventanaReserva.mostrarReserva(reservaSeleccionada);
                         ventanaReserva.setVisible(true);
+                        ventanaReserva.toFront();
                     }
                 }
             }
@@ -186,6 +187,7 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
 		textFieldNroDisp.setText(String.valueOf(detalle.getNroDisp()));
 		textFieldCosto.setText("$" + detalle.getCosto());
+		modeloLReservas.clear();
 		if (detalle.getReservas() != null) {
 			modeloLReservas.addAll(detalle.getReservas());
 		}

@@ -110,6 +110,9 @@ public class Consulta {
 		return (nroDisp > 0);
 	}
 	
+	public int getNroActual() {
+		return nroActual;
+	}
 
 /* public boolean yaReservado(String nicknamePaciente) {
 		for (Reserva r : reservas.values()) {

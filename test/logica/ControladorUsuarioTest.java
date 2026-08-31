@@ -235,7 +235,7 @@ class ControladorUsuarioTest {
 			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 			
-			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1, 1656f);
+			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 			assertTrue(b);
 	}
 	
@@ -257,7 +257,7 @@ class ControladorUsuarioTest {
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 0, "ana.perez", "Cardiología - Lunes");
 			
 			assertThrows(SinCuposDisponiblesException.class, () -> {
-				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1, 1656f);
+				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f);
 			});
 		}
 	
@@ -279,9 +279,9 @@ class ControladorUsuarioTest {
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 			
 
-			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1, 1656f);
+			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 			assertThrows(PacienteYaTieneReservaException.class, () -> {
-				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1, 1656f);
+				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 			});
 		}
 	
@@ -319,7 +319,7 @@ class ControladorUsuarioTest {
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 		
-		boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1, 1656f);
+		boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 		List<DTReserva> list = ICU.listarReservas("lgomez");
 		assertNotNull(list);
 		

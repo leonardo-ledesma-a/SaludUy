@@ -23,6 +23,7 @@ import excepciones.ClinicaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinCuposDisponiblesException;
 
 class ControladorUsuarioTest {
 	
@@ -218,7 +219,7 @@ class ControladorUsuarioTest {
 	
 	//ALTA RESERVA
 	@Test
-		void testAltaReserva() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
+		void testAltaReserva() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -240,7 +241,7 @@ class ControladorUsuarioTest {
 	
 	//Falta arreglar el throw en alta reserva
 	@Test
-		void testAltaReservaConsultaRepetida() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
+		void testAltaReservaConsultaRepetida() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -281,7 +282,7 @@ class ControladorUsuarioTest {
 	
 	//LISTAR RESERVAS
 	@Test
-		void listarReservas() throws EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
+		void listarReservas() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		ICE.crearEspecialidad("Cardiología", 20);
 		ICE.crearEspecialidad("Medicina General", 0);

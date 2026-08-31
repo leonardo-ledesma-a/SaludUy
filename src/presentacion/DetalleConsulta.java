@@ -157,6 +157,11 @@ public class DetalleConsulta extends JInternalFrame {
                         ventanaReserva.mostrarReserva(reservaSeleccionada);
                         ventanaReserva.setVisible(true);
                         ventanaReserva.toFront();
+                        try {
+                            ventanaReserva.setSelected(true);
+                        } catch (java.beans.PropertyVetoException ex) {
+                            ex.printStackTrace();
+                        }
                     }
                 }
             }

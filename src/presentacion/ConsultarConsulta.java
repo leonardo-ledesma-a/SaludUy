@@ -118,7 +118,6 @@ public class ConsultarConsulta extends JInternalFrame {
 				DTConsulta detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
 				ventanaDetalleCons.mostrarConsulta(detalle);
 				ventanaDetalleCons.setVisible(true);
-				ventanaDetalleCons.toFront();
 			}
 		});
 		

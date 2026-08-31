@@ -24,7 +24,7 @@ public class Consulta {
 	private Map<Integer,Reserva> reservas; //usar Integer en el map
 	private DiaConsulta diaConsulta;
 	
-	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico) {
+	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta) {
 		contador++;
 		this.nroActual = contador;
 		this.nombre=nombre;
@@ -34,6 +34,7 @@ public class Consulta {
 		this.costo=costo;
 		this.medico=medico;
 		reservas= new HashMap<>();
+		this.diaConsulta = diaConsulta;
 	}
 	
 	/* public String getNickMedico() {

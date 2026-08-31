@@ -109,9 +109,8 @@ public class Consulta {
 		return (nroDisp > 0);
 	}
 	
-}
 
-/*	public boolean yaReservado(String nicknamePaciente) {
+public boolean yaReservado(String nicknamePaciente) {
 		for (Reserva r : reservas.values()) {
 			if (nicknamePaciente.equals(r.getNickPaciente())) {
 				return true;
@@ -119,4 +118,4 @@ public class Consulta {
 		}
 		return false;
 	}
-} */
+}

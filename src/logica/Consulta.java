@@ -105,9 +105,9 @@ public class Consulta {
 		medico.agregarConsulta(this);
 	}
 	
-/*	public boolean hayCupos() {
+	public boolean hayCupos() {
 		return (nroDisp > 0);
-	}*/
+	}
 	
 
 /* public boolean yaReservado(String nicknamePaciente) {

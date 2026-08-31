@@ -141,4 +141,8 @@ public DTConsulta getConsultaMedico(String nombreConsulta) {
 	return null;
 }
 
+public boolean hayCuposConsulta(String nombreConsulta) {
+	return consultas.get(nombreConsulta).hayCupos();
+	
+}
 }

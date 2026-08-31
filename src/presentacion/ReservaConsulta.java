@@ -17,6 +17,7 @@ import javax.swing.JComboBox;
 import logica.IControladorDiaConsulta;
 import datatypes.DTUsuario;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinCuposDisponiblesException;
 /**
  * Ventana (InternalFrame) para la reserva de consultas.
  * Extraída de Principal.java para aislar su responsabilidad.
@@ -87,6 +88,9 @@ public class ReservaConsulta extends JInternalFrame {
                     }
                 } catch (PacienteYaTieneReservaException ex) {
                     JOptionPane.showMessageDialog(ReservaConsulta.this, ex.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
+                }
+                catch (SinCuposDisponiblesException sc) {
+                	JOptionPane.showMessageDialog(ReservaConsulta.this, sc.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });

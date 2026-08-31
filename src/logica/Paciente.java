@@ -9,6 +9,7 @@ import datatypes.DTReserva;
 import java.util.ArrayList;
 import java.util.List;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinCuposDisponiblesException;
 
 public class Paciente extends Usuario{
 	private LocalDate fechaNacimiento;
@@ -30,13 +31,13 @@ public class Paciente extends Usuario{
 	}
 	
 
-	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
+	/* public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
 	public LocalDate getFechaIngreso() { return fechaIngreso; }
 	
 	public String getCi() { return ci; }
 	
-	public String getAntecedentes() { return antecedentes; }
+	public String getAntecedentes() { return antecedentes; } */
 	
 	@Override 
 	public DTUsuario obtenerDTUsuario() {
@@ -54,7 +55,7 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) throws PacienteYaTieneReservaException {
+	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
 		Reserva re;
 		for (Reserva r: reservas)
 		{

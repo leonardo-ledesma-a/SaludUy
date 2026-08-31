@@ -46,7 +46,7 @@ public class Clinica {
 	public String getNombre() {
 		return nombre;
 	};
-	public String getDescripcion() {
+	/* public String getDescripcion() {
 		return descripcion;
 	};
 	public String getDireccion() {
@@ -57,7 +57,7 @@ public class Clinica {
 	};
 	public float getcostoTicket() {
 		return costoTicket;
-	};
+	}; */
 	public float getcostoConsulta() {
 		return costoConsulta;
 	};

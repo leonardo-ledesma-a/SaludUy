@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
 import datatypes.DTDiaConsulta;
+import excepciones.SinCuposDisponiblesException;
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;
@@ -19,12 +20,27 @@ public class HandlerDiaConsulta {
 		return instance;
 	}
 	
+	public boolean hayCuposConsulta(String nomConsulta) throws SinCuposDisponiblesException {
+		
+		for (DiaConsulta d: diasConsulta.values()) {
+			if (d.existeConsultaNombre (nomConsulta)) {
+				if (!(d.hayCuposConsulta(nomConsulta))){ 
+					return false;
+				 }
+				else {
+					return true;
+				 }
+			}
+		}
+		
+	return true;
+	}
+	
 	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 
-		for(DiaConsulta d : diasConsulta.values()) {
+		for(DiaConsulta d : diasConsulta.values()) 
 			if(d.existeConsulta(r, nomConsulta)) {
 				return true;
 			}
-		}
 		return false;
 		}
 	

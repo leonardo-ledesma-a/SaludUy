@@ -7,6 +7,7 @@ import datatypes.Mes;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import java.util.List;
+import excepciones.SinCuposDisponiblesException;
 
 public interface IControladorUsuario {
 	
@@ -20,7 +21,7 @@ public interface IControladorUsuario {
 	
 	List<DTUsuario> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,int nroPaciente,float costoReserva) throws PacienteYaTieneReservaException;
+	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,int nroPaciente,float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
 	
 	List<DTReserva> listarReservas(String nickname);
 	

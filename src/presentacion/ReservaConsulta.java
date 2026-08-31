@@ -3,11 +3,8 @@ package presentacion;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
-
-import java.awt.TrayIcon.MessageType;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -18,8 +15,6 @@ import datatypes.DTDiaConsulta;
 import datatypes.DTPaciente;
 import javax.swing.JComboBox;
 import logica.IControladorDiaConsulta;
-import datatypes.DTConsulta;
-import datatypes.DTDiaConsulta;
 import datatypes.DTUsuario;
 /**
  * Ventana (InternalFrame) para la reserva de consultas.
@@ -29,7 +24,11 @@ import datatypes.DTUsuario;
  */
 public class ReservaConsulta extends JInternalFrame {
 
-    private IControladorUsuario ICU;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private IControladorUsuario ICU;
     private IControladorDiaConsulta ICDC;
     private JLabel lblSeleccioneDia;
     private JLabel lblSeleccionePaciente;

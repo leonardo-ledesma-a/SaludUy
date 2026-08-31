@@ -18,7 +18,6 @@ class CargaDatosTest {
 	@Test
 	void cargaDatosTest() {
 		CargaDatos.cargar();
-		Fabrica f = Fabrica.getInstance();
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
@@ -39,5 +38,17 @@ class CargaDatosTest {
 		assertEquals(1, ICU.listarReservas("s.lopez").size());
 		
 	}
-
+	
+	@Test 
+		void cargaDatosTestDosVeces() {
+			CargaDatos.cargar();
+			CargaDatos.cargar();
+			
+			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			
+			assertEquals(3, ICE.getNombreEspecialidades().length);
+			
+			assertEquals(3, ICU.listarMedicos().size());
+	}
 }

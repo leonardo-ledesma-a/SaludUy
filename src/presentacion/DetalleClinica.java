@@ -123,6 +123,7 @@ public class DetalleClinica extends JInternalFrame {
 		textFieldDireccion.setText(detalle.getDireccion());
 		textFieldCostoOrden.setText("$" + detalle.getCostoConsulta());
 		textFieldCostoTicket.setText("$" + detalle.getCostoTicket());
+		textFieldSitioWeb.setText(detalle.getSitioWeb());	
 	}
 		
 }

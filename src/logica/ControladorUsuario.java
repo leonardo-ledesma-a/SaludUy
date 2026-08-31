@@ -1,6 +1,7 @@
 package logica;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,10 +76,17 @@ public class ControladorUsuario implements IControladorUsuario{
 		
 		HandlerUsuario hp = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
+		int edadPaciente = Period.between(p.getFechaNacimiento(), LocalDate.now()).getYears();	//edad del paciente
+		
+		if (edadPaciente > 60) 
+			{ costoReserva = (float) (costoReserva*0.8);}					//bonificacion del 20% si es mayor de 60
+		
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		
 		if (!hdc.hayCuposConsulta(nombreConsulta)) {
 		throw new SinCuposDisponiblesException();
 		}
+		
 		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, false);
 		return hdc.agregarReservaConsulta(r, nombreConsulta);
 		

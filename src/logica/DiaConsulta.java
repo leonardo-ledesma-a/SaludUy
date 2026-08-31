@@ -37,13 +37,13 @@ DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInic
 	
 }
 
-public void asociarDiaConsultaClinica() {
-	clinica.add(this);
-}
+//public void asociarDiaConsultaClinica() {
+	//clinica.add(this);
+//}
 //getters
-public void asociarDiaConsultaEspecialidad() {
-	especialidad.add(this);
-}
+//public void asociarDiaConsultaEspecialidad() {
+	//especialidad.add(this);
+//}
 
 public String getNombre() {return nombre;}
 

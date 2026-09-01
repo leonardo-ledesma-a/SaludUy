@@ -2,7 +2,11 @@ package presentacion;
 
 import datatypes.DTMedico;
 import datatypes.DTConsulta;
+import logica.IControladorUsuario;
+import logica.IControladorEspecialidad;
+import datatypes.Mes;
 
+import javax.swing.JOptionPane;
 import javax.swing.DefaultListCellRenderer;
 import java.awt.Component;
 import java.awt.Color;
@@ -15,9 +19,18 @@ import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
+import javax.swing.JButton;
+import javax.swing.JCheckBox; 
+import javax.swing.BoxLayout; 
+import java.util.ArrayList; 
+import java.util.List;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.ActionEvent; 
+import java.awt.event.ActionListener; 
+ 
+
 
 @SuppressWarnings("serial")
 public class ConsultarMedico extends JInternalFrame {
@@ -44,12 +57,20 @@ public class ConsultarMedico extends JInternalFrame {
     private JLabel lblInfoUsuario;
     private JLabel lblCosto;
     private JLabel lblWeb;
-    private JList<String> listaEspecialidad;
-    private DefaultListModel<String> modeloLEspecialidad;
+    private JPanel panelEspecialidades;
+    private List<JCheckBox> checkBoxEspecialidades;
+    private IControladorEspecialidad controladorE;
     private JPanel panelContenido;
+    private IControladorUsuario controladorU;
+    private JButton btnEditar;
+    private JButton btnCancelar;
+    private boolean modoEdicion;
+    private DTMedico medicoActual;
     
     
-    public ConsultarMedico(){
+    public ConsultarMedico(IControladorUsuario ICU, IControladorEspecialidad ICE){
+    	controladorU = ICU;
+    	controladorE = ICE;
     	
     	setResizable(false);
         setIconifiable(true);
@@ -147,29 +168,12 @@ public class ConsultarMedico extends JInternalFrame {
         lblEspecialidad = new JLabel("Especialidades:");
         lblEspecialidad.setBounds(10, 312, 100, 14);
         panelContenido.add(lblEspecialidad);
-         
-        listaEspecialidad = new JList<String>();
-        listaEspecialidad.setCellRenderer(new DefaultListCellRenderer() {
-            @Override
-            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
-                        boolean isSelected, boolean cellHasFocus) {
-                    
-            	Component lineas = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);   
-                ((javax.swing.JComponent) lineas).setBorder(
-                        BorderFactory.createCompoundBorder(
-                        BorderFactory.createMatteBorder(0, 0, 1, 0, Color.LIGHT_GRAY), 
-                        BorderFactory.createEmptyBorder(5, 8, 5, 8) 
-                        )
-                    );
-                    return lineas;
-                }
-            });
-        modeloLEspecialidad = new DefaultListModel<String>();
-        listaEspecialidad.setModel(modeloLEspecialidad);
-        listaEspecialidad.setBounds(110, 305, 271, 30);
-        panelContenido.add(listaEspecialidad);
-        
-        JScrollPane scrollEspecialidad = new JScrollPane(listaEspecialidad);
+
+        panelEspecialidades = new JPanel();
+        panelEspecialidades.setLayout(new BoxLayout(panelEspecialidades, BoxLayout.Y_AXIS));
+        checkBoxEspecialidades = new ArrayList<JCheckBox>();
+
+        JScrollPane scrollEspecialidad = new JScrollPane(panelEspecialidades);
         scrollEspecialidad.setBounds(110, 305, 271, 100);
         panelContenido.add(scrollEspecialidad);
         
@@ -237,6 +241,31 @@ public class ConsultarMedico extends JInternalFrame {
                 }
             }
         });
+       
+       btnEditar = new JButton("Editar");
+       btnEditar.setBounds(110, 610, 100, 25);
+       panelContenido.add(btnEditar);
+
+       btnCancelar = new JButton("Cancelar");
+       btnCancelar.setBounds(220, 610, 100, 25);
+       btnCancelar.setVisible(false);
+       panelContenido.add(btnCancelar);
+
+       btnEditar.addActionListener(new ActionListener() {
+           public void actionPerformed(ActionEvent e) {
+               if (!modoEdicion) {
+                   entrarModoEdicion();
+               } else {
+                   confirmarEdicion();
+               }
+           }
+       });
+
+       btnCancelar.addActionListener(new ActionListener() {
+           public void actionPerformed(ActionEvent e) {
+               llenarCampos(medicoActual);
+           }
+       });
          	
     }
     
@@ -244,23 +273,115 @@ public class ConsultarMedico extends JInternalFrame {
     	this.ventanaConsulta = dtc;
 	}	
     
-    public void llenarCampos(DTMedico dtm) {
-    	textFieldNombre.setText(dtm.getNombre());
-    	textFieldApellido.setText(dtm.getApellido());
-    	textFieldTipo.setText("Médico");
-    	textFieldCorreo.setText(dtm.getCorreo());
-    	textFieldRegistro.setText(dtm.getNroRegistro());
-    	textFieldLicencia.setText(dtm.getLicencia().toString());
-    	textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
-    	textFieldWeb.setText(dtm.getSitioWeb());    	
-    	modeloLEspecialidad.clear();
-        if (dtm.getEspecialidades() != null) {
-            modeloLEspecialidad.addAll(dtm.getEspecialidades());
+    public void cargarEspecialidades(List<String> especialidadesDelMedico) {
+        panelEspecialidades.removeAll();
+        checkBoxEspecialidades.clear();
+        for (String nombre : controladorE.getNombreEspecialidades()) {
+            JCheckBox check = new JCheckBox(nombre);
+            check.setSelected(especialidadesDelMedico != null && especialidadesDelMedico.contains(nombre));
+            check.setEnabled(modoEdicion);
+            checkBoxEspecialidades.add(check);
+            panelEspecialidades.add(check);
         }
+        panelEspecialidades.revalidate();
+        panelEspecialidades.repaint();
+    }
+
+    public List<String> getEspecialidadesSeleccionadas() {
+        List<String> res = new ArrayList<String>();
+        for (JCheckBox check : checkBoxEspecialidades) {
+            if (check.isSelected()) {
+                res.add(check.getText());
+            }
+        }
+        return res;
+    }
+    
+    private void setEspecialidadesEditables(boolean editable) {
+        for (JCheckBox check : checkBoxEspecialidades) {
+            check.setEnabled(editable);
+        }
+    }
+    
+    private void entrarModoEdicion() {
+        modoEdicion = true;
+        btnEditar.setText("Confirmar");
+        btnCancelar.setVisible(true);
+        
+        textFieldNombre.setEditable(true);
+        textFieldApellido.setEditable(true);
+        textFieldRegistro.setEditable(true);
+        textFieldLicencia.setEditable(true);
+        textFieldCosto.setEditable(true);
+        textFieldWeb.setEditable(true);
+        setEspecialidadesEditables(true);
+    }
+
+    private void confirmarEdicion() {
+        try {
+            Mes nuevaLicencia = Mes.valueOf(textFieldLicencia.getText().trim());
+            float nuevoCosto = Float.parseFloat(textFieldCosto.getText().trim());
+            List<String> especialidadesNuevas = getEspecialidadesSeleccionadas();
+            
+            controladorU.editarMedico(
+                medicoActual.getNickname(),
+                textFieldNombre.getText(),
+                textFieldApellido.getText(),
+                textFieldRegistro.getText(),
+                nuevaLicencia,
+                nuevoCosto,
+                textFieldWeb.getText(),
+                especialidadesNuevas 
+            );
+            
+            modoEdicion = false;
+            btnEditar.setText("Editar");
+            btnCancelar.setVisible(false);
+            
+            textFieldNombre.setEditable(false);
+            textFieldApellido.setEditable(false);
+            textFieldRegistro.setEditable(false);
+            textFieldLicencia.setEditable(false);
+            textFieldCosto.setEditable(false);
+            textFieldWeb.setEditable(false);
+            setEspecialidadesEditables(false);
+            
+            JOptionPane.showMessageDialog(this, "Datos actualizados con éxito", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            
+        } catch (IllegalArgumentException iae) {
+            JOptionPane.showMessageDialog(this, "Mes de licencia o costo inválido", "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    public void llenarCampos(DTMedico dtm) {
+        this.medicoActual = dtm;
+        textFieldNombre.setText(dtm.getNombre());
+        textFieldApellido.setText(dtm.getApellido());
+        textFieldTipo.setText("Médico");
+        textFieldCorreo.setText(dtm.getCorreo());
+        textFieldRegistro.setText(dtm.getNroRegistro());
+        textFieldLicencia.setText(dtm.getLicencia().toString());
+        textFieldCosto.setText(String.format("%.1f", dtm.getCostoAdicional()));
+        textFieldWeb.setText(dtm.getSitioWeb());
+        
+        cargarEspecialidades(dtm.getEspecialidades());
+        
         modeloLConsulta.clear();
         if (dtm.getConsultas() != null) {
             modeloLConsulta.addAll(dtm.getConsultas());
-        }    	
+        }
+        
+        modoEdicion = false;
+        btnEditar.setText("Editar");
+        btnCancelar.setVisible(false);
+        textFieldNombre.setEditable(false);
+        textFieldApellido.setEditable(false);
+        textFieldRegistro.setEditable(false);
+        textFieldLicencia.setEditable(false);
+        textFieldCosto.setEditable(false);
+        textFieldWeb.setEditable(false);
     }
 	
 }

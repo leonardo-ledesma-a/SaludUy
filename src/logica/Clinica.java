@@ -1,7 +1,5 @@
 package logica;
 import datatypes.DTClinica;
-import datatypes.DiaSemana;
-import java.time.LocalTime;
 import java.util.HashMap;
 
 public class Clinica {

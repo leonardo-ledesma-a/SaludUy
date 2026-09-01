@@ -7,9 +7,11 @@ import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
+import datatypes.DTBeneficioAnual;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.EspecialidadEnUsoException;
 
 public interface IControladorUsuario {
 	
@@ -31,18 +33,19 @@ public interface IControladorUsuario {
 	
 	DTUsuario seleccionarUsuario(String nickname);
 	
-	/*void editarPaciente(Paciente p,String nombre,String apellido,LocalDate fechaNacimiento,String ci,
-				        LocalDate fechaIngreso,String antecedentes);
+	void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento, 
+            LocalDate fechaIngreso, String ci, String antecedentes);	
 	
-	void editarMedico(Medico m,String nombre,String apellido,String registro,
-				      Mes licencia,int costoAdicional,String web,List<Especialidad> especialidades);*/
+	void editarMedico(String nickname,String nombre,String apellido,String registro,
+				      Mes licencia,float costoAdicional,String web,List<String> especialidades) throws EspecialidadEnUsoException;
 	
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
 	
 	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets);
 	
-	public List<DTBeneficioAnual> getDTBeneficioAnual(String nickPaciente);
 	
 	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio);
+
+	List<DTBeneficioAnual> listarBeneficioAnuales(String nickname);
 
 }

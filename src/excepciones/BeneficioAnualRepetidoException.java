@@ -1,6 +1,7 @@
 package excepciones;
 
 //CU: Alta Beneficio Anual
+@SuppressWarnings("serial")
 public class BeneficioAnualRepetidoException extends Exception{
 	
 	public BeneficioAnualRepetidoException(int anio) {

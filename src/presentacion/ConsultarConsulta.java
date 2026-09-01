@@ -1,10 +1,8 @@
 package presentacion;
 
 import logica.IControladorDiaConsulta;
-import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 
-import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;

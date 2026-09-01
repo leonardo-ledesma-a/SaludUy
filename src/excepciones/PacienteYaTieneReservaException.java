@@ -1,6 +1,7 @@
 package excepciones;
 
 //CU::Reserva de consulta
+@SuppressWarnings("serial")
 public class PacienteYaTieneReservaException extends Exception{
 	
 	public PacienteYaTieneReservaException() {

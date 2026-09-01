@@ -100,7 +100,7 @@ public class ConsultarBeneficioAnual extends JInternalFrame{
 		nicknamePaciente = nickPaciente;
 		DefaultListModel<Integer> modeloLista = new DefaultListModel<Integer>();
 		List <Integer> listaBenAnual = new ArrayList<>();
-		List <DTBeneficioAnual> listaDTBA = controladorU.getDTBeneficioAnual(nickPaciente);
+		List <DTBeneficioAnual> listaDTBA = controladorU.listarBeneficioAnuales(nickPaciente);
 		for (DTBeneficioAnual dtba : listaDTBA) {
 			listaBenAnual.add((Integer)dtba.getAnio());
 		}

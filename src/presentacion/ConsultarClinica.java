@@ -8,7 +8,6 @@ import javax.swing.JInternalFrame;
 
 import logica.IControladorClinica;
 import datatypes.DTClinica;
-import datatypes.DTConsulta;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

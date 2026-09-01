@@ -2,6 +2,7 @@ package presentacion;
 
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
+import logica.IControladorUsuario;
 
 import java.awt.Component;
 import javax.swing.JTextArea;
@@ -16,14 +17,21 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
+import javax.swing.JButton;
 
+import java.awt.event.ActionEvent;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 
 @SuppressWarnings("serial")
 public class ConsultarPaciente extends JInternalFrame {
 	private DetalleReserva ventanaReserva;
+	private IControladorUsuario controladorU;
+	private DTPaciente pacienteActual;
 	
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
@@ -46,9 +54,16 @@ public class ConsultarPaciente extends JInternalFrame {
     private JLabel lblAntecedentes;
     private JPanel panelContenido;
     private DefaultListModel<DTReserva> modeloLReservas; 
+    private JButton btnEditar;
+    private JButton btnCancelar;
+    private Boolean modoEdicion;
     
     
-    public ConsultarPaciente(){
+    public ConsultarPaciente(IControladorUsuario ICU){
+    	controladorU = ICU;
+    	modoEdicion = false;
+    	
+    	
     	
     	setResizable(false);
         setIconifiable(true);
@@ -208,6 +223,31 @@ public class ConsultarPaciente extends JInternalFrame {
         JScrollPane scrollAntecedentes = new JScrollPane(textAreaAntecedentes);
         scrollAntecedentes.setBounds(125, 459, 271, 80);
         panelContenido.add(scrollAntecedentes);
+        
+        btnEditar = new JButton("Editar");
+        btnEditar.setBounds(125, 550, 100, 25);
+        panelContenido.add(btnEditar);
+
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.setBounds(235, 550, 100, 25);
+        btnCancelar.setVisible(false); 
+        panelContenido.add(btnCancelar);
+
+        btnEditar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (!modoEdicion) {
+                    entrarModoEdicion();
+                } else {
+                    confirmarEdicion();
+                }
+            }
+        });
+
+        btnCancelar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                llenarCampos(pacienteActual); 
+            }
+        });
          	
     }
     
@@ -215,7 +255,57 @@ public class ConsultarPaciente extends JInternalFrame {
     	this.ventanaReserva = dtr;
     }
     
+    private void entrarModoEdicion() {
+        modoEdicion = true;
+        btnEditar.setText("Confirmar");
+        btnCancelar.setVisible(true);
+        
+        textFieldNombre.setEditable(true);
+        textFieldApellido.setEditable(true);
+        textFieldFechaNacimiento.setEditable(true);
+        textFieldFechaIngreso.setEditable(true);
+        textFieldCI.setEditable(true);
+        textAreaAntecedentes.setEditable(true);
+    }
+
+    private void confirmarEdicion() {
+        try {
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate nuevaFechaNacimiento = LocalDate.parse(textFieldFechaNacimiento.getText(), formato);
+            LocalDate nuevaFechaIngreso = LocalDate.parse(textFieldFechaIngreso.getText(), formato);
+            
+            controladorU.editarPaciente(
+                pacienteActual.getNickname(),
+                textFieldNombre.getText(),
+                textFieldApellido.getText(),
+                nuevaFechaNacimiento,
+                nuevaFechaIngreso,
+                textFieldCI.getText(),
+                textAreaAntecedentes.getText()
+            );
+            
+            modoEdicion = false;
+            btnEditar.setText("Editar");
+            btnCancelar.setVisible(false);
+            
+            textFieldNombre.setEditable(false);
+            textFieldApellido.setEditable(false);
+            textFieldFechaNacimiento.setEditable(false);
+            textFieldFechaIngreso.setEditable(false);
+            textFieldCI.setEditable(false);
+            textAreaAntecedentes.setEditable(false);
+            
+            JOptionPane.showMessageDialog(this, "Datos actualizados con éxito", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            
+        } catch (java.time.format.DateTimeParseException dtpe) {
+            JOptionPane.showMessageDialog(this, "Formato de fecha inválido. Use dd/MM/yyyy", "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
     public void llenarCampos(DTPaciente dtp) {
+    	this.pacienteActual = dtp;
     	textFieldNombre.setText(dtp.getNombre());
     	textFieldApellido.setText(dtp.getApellido());
     	textFieldTipo.setText("Paciente");
@@ -229,6 +319,16 @@ public class ConsultarPaciente extends JInternalFrame {
     	if(dtp.getReservas() != null) {
     		modeloLReservas.addAll(dtp.getReservas());
     	}
+    	
+        modoEdicion = false;
+        btnEditar.setText("Editar");
+        btnCancelar.setVisible(false);
+        textFieldNombre.setEditable(false);
+        textFieldApellido.setEditable(false);
+        textFieldFechaNacimiento.setEditable(false);
+        textFieldFechaIngreso.setEditable(false);
+        textFieldCI.setEditable(false);
+        textAreaAntecedentes.setEditable(false);
     }
     
 }

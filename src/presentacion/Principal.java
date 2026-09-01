@@ -34,6 +34,7 @@ public class Principal {
 	private DetalleReserva detalleResInternalFrame;
 	private ConsultarConsulta consConsInternalFrame;
 	private ListarConsultas listarConsInternalFrame;
+	private ListarReservas listarResInternalFrame;
 	private ConsultarReservaConsulta consResConsInternalFrame;
 	private ListarPacientes listarPacInternalFrame;
 	private IControladorUsuario ICU;
@@ -125,11 +126,11 @@ public class Principal {
     	detalleDiaInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
     	detalleConsInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
-    	consMedInternalFrame = new ConsultarMedico();
+    	consMedInternalFrame = new ConsultarMedico(ICU,ICE);
     	consMedInternalFrame.setVisible(false);
     	consMedInternalFrame.setVentanaConsulta(detalleConsInternalFrame);
     	
-    	consPacInternalFrame = new ConsultarPaciente();
+    	consPacInternalFrame = new ConsultarPaciente(ICU);
     	consPacInternalFrame.setVisible(false);
     	consPacInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	 
@@ -147,7 +148,11 @@ public class Principal {
     	
     	consResConsInternalFrame = new ConsultarReservaConsulta(ICU);
     	consResConsInternalFrame.setVisible(false);
-    	consResConsInternalFrame.setVentanaDetalleRes(detalleResInternalFrame);
+    	
+    	listarResInternalFrame = new ListarReservas(ICU);
+    	listarResInternalFrame.setVisible(false);
+    	listarResInternalFrame.setVentanaDetalleReserva(detalleResInternalFrame);
+    	//consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
     	
     	detBenAnualInternalFrame = new DetalleBeneficioAnual();
     	detBenAnualInternalFrame.setVisible(false); 
@@ -196,7 +201,8 @@ public class Principal {
     	frmSaludUy.getContentPane().add(consBAInternalFrame);
     	frmSaludUy.getContentPane().add(listarConsInternalFrame);
     	frmSaludUy.getContentPane().add(detBenAnualInternalFrame);
-    	
+    	frmSaludUy.getContentPane().add(listarResInternalFrame);
+
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);
     	frmSaludUy.getContentPane().add(resConsInternalFrame);
@@ -381,6 +387,7 @@ public class Principal {
         		resConsInternalFrame.agregarPacientes();
         	}
         });
+
         menuReservas.add(mntmNewMenuItem);
         
    
@@ -395,9 +402,11 @@ public class Principal {
     		}
     	});
     	menuConsultas.add(consBeneAnualMenuItem);
+        menuConsultas.add(mntmNewMenuItem);
+    }	
 
 
-    }}
+   }
 
 
 

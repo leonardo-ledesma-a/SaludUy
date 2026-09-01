@@ -41,12 +41,10 @@ public class Paciente extends Usuario{
 	
 	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
 	
-	public DTBeneficioAnual getBeneficioAnual(int anio) {
-		BeneficioAnual b = beneficiosPorAnio.get(anio);
-		if (b == null) {
-			return null;
-		}
-		return new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
+	public DTBeneficioAnual getDTBeneficioAnual(int anio) {
+		BeneficioAnual ba = beneficiosPorAnio.get(anio);
+		DTBeneficioAnual dtba = new DTBeneficioAnual(anio, ba.getCantidadOrdenes(),ba.getCantidadTickets(), getNickname());
+		return dtba;
 	}
 	
 	@Override 
@@ -62,15 +60,6 @@ public class Paciente extends Usuario{
 			resultado.add(dtr);
 		}
 		return resultado;
-	}
-	
-	public List<DTBeneficioAnual> getBeneficiosAnual() {
-		List<DTBeneficioAnual> res = new ArrayList<>();
-		for (BeneficioAnual b : beneficiosPorAnio.values()) {
-			DTBeneficioAnual dba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadOrdenes(), this.getNickname());
-			res.add(dba);
-		}
-		return res;
 	}
 	
 	
@@ -105,8 +94,17 @@ public class Paciente extends Usuario{
 			ba.setCantidadTickets(cantTickets);
 		}
 	}
+	
+	public List<DTBeneficioAnual> listarBeneficiosAnual() {
+		List<DTBeneficioAnual> resultado = new ArrayList<>();
+		for (BeneficioAnual b : beneficiosPorAnio.values()) {
+			DTBeneficioAnual dtba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
+			resultado.add(dtba);
+		}
+		return resultado;
+	}
 
-/*	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
+	/*public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
 		return beneficiosPorAnio;
 	}
 
@@ -123,7 +121,7 @@ public class Paciente extends Usuario{
 
 	public void setReservas(List<Reserva> reservas) {
 		this.reservas = reservas;
-	}
+	}*/
 
 
 	public void setAntecedentes(String antecedentes) {
@@ -143,7 +141,7 @@ public class Paciente extends Usuario{
 
 	public void setCi(String ci) {
 		this.ci = ci;
-	}*/
+	}
 	
 	public void setBeneficiosPorAnio(Map<Integer,BeneficioAnual> beneficios) {
 		this.beneficiosPorAnio = beneficios;

@@ -53,7 +53,7 @@ public class AltaClinica extends JInternalFrame {
         getContentPane().add(textFieldNombre);
         
         //Descripcion:
-        lblDescripcion= new JLabel("Descripcion:");
+        lblDescripcion= new JLabel("Descripción:");
         lblDescripcion.setBounds(20, 65, 120, 20);
         getContentPane().add(lblDescripcion);
         
@@ -62,7 +62,7 @@ public class AltaClinica extends JInternalFrame {
         getContentPane().add(textFieldDescripcion);
         
         //Direccion:
-        lblDireccion= new JLabel("Direccion:");
+        lblDireccion= new JLabel("Dirección:");
         lblDireccion.setBounds(20, 105, 120, 20);
         getContentPane().add(lblDireccion);
         

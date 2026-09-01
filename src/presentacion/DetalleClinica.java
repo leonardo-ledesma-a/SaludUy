@@ -36,7 +36,7 @@ public class DetalleClinica extends JInternalFrame {
 		setMaximizable(true);
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
-		setTitle("Detalle de la Clinica");
+		setTitle("Detalle de la Clínica");
 		setBounds(560, 100, 500, 380);
 		getContentPane().setLayout(null);
 		
@@ -52,7 +52,7 @@ public class DetalleClinica extends JInternalFrame {
         getContentPane().add(textFieldNombre);
         
         //Descripcion:
-        lblDescripcion= new JLabel("Descripcion:");
+        lblDescripcion= new JLabel("Descripción:");
         lblDescripcion.setBounds(20, 65, 120, 20);
         getContentPane().add(lblDescripcion);
         
@@ -63,7 +63,7 @@ public class DetalleClinica extends JInternalFrame {
         getContentPane().add(textFieldDescripcion);
         
         //Direccion:
-        lblDireccion= new JLabel("Direccion:");
+        lblDireccion= new JLabel("Dirección:");
         lblDireccion.setBounds(20, 105, 120, 20);
         getContentPane().add(lblDireccion);
         

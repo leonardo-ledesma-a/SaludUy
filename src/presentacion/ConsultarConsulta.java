@@ -44,7 +44,7 @@ public class ConsultarConsulta extends JInternalFrame {
 		
 		
 		//DIASCONSULTAS
-		lblDiasConsulta = new JLabel("Dias de Consulta:");
+		lblDiasConsulta = new JLabel("Días de Consulta:");
 		lblDiasConsulta.setBounds(20, 30, 110, 20);
 		panelContenido.add(lblDiasConsulta);
 		

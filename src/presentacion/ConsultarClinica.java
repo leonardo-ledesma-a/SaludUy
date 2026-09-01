@@ -34,7 +34,7 @@ public class ConsultarClinica extends JInternalFrame{
 	public ConsultarClinica(IControladorClinica icc) {
 		this.ICC=icc;
 		
-        setTitle("Consultar Clinica");
+        setTitle("Consultar Clínica");
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
@@ -42,7 +42,7 @@ public class ConsultarClinica extends JInternalFrame{
         getContentPane().setLayout(null);
 		
 		//Clinincas:
-		lblClinica=new JLabel("Clinica:");
+		lblClinica=new JLabel("Clínica:");
 		lblClinica.setBounds(20, 25, 120, 20);
 		getContentPane().add(lblClinica);
 		

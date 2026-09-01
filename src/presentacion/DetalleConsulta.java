@@ -70,7 +70,7 @@ public class DetalleConsulta extends JInternalFrame {
 		panelContenido.add(textFieldNombre);
 
 		//MEDICO
-		lblMedico = new JLabel("Medico: ");
+		lblMedico = new JLabel("Médico: ");
 		lblMedico.setBounds(20, 65, 140, 20);
 		panelContenido.add(lblMedico);
 

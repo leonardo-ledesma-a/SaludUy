@@ -65,7 +65,7 @@ public class DetalleDiaConsulta extends JInternalFrame {
 		panelContenido.add(textFieldNombre);
 		
 		//DESCRIPCION
-		lblDescripcion = new JLabel("Descripcion: ");
+		lblDescripcion = new JLabel("Descripción: ");
 		lblDescripcion.setBounds(20, 65, 110, 20);
 		panelContenido.add(lblDescripcion);
 		
@@ -75,7 +75,7 @@ public class DetalleDiaConsulta extends JInternalFrame {
 		panelContenido.add(textFieldDescripcion);
 		
 		//DIA
-		lblDia = new JLabel("Dia: ");
+		lblDia = new JLabel("Día: ");
 		lblDia.setBounds(20, 105, 110, 20);
 		panelContenido.add(lblDia);
 		

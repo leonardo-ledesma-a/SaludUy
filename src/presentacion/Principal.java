@@ -243,7 +243,7 @@ public class Principal {
         });
         
         //Ventana ConsultarDiaDeConsulta
-        JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");
+        JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Día de Consulta");
         menuConsultas.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
@@ -253,7 +253,7 @@ public class Principal {
         });
         
         //consultar clinica
-        JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
+        JMenuItem menuClinica = new JMenuItem("Consultar Clínica");
         menuConsultas.add(menuClinica);
         menuClinica.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -312,7 +312,7 @@ public class Principal {
 
 
         //Ventana AltaClinica
-        JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
+        JMenuItem menuAltaClinica= new JMenuItem("Alta Clínica");
         menuAltas.add(menuAltaClinica);
         menuAltaClinica.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {

@@ -15,9 +15,8 @@ import javax.swing.JComboBox;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-
+@SuppressWarnings("serial")
 public class DetalleDiaConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
 	private String nombreDiaConsulta;
 	

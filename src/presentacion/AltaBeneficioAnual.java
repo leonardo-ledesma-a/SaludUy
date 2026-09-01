@@ -14,8 +14,8 @@ import excepciones.BeneficioAnualRepetidoException;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@SuppressWarnings("serial")
 public class AltaBeneficioAnual extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
 
 	private JLabel lblPaciente;

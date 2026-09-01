@@ -25,8 +25,8 @@ import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
 
 import excepciones.DiaConsultaRepetidoException;
 
+@SuppressWarnings("serial")
 public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ventana q se puede abrir dentro de la ventana principal
-	private static final long serialVersionUID = 1L; // identificador de version de la clase
 	private IControladorDiaConsulta ICDC;
 	private IControladorClinica ICC;
 	private IControladorEspecialidad ICE;

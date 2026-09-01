@@ -26,8 +26,8 @@ import java.awt.event.ActionListener;
 import java.util.List;
 import java.awt.event.ActionEvent;
 
+@SuppressWarnings("serial")
 public class RegistrarMedico extends JInternalFrame{
-	private static final long serialVersionUID = 1L;
 	
 	private IControladorUsuario controlUsr;
 	private IControladorEspecialidad controlEsp;

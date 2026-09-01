@@ -24,9 +24,8 @@ import excepciones.FechaNoCoincideException;
 import datatypes.DTDiaConsulta;
 import datatypes.DTUsuario;
 
-
+@SuppressWarnings("serial")
 public class AltaConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta ICDC;
 	private IControladorUsuario ICU;
 	

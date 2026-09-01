@@ -23,9 +23,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-
+@SuppressWarnings("serial")
 public class DetalleConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 
 	private JTextField textFieldNombre;
 	private JTextField textFieldMedico;

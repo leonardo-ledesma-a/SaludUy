@@ -10,9 +10,8 @@ import javax.swing.JTextField;
 
 import datatypes.DTClinica;
 
-
+@SuppressWarnings("serial")
 public class DetalleClinica extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	
 	private JLabel lblNombre;
 	private JLabel lblDescripcion;

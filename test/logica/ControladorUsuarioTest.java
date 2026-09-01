@@ -24,7 +24,6 @@ import excepciones.ConsultaRepetidaException;
 import excepciones.ClinicaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
-import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.BeneficioAnualRepetidoException;
@@ -232,7 +231,7 @@ class ControladorUsuarioTest {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
 		HandlerUsuario hu = HandlerUsuario.getInstance();
-		Paciente p = (Paciente) hu.obtenerPaciente("lgomez");
+		hu.obtenerPaciente("lgomez");
 		ICU.editarPaciente("lgomez", "Lucia", "Rodriguez", LocalDate.of(2000, 2, 7),LocalDate.of(2020, 2, 12), "12345678",  "Obeso");
 	}
 	
@@ -417,7 +416,7 @@ class ControladorUsuarioTest {
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 			
 
-			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
+			ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 			assertThrows(PacienteYaTieneReservaException.class, () -> {
 				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f); 
 			});
@@ -457,7 +456,7 @@ class ControladorUsuarioTest {
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 		
-		boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
+		ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 		List<DTReserva> list = ICU.listarReservas("lgomez");
 		assertNotNull(list);
 		

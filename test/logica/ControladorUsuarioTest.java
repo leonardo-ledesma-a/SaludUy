@@ -207,15 +207,15 @@ class ControladorUsuarioTest {
 			assertTrue(lista.isEmpty());
 		}
 	
-	/*//EDITAR PACIENTE
+	//EDITAR PACIENTE
 	@Test
 		void testEditarPaciente() throws UsuarioRepetidoException {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hu.obtenerPaciente("lgomez");
-		ICU.editarPaciente(p, "Lucia", "Rodriguez", LocalDate.of(2000, 2, 7), "12345678", LocalDate.of(2020, 2, 12), "Obeso");
-	}*/
+		ICU.editarPaciente("lgomez", "Lucia", "Rodriguez", LocalDate.of(2000, 2, 7),LocalDate.of(2020, 2, 12), "12345678",  "Obeso");
+	}
 	
 	//ALTA RESERVA
 	@Test

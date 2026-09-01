@@ -61,13 +61,13 @@ public class Medico extends Usuario {
 	
 	//setters
 	
-	/* public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
+	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
 	
 	public void setLicencia(Mes licencia) {this.licencia = licencia;}
 	
 	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;}
 	
-	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;} */
+	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;} 
 	
 	
 	
@@ -87,9 +87,9 @@ public class Medico extends Usuario {
 		return res;
 	}
 	
-	/*public void setEspecialidades(List<Especialidad> especialidades) {
+	public void setEspecialidades(List<Especialidad> especialidades) {
 		this.especialidades = especialidades;
-	} */
+	} 
 	
 	public boolean tieneEspecialidad(Especialidad e) {
 		for(Especialidad esp : especialidades) { //recorro la lista 
@@ -102,5 +102,14 @@ public class Medico extends Usuario {
 	
 	public void agregarConsulta(Consulta c) {
 		consultas.add(c);
+	}
+	
+	public boolean tieneConsultaConEspecialidad(Especialidad e) {
+	    for (Consulta c : consultas) {
+	        if (c.getDiaConsulta().getEspecialidad() == e) {
+	            return true;
+	        }
+	    }
+	    return false;
 	}
 }

@@ -5,7 +5,8 @@ import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
-import datatypes.DTPaciente;
+import excepciones.EspecialidadEnUsoException;
+
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.Mes;
@@ -117,29 +118,20 @@ public class ControladorUsuario implements IControladorUsuario{
 		return u.obtenerDTUsuario();
 	}
 
-	/*@Override
-	public void editarPaciente(Paciente p,String nombre, String apellido, LocalDate fechaNacimiento, String ci,
-			LocalDate fechaIngreso, String antecedentes) {
-		p.setNombre(nombre);
-		p.setApellido(apellido);
-		p.setFechaNacimiento(fechaNacimiento);
-		p.setCi(ci);
-		p.setFechaIngreso(fechaIngreso);
-		p.setAntecedentes(antecedentes);		
-	}
-
 	@Override
-	public void editarMedico(Medico m,String nombre, String apellido, String registro, Mes licencia, int costoAdicional, String web,
-			List<Especialidad> especialidades) {
-		m.setNombre(nombre);
-		m.setApellido(apellido);
-		m.setNroRegistro(registro);
-		m.setLicencia(licencia);
-		m.setCostoAdicional(costoAdicional);
-		m.setSitioWeb(web);
-		m.setEspecialidades(especialidades);
-	}*/
-	
+	public void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento,
+	                            LocalDate fechaIngreso, String ci, String antecedentes) {
+	    HandlerUsuario hu = HandlerUsuario.getInstance();
+	    Usuario u = hu.obtenerPaciente(nickname);
+	    Paciente p = (Paciente) u;
+	    p.setNombre(nombre);
+	    p.setApellido(apellido);
+	    p.setFechaNacimiento(fechaNacimiento);
+	    p.setCi(ci);
+	    p.setFechaIngreso(fechaIngreso);
+	    p.setAntecedentes(antecedentes);
+	}	
+		
 	@Override
 	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
@@ -156,5 +148,37 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente p = (Paciente) hu.obtenerPaciente(nicknamePaciente);
 		p.editarBeneficioAnual(anio, cantOrdenes, cantTickets);
 	}
-	
+	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
+	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
+	    HandlerUsuario hu = HandlerUsuario.getInstance();
+	    Usuario u = hu.obtenerMedico(nickname);
+	    Medico m = (Medico) u;
+	    
+	    HandlerEspecialidades he = HandlerEspecialidades.getInstance();
+	    List<String> especialidadesActuales = m.getEspecialidades();
+	    for (String especialidadVieja : especialidadesActuales) {
+	        if (!especialidades.contains(especialidadVieja)) {
+	            Especialidad objEspecialidadVieja = he.find(especialidadVieja);
+	            if (objEspecialidadVieja != null && m.tieneConsultaConEspecialidad(objEspecialidadVieja)) {
+	                throw new EspecialidadEnUsoException(especialidadVieja);
+	            }
+	        } 
+	    }
+	    
+	    List<Especialidad> listaEspecialidades = new ArrayList<>();
+	    for (String especialidad : especialidades) {
+	        Especialidad objEspecialidad = he.find(especialidad);
+	        if (objEspecialidad != null) {
+	            listaEspecialidades.add(objEspecialidad);
+	        }
+	    
+	    }
+	    m.setNombre(nombre);
+	    m.setApellido(apellido);
+	    m.setNroRegistro(registro);
+	    m.setLicencia(licencia);
+	    m.setCostoAdicional(costoAdicional);
+	    m.setSitioWeb(web);
+	    m.setEspecialidades(listaEspecialidades);
+	}
 }

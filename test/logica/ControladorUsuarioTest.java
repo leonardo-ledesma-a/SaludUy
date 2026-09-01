@@ -9,6 +9,7 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 
+import datatypes.DTPaciente;
 import datatypes.DTUsuario;
 import datatypes.DiaSemana;
 import datatypes.DTMedico;
@@ -24,6 +25,7 @@ import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.EspecialidadEnUsoException;
 
 class ControladorUsuarioTest {
 	
@@ -73,6 +75,16 @@ class ControladorUsuarioTest {
 		assertThrows(UsuarioRepetidoException.class, () -> {
 			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
 		});
+	}
+	
+	@Test
+	void testAltaPacienteNicknameYCorreoRepetidos() throws Exception {
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes.");
+		UsuarioRepetidoException ex = assertThrows(UsuarioRepetidoException.class, () -> {
+			ICU.altaPaciente("lgomez", "Otra", "Persona", "laura.gomez@gmail.com", LocalDate.of(1985, 1, 1), "11111111", LocalDate.of(2024, 1, 1), "");
+		});
+		assertTrue(ex.getMessage().contains("nickname") && ex.getMessage().contains("correo"));
 	}
 	
 	//ALTA MEDICO
@@ -132,12 +144,17 @@ class ControladorUsuarioTest {
 		}
 	
 	@Test
-		void testAltaMedicoEspecialidadInexistente() throws UsuarioRepetidoException {
-			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"));
-			DTMedico dtu = (DTMedico) ICU.seleccionarUsuario("ana.perez");
-			assertEquals(0, dtu.getEspecialidades().size());
-		}
+	void testAltaMedicoEspecialidadInexistenteEsIgnoradaSilenciosamente() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+ 
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "",
+				Arrays.asList("Cardiología", "EspecialidadQueNoExiste"));
+		DTMedico dtm = (DTMedico) ICU.seleccionarUsuario("ana.perez");
+		assertEquals(1, dtm.getEspecialidades().size());
+		assertEquals("Cardiología", dtm.getEspecialidades().get(0));
+	}
 	
 	//LISTAR USUARIOS
 	@Test 
@@ -207,15 +224,109 @@ class ControladorUsuarioTest {
 			assertTrue(lista.isEmpty());
 		}
 	
-	/*//EDITAR PACIENTE
+	//EDITAR PACIENTE
 	@Test
 		void testEditarPaciente() throws UsuarioRepetidoException {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hu.obtenerPaciente("lgomez");
-		ICU.editarPaciente(p, "Lucia", "Rodriguez", LocalDate.of(2000, 2, 7), "12345678", LocalDate.of(2020, 2, 12), "Obeso");
-	}*/
+		ICU.editarPaciente("lgomez", "Lucia", "Rodriguez", LocalDate.of(2000, 2, 7),LocalDate.of(2020, 2, 12), "12345678",  "Obeso");
+	}
+	
+	@Test
+	void testEditarPacienteCheck() throws Exception {
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes.");
+		ICU.editarPaciente("lgomez", "Laura Nueva", "Gómez Nueva", LocalDate.of(1991, 5, 20), LocalDate.of(2024, 4, 1), "99999999", "Antecedentes actualizados.");
+		DTPaciente dtp = (DTPaciente) ICU.seleccionarUsuario("lgomez");
+		assertEquals("Laura Nueva", dtp.getNombre());
+		assertEquals("Gómez Nueva", dtp.getApellido());
+		assertEquals(LocalDate.of(1991, 5, 20), dtp.getFechaNacimiento());
+		assertEquals(LocalDate.of(2024, 4, 1), dtp.getFechaIngreso());
+		assertEquals("99999999", dtp.getCi());
+		assertEquals("Antecedentes actualizados.", dtp.getAntecedentes());
+		assertEquals("lgomez", dtp.getNickname());
+		assertEquals("laura.gomez@gmail.com", dtp.getCorreo());
+	}
+	
+	//EDITAR MEDICO
+		@Test
+		void testEditarMedico() throws Exception {
+			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+			ICE.crearEspecialidad("Cardiología", 20);
+	 
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología"));
+	 
+			ICU.editarMedico("ana.perez", "Ana Nueva", "Pérez Nueva", "REG2002", Mes.Julio, 25f, "https://nuevaweb.com", Arrays.asList("Cardiología"));
+	 
+			DTMedico dtm = (DTMedico) ICU.seleccionarUsuario("ana.perez");
+			assertEquals("Ana Nueva", dtm.getNombre());
+			assertEquals("Pérez Nueva", dtm.getApellido());
+			assertEquals("REG2002", dtm.getNroRegistro());
+			assertEquals(Mes.Julio, dtm.getLicencia());
+			assertEquals(25f, dtm.getCostoAdicional());
+			assertEquals("https://nuevaweb.com", dtm.getSitioWeb());
+			assertEquals("ana.perez", dtm.getNickname());
+			assertEquals("ana.perez@tuclinica.com", dtm.getCorreo());
+		}
+	 
+		@Test
+		void testEditarMedicoAgregarEspecialidadNueva() throws Exception {
+			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+			ICE.crearEspecialidad("Cardiología", 20);
+			ICE.crearEspecialidad("Pediatría", 10);
+	 
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología"));
+	 
+			ICU.editarMedico("ana.perez", "Ana", "Pérez", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología", "Pediatría"));
+	 
+			DTMedico dtm = (DTMedico) ICU.seleccionarUsuario("ana.perez");
+			assertEquals(2, dtm.getEspecialidades().size());
+			assertTrue(dtm.getEspecialidades().contains("Pediatría"));
+		}
+	 
+		@Test
+		void testEditarMedicoQuitarEspecialidadSinUso() throws Exception {
+			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+			ICE.crearEspecialidad("Cardiología", 20);
+			ICE.crearEspecialidad("Pediatría", 10);
+	 
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología", "Pediatría"));
+	 
+			ICU.editarMedico("ana.perez", "Ana", "Pérez", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología"));
+	 
+			DTMedico dtm = (DTMedico) ICU.seleccionarUsuario("ana.perez");
+			assertEquals(1, dtm.getEspecialidades().size());
+			assertFalse(dtm.getEspecialidades().contains("Pediatría"));
+		}
+	 
+		@Test
+		void testEditarMedicoQuitarEspecialidadEnUso() throws Exception {
+			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+			ICE.crearEspecialidad("Cardiología", 20);
+	 
+			IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+			ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
+	 
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología"));
+	 
+			IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+	 
+			assertThrows(EspecialidadEnUsoException.class, () -> {
+				ICU.editarMedico("ana.perez", "Ana", "Pérez", "REG1001", Mes.Enero, 15f, "", Arrays.asList());
+			});
+			DTMedico dtm = (DTMedico) ICU.seleccionarUsuario("ana.perez");
+			assertEquals(1, dtm.getEspecialidades().size());
+			assertTrue(dtm.getEspecialidades().contains("Cardiología"));
+		}
+	 
 	
 	//ALTA RESERVA
 	@Test

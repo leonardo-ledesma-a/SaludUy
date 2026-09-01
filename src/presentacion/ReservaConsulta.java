@@ -53,6 +53,7 @@ public class ReservaConsulta extends JInternalFrame {
         btnCerrar.setBounds(455, 152, 89, 23);
         btnCerrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+            	//comboBoxConsulta.clear();
                 setVisible(false);
             }
         });
@@ -73,7 +74,7 @@ public class ReservaConsulta extends JInternalFrame {
                     if (altaExitosa) {
                         JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
                         comboBoxConsulta.removeItem(dtc);
-                        setVisible(false);
+                        //setVisible(false);
                     }
                 } catch (PacienteYaTieneReservaException ex) {
                     JOptionPane.showMessageDialog(ReservaConsulta.this, ex.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
@@ -128,11 +129,8 @@ public class ReservaConsulta extends JInternalFrame {
         getContentPane().add(comboBoxPaciente);
         
         
-
     }
-    /**
-     * Inyecta la ventana de selección de día, usada por el botón "Seleccionar día".
-     */
+    
     public void agregarDias() {
     	List<DTDiaConsulta> DTDia = ICDC.listarDiasConsultas();
     	DefaultComboBoxModel<DTDiaConsulta> dias = new DefaultComboBoxModel<>();
@@ -149,29 +147,29 @@ public class ReservaConsulta extends JInternalFrame {
     	
     }
 
-public void agregarPacientes() {
-	List<DTUsuario> pacientes = ICU.listarPacientes();
-	DefaultComboBoxModel<DTUsuario> listapacientes = new DefaultComboBoxModel<DTUsuario>();
-	listapacientes.addAll(pacientes);
-	comboBoxPaciente.setModel(listapacientes);
+    public void agregarPacientes() {
+    	List<DTUsuario> pacientes = ICU.listarPacientes();
+    	DefaultComboBoxModel<DTUsuario> listapacientes = new DefaultComboBoxModel<DTUsuario>();
+    	listapacientes.addAll(pacientes);
+    	comboBoxPaciente.setModel(listapacientes);
 	
-}
+    }
 
-public DTPaciente getPacienteSeleccionado() {
-	DTPaciente dt = (DTPaciente) comboBoxPaciente.getSelectedItem();
-	return dt;
-}
+    public DTPaciente getPacienteSeleccionado() {
+    	DTPaciente dt = (DTPaciente) comboBoxPaciente.getSelectedItem();
+    	return dt;
+    }
 
-public void añadirConsultas(String dia) {
-	List<DTConsulta> ListaConsultas = ICDC.listarConsultasDiaConsulta(dia);
-	DefaultComboBoxModel<DTConsulta> consultas = new DefaultComboBoxModel<>();
-	consultas.addAll(ListaConsultas);
-	comboBoxConsulta.setModel(consultas);
-}
+    public void añadirConsultas(String dia) {
+    	List<DTConsulta> ListaConsultas = ICDC.listarConsultasDiaConsulta(dia);
+    	DefaultComboBoxModel<DTConsulta> consultas = new DefaultComboBoxModel<>();
+    	consultas.addAll(ListaConsultas);
+    	comboBoxConsulta.setModel(consultas);
+    }
 
-public DTConsulta getConsultaSeleccionada() {
-	DTConsulta dtc = (DTConsulta) comboBoxConsulta.getSelectedItem();
-	return dtc;
-}
+    public DTConsulta getConsultaSeleccionada() {
+    	DTConsulta dtc = (DTConsulta) comboBoxConsulta.getSelectedItem();
+    	return dtc;
+    }
 
 }

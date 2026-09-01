@@ -162,7 +162,7 @@ public class Principal {
     	listarResInternalFrame = new ListarReservas(ICU);
     	listarResInternalFrame.setVisible(false);
     	listarResInternalFrame.setVentanaDetalleReserva(detalleResInternalFrame);
-    	consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
+    	//consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
     	
         
         Initialize();

@@ -157,6 +157,18 @@ public class AltaConsulta extends JInternalFrame {
             		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             		LocalDate fecha = LocalDate.parse(textoFecha, formato);
             		
+            		if (numSala < 0 ) {
+            			JOptionPane.showMessageDialog(AltaConsulta.this, "Número de sala debe ser mayor a igual a cero",
+            					"Error", JOptionPane.WARNING_MESSAGE);
+            			return;
+            		}
+            		
+            		if (cantNums < 0) {
+            			JOptionPane.showMessageDialog(AltaConsulta.this, "Cantidad de Núemeros debe ser mayor o igual a cero",
+            					"Error", JOptionPane.WARNING_MESSAGE);
+            			return;
+            		}
+            		
         			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta);
         			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con éxito",
         					"Alta Consulta",JOptionPane.INFORMATION_MESSAGE);

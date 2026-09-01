@@ -145,7 +145,7 @@ class ControladorUsuarioTest {
 		}
 	
 	@Test
-	void testAltaMedicoEspecialidadInexistenteEsIgnoradaSilenciosamente() throws Exception {
+	void testAltaMedicoEspecialidadInexistente() throws Exception {
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		ICE.crearEspecialidad("Cardiología", 20);
  

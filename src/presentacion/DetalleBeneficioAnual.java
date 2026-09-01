@@ -45,26 +45,26 @@ public class DetalleBeneficioAnual extends JInternalFrame{
 		panelContenido.add(textFieldAnio);
 
 		//CANT MEDICAMENTOS
-		lblCantMed = new JLabel("Consultas gratuitas: ");
-		lblCantMed.setBounds(20, 65, 200, 20);
-		panelContenido.add(lblCantMed);
-
-		textFieldCantMed= new JTextField();
-		textFieldCantMed.setEditable(false);
-		textFieldCantMed.setFocusable(false);
-		textFieldCantMed.setBounds(175, 63, 75, 25);
-		panelContenido.add(textFieldCantMed);
-
-		//CANT CONS
-		lblCantCons = new JLabel("Medicamentos gratuitos:");
-		lblCantCons.setBounds(20, 105, 200, 20);
+		lblCantCons = new JLabel("Consultas gratuitas: ");
+		lblCantCons.setBounds(20, 65, 200, 20);
 		panelContenido.add(lblCantCons);
 
-		textFieldCantCons = new JTextField();
+		textFieldCantCons= new JTextField();
 		textFieldCantCons.setEditable(false);
 		textFieldCantCons.setFocusable(false);
-		textFieldCantCons.setBounds(175, 103, 75, 25);
+		textFieldCantCons.setBounds(175, 63, 75, 25);
 		panelContenido.add(textFieldCantCons);
+
+		//CANT CONS
+		lblCantMed = new JLabel("Medicamentos gratuitos:");
+		lblCantMed.setBounds(20, 105, 200, 20);
+		panelContenido.add(lblCantMed);
+
+		textFieldCantMed = new JTextField();
+		textFieldCantMed.setEditable(false);
+		textFieldCantMed.setFocusable(false);
+		textFieldCantMed.setBounds(175, 103, 75, 25);
+		panelContenido.add(textFieldCantMed);
 
 
 	}

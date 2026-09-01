@@ -33,13 +33,13 @@ abstract class Usuario {
 
 	 public void setApellido(String apellido) {this.apellido = apellido;}
 	 
-	 public void setNickname(String nickname) {
-		 	this.nickname = nickname;
-	 }
+	 //public void setNickname(String nickname) {
+		 	//this.nickname = nickname;
+	 //}
 
-	 public void setCorreo(String correo) {
-		 	this.correo = correo;
-	 }
+	 //public void setCorreo(String correo) {
+		 	//this.correo = correo;
+	 //}
 	
 	//metodos
 	 

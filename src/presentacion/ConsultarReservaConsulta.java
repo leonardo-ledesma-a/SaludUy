@@ -1,10 +1,8 @@
 package presentacion;
 
 import logica.IControladorUsuario;
-import datatypes.DTReserva;
 import datatypes.DTUsuario;
 
-import java.time.format.DateTimeFormatter;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;

@@ -5,7 +5,12 @@ import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
+
+import datatypes.DTBeneficioAnual;
+import datatypes.DTPaciente;
+
 import excepciones.EspecialidadEnUsoException;
+
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -149,6 +154,18 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente p = (Paciente) hu.obtenerPaciente(nicknamePaciente);
 		p.editarBeneficioAnual(anio, cantOrdenes, cantTickets);
 	}
+	
+
+	
+	@Override
+	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerPaciente(nickPaciente);
+		return p.getDTBeneficioAnual(anio);
+	}
+		
+
+
 	
 	@Override
 	public List<DTBeneficioAnual> listarBeneficioAnuales(String nickname) {

@@ -41,6 +41,11 @@ public class Paciente extends Usuario{
 	
 	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
 	
+	public DTBeneficioAnual getDTBeneficioAnual(int anio) {
+		BeneficioAnual ba = beneficiosPorAnio.get(anio);
+		DTBeneficioAnual dtba = new DTBeneficioAnual(anio, ba.getCantidadOrdenes(),ba.getCantidadTickets(), getNickname());
+		return dtba;
+	}
 	
 	@Override 
 	public DTUsuario obtenerDTUsuario() {

@@ -21,6 +21,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
 
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -36,11 +37,11 @@ public class ListarUsuarios extends JInternalFrame {
 	private JLabel lblU;
 	private JButton btnEleccion;
 	private ConsultarMedico cnsMedico;
-	private ConsultarPaciente cnsPaciente;
+	private ConsultarPaciente cnsPaciente; 
 
 	public ListarUsuarios(IControladorUsuario icu) {
 		controladorU = icu;
-		
+		 
 		setResizable(true);
         setIconifiable(true);
         setMaximizable(true);
@@ -70,6 +71,7 @@ public class ListarUsuarios extends JInternalFrame {
                 return lineas;
             }
         });
+        listaU.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         JScrollPane scrollPane = new JScrollPane(listaU);
         getContentPane().add(scrollPane, BorderLayout.CENTER);
         

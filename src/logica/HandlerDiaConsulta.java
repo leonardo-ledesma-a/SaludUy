@@ -20,19 +20,15 @@ public class HandlerDiaConsulta {
 	}
 	
 	public boolean hayCuposConsulta(String nomConsulta) {
-		
-		for (DiaConsulta d: diasConsulta.values()) {
-			if (d.existeConsultaNombre (nomConsulta)) {
-				if (!(d.hayCuposConsulta(nomConsulta))){ 
-					return false;
-				 }
-				else {
-					return true;
-				 }
-			}
-		}
-		
-	return true;
+
+	    for (DiaConsulta d : diasConsulta.values()) {
+
+	        if (d.existeConsultaNombre(nomConsulta)) {
+	            return d.hayCuposConsulta(nomConsulta);
+	        }
+	    }
+
+	    return false;
 	}
 	
 	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 

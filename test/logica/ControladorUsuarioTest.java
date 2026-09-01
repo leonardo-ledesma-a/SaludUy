@@ -375,6 +375,31 @@ class ControladorUsuarioTest {
 		}
 	
 	@Test
+	void testHayCuposConsultaInexistente() {
+	    HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+
+	    assertFalse(hdc.hayCuposConsulta("noExiste"));
+	}
+	
+	@Test
+	void testGetNroActualConsultaInexistente() {
+	    HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+
+	    assertEquals(0, hdc.getNroActualConsulta("consultaNoExiste"));
+	}
+	
+	@Test
+	void testAgregarReservaConsultaInexistente() throws UsuarioRepetidoException{
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+	    ICU.altaPaciente("lgomez","Laura","Gómez","laura.gomez@gmail.com",LocalDate.of(1990, 4, 12),"45678901",LocalDate.of(2024, 3, 1),"Sin antecedentes relevantes.");
+	    HandlerUsuario hu = HandlerUsuario.getInstance();
+	    Paciente p = (Paciente) hu.obtenerPaciente("lgomez");
+	    Reserva r = new Reserva(LocalDate.of(2026, 8, 1),1,1000f,false,p);
+	    HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+	    assertFalse(hdc.agregarReservaConsulta(r, "consultaQueNoExiste"));	    
+	}
+	
+	@Test
 		void testAltaReservaConsultaRepetida() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);

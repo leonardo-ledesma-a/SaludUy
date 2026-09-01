@@ -13,6 +13,7 @@ import javax.swing.JComboBox;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 import logica.IControladorDiaConsulta;
 import logica.IControladorUsuario;
@@ -154,7 +155,7 @@ public class AltaConsulta extends JInternalFrame {
             		int cantNums= Integer.parseInt(textoCantNums);
             		
             		//convierto el texto de fecha a localDate
-            		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
             		LocalDate fecha = LocalDate.parse(textoFecha, formato);
             		
             		if (numSala < 0 ) {
@@ -180,6 +181,11 @@ public class AltaConsulta extends JInternalFrame {
         					"Error",JOptionPane.ERROR_MESSAGE);
         			
         		}
+        			catch(DateTimeParseException ex){
+        				JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha ingresada no es válida", 
+    					"Error",JOptionPane.ERROR_MESSAGE);
+    			
+    		}
         		catch(MedicoNoTieneEspecialidadException ex){
         			JOptionPane.showMessageDialog(AltaConsulta.this, "EL médico no posee la especialidad seleccionada",
         					"Error",JOptionPane.ERROR_MESSAGE);
@@ -193,11 +199,7 @@ public class AltaConsulta extends JInternalFrame {
         			JOptionPane.showMessageDialog(AltaConsulta.this, "Número de sala y cantidad de números deben ser enteros",
         					"Error",JOptionPane.ERROR_MESSAGE);	
         		}
-        		catch(DateTimeParseException ex) {
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha debe tener formato DD/MM/AAAA",
-        					"Error",JOptionPane.ERROR_MESSAGE);
-        			
-        		}
+      
         		
         	}
         	

@@ -155,7 +155,7 @@ public class DetalleDiaConsulta extends JInternalFrame {
 		textFieldHoraInicio.setText(String.valueOf(dia.getHoraInicio()));
 		textFieldCosto.setText("$" + dia.getCosto());
 		
-		comboConsultas.removeAll();
+		comboConsultas.removeAllItems();
 		for (DTConsulta c : controladorDC.listarConsultasDiaConsulta(dia.getNombre())) {
 			comboConsultas.addItem(c);
 		}

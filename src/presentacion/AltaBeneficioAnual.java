@@ -13,6 +13,7 @@ import excepciones.BeneficioAnualRepetidoException;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 
 @SuppressWarnings("serial")
 public class AltaBeneficioAnual extends JInternalFrame {
@@ -122,6 +123,11 @@ public class AltaBeneficioAnual extends JInternalFrame {
 							"Error", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
+				if (anio < LocalDate.now().getYear()) {
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año debe ser mayor o igual al año actual", "Error", JOptionPane.ERROR_MESSAGE);
+					return;
+				}
+				
 
 				if (ordenes < 0 || tickets < 0) {
 					JOptionPane.showMessageDialog(AltaBeneficioAnual.this,

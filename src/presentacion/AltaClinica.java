@@ -118,8 +118,8 @@ public class AltaClinica extends JInternalFrame {
         		else { 
         			try {
         				//convierto a float
-            			float costoTicket= Float.parseFloat(costoTicketTexto);
-            			float costoOrden= Float.parseFloat(costoOrdenTexto);
+            			float costoTicket= Float.parseFloat(costoTicketTexto.replace(",", "."));
+            			float costoOrden= Float.parseFloat(costoOrdenTexto.replace(",", "."));
                 		if(costoTicket<0 || costoOrden<0) {
                 			JOptionPane.showMessageDialog(AltaClinica.this, "Debe Ingresar costos mayores o iguales a cero","Error" ,JOptionPane.ERROR_MESSAGE);
                 			return;
@@ -135,6 +135,10 @@ public class AltaClinica extends JInternalFrame {
         	        			"Error",JOptionPane.ERROR_MESSAGE);
         	        	
         	        }
+        			catch(NumberFormatException nf) {
+        				JOptionPane.showMessageDialog(AltaClinica.this, "El formato del costo no es válido",
+        	        			"Error",JOptionPane.ERROR_MESSAGE);
+        			}
         		}        			
         	}
         });

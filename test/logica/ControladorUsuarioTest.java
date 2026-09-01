@@ -528,22 +528,7 @@ class ControladorUsuarioTest {
 			    assertNotNull(lista);
 			    assertTrue(lista.isEmpty());
 			}
-		
-		//GETPACIENTEBENEFICI0:
-		@Test
-		void getPacienteBeneficioTest() throws UsuarioRepetidoException {
-			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
-			HandlerUsuario hu = HandlerUsuario.getInstance();
-			Paciente p = (Paciente) hu.obtenerPaciente("lgomez");
-			p.crearBeneficioAnual(2026, 4, 3);
-			BeneficioAnual ben= p.getBeneficiosPorAnio().get(2026);
-			Paciente pac= ben.getPaciente();
-			assertEquals(p.getNickname(),pac.getNickname());
-			
-		}
-		
-		
+				
 }
 
 

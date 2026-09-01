@@ -30,8 +30,8 @@ public class AltaClinica extends JInternalFrame {
 	private JTextField textFieldCostoOrdenConsulta;
 	private JTextField textFieldSitioWeb;
 	
-    private JButton btnConfirmar;
-    private JButton btnCerrar;
+    private JButton btnAceptar;
+    private JButton btnCancelar;
     
     
     public AltaClinica(IControladorClinica icc) {
@@ -97,11 +97,11 @@ public class AltaClinica extends JInternalFrame {
         textFieldSitioWeb.setBounds(240, 225, 240, 23);
         getContentPane().add(textFieldSitioWeb);
         
-        //Confirmar:
-        btnConfirmar= new JButton("Confirmar");
-        btnConfirmar.setBounds(150, 300, 100, 23);
+        //Aceptar:
+        btnAceptar = new JButton("Aceptar");
+        btnAceptar.setBounds(150, 300, 100, 23);
         
-        btnConfirmar.addActionListener(new ActionListener(){
+        btnAceptar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		//obtengo los datos:
         		String nombre= textFieldNombre.getText();
@@ -138,22 +138,22 @@ public class AltaClinica extends JInternalFrame {
         		}        			
         	}
         });
-        getContentPane().add(btnConfirmar);
+        getContentPane().add(btnAceptar);
         
         
         
         
-        //Cerrar:
-        btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(295, 300, 100, 23);
+        //Cancelar:
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.setBounds(295, 300, 100, 23);
         
-        btnCerrar.addActionListener(new ActionListener() {
+        btnCancelar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		limpiarCampos();
         		setVisible(false);
         	}
         });
-        getContentPane().add(btnCerrar);     
+        getContentPane().add(btnCancelar);     
     }
     
   //Limpiar los campos de texto

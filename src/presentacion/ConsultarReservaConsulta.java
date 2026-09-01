@@ -20,8 +20,8 @@ public class ConsultarReservaConsulta extends JInternalFrame {
 	
 	private JComboBox<DTUsuario> comboPacientes;
 	private JLabel lblPacientes;
-	private JButton btnConsultarPaciente;
-	private JButton btnCerrar;
+	private JButton btnAceptar;
+	private JButton btnCancelar;
 	private JPanel panelContenido;
 	
 	
@@ -50,21 +50,22 @@ public class ConsultarReservaConsulta extends JInternalFrame {
 		comboPacientes.setBounds(140, 28, 250, 25);
 		panelContenido.add(comboPacientes);
 		
-		btnConsultarPaciente = new JButton("Consultar");
-		btnConsultarPaciente.setBounds(20, 90, 110, 25);
-		panelContenido.add(btnConsultarPaciente);
+		btnAceptar = new JButton("Aceptar");
+		btnAceptar.setBounds(20, 90, 110, 25);
+		panelContenido.add(btnAceptar);
 		
-		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(282, 90, 110, 25);
-		btnCerrar.addActionListener(new ActionListener() {
+		//CANCELAR
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(282, 90, 110, 25);
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
 			}
 		});
-		panelContenido.add(btnCerrar);
+		panelContenido.add(btnCancelar);
 		
 		
-	    btnConsultarPaciente.addActionListener(new ActionListener() {
+	    btnAceptar.addActionListener(new ActionListener() {
 	        public void actionPerformed(ActionEvent e) {
 	        	DTUsuario u = (DTUsuario) comboPacientes.getSelectedItem();
 	        	//se fija si se selecciona algún paciente, y si no tira un mensaje

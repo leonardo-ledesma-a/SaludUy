@@ -46,8 +46,8 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
     private JComboBox<String> comboClinica;
     private JComboBox<String> comboEspecialidad;
 	
-    private JButton btnConfirmar;
-    private JButton btnCerrar;
+    private JButton btnAceptar;
+    private JButton btnCancelar;
     
     //actualizo clinicas q hayan sido dadas de alta durante la ejecucion del programa
     public void cargarClinicas() {
@@ -136,11 +136,11 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
 
         
         
-        //CONFIRMAR:
-        btnConfirmar= new JButton("Confirmar");
-        btnConfirmar.setBounds(150, 260, 100, 23);
+        //Aceptar:
+        btnAceptar = new JButton("Aceptar");
+        btnAceptar.setBounds(150, 260, 100, 23);
         
-        btnConfirmar.addActionListener(new ActionListener(){
+        btnAceptar.addActionListener(new ActionListener(){
         	  public void actionPerformed(ActionEvent e) {
         		  //obtengo los datos:
         		  String nombre= textFieldNombre.getText();
@@ -180,21 +180,21 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	  }
         	
         });
-        getContentPane().add(btnConfirmar);
+        getContentPane().add(btnAceptar);
         
         
-        //CERRAR
-        btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(285, 260, 100, 23);
+        //Cancelar:
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.setBounds(285, 260, 100, 23);
         
-        btnCerrar.addActionListener(new ActionListener(){
+        btnCancelar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		limpiarCampos();
         		setVisible(false);
         		
         	}
         });
-        getContentPane().add(btnCerrar);
+        getContentPane().add(btnCancelar);
 	}
 	
 	//Limpiar los campos de texto

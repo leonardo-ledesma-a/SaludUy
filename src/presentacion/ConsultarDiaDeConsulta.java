@@ -23,8 +23,8 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
 	private JLabel lblDiasConsulta;
-	private JButton btnConsultarDia;
-	private JButton btnCerrar;
+	private JButton btnAceptar;
+	private JButton btnCancelar;
 	private JPanel panelContenido;
 	
 	
@@ -53,21 +53,21 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 		comboDiasConsulta.setBounds(140, 28, 250, 25);
 		panelContenido.add(comboDiasConsulta);
 		
-		btnConsultarDia = new JButton("Consultar");
-		btnConsultarDia.setBounds(20, 90, 110, 25);
-		panelContenido.add(btnConsultarDia);
+		btnAceptar = new JButton("Aceptar");
+		btnAceptar.setBounds(20, 90, 110, 25);
+		panelContenido.add(btnAceptar);
 		
-		//CERRAR
-		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(280, 90, 110, 25);
-		btnCerrar.addActionListener(new ActionListener() {
+		//CANCELAR
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(280, 90, 110, 25);
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
 			}
 		});
-		panelContenido.add(btnCerrar);
+		panelContenido.add(btnCancelar);
 		
-	    btnConsultarDia.addActionListener(new ActionListener() {
+	    btnAceptar.addActionListener(new ActionListener() {
 	        public void actionPerformed(ActionEvent e) {
 	            DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
 	            //se fija si se selecciona algún día de consulta, y si no tira un mensaje

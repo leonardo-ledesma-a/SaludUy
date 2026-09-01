@@ -28,8 +28,8 @@ public class AltaBeneficioAnual extends JInternalFrame {
 	private JTextField textFieldOrdenes;
 	private JTextField textFieldTickets;
 
-	private JButton btnConfirmar;
-	private JButton btnCerrar;
+	private JButton btnAceptar;
+	private JButton btnCancelar;
 
 
 	public AltaBeneficioAnual(IControladorUsuario icu) {
@@ -79,24 +79,24 @@ public class AltaBeneficioAnual extends JInternalFrame {
 		textFieldTickets.setBounds(180, 145, 240, 23);
 		getContentPane().add(textFieldTickets);
 
-		//CONFIRMAR
-		btnConfirmar = new JButton("Confirmar");
-		btnConfirmar.setBounds(180, 190, 110, 23);
-		getContentPane().add(btnConfirmar);
+		//ACEPTAR
+		btnAceptar = new JButton("Aceptar");
+		btnAceptar.setBounds(180, 190, 110, 23);
+		getContentPane().add(btnAceptar);
 
-		//CERRAR
-		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(310, 190, 110, 23);
-		btnCerrar.addActionListener(new ActionListener() {
+		//CANCELAR
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(310, 190, 110, 23);
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				limpiarCampos();
 				setVisible(false);
 			}
 		});
-		getContentPane().add(btnCerrar);
+		getContentPane().add(btnCancelar);
 
 
-		btnConfirmar.addActionListener(new ActionListener() {
+		btnAceptar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				DTUsuario paciente = (DTUsuario) comboPacientes.getSelectedItem();
 				String textoAnio = textFieldAnio.getText();

@@ -19,7 +19,7 @@ public class ConsultarClinica extends JInternalFrame{
 	private JLabel lblClinica;
 	private JComboBox<String>clinicas;
 	private JButton btnConsultar;
-	private JButton btnCerrar;
+	private JButton btnCancelar;
 	
 	private DetalleClinica ventanaDetalleClinica; 
 	
@@ -50,18 +50,18 @@ public class ConsultarClinica extends JInternalFrame{
 		clinicas.setBounds(150, 25, 240, 23);
 		getContentPane().add(clinicas);
 		
-		btnConsultar = new JButton("Consultar");
+		btnConsultar = new JButton("Aceptar");
 		btnConsultar.setBounds(10, 65, 120, 25);
 		
-		//CERRAR
-		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(280, 65, 110, 25);
-		btnCerrar.addActionListener(new ActionListener() {
+		//Cancelar:
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(280, 65, 110, 25);
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
 			}
 		});
-		getContentPane().add(btnCerrar);
+		getContentPane().add(btnCancelar);
 		
 		btnConsultar.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {

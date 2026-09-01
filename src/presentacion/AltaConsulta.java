@@ -45,8 +45,8 @@ public class AltaConsulta extends JInternalFrame {
 	private JTextField textFieldNumSala;
 	private JTextField textFieldCantNums;
 	
-    private JButton btnConfirmar;
-    private JButton btnCerrar;
+    private JButton btnAceptar;
+    private JButton btnCancelar;
     
     public void cargarDiasConsulta() {
     	diasConsulta.removeAllItems();
@@ -128,11 +128,11 @@ public class AltaConsulta extends JInternalFrame {
         textFieldCantNums.setBounds(200,225,240,23);
         getContentPane().add(textFieldCantNums);
         
-        //Confirmar:
-        btnConfirmar= new JButton("Confirmar");
-        btnConfirmar.setBounds(210, 270, 100, 23);
+        //Aceptar:
+        btnAceptar = new JButton("Aceptar");
+        btnAceptar.setBounds(210, 270, 100, 23);
         
-        btnConfirmar.addActionListener(new ActionListener() {
+        btnAceptar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		//obtengo datos:
         		String diaConsulta= (String)diasConsulta.getSelectedItem();
@@ -191,19 +191,19 @@ public class AltaConsulta extends JInternalFrame {
         	}
         	
         });
-        getContentPane().add(btnConfirmar);
+        getContentPane().add(btnAceptar);
                
-        //Cerrar:
-        btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(325, 270, 100, 23);
+        //Cancelar:
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.setBounds(325, 270, 100, 23);
         
-        btnCerrar.addActionListener(new ActionListener(){
+        btnCancelar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		limpiarCampos();
         		setVisible(false);
         	}
         });
-        getContentPane().add(btnCerrar);    
+        getContentPane().add(btnCancelar);    
 	}
 	
 	//Limpiar los campos de texto

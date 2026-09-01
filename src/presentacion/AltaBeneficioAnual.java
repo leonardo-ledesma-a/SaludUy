@@ -14,8 +14,8 @@ import excepciones.BeneficioAnualRepetidoException;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@SuppressWarnings("serial")
 public class AltaBeneficioAnual extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
 
 	private JLabel lblPaciente;
@@ -62,7 +62,7 @@ public class AltaBeneficioAnual extends JInternalFrame {
 		getContentPane().add(textFieldAnio);
 
 		//CANTIDADORDENES
-		lblOrdenes = new JLabel("Ordenes de consulta:");
+		lblOrdenes = new JLabel("Órdenes de consulta:");
 		lblOrdenes.setBounds(20, 105, 150, 20);
 		getContentPane().add(lblOrdenes);
 

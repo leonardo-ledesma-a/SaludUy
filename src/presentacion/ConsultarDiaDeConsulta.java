@@ -15,9 +15,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-
+@SuppressWarnings("serial")
 public class ConsultarDiaDeConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
 	private DetalleDiaConsulta ventanaDetalleDia;
 	
@@ -36,7 +35,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 		setMaximizable(true);
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
-		setTitle("Consultar un Dia de Consulta");
+		setTitle("Consultar un Día de Consulta");
 		setBounds(30, 30, 450, 180);
 		
 		panelContenido = new JPanel();
@@ -45,7 +44,7 @@ public class ConsultarDiaDeConsulta extends JInternalFrame {
 		
 		
 		//DIASCONSULTAS
-		lblDiasConsulta = new JLabel("Dias de Consulta:");
+		lblDiasConsulta = new JLabel("Días de Consulta:");
 		lblDiasConsulta.setBounds(20, 30, 110, 20);
 		panelContenido.add(lblDiasConsulta);
 		

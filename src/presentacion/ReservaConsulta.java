@@ -19,9 +19,9 @@ import datatypes.DTUsuario;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 
+@SuppressWarnings("serial")
 public class ReservaConsulta extends JInternalFrame {
 
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
     private IControladorDiaConsulta ICDC;
     private JLabel lblSeleccioneDia;

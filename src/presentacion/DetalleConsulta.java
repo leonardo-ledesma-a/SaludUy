@@ -23,9 +23,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-
+@SuppressWarnings("serial")
 public class DetalleConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 
 	private JTextField textFieldNombre;
 	private JTextField textFieldMedico;
@@ -70,7 +69,7 @@ public class DetalleConsulta extends JInternalFrame {
 		panelContenido.add(textFieldNombre);
 
 		//MEDICO
-		lblMedico = new JLabel("Medico: ");
+		lblMedico = new JLabel("Médico: ");
 		lblMedico.setBounds(20, 65, 140, 20);
 		panelContenido.add(lblMedico);
 

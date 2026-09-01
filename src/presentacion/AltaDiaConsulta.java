@@ -25,8 +25,8 @@ import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
 
 import excepciones.DiaConsultaRepetidoException;
 
+@SuppressWarnings("serial")
 public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ventana q se puede abrir dentro de la ventana principal
-	private static final long serialVersionUID = 1L; // identificador de version de la clase
 	private IControladorDiaConsulta ICDC;
 	private IControladorClinica ICC;
 	private IControladorEspecialidad ICE;
@@ -71,7 +71,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
 		this.ICC=icc;
 		this.ICE=ice;
 		
-        setTitle("Alta de Dia Consulta");
+        setTitle("Alta de Día Consulta");
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
@@ -88,7 +88,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         getContentPane().add(textFieldNombre);
         
         //Descripcion:
-        lblDescripcion= new JLabel("Descripcion:");
+        lblDescripcion= new JLabel("Descripción:");
         lblDescripcion.setBounds(20, 65, 120, 20);
         getContentPane().add(lblDescripcion);
         
@@ -97,7 +97,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         getContentPane().add(textFieldDescripcion);
         
         //Dia:
-        lblDia= new JLabel("Dia:");
+        lblDia= new JLabel("Día:");
         lblDia.setBounds(20, 105, 120, 20);
         getContentPane().add(lblDia);
         
@@ -107,7 +107,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         getContentPane().add(comboDia);
        
         //Hora Inicio:
-        lblHoraInicio= new JLabel ("Hora inicio:");
+        lblHoraInicio= new JLabel ("Hora de inicio:");
         lblHoraInicio.setBounds(20, 145, 120, 20);
         getContentPane().add(lblHoraInicio);
         
@@ -126,7 +126,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         
         
         //Clinica:
-        lblClinica = new JLabel("Clinica:");
+        lblClinica = new JLabel("Clínica:");
         lblClinica.setBounds(20,225,120,20);
         getContentPane().add(lblClinica);
         

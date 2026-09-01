@@ -24,9 +24,8 @@ import excepciones.FechaNoCoincideException;
 import datatypes.DTDiaConsulta;
 import datatypes.DTUsuario;
 
-
+@SuppressWarnings("serial")
 public class AltaConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta ICDC;
 	private IControladorUsuario ICU;
 	
@@ -73,7 +72,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().setLayout(null);
         
         //DiasConsulta:
-        lblDiasConsulta= new JLabel("Dia Consulta:");
+        lblDiasConsulta= new JLabel("Día Consulta:");
         lblDiasConsulta.setBounds(20, 25, 120, 20);
         getContentPane().add(lblDiasConsulta);
         
@@ -83,7 +82,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(diasConsulta);
         
         //Medicos:
-        lblMedicos= new JLabel("Medico:");
+        lblMedicos= new JLabel("Médico:");
         lblMedicos.setBounds(20, 65, 120, 20);
         getContentPane().add(lblMedicos);
         
@@ -111,7 +110,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(textFieldFecha);
         
         //NumSala:
-        lblNumSala= new JLabel("Numero de Sala:");
+        lblNumSala= new JLabel("Número de Sala:");
         lblNumSala.setBounds(20,185,120,20);
         getContentPane().add(lblNumSala);
         
@@ -120,7 +119,7 @@ public class AltaConsulta extends JInternalFrame {
         getContentPane().add(textFieldNumSala);
         
         //CantNums:
-        lblCantNums= new JLabel("Cantidad de Numeros:");
+        lblCantNums= new JLabel("Cantidad de Números:");
         lblCantNums.setBounds(20,225,160,20);
         getContentPane().add(lblCantNums);
         
@@ -159,7 +158,7 @@ public class AltaConsulta extends JInternalFrame {
             		LocalDate fecha = LocalDate.parse(textoFecha, formato);
             		
         			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta);
-        			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con exito",
+        			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con éxito",
         					"Alta Consulta",JOptionPane.INFORMATION_MESSAGE);
         			limpiarCampos();
         			setVisible(false);
@@ -170,7 +169,7 @@ public class AltaConsulta extends JInternalFrame {
         			
         		}
         		catch(MedicoNoTieneEspecialidadException ex){
-        			JOptionPane.showMessageDialog(AltaConsulta.this, "EL medico no posee la especialidad seleccionada",
+        			JOptionPane.showMessageDialog(AltaConsulta.this, "EL médico no posee la especialidad seleccionada",
         					"Error",JOptionPane.ERROR_MESSAGE);
         			
         		}

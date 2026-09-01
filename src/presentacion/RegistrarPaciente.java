@@ -24,8 +24,8 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.awt.event.ActionEvent;
 
+@SuppressWarnings("serial")
 public class RegistrarPaciente extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario controlUsr;
 	
 	private JTextField textFieldNick;

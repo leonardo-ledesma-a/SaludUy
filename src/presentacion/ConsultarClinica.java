@@ -12,8 +12,8 @@ import datatypes.DTClinica;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@SuppressWarnings("serial")
 public class ConsultarClinica extends JInternalFrame{
-	private static final long serialVersionUID = 1L;
 	private IControladorClinica ICC;
 	
 	private JLabel lblClinica;
@@ -34,7 +34,7 @@ public class ConsultarClinica extends JInternalFrame{
 	public ConsultarClinica(IControladorClinica icc) {
 		this.ICC=icc;
 		
-        setTitle("Consultar Clinica");
+        setTitle("Consultar Clínica");
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
@@ -42,7 +42,7 @@ public class ConsultarClinica extends JInternalFrame{
         getContentPane().setLayout(null);
 		
 		//Clinincas:
-		lblClinica=new JLabel("Clinica:");
+		lblClinica=new JLabel("Clínica:");
 		lblClinica.setBounds(20, 25, 120, 20);
 		getContentPane().add(lblClinica);
 		

@@ -402,7 +402,6 @@ public class Principal {
     		}
     	});
     	menuConsultas.add(consBeneAnualMenuItem);
-        menuConsultas.add(mntmNewMenuItem);
     }	
 
 

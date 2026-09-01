@@ -21,6 +21,7 @@ import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
 
+@SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{
 	
 	@Override

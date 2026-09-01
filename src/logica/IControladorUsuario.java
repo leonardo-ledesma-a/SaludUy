@@ -13,6 +13,7 @@ import excepciones.SinCuposDisponiblesException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.EspecialidadEnUsoException;
 
+@SuppressWarnings("unused")
 public interface IControladorUsuario {
 	
 	void altaPaciente(String nickname,String nombre,String apellido,String correo,

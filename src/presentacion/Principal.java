@@ -152,7 +152,7 @@ public class Principal {
     	listarResInternalFrame = new ListarReservas(ICU);
     	listarResInternalFrame.setVisible(false);
     	listarResInternalFrame.setVentanaDetalleReserva(detalleResInternalFrame);
-    	//consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
+    	consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
     	
     	detBenAnualInternalFrame = new DetalleBeneficioAnual();
     	detBenAnualInternalFrame.setVisible(false); 
@@ -402,7 +402,6 @@ public class Principal {
     		}
     	});
     	menuConsultas.add(consBeneAnualMenuItem);
-        menuConsultas.add(mntmNewMenuItem);
     }	
 
 

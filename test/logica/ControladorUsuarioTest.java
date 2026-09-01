@@ -419,7 +419,7 @@ class ControladorUsuarioTest {
 
 			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
 			assertThrows(PacienteYaTieneReservaException.class, () -> {
-				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
+				ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f); 
 			});
 		}
 	

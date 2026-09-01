@@ -48,6 +48,7 @@ public class Principal {
 	private DetalleReserva detalleResInternalFrame;
 	private ConsultarConsulta consConsInternalFrame;
 	private ConsultarReservaConsulta consResConsInternalFrame;
+	private ListarPacientes listarPacInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
 	private IControladorDiaConsulta ICDC;
@@ -58,6 +59,9 @@ public class Principal {
 	private AltaConsulta altaConsulta;
 	private ConsultarClinica consultaClinica;
 	private ReservaConsulta resConsInternalFrame;
+	private ConsultarBeneficioAnual consBAInternalFrame;
+	private DetalleBeneficioAnual detBenAnualInternalFrame;
+	
 	//dimensiones
 	private final int jframeX = 0;
     private final int jframeY = 0;
@@ -137,7 +141,7 @@ public class Principal {
     	consPacInternalFrame = new ConsultarPaciente();
     	consPacInternalFrame.setVisible(false);
     	consPacInternalFrame.setVentanaReserva(detalleResInternalFrame);
-    	
+    	 
     	listarUInternalFrame = new ListarUsuarios(ICU);
     	listarUInternalFrame.setConsultaUsuarios(consMedInternalFrame, consPacInternalFrame);
     	listarUInternalFrame.setVisible(false);
@@ -150,7 +154,17 @@ public class Principal {
     	consResConsInternalFrame.setVisible(false);
     	consResConsInternalFrame.setVentanaDetalleRes(detalleResInternalFrame);
     	
-        
+    	detBenAnualInternalFrame = new DetalleBeneficioAnual();
+    	detBenAnualInternalFrame.setVisible(false); 
+    	
+    	consBAInternalFrame = new ConsultarBeneficioAnual(ICU, null);
+    	consBAInternalFrame.setVisible(false);
+    	consBAInternalFrame.setDetalleBeneficioAnual(detBenAnualInternalFrame);
+    	
+    	listarPacInternalFrame = new ListarPacientes(ICU);
+    	listarPacInternalFrame.setVisible(false);
+    	listarPacInternalFrame.setConsultarBeneficioAnual(consBAInternalFrame);
+    	
         Initialize();
         
     }
@@ -182,6 +196,9 @@ public class Principal {
     	frmSaludUy.getContentPane().add(listarUInternalFrame);
     	frmSaludUy.getContentPane().add(consMedInternalFrame);	
     	frmSaludUy.getContentPane().add(consPacInternalFrame);
+    	frmSaludUy.getContentPane().add(listarPacInternalFrame);
+    	frmSaludUy.getContentPane().add(consBAInternalFrame);
+    	
     	
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);
@@ -197,12 +214,12 @@ public class Principal {
         JMenu menuAltas = new JMenu("Alta");
         menuBar.add(menuAltas);
         
-        JMenu menuUsuarios = new JMenu("Consultar");
-        menuBar.add(menuUsuarios);
-        
-        JMenu menuConsultas = new JMenu("Reservar");
+        JMenu menuConsultas = new JMenu("Consultar");
         menuBar.add(menuConsultas);
         
+        JMenu menuReservas = new JMenu("Reservar");
+        menuBar.add(menuReservas);
+       
         //Ventana AltaEspecialidad
         JMenuItem menuAltaEspecialidad = new JMenuItem("Alta Especialidad");
         menuAltas.add(menuAltaEspecialidad);
@@ -215,7 +232,7 @@ public class Principal {
         
         //Ventana ConsultarDiaDeConsulta
         JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");
-        menuUsuarios.add(menuConsultarDiaConsulta);
+        menuConsultas.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		consDConsInternalFrame.cargarDias();
@@ -225,7 +242,7 @@ public class Principal {
         
         //consultar clinica
         JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
-        menuUsuarios.add(menuClinica);
+        menuConsultas.add(menuClinica);
         menuClinica.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
 
@@ -236,7 +253,7 @@ public class Principal {
         
         //Ventana ConsultarConsulta
         JMenuItem menuConsultarConsulta = new JMenuItem("Consultar Consulta");
-        menuUsuarios.add(menuConsultarConsulta);
+        menuConsultas.add(menuConsultarConsulta);
         menuConsultarConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		consConsInternalFrame.cargarDias();
@@ -248,7 +265,7 @@ public class Principal {
         
         //Ventana ConsultarReservaConsulta
         JMenuItem menuConsultarReservaConsulta = new JMenuItem("Consultar Reserva de Consulta");
-        menuUsuarios.add(menuConsultarReservaConsulta);
+        menuConsultas.add(menuConsultarReservaConsulta);
         menuConsultarReservaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		consResConsInternalFrame.cargarPacientes();
@@ -347,7 +364,7 @@ public class Principal {
         		}
         	}
         });
-        menuUsuarios.add(listarUMenuItem);
+        menuConsultas.add(listarUMenuItem);
         
         JMenuItem mntmNewMenuItem = new JMenuItem("Reserva de consulta");
         mntmNewMenuItem.addActionListener(new ActionListener() {
@@ -358,12 +375,23 @@ public class Principal {
         		resConsInternalFrame.agregarPacientes();
         	}
         });
-        menuConsultas.add(mntmNewMenuItem);
+        menuReservas.add(mntmNewMenuItem);
         
-    }	
-    	
+   
+    
+    	JMenuItem consBeneAnualMenuItem = new JMenuItem("Consultar Beneficio Anual");
+    	consBeneAnualMenuItem.addActionListener(new ActionListener() {
+    		public void actionPerformed(ActionEvent e) {
+    			if (listarPacInternalFrame.cargarPacientes()) {
+    			listarPacInternalFrame.setVisible(true);
+    			listarPacInternalFrame.consultaBeneficioAnual();
+    			}
+    		}
+    	});
+    	menuConsultas.add(consBeneAnualMenuItem);
 
-}
+
+    }}
 
 
 

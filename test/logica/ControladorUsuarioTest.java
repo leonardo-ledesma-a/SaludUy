@@ -529,6 +529,21 @@ class ControladorUsuarioTest {
 			    assertTrue(lista.isEmpty());
 			}
 				
+	//CONSULTAR BENEFICIO ANUAL:
+		@Test
+			void consultarBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
+			 	IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			 	ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
+			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			 	ICU.altaBeneficioAnual("lgomez", 2026, 7, 8);
+			    DTBeneficioAnual beneficio =ICU.getDTBeneficioAnualPacienteAnio("lgomez", 2026);
+
+			    assertNotNull(beneficio);
+			    assertEquals(2026, beneficio.getAnio());
+			    assertEquals(7, beneficio.getCantidadOrdenes());
+			    assertEquals(8, beneficio.getCantidadTickets());
+			    assertEquals("lgomez", beneficio.getNicknamePaciente());
+		}
 }
 
 

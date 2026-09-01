@@ -39,7 +39,7 @@ public class Paciente extends Usuario{
 
 	public String getAntecedentes() { return antecedentes; } */
 	
-	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
+	//public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
 	
 	public DTBeneficioAnual getDTBeneficioAnual(int anio) {
 		BeneficioAnual ba = beneficiosPorAnio.get(anio);
@@ -143,9 +143,9 @@ public class Paciente extends Usuario{
 		this.ci = ci;
 	}
 	
-	public void setBeneficiosPorAnio(Map<Integer,BeneficioAnual> beneficios) {
-		this.beneficiosPorAnio = beneficios;
-	}
+	//public void setBeneficiosPorAnio(Map<Integer,BeneficioAnual> beneficios) {
+		//this.beneficiosPorAnio = beneficios;
+	//}
 	
 	
 }

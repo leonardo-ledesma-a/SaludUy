@@ -21,6 +21,6 @@ public class BeneficioAnual {
 	public int getCantidadTickets() { return cantidadTickets; }
 	public void setCantidadTickets(int cantTickets) { this.cantidadTickets = cantTickets; }
 	
-	public Paciente getPaciente() { return this.paciente;}
+	//public Paciente getPaciente() { return this.paciente;}
 	
 }

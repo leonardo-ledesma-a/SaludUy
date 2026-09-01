@@ -47,6 +47,7 @@ public class Principal {
 	private DetalleClinica detalleClinica;
 	private DetalleReserva detalleResInternalFrame;
 	private ConsultarConsulta consConsInternalFrame;
+	private ListarConsultas listarConsInternalFrame;
 	private ConsultarReservaConsulta consResConsInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
@@ -122,7 +123,7 @@ public class Principal {
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
     	
-    	detalleDiaInternalFrame = new DetalleDiaConsulta();
+    	detalleDiaInternalFrame = new DetalleDiaConsulta(ICDC);
     	detalleDiaInternalFrame.setVisible(false);
     	consDConsInternalFrame.setVentanaDetalleDia(detalleDiaInternalFrame);
     	
@@ -131,7 +132,7 @@ public class Principal {
     	
     	detalleConsInternalFrame = new DetalleConsulta();
     	detalleConsInternalFrame.setVisible(false);
-    	consDConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
+    	detalleDiaInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
     	detalleConsInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
     	consMedInternalFrame = new ConsultarMedico();
@@ -148,7 +149,11 @@ public class Principal {
     	
     	consConsInternalFrame = new ConsultarConsulta(ICDC);
     	consConsInternalFrame.setVisible(false);
-    	consConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
+    	
+    	listarConsInternalFrame = new ListarConsultas(ICDC);
+    	listarConsInternalFrame.setVisible(false);
+    	listarConsInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
+    	consConsInternalFrame.setVentanaListarConsultas(listarConsInternalFrame);
     	
     	consResConsInternalFrame = new ConsultarReservaConsulta(ICU);
     	consResConsInternalFrame.setVisible(false);
@@ -187,6 +192,7 @@ public class Principal {
     	frmSaludUy.getContentPane().add(listarUInternalFrame);
     	frmSaludUy.getContentPane().add(consMedInternalFrame);	
     	frmSaludUy.getContentPane().add(consPacInternalFrame);
+    	frmSaludUy.getContentPane().add(listarConsInternalFrame);
     	
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);

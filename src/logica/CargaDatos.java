@@ -41,6 +41,12 @@ public class CargaDatos {
 					+ "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.");
 			ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.");
 			
+			//BENEFICIOSANUALES
+			ICU.altaBeneficioAnual("lgomez", 2025, 2, 3);
+			ICU.altaBeneficioAnual("lgomez", 2026, 3, 4);
+			ICU.altaBeneficioAnual("mar.fernandez", 2026, 4, 5);
+			ICU.altaBeneficioAnual("s.lopez", 2026, 2, 2);
+			
 			//DIASCONSULTA
 			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
 			ICD.altaDiaConsulta("Pediatría - Martes", "Atención pediátrica semanal", DiaSemana.Martes, LocalTime.parse("14:00"), "CASMU", "Pediatría");

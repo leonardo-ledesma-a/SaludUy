@@ -129,6 +129,12 @@ public class AltaBeneficioAnual extends JInternalFrame {
 							"Error", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
+				
+				if (anio < 1000 || anio > 9999) {
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this,
+							"El año debe tener 4 dígitos", "Error", JOptionPane.ERROR_MESSAGE);
+					return;
+				}
 
 				try {
 					ICU.altaBeneficioAnual(paciente.getNickname(), anio, ordenes, tickets);

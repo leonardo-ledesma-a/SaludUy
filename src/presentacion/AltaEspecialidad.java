@@ -19,6 +19,7 @@ import logica.IControladorEspecialidad;
 
 import java.awt.Dimension;
 
+@SuppressWarnings("serial")
 public class AltaEspecialidad extends JInternalFrame {
 
 	private IControladorEspecialidad controlEsp;

@@ -3,6 +3,7 @@ package excepciones;
 import datatypes.DiaSemana;
 
 //CU::Alta de Consulta
+@SuppressWarnings("serial")
 public class FechaNoCoincideException extends Exception{
 
 	public FechaNoCoincideException(DiaSemana dia) {

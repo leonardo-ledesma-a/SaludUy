@@ -2,7 +2,6 @@ package presentacion;
 
 import javax.swing.JInternalFrame;
 
-import excepciones.EspecialidadRepetidaException;
 import excepciones.UsuarioRepetidoException;
 import logica.IControladorUsuario;
 import logica.IControladorEspecialidad;
@@ -20,15 +19,12 @@ import javax.swing.SwingConstants;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.GridBagLayout;
-import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JFrame;
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.awt.event.ActionEvent;
-import java.awt.Color;
-import javax.swing.border.LineBorder;
 
 public class RegistrarMedico extends JInternalFrame{
 	private static final long serialVersionUID = 1L;

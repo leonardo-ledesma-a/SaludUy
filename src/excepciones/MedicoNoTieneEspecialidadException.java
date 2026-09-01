@@ -1,6 +1,7 @@
 package excepciones;
 
 //CU::Alta de Consulta
+@SuppressWarnings("serial")
 public class MedicoNoTieneEspecialidadException extends Exception {
 
 	public MedicoNoTieneEspecialidadException(String especialidad) {

@@ -1,6 +1,7 @@
 package excepciones;
 
 //CU::Alta de clinica
+@SuppressWarnings("serial")
 public class ClinicaRepetidaException extends Exception {
 	
 	public ClinicaRepetidaException() {

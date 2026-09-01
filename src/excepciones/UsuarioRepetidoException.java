@@ -1,6 +1,7 @@
 package excepciones;
 
 //CU::Alta de Usuario
+@SuppressWarnings("serial")
 public class UsuarioRepetidoException extends Exception{
 	
 	

@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
 import datatypes.DTDiaConsulta;
-import excepciones.SinCuposDisponiblesException;
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;

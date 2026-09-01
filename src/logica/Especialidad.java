@@ -6,6 +6,7 @@ import java.util.Map;
 public class Especialidad {
 	private String nombre;
 	private float costo;
+	@SuppressWarnings("unused")
 	private Map<String, Medico> medicos;
 	private Map<String, DiaConsulta> diasConsulta;
 

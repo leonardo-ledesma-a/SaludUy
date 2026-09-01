@@ -3,7 +3,6 @@ package logica;
 import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
-import datatypes.DTDiaConsultaDetallado;
 import java.time.LocalDate;
 import java.util.List;
 import java.time.LocalTime;
@@ -20,6 +19,7 @@ private DiaSemana dia;
 private LocalTime horaInicio;	
 private float costo;
 
+@SuppressWarnings("unused")
 private Clinica clinica;
 private Especialidad especialidad;
 private Map<String, Consulta> consultas;

@@ -2,29 +2,22 @@ package presentacion;
 
 import javax.swing.JInternalFrame;
 
-import java.util.Date;
-import java.util.List;
 
 import excepciones.UsuarioRepetidoException;
 import logica.IControladorUsuario;
 
-import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
-import datatypes.Mes;
 
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.GridBagLayout;
-import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JFrame;
 import java.awt.event.ActionListener;
-import java.text.SimpleDateFormat;
-import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -44,7 +37,6 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldFechaNacimiento; 
     private JTextField textFieldFechaIngreso;
     
-    private JLabel lblOpcional;
     private JLabel lblIngreseTitulo;
     private JLabel lblIngreseNick;
     private JLabel lblIngreseNombre;

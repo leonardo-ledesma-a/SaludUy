@@ -14,6 +14,7 @@ import datatypes.DTUsuario;
 import datatypes.DiaSemana;
 import datatypes.DTMedico;
 import datatypes.DTReserva;
+import datatypes.DTBeneficioAnual;
 import datatypes.Mes;
 import excepciones.UsuarioRepetidoException;
 import excepciones.EspecialidadRepetidaException;
@@ -26,6 +27,7 @@ import excepciones.FechaNoCoincideException;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.EspecialidadEnUsoException;
+import excepciones.BeneficioAnualRepetidoException;
 
 class ControladorUsuarioTest {
 	
@@ -457,5 +459,74 @@ class ControladorUsuarioTest {
 			 ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 31),  1656f);
 		 });
 	}
+	
+	//ALTABENEFICIOANUAL
+		@Test
+			void altaBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
+			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
+			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			    
+			    ICU.altaBeneficioAnual("lgomez", 2026, 3, 4);
+			    
+			    List<DTBeneficioAnual> lista = ICU.listarBeneficioAnuales("lgomez");
+			    assertEquals(1, lista.size());
+			    assertEquals(2026, lista.get(0).getAnio());
+			    assertEquals(3, lista.get(0).getCantidadOrdenes());
+			    assertEquals(4, lista.get(0).getCantidadTickets());
+			    assertEquals("lgomez", lista.get(0).getNicknamePaciente());
+			}
+
+		@Test
+			void altaBeneficioAnualRepetidoTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
+			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
+			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			    ICU.altaBeneficioAnual("lgomez", 2026, 3, 4);
+			    
+			    assertThrows(BeneficioAnualRepetidoException.class, () -> {
+			        ICU.altaBeneficioAnual("lgomez", 2026, 5, 6);
+			    });
+			}
+
+		@Test
+			void altaBeneficioAnualDosAniosTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
+			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
+			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			    
+			    ICU.altaBeneficioAnual("lgomez", 2025, 2, 3);
+			    ICU.altaBeneficioAnual("lgomez", 2026, 3, 4);
+			    
+			    assertEquals(2, ICU.listarBeneficioAnuales("lgomez").size());
+			}
+
+		//EDITAR BENEFICIO ANUAL
+		@Test
+			void editarBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
+			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
+			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			    ICU.altaBeneficioAnual("lgomez", 2026, 3, 4);
+			    
+			    ICU.editarBeneficioAnual("lgomez", 2026, 7, 8);
+			    
+			    List<DTBeneficioAnual> lista = ICU.listarBeneficioAnuales("lgomez");
+			    assertEquals(1, lista.size());
+			    assertEquals(7, lista.get(0).getCantidadOrdenes());
+			    assertEquals(8, lista.get(0).getCantidadTickets());
+			}
+
+		//LISTARBENEFICIOSANUALES
+		@Test
+			void listarBeneficiosAnualesVacioTest() throws UsuarioRepetidoException {
+			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
+			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.");
+			    
+			    List<DTBeneficioAnual> lista = ICU.listarBeneficioAnuales("lgomez");
+			    assertNotNull(lista);
+			    assertTrue(lista.isEmpty());
+			}
 }
 

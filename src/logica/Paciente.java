@@ -41,13 +41,6 @@ public class Paciente extends Usuario{
 	
 	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
 	
-	public DTBeneficioAnual getBeneficioAnual(int anio) {
-		BeneficioAnual b = beneficiosPorAnio.get(anio);
-		if (b == null) {
-			return null;
-		}
-		return new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
-	}
 	
 	@Override 
 	public DTUsuario obtenerDTUsuario() {
@@ -104,6 +97,15 @@ public class Paciente extends Usuario{
 			ba.setCantidadOrdenes(cantOrdenes);
 			ba.setCantidadTickets(cantTickets);
 		}
+	}
+	
+	public List<DTBeneficioAnual> listarBeneficiosAnual() {
+		List<DTBeneficioAnual> resultado = new ArrayList<>();
+		for (BeneficioAnual b : beneficiosPorAnio.values()) {
+			DTBeneficioAnual dtba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
+			resultado.add(dtba);
+		}
+		return resultado;
 	}
 
 	/*public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {

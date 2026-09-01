@@ -9,6 +9,7 @@ import excepciones.EspecialidadEnUsoException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
+import datatypes.DTBeneficioAnual;
 import datatypes.Mes;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
@@ -148,6 +149,14 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente p = (Paciente) hu.obtenerPaciente(nicknamePaciente);
 		p.editarBeneficioAnual(anio, cantOrdenes, cantTickets);
 	}
+	
+	@Override
+	public List<DTBeneficioAnual> listarBeneficioAnuales(String nickname) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerPaciente(nickname);
+		return p.listarBeneficiosAnual();
+	}
+	
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
 	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();

@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
+import datatypes.DTBeneficioAnual;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.BeneficioAnualRepetidoException;
@@ -40,4 +41,6 @@ public interface IControladorUsuario {
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
 	
 	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets);
+	
+	List<DTBeneficioAnual> listarBeneficioAnuales(String nickname);
 }

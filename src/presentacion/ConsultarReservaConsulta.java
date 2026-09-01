@@ -12,9 +12,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JComboBox;
 
-
+@SuppressWarnings("serial")
 public class ConsultarReservaConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario controladorU;
 	private ListarReservas ventanaListarReservas;
 	

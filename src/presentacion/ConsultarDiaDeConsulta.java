@@ -15,9 +15,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-
+@SuppressWarnings("serial")
 public class ConsultarDiaDeConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
 	private DetalleDiaConsulta ventanaDetalleDia;
 	

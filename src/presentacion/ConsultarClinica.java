@@ -12,8 +12,8 @@ import datatypes.DTClinica;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@SuppressWarnings("serial")
 public class ConsultarClinica extends JInternalFrame{
-	private static final long serialVersionUID = 1L;
 	private IControladorClinica ICC;
 	
 	private JLabel lblClinica;

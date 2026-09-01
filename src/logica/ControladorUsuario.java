@@ -81,7 +81,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
 		int edadPaciente = Period.between(p.getFechaNacimiento(), LocalDate.now()).getYears();	//edad del paciente
 		
-		if (edadPaciente > 60) 
+		if (edadPaciente >= 60) 
 			{ costoReserva = (float) (costoReserva*0.8);}					//bonificacion del 20% si es mayor de 60
 		
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();

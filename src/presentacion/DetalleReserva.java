@@ -122,7 +122,7 @@ public class DetalleReserva extends JInternalFrame {
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		textFieldFecha.setText(r.getFecha().format(formato));
 		textFieldNroPaciente.setText(String.valueOf(r.getNroPaciente()));
-		textFieldCosto.setText("$" + r.getCosto());
+		textFieldCosto.setText("$" + String.format("%.2f", r.getCosto()));
 		textFieldBeneficio.setText(r.getUsaBeneficio() ? "Si" : "No");
 	}
 }

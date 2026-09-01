@@ -48,6 +48,7 @@ public class Principal {
 	private DetalleReserva detalleResInternalFrame;
 	private ConsultarConsulta consConsInternalFrame;
 	private ListarConsultas listarConsInternalFrame;
+	private ListarReservas listarResInternalFrame;
 	private ConsultarReservaConsulta consResConsInternalFrame;
 	private IControladorUsuario ICU;
 	private IControladorClinica ICC;
@@ -157,7 +158,11 @@ public class Principal {
     	
     	consResConsInternalFrame = new ConsultarReservaConsulta(ICU);
     	consResConsInternalFrame.setVisible(false);
-    	consResConsInternalFrame.setVentanaDetalleRes(detalleResInternalFrame);
+    	
+    	listarResInternalFrame = new ListarReservas(ICU);
+    	listarResInternalFrame.setVisible(false);
+    	listarResInternalFrame.setVentanaDetalleReserva(detalleResInternalFrame);
+    	consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
     	
         
         Initialize();
@@ -193,6 +198,7 @@ public class Principal {
     	frmSaludUy.getContentPane().add(consMedInternalFrame);	
     	frmSaludUy.getContentPane().add(consPacInternalFrame);
     	frmSaludUy.getContentPane().add(listarConsInternalFrame);
+    	frmSaludUy.getContentPane().add(listarResInternalFrame);
     	
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);

@@ -78,6 +78,7 @@ public class Paciente extends Usuario{
 		Reserva re;
 		for (Reserva r: reservas)
 		{
+
 		if (r.getNombreConsulta().equals(nombreConsulta)) {
 			throw new PacienteYaTieneReservaException();
 		}

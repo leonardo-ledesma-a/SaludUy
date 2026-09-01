@@ -20,14 +20,11 @@ import java.util.Comparator;
 public class ConsultarConsulta extends JInternalFrame {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta controladorDC;
-	private DetalleConsulta ventanaDetalleCons;
+	private ListarConsultas ventanaListarConsultas;
 	
 	private JComboBox<DTDiaConsulta> comboDiasConsulta;
-	private JComboBox<DTConsulta> comboConsultas;
 	private JLabel lblDiasConsulta;
-	private JLabel lblConsultas;
 	private JButton btnConsultarDia;
-	private JButton btnConsultarConsulta;
 	private JButton btnCerrar;
 	private JPanel panelContenido;
 	
@@ -41,7 +38,7 @@ public class ConsultarConsulta extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Consultar una Consulta");
-		setBounds(30, 30, 450, 250);
+		setBounds(30, 30, 450, 180);
 		
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
@@ -60,25 +57,10 @@ public class ConsultarConsulta extends JInternalFrame {
 		btnConsultarDia = new JButton("Consultar");
 		btnConsultarDia.setBounds(20, 62, 110, 25);
 		panelContenido.add(btnConsultarDia);
-		
-		//CONSULTAS
-		lblConsultas = new JLabel("Consultas:");
-		lblConsultas.setBounds(20, 110, 110, 20);
-		panelContenido.add(lblConsultas);
-		
-		comboConsultas = new JComboBox<DTConsulta>();
-		comboConsultas.setBounds(140, 108, 250, 25);
-		comboConsultas.setEnabled(false);
-		panelContenido.add(comboConsultas);
-		
-		btnConsultarConsulta = new JButton("Consultar");
-		btnConsultarConsulta.setBounds(20, 142, 110, 25);
-		btnConsultarConsulta.setEnabled(false);
-		panelContenido.add(btnConsultarConsulta);
-		
+				
 		//CERRAR
 		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(320, 180, 110, 25);
+		btnCerrar.setBounds(280, 62, 110, 25);
 		btnCerrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
@@ -95,47 +77,19 @@ public class ConsultarConsulta extends JInternalFrame {
 					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar un día de consulta", "Error", JOptionPane.WARNING_MESSAGE);
 					return;
 				}
-				comboConsultas.removeAllItems();
-				for (DTConsulta c : controladorDC.listarConsultasDiaConsulta(dia.getNombre())) {
-					comboConsultas.addItem(c);
+				if (ventanaListarConsultas.cargarConsultas(dia)) {
+					ventanaListarConsultas.setVisible(true);
+					ventanaListarConsultas.toFront();
 				}
-				comboConsultas.setSelectedIndex(-1);
-				comboConsultas.setEnabled(true);
-				btnConsultarConsulta.setEnabled(true);
-			}
-		});
-		
-		
-		btnConsultarConsulta.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				DTConsulta c = (DTConsulta) comboConsultas.getSelectedItem();
-				//se fija si selecciona una consulta y sino tira un mensaje
-				if (c == null) {
-					JOptionPane.showMessageDialog(ConsultarConsulta.this, "Debe seleccionar una consulta", "Error", JOptionPane.WARNING_MESSAGE);
-					return;
-				}
-				DTDiaConsulta dia = (DTDiaConsulta) comboDiasConsulta.getSelectedItem();
-				DTConsulta detalle = controladorDC.seleccionarConsultaMedico(dia.getNombre(), c.getNombre());
-				ventanaDetalleCons.mostrarConsulta(detalle);
-				ventanaDetalleCons.setVisible(true);
 			}
 		});
 		
 	}
 	
-	public void setVentanaDetalleCons(DetalleConsulta v) {
-		this.ventanaDetalleCons = v;
+	public void setVentanaListarConsultas(ListarConsultas v) {
+		this.ventanaListarConsultas = v;
 	}
 	
-	
-	
-	
-	public void mostrarDetalleConsulta(java.awt.Component padre, DTConsulta detalle) {
-		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-		String msg = "Nombre: " + detalle.getNombre() + "\nMedico: " + detalle.getNombreMedico() + "\nFecha: " + detalle.getFecha().format(formato) +
-				"\nNúmero de Sala: " + detalle.getNumSala() + "\nNúmeros Disponibles: " + detalle.getNroDisp() + "\nCosto: $" + detalle.getCosto();
-		JOptionPane.showMessageDialog(padre, msg, "Consulta", JOptionPane.INFORMATION_MESSAGE);
-	}
 	
 	public void cargarDias() {
 		comboDiasConsulta.removeAllItems();
@@ -148,9 +102,6 @@ public class ConsultarConsulta extends JInternalFrame {
 			comboDiasConsulta.addItem(dtdc);
 		}
 		comboDiasConsulta.setSelectedIndex(-1);
-		comboConsultas.removeAllItems();
-		comboConsultas.setEnabled(false);
-		btnConsultarConsulta.setEnabled(false);
 	}
 	
 	

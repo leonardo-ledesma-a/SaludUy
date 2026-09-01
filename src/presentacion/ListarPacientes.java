@@ -2,9 +2,6 @@ package presentacion;
 
 import logica.IControladorUsuario;
 import datatypes.DTUsuario;
-import datatypes.DTMedico;
-import datatypes.DTPaciente;
-
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.DefaultListCellRenderer;
@@ -87,6 +84,8 @@ public class ListarPacientes extends JInternalFrame {
         panelBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 5, 0));
 	}
 	
+	
+	//ACTIONLISTENER BENEFICIOANUAL
 	public void consultaBeneficioAnual() {
 		if (ActListenerActual != null) {
 			btnEleccion.removeActionListener(ActListenerActual);
@@ -95,7 +94,7 @@ public class ListarPacientes extends JInternalFrame {
 			public void actionPerformed(ActionEvent e) {
 				String pacienteSeleccionado = listaP.getSelectedValue();
                 if (pacienteSeleccionado == null) {
-                    JOptionPane.showMessageDialog(ListarPacientes.this, "Seleccione un paciente", "Aviso", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(ListarPacientes.this, "Seleccione un paciente.", "Aviso", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 setVisible(false);
@@ -106,6 +105,8 @@ public class ListarPacientes extends JInternalFrame {
 		};
 			btnEleccion.addActionListener(ActListenerActual);
 	}
+	
+	
 	
 	public boolean cargarPacientes() {
         DefaultListModel<String> modeloLista = new DefaultListModel<String>();

@@ -44,4 +44,5 @@ public interface IControladorUsuario {
 	public List<DTBeneficioAnual> getDTBeneficioAnual(String nickPaciente);
 	
 	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio);
+
 }

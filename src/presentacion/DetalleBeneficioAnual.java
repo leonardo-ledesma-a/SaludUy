@@ -5,6 +5,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import datatypes.DTBeneficioAnual;
+
+@SuppressWarnings("serial")
 public class DetalleBeneficioAnual extends JInternalFrame{
 	
 	private JPanel panelContenido;
@@ -24,7 +27,7 @@ public class DetalleBeneficioAnual extends JInternalFrame{
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Detalle del Beneficio Anual");
-		setBounds(560, 100, 450, 450);
+		setBounds(560, 100, 300, 200);
 
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
@@ -32,34 +35,43 @@ public class DetalleBeneficioAnual extends JInternalFrame{
 
 		//AÑO
 		lblAnio = new JLabel("Año: ");
-		lblAnio.setBounds(20, 25, 140, 20);
+		lblAnio.setBounds(20, 25, 200, 20);
 		panelContenido.add(lblAnio);
 
 		textFieldAnio = new JTextField();
 		textFieldAnio.setEditable(false);
-		textFieldAnio.setBounds(170, 23, 250, 25);
+		textFieldAnio.setFocusable(false);
+		textFieldAnio.setBounds(175, 23, 75, 25);
 		panelContenido.add(textFieldAnio);
 
 		//CANT MEDICAMENTOS
-		lblCantMed = new JLabel("Medico: ");
-		lblCantMed.setBounds(20, 65, 140, 20);
+		lblCantMed = new JLabel("Consultas gratuitas: ");
+		lblCantMed.setBounds(20, 65, 200, 20);
 		panelContenido.add(lblCantMed);
 
 		textFieldCantMed= new JTextField();
 		textFieldCantMed.setEditable(false);
-		textFieldCantMed.setBounds(170, 63, 250, 25);
+		textFieldCantMed.setFocusable(false);
+		textFieldCantMed.setBounds(175, 63, 75, 25);
 		panelContenido.add(textFieldCantMed);
 
 		//CANT CONS
-		lblCantCons = new JLabel("Fecha: ");
-		lblCantCons.setBounds(20, 105, 140, 20);
+		lblCantCons = new JLabel("Medicamentos gratuitos:");
+		lblCantCons.setBounds(20, 105, 200, 20);
 		panelContenido.add(lblCantCons);
 
 		textFieldCantCons = new JTextField();
 		textFieldCantCons.setEditable(false);
-		textFieldCantCons.setBounds(170, 103, 250, 25);
+		textFieldCantCons.setFocusable(false);
+		textFieldCantCons.setBounds(175, 103, 75, 25);
 		panelContenido.add(textFieldCantCons);
 
 
+	}
+	
+	public void mostrarDetalleBeneficioAnual(DTBeneficioAnual dtba) {
+		textFieldAnio.setText(String.valueOf(dtba.getAnio()));
+		textFieldCantCons.setText(String.valueOf(dtba.getCantidadOrdenes()));
+		textFieldCantMed.setText(String.valueOf(dtba.getCantidadTickets()));
 	}
 }

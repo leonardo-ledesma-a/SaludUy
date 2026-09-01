@@ -26,16 +26,18 @@ import javax.swing.SwingConstants;
 import datatypes.DTBeneficioAnual;
 import logica.IControladorUsuario;
 
+@SuppressWarnings("serial")
 public class ConsultarBeneficioAnual extends JInternalFrame{
 	
 	private IControladorUsuario controladorU;
+	private String nicknamePaciente;
 	private JList<Integer> listaBA;
 	private JLabel lblBA;
 	private JButton btnEleccion;
 	private DetalleBeneficioAnual detalleBAInternalFrame;
 
 
-	public ConsultarBeneficioAnual(IControladorUsuario icu, String nickname) {
+	public ConsultarBeneficioAnual(IControladorUsuario icu) {
 		controladorU = icu;
 		 
         setIconifiable(true);
@@ -80,11 +82,22 @@ public class ConsultarBeneficioAnual extends JInternalFrame{
         panelBtn.add(btnEleccion);
         getContentPane().add(panelBtn, BorderLayout.SOUTH);
         panelBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 5, 0));
-  
-        
+        btnEleccion.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (listaBA.getSelectedValue() != null) {
+					int seleccionado =(int)listaBA.getSelectedValue();
+					detalleBAInternalFrame.mostrarDetalleBeneficioAnual(icu.getDTBeneficioAnualPacienteAnio(nicknamePaciente, seleccionado));
+					detalleBAInternalFrame.setVisible(true);
+			}else {
+				JOptionPane.showMessageDialog(ConsultarBeneficioAnual.this, "Seleccione un año.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+				}
+			}
+		});  
 	}
 	
 	public boolean cargarBeneficiosAnuales(String nickPaciente){
+		nicknamePaciente = nickPaciente;
 		DefaultListModel<Integer> modeloLista = new DefaultListModel<Integer>();
 		List <Integer> listaBenAnual = new ArrayList<>();
 		List <DTBeneficioAnual> listaDTBA = controladorU.getDTBeneficioAnual(nickPaciente);

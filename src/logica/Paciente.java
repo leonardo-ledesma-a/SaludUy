@@ -57,15 +57,6 @@ public class Paciente extends Usuario{
 		return resultado;
 	}
 	
-	public List<DTBeneficioAnual> getBeneficiosAnual() {
-		List<DTBeneficioAnual> res = new ArrayList<>();
-		for (BeneficioAnual b : beneficiosPorAnio.values()) {
-			DTBeneficioAnual dba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadOrdenes(), this.getNickname());
-			res.add(dba);
-		}
-		return res;
-	}
-	
 	
 	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) throws PacienteYaTieneReservaException{
 		Reserva re;

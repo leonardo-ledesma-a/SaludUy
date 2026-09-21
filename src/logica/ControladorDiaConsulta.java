@@ -20,14 +20,30 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		return (hdc.getDTDiasConsulta());
 	}
-	
-	
 	@Override
 	public List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta){
 		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
 		if (dc != null) {
-		return (dc.getConsultas());
+		return (dc.getDTConsultas());
+		}
+		return null;
+	}
+	@Override
+	public List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta){
+		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
+		if (dc != null) {
+		return (dc.getDTConsultasIngresadas());
+	}
+	return null;
+	}
+	@Override
+	public List<DTConsulta> listarConsultasDiaConsultaAceptadas(String nombreDiaConsulta){
+		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
+		if (dc != null) {
+		return (dc.getDTConsultasAceptadas());
 	}
 	return null;
 	}
@@ -92,6 +108,18 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDiaConsulta);
 		DTConsulta dtcm = dc.getConsultaMedico(nombreConsulta);
 		return dtcm;
+	}
+	@Override
+	public 	void aceptarConsulta(String nombreConsulta, String nombreDia) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		DiaConsulta DC= hdc.getDiaConsulta(nombreDia);
+		DC.aceptarConsulta(nombreConsulta);
+	}
+	@Override
+	public void rechazarConsulta(String nombreConsulta, String nombreDia) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		DiaConsulta DC= hdc.getDiaConsulta(nombreDia);
+		DC.rechazarConsulta(nombreConsulta);
 	}
 
 	}

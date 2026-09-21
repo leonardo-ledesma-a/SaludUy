@@ -19,8 +19,8 @@ public class Medico extends Usuario {
 	
 	//constructor
 	
-	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades){
-		super(nickname, nombre, apellido, correo);
+	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades,String contrasena){
+		super(nickname, nombre, apellido, correo, contrasena);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;

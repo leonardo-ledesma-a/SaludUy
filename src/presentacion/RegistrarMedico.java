@@ -3,6 +3,7 @@ package presentacion;
 import javax.swing.JInternalFrame;
 
 import excepciones.UsuarioRepetidoException;
+import excepciones.ContrasenaIncorrectaException;
 import logica.IControladorUsuario;
 import logica.IControladorEspecialidad;
 import datatypes.Mes;
@@ -35,6 +36,8 @@ public class RegistrarMedico extends JInternalFrame{
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
     private JTextField textFieldCorreo;
+    private JTextField textFieldContrasena;
+    private JTextField textFieldConfirmacionContrasena;
     private JTextField textFieldNroRegistro;
     private JComboBox<Mes>  comboBoxMesLicencia;
     private JTextField textFieldWeb;
@@ -54,6 +57,8 @@ public class RegistrarMedico extends JInternalFrame{
     private JLabel lblIngreseNombre;
     private JLabel lblIngreseApellido;
     private JLabel lblIngreseCorreo;
+    private JLabel lblIngreseContrasena;
+    private JLabel lblIngreseConfirmacionContrasena;
     private JButton btnAceptar;
     private JButton btnCancelar;
 
@@ -72,6 +77,8 @@ public class RegistrarMedico extends JInternalFrame{
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
+        String contrasena= this.textFieldContrasena.getText();
+        String confirmacionContrasena= this.textFieldConfirmacionContrasena.getText();
         String nroRegistro = this.textFieldNroRegistro.getText();
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
@@ -90,11 +97,23 @@ public class RegistrarMedico extends JInternalFrame{
         JOptionPane.showMessageDialog(null, "El porcentaje adicional debe ser un número.", "Error de formato", JOptionPane.ERROR_MESSAGE);
         return;
         }
+        boolean contrasenaValida = contrasena.equals(confirmacionContrasena);
+
+        if (!contrasenaValida) {
+            JOptionPane.showMessageDialog(
+                RegistrarMedico.this,
+                "Las contraseñas no coinciden.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
         
 
         //Verificar y crear el Medico
         try {
-        	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, sitioWeb, especialidades);
+        	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, 
+        			sitioWeb, especialidades,contrasena,confirmacionContrasena);
         	// Muestro éxito de la operación
         	JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario",JOptionPane.INFORMATION_MESSAGE);
         	limpiarFormulario();
@@ -102,7 +121,9 @@ public class RegistrarMedico extends JInternalFrame{
         } catch (UsuarioRepetidoException e) {
         	// Muestro error de registro
         	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
-          }
+          }catch (ContrasenaIncorrectaException e) {
+        	  JOptionPane.showMessageDialog(this,e.getMessage(),"Alta Usuario",JOptionPane.ERROR_MESSAGE);
+    	}
      
         }
     

@@ -22,6 +22,8 @@ public interface IControladorDiaConsulta {
 	
 	List<DTDiaConsulta> listarDiasConsultas();
 	
+	List<DTConsulta> listarConsultasDiaConsultaAceptadas(String nombreDiaConsulta);
+	List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta);
 	List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta);
 	
 //	DTConsultaMedico consultarConsulta(DTConsulta consulta); 
@@ -30,4 +32,6 @@ public interface IControladorDiaConsulta {
 			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;
 	
 	DTConsulta seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta);
+	void aceptarConsulta(String nombreConsulta, String nombreDia);
+	void rechazarConsulta(String nombreConsulta, String nombreDia);
 }

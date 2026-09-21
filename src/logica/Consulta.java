@@ -9,8 +9,7 @@ import java.util.ArrayList;
 
 import datatypes.DTReserva;
 import datatypes.DTConsulta;
-
-
+import datatypes.EstadoConsulta;
 
 public class Consulta {
 	private String nombre;
@@ -22,6 +21,7 @@ public class Consulta {
 	private Medico medico;
 	private Map<Integer,Reserva> reservas; //usar Integer en el map
 	private DiaConsulta diaConsulta;
+	private EstadoConsulta estadoActual;
 	
 	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta) {
 		this.nroActual = 1;
@@ -33,6 +33,8 @@ public class Consulta {
 		this.medico=medico;
 		this.reservas= new HashMap<>();
 		this.diaConsulta = diaConsulta;
+		estadoActual = EstadoConsulta.Ingresada;
+		
 	}
 	
 	/* public String getNickMedico() {
@@ -52,6 +54,10 @@ public class Consulta {
 		return diaConsulta.getNombre();
 	} */
 	
+	//public EstadoConsulta getEstadoActual() {
+	    //return estadoActual;
+	//}
+	
 	public List<DTReserva> getDTReservas(){
 		List<DTReserva> reservs= new ArrayList<>();
 		for(Reserva r : reservas.values()) {
@@ -65,7 +71,7 @@ public class Consulta {
 	public DTConsulta getDTConsulta() {
 		List<DTReserva> reservas = this.getDTReservas();
 		String nombreMedico = medico.getNombre();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico);
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, estadoActual);
 		return res;
 	}
 	
@@ -116,6 +122,12 @@ public class Consulta {
 	
 	public int getNroActual() {
 		return nroActual;
+	}
+	public void setEstadoAceptada() {
+		this.estadoActual=EstadoConsulta.Aceptada;
+	}
+	public void setEstadoRechazada() {
+		this.estadoActual=EstadoConsulta.Rechazada;
 	}
 
 /* public boolean yaReservado(String nicknamePaciente) {

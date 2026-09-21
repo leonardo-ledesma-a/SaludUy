@@ -126,7 +126,7 @@ public class ListarConsultas extends JInternalFrame {
 		nombreDiaActual = dia.getNombre();
 		lblConsulta.setText("Consultas de " + dia.getNombre());
 		modeloLista.removeAllElements();
-		List<DTConsulta> consultas = controladorDC.listarConsultasDiaConsulta(dia.getNombre());
+		List<DTConsulta> consultas = controladorDC.listarConsultasDiaConsultaAceptadas(dia.getNombre());
 		if (consultas != null && !consultas.isEmpty()) {
 			modeloLista.addAll(consultas);
 			return true;

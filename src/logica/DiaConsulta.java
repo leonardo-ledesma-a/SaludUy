@@ -9,6 +9,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
+import datatypes.EstadoConsulta;
 
 public class DiaConsulta {
 
@@ -78,14 +79,31 @@ public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
 
 public void setCosto(float costo) {this.costo = costo;} */
 
-
-public List<DTConsulta> getConsultas(){
+public List<DTConsulta> getDTConsultas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : consultas.values()) {
 		res.add(consulta.getDTConsulta());
 	}
 	return res;
 }
+
+public List<DTConsulta> getDTConsultasAceptadas(){
+	List<DTConsulta> res = new ArrayList<>();
+	for (Consulta consulta : consultas.values()) {
+		if(consulta.getDTConsulta().getEstadoActual()==EstadoConsulta.Aceptada)
+		res.add(consulta.getDTConsulta());
+	}
+	return res;
+}
+public List<DTConsulta> getDTConsultasIngresadas(){
+	List<DTConsulta> res = new ArrayList<>();
+	for (Consulta consulta : consultas.values()) {
+		if(consulta.getDTConsulta().getEstadoActual()==EstadoConsulta.Ingresada)
+		res.add(consulta.getDTConsulta());
+	}
+	return res;
+}
+
 
 public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);
@@ -148,5 +166,15 @@ public DTConsulta getConsultaMedico(String nombreConsulta) {
 public boolean hayCuposConsulta(String nombreConsulta) {
 	return consultas.get(nombreConsulta).hayCupos();
 	
+}
+
+void aceptarConsulta(String nombreConsulta) {
+	Consulta c = consultas.get(nombreConsulta);
+	c.setEstadoAceptada();
+		
+}
+void rechazarConsulta(String nombreConsulta) {
+	Consulta c = consultas.get(nombreConsulta);
+	c.setEstadoRechazada();
 }
 }

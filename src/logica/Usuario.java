@@ -8,13 +8,15 @@ abstract class Usuario {
 	private String nombre;
 	private String apellido;
 	private String correo;
+	private String contrasena;
 	
 	
-	protected Usuario(String nickname, String nombre, String apellido, String correo){
+	protected Usuario(String nickname, String nombre, String apellido, String correo, String contrasena){
 		this.nickname = nickname;
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.correo = correo;
+		this.contrasena=contrasena;
 	}
 	
 	//getters

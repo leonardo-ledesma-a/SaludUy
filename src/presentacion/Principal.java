@@ -50,6 +50,9 @@ public class Principal {
 	private ReservaConsulta resConsInternalFrame;
 	private ConsultarBeneficioAnual consBAInternalFrame;
 	private DetalleBeneficioAnual detBenAnualInternalFrame;
+	private AceptarRechazarConsulta aceptarRechazarConsulta;
+	private ListarConsultasIngresadas listarConsultasIngresadas;
+	private DetalleAceptarRechazarConsulta detalleAceptarRechazarConsulta;
 	
 	//dimensiones
 	private final int jframeX = 0;
@@ -165,6 +168,15 @@ public class Principal {
     	listarPacInternalFrame.setVisible(false);
     	listarPacInternalFrame.setConsultarBeneficioAnual(consBAInternalFrame);
     	
+
+    	aceptarRechazarConsulta = new AceptarRechazarConsulta(ICDC);
+    	listarConsultasIngresadas = new ListarConsultasIngresadas(ICDC);
+    	detalleAceptarRechazarConsulta = new DetalleAceptarRechazarConsulta(ICDC);
+    	
+    	aceptarRechazarConsulta.setVentanaListarConsultasIngresadas(listarConsultasIngresadas);
+    	listarConsultasIngresadas.setVentanaDetalleCons(detalleAceptarRechazarConsulta);
+    	detalleAceptarRechazarConsulta.setVentanaReserva(detalleResInternalFrame);
+    	
         Initialize();
         
     }
@@ -202,6 +214,9 @@ public class Principal {
     	frmSaludUy.getContentPane().add(listarConsInternalFrame);
     	frmSaludUy.getContentPane().add(detBenAnualInternalFrame);
     	frmSaludUy.getContentPane().add(listarResInternalFrame);
+    	frmSaludUy.getContentPane().add(aceptarRechazarConsulta);
+    	frmSaludUy.getContentPane().add(listarConsultasIngresadas);
+    	frmSaludUy.getContentPane().add(detalleAceptarRechazarConsulta);
 
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);
@@ -272,6 +287,14 @@ public class Principal {
         		consConsInternalFrame.setVisible(true);
         	}
 
+        });
+        JMenuItem menuAceptarRechazarConsulta = new JMenuItem("Aceptar/Rechazar Consulta");
+        menuConsultas.add(menuAceptarRechazarConsulta);
+        menuAceptarRechazarConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		aceptarRechazarConsulta.cargarDiasConsulta();
+        		aceptarRechazarConsulta.setVisible(true);
+        	}
         });
         
         

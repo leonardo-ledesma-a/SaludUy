@@ -4,6 +4,7 @@ import javax.swing.JInternalFrame;
 
 
 import excepciones.UsuarioRepetidoException;
+import excepciones.ContrasenaIncorrectaException;
 import logica.IControladorUsuario;
 
 import javax.swing.JLabel;
@@ -32,6 +33,8 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
     private JTextField textFieldCorreo;
+    private JTextField textFieldContrasena;
+    private JTextField textFieldConfirmarContrasena;
     private JTextField textFieldCI;
     private JTextField textFieldAntecedentes;
     private JTextField textFieldFechaNacimiento; 
@@ -42,6 +45,8 @@ public class RegistrarPaciente extends JInternalFrame {
     private JLabel lblIngreseNombre;
     private JLabel lblIngreseApellido;
     private JLabel lblIngreseCorreo;
+    private JLabel lblContrasena;
+    private JLabel lblConfirmarContrasena;
     private JLabel lblIngreseFechaNacimiento;
     private JLabel lblIngreseFechaIngreso;
     private JLabel lblIngreseCi;
@@ -60,6 +65,8 @@ public class RegistrarPaciente extends JInternalFrame {
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
+        String contrasena= this.textFieldContrasena.getText();
+        String confirmacionContrasena= this.textFieldConfirmarContrasena.getText();
         String ci = this.textFieldCI.getText();
         String antecedentes = this.textFieldAntecedentes.getText();
         LocalDate fechaNacimiento;
@@ -99,15 +106,18 @@ public class RegistrarPaciente extends JInternalFrame {
         
         //Validar y crear paciente
         try {
-        	controlUsr.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, ci , fechaIngreso, antecedentes);
+        	controlUsr.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, ci , 
+        			fechaIngreso, antecedentes,contrasena,confirmacionContrasena);
             JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario", JOptionPane.INFORMATION_MESSAGE);
             limpiarFormulario();
             setVisible(false);
         
         } catch (UsuarioRepetidoException e) {
         	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
+        } catch (ContrasenaIncorrectaException e) {
+      	  JOptionPane.showMessageDialog(this,e.getMessage(),"Alta Usuario",JOptionPane.ERROR_MESSAGE);
         }
-        }
+    	}
     	
     }
     
@@ -117,14 +127,17 @@ public class RegistrarPaciente extends JInternalFrame {
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
+        String contrasena = this.textFieldContrasena.getText();
+        String confirmacionContrasena = this.textFieldConfirmarContrasena.getText();
         String ci = this.textFieldCI.getText();
         String antecedentes = this.textFieldAntecedentes.getText();
         String fechaNacimiento = this.textFieldFechaNacimiento.getText();
     	String fechaIngreso =this.textFieldFechaIngreso.getText();
         
-        if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
-        	|| correo.isBlank() || ci.isBlank() || antecedentes.isEmpty()
-        	|| fechaNacimiento.isBlank() || fechaIngreso.isBlank()) {
+    	if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank()
+    	        || correo.isBlank() || ci.isBlank() || antecedentes.isEmpty()
+    	        || fechaNacimiento.isBlank() || fechaIngreso.isBlank()
+    	        || contrasena.isBlank() || confirmacionContrasena.isBlank()) {
         	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Alta Usuario",
                     JOptionPane.ERROR_MESSAGE);
         	return false;}
@@ -141,6 +154,8 @@ public class RegistrarPaciente extends JInternalFrame {
         textFieldAntecedentes.setText("");
         textFieldFechaNacimiento.setText("");
         textFieldFechaIngreso.setText("");
+        textFieldContrasena.setText("");
+        textFieldConfirmarContrasena.setText("");
         
     }
    
@@ -345,6 +360,60 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_textFieldFechaIngreso.gridy = 8;
         getContentPane().add(textFieldFechaIngreso , gbc_textFieldFechaIngreso);
         textFieldFechaIngreso.setColumns(10);
+     // Contraseña
+
+        lblContrasena = new JLabel("Contraseña:");
+        lblContrasena.setHorizontalAlignment(SwingConstants.RIGHT);
+
+        GridBagConstraints gbc_lblContrasena = new GridBagConstraints();
+        gbc_lblContrasena.fill = GridBagConstraints.BOTH;
+        gbc_lblContrasena.insets = new Insets(0, 0, 5, 5);
+        gbc_lblContrasena.gridx = 0;
+        gbc_lblContrasena.gridy = 9;
+
+        getContentPane().add(lblContrasena, gbc_lblContrasena);
+
+        textFieldContrasena = new JTextField();
+
+        GridBagConstraints gbc_textFieldContrasena = new GridBagConstraints();
+        gbc_textFieldContrasena.gridwidth = 2;
+        gbc_textFieldContrasena.fill = GridBagConstraints.BOTH;
+        gbc_textFieldContrasena.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldContrasena.gridx = 1;
+        gbc_textFieldContrasena.gridy = 9;
+
+        getContentPane().add(textFieldContrasena, gbc_textFieldContrasena);
+        textFieldContrasena.setColumns(10);
+
+
+        // Confirmar contraseña
+
+        lblConfirmarContrasena = new JLabel("Confirmar Contraseña:");
+        lblConfirmarContrasena.setHorizontalAlignment(SwingConstants.RIGHT);
+ 
+
+        GridBagConstraints gbc_lblConfirmarContrasena = new GridBagConstraints();
+        gbc_lblConfirmarContrasena.fill = GridBagConstraints.BOTH;
+        gbc_lblConfirmarContrasena.insets = new Insets(0, 0, 5, 5);
+        gbc_lblConfirmarContrasena.gridx = 0;
+        gbc_lblConfirmarContrasena.gridy = 10;
+        gbc_lblConfirmarContrasena.fill = GridBagConstraints.HORIZONTAL;
+        gbc_lblConfirmarContrasena.anchor = GridBagConstraints.NORTH;
+
+        getContentPane().add(lblConfirmarContrasena, gbc_lblConfirmarContrasena);
+
+        textFieldConfirmarContrasena = new JTextField();
+
+        GridBagConstraints gbc_textFieldConfirmarContrasena = new GridBagConstraints();
+        gbc_textFieldConfirmarContrasena.gridwidth = 2;
+        gbc_textFieldConfirmarContrasena.fill = GridBagConstraints.HORIZONTAL;
+        gbc_textFieldConfirmarContrasena.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldConfirmarContrasena.gridx = 1;
+        gbc_textFieldConfirmarContrasena.gridy = 10;
+        gbc_textFieldConfirmarContrasena.anchor = GridBagConstraints.NORTH;
+
+        getContentPane().add(textFieldConfirmarContrasena, gbc_textFieldConfirmarContrasena);
+        textFieldConfirmarContrasena.setColumns(10);
         
         
         
@@ -354,7 +423,7 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
         gbc_btnAceptar.gridx = 1;
-        gbc_btnAceptar.gridy = 9;
+        gbc_btnAceptar.gridy = 11;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
         btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -374,7 +443,7 @@ public class RegistrarPaciente extends JInternalFrame {
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 9;
+        gbc_btnCancelar.gridy = 11;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
 
         

@@ -1,6 +1,7 @@
 package logica;
 
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.ContrasenaIncorrectaException;
 import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;
@@ -17,10 +18,13 @@ import excepciones.EspecialidadEnUsoException;
 public interface IControladorUsuario {
 	
 	void altaPaciente(String nickname,String nombre,String apellido,String correo,
-					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) throws UsuarioRepetidoException;
+					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes,
+					 String contrasena,String confirmarContrasena) throws UsuarioRepetidoException, ContrasenaIncorrectaException;
+	
 	
 	void altaMedico(String nickname,String nombre,String apellido,String correo,
-				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades) throws UsuarioRepetidoException;
+				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades,
+				   String contrasena,String confirmarContrasena) throws UsuarioRepetidoException, ContrasenaIncorrectaException;
 	
 	List<DTUsuario> listarPacientes(); 
 	

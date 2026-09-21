@@ -20,8 +20,8 @@ public class Paciente extends Usuario{
 	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
 	
-	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
-		super(nickname, nombre, apellido, correo);
+	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, String contrasena) {
+		super(nickname, nombre, apellido, correo,contrasena);
 		this.fechaNacimiento = fechaNacimiento;
 		this.fechaIngreso = fechaIngreso;
 		this.ci = ci;

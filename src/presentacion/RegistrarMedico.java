@@ -37,8 +37,8 @@ public class RegistrarMedico extends JInternalFrame{
     private JTextField textFieldApellido;
     private JTextField textFieldCorreo;
     private JTextField textFieldContrasena;
-    private JTextField textFieldConfirmacionContrasena;
     private JTextField textFieldNroRegistro;
+    private JTextField textFieldConfirmarContrasena;
     private JComboBox<Mes>  comboBoxMesLicencia;
     private JTextField textFieldWeb;
     private JPanel panelEspecialidades;
@@ -57,8 +57,8 @@ public class RegistrarMedico extends JInternalFrame{
     private JLabel lblIngreseNombre;
     private JLabel lblIngreseApellido;
     private JLabel lblIngreseCorreo;
-    private JLabel lblIngreseContrasena;
-    private JLabel lblIngreseConfirmacionContrasena;
+    private JLabel lblContrasena;
+    private JLabel lblConfirmarContrasena;
     private JButton btnAceptar;
     private JButton btnCancelar;
 
@@ -78,7 +78,7 @@ public class RegistrarMedico extends JInternalFrame{
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
         String contrasena= this.textFieldContrasena.getText();
-        String confirmacionContrasena= this.textFieldConfirmacionContrasena.getText();
+        String confirmacionContrasena= this.textFieldConfirmarContrasena.getText();
         String nroRegistro = this.textFieldNroRegistro.getText();
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
@@ -177,13 +177,13 @@ public class RegistrarMedico extends JInternalFrame{
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Alta de Médico");
-        setBounds(10, 40, 575, 430);
+        setBounds(10, 40, 550, 525);
        
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0, 0, 0 };
-        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 60 };
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 60, 30, 30, 30 };
         gridBagLayout.columnWeights = new double[] { 0.5, 0.5, 0.5, 0.5, Double.MIN_VALUE };
-        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
         getContentPane().setLayout(gridBagLayout);
         
         lblIngreseTitulo = new JLabel("Datos del Médico:");
@@ -402,6 +402,49 @@ public class RegistrarMedico extends JInternalFrame{
         getContentPane().add(textFieldPorcentajeAdicional, gbc_textFieldPorcentajeAdicional);
         textFieldCorreo.setColumns(10);
         
+     // Contraseña
+
+        lblContrasena = new JLabel("Contraseña: ");
+        lblContrasena.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblContrasena = new GridBagConstraints();
+        gbc_lblContrasena.fill = GridBagConstraints.BOTH;
+        gbc_lblContrasena.insets = new Insets(0, 0, 5, 5);
+        gbc_lblContrasena.gridx = 0;
+        gbc_lblContrasena.gridy = 10;
+        getContentPane().add(lblContrasena, gbc_lblContrasena);
+        
+        textFieldContrasena = new JTextField();
+        GridBagConstraints gbc_textFieldContrasena = new GridBagConstraints();
+        gbc_textFieldContrasena.gridwidth = 2;
+        gbc_textFieldContrasena.fill = GridBagConstraints.BOTH;
+        gbc_textFieldContrasena.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldContrasena.gridx = 1;
+        gbc_textFieldContrasena.gridy = 10;
+        getContentPane().add(textFieldContrasena, gbc_textFieldContrasena);
+        textFieldContrasena.setColumns(10);
+
+
+        // Confirmar contraseña
+
+        lblConfirmarContrasena = new JLabel("Confirmar Contraseña: ");
+        lblConfirmarContrasena.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblConfirmarContrasena = new GridBagConstraints();
+        gbc_lblConfirmarContrasena.fill = GridBagConstraints.BOTH;
+        gbc_lblConfirmarContrasena.insets = new Insets(0, 0, 5, 5);
+        gbc_lblConfirmarContrasena.gridx = 0;
+        gbc_lblConfirmarContrasena.gridy = 11;
+        getContentPane().add(lblConfirmarContrasena, gbc_lblConfirmarContrasena);
+
+        textFieldConfirmarContrasena = new JTextField();
+        GridBagConstraints gbc_textFieldConfirmarContrasena = new GridBagConstraints();
+        gbc_textFieldConfirmarContrasena.gridwidth = 2;
+        gbc_textFieldConfirmarContrasena.fill = GridBagConstraints.BOTH;
+        gbc_textFieldConfirmarContrasena.insets = new Insets(0, 0, 5, 0);
+        gbc_textFieldConfirmarContrasena.gridx = 1;
+        gbc_textFieldConfirmarContrasena.gridy = 11;
+        getContentPane().add(textFieldConfirmarContrasena, gbc_textFieldConfirmarContrasena);
+        textFieldConfirmarContrasena.setColumns(10);
+        
         //opcional
         
     	lblOpcional = new JLabel("(*) opcional");
@@ -411,7 +454,7 @@ public class RegistrarMedico extends JInternalFrame{
     	gbc_lblOpcional.insets = new Insets(10, 10, 20, 10);
     	gbc_lblOpcional.gridwidth = 2; 
     	gbc_lblOpcional.gridx = 1;
-    	gbc_lblOpcional.gridy = 11;
+    	gbc_lblOpcional.gridy = 12;
     	getContentPane().add(lblOpcional, gbc_lblOpcional);
     	
     	
@@ -427,7 +470,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
         gbc_btnAceptar.gridx = 1;
-        gbc_btnAceptar.gridy = 10;
+        gbc_btnAceptar.gridy = 13;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
       
 
@@ -442,7 +485,7 @@ public class RegistrarMedico extends JInternalFrame{
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 10;
+        gbc_btnCancelar.gridy = 13;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
         
         

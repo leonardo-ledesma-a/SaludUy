@@ -8,11 +8,14 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class CargaDatos {
-	
+	private static boolean cargados = false;
 	private CargaDatos() {
 	}
 	
 	public static void cargar() {
+		if (cargados){
+			return;
+		}
 		Fabrica f = Fabrica.getInstance();
 		IControladorEspecialidad ICE = f.getIControladorEspecialidad();
 		IControladorClinica ICC = f.getIControladorClinica();
@@ -70,5 +73,6 @@ public class CargaDatos {
 		catch (Exception e) {
 			e.printStackTrace();
 		}
+		cargados = true;
 	}
 }

@@ -320,7 +320,8 @@ public class ConsultarMedico extends JInternalFrame {
     private void confirmarEdicion() {
         try {
             Mes nuevaLicencia = Mes.valueOf(textFieldLicencia.getText().trim());
-            float nuevoCosto = Float.parseFloat(textFieldCosto.getText().trim());
+            String costoTexto = textFieldCosto.getText().trim().replace(",", ".");
+            float nuevoCosto = Float.parseFloat(costoTexto);
             List<String> especialidadesNuevas = getEspecialidadesSeleccionadas();
             
             controladorU.editarMedico(

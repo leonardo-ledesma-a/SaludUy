@@ -8,5 +8,7 @@
 </head>
 <body>
     <h1>LUCAS PELADO</h1>
+    <a href="https://www.buscojobs.com.uy" target="_blank"> CLICK! </a>
+	<button>HOLA</button>
 </body>
 </html>

@@ -9,6 +9,7 @@ import logica.IControladorEspecialidad;
 import datatypes.Mes;
 
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JCheckBox;
 import javax.swing.JScrollPane;
 import javax.swing.BoxLayout;
@@ -36,9 +37,9 @@ public class RegistrarMedico extends JInternalFrame{
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
     private JTextField textFieldCorreo;
-    private JTextField textFieldContrasena;
+    private JPasswordField textFieldContrasena;
     private JTextField textFieldNroRegistro;
-    private JTextField textFieldConfirmarContrasena;
+    private JPasswordField textFieldConfirmarContrasena;
     private JComboBox<Mes>  comboBoxMesLicencia;
     private JTextField textFieldWeb;
     private JPanel panelEspecialidades;
@@ -77,8 +78,8 @@ public class RegistrarMedico extends JInternalFrame{
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
-        String contrasena= this.textFieldContrasena.getText();
-        String confirmacionContrasena= this.textFieldConfirmarContrasena.getText();
+        String contrasena= new String (this.textFieldContrasena.getPassword());
+        String confirmacionContrasena = new String (this.textFieldConfirmarContrasena.getPassword());
         String nroRegistro = this.textFieldNroRegistro.getText();
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
@@ -138,10 +139,13 @@ public class RegistrarMedico extends JInternalFrame{
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         List<String> especialidades = this.getEspecialidadesSeleccionadas();
         String porAdicional = this.textFieldPorcentajeAdicional.getText();
+        char [] contrasena = this.textFieldContrasena.getPassword();
+        char []	conContrasena = this.textFieldConfirmarContrasena.getPassword();
         
         if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank() 
         	|| correo.isBlank() || nroRegistro.isBlank() || especialidades.isEmpty() 
-        	|| porAdicional.isBlank() || mesLicencia == null) {
+        	|| porAdicional.isBlank() || mesLicencia == null || contrasena.length == 0
+        	|| conContrasena.length == 0) {
         	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos.", "Alta Medico",
                     JOptionPane.ERROR_MESSAGE);
         	return false;}
@@ -156,11 +160,13 @@ public class RegistrarMedico extends JInternalFrame{
         textFieldCorreo.setText("");
         textFieldNroRegistro.setText("");
         comboBoxMesLicencia.setSelectedItem(null);
+        textFieldWeb.setText("");
         textFieldPorcentajeAdicional.setText("");
         for (JCheckBox check : checkBoxEspecialidades) {
         	check.setSelected(false);
         }
-        
+        textFieldContrasena.setText("");
+        textFieldConfirmarContrasena.setText("");
     }
     
     public RegistrarMedico(IControladorUsuario icu, IControladorEspecialidad ice) {
@@ -413,7 +419,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_lblContrasena.gridy = 10;
         getContentPane().add(lblContrasena, gbc_lblContrasena);
         
-        textFieldContrasena = new JTextField();
+        textFieldContrasena = new JPasswordField();
         GridBagConstraints gbc_textFieldContrasena = new GridBagConstraints();
         gbc_textFieldContrasena.gridwidth = 2;
         gbc_textFieldContrasena.fill = GridBagConstraints.BOTH;
@@ -435,7 +441,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_lblConfirmarContrasena.gridy = 11;
         getContentPane().add(lblConfirmarContrasena, gbc_lblConfirmarContrasena);
 
-        textFieldConfirmarContrasena = new JTextField();
+        textFieldConfirmarContrasena = new JPasswordField();
         GridBagConstraints gbc_textFieldConfirmarContrasena = new GridBagConstraints();
         gbc_textFieldConfirmarContrasena.gridwidth = 2;
         gbc_textFieldConfirmarContrasena.fill = GridBagConstraints.BOTH;

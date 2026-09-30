@@ -9,6 +9,7 @@ import logica.IControladorUsuario;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
 
 
@@ -33,8 +34,8 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldNombre;
     private JTextField textFieldApellido;
     private JTextField textFieldCorreo;
-    private JTextField textFieldContrasena;
-    private JTextField textFieldConfirmarContrasena;
+    private JPasswordField textFieldContrasena;
+    private JPasswordField textFieldConfirmarContrasena;
     private JTextField textFieldCI;
     private JTextField textFieldAntecedentes;
     private JTextField textFieldFechaNacimiento; 
@@ -65,8 +66,8 @@ public class RegistrarPaciente extends JInternalFrame {
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
-        String contrasena= this.textFieldContrasena.getText();
-        String confirmacionContrasena= this.textFieldConfirmarContrasena.getText();
+        String contrasena = new String (this.textFieldContrasena.getPassword());
+        String confirmacionContrasena = new String (this.textFieldConfirmarContrasena.getPassword());
         String ci = this.textFieldCI.getText();
         String antecedentes = this.textFieldAntecedentes.getText();
         LocalDate fechaNacimiento;
@@ -127,8 +128,8 @@ public class RegistrarPaciente extends JInternalFrame {
         String nombre = this.textFieldNombre.getText();
         String apellido = this.textFieldApellido.getText();
         String correo = this.textFieldCorreo.getText();
-        String contrasena = this.textFieldContrasena.getText();
-        String confirmacionContrasena = this.textFieldConfirmarContrasena.getText();
+        char [] contrasena = this.textFieldContrasena.getPassword();
+        char [] confirmacionContrasena = this.textFieldConfirmarContrasena.getPassword();
         String ci = this.textFieldCI.getText();
         String antecedentes = this.textFieldAntecedentes.getText();
         String fechaNacimiento = this.textFieldFechaNacimiento.getText();
@@ -137,7 +138,7 @@ public class RegistrarPaciente extends JInternalFrame {
     	if (nickname.isBlank() || nombre.isBlank() || apellido.isBlank()
     	        || correo.isBlank() || ci.isBlank() || antecedentes.isEmpty()
     	        || fechaNacimiento.isBlank() || fechaIngreso.isBlank()
-    	        || contrasena.isBlank() || confirmacionContrasena.isBlank()) {
+    	        || contrasena.length == 0|| confirmacionContrasena.length == 0) {
         	JOptionPane.showMessageDialog(this, "No puede haber campos obligatiorios vacíos", "Alta Usuario",
                     JOptionPane.ERROR_MESSAGE);
         	return false;}
@@ -372,7 +373,7 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_lblContrasena.gridy = 9;
         getContentPane().add(lblContrasena, gbc_lblContrasena);
         
-        textFieldContrasena = new JTextField();
+        textFieldContrasena = new JPasswordField();
         GridBagConstraints gbc_textFieldContrasena = new GridBagConstraints();
         gbc_textFieldContrasena.gridwidth = 2;
         gbc_textFieldContrasena.fill = GridBagConstraints.BOTH;
@@ -394,7 +395,7 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_lblConfirmarContrasena.gridy = 10;
         getContentPane().add(lblConfirmarContrasena, gbc_lblConfirmarContrasena);
 
-        textFieldConfirmarContrasena = new JTextField();
+        textFieldConfirmarContrasena = new JPasswordField();
         GridBagConstraints gbc_textFieldConfirmarContrasena = new GridBagConstraints();
         gbc_textFieldConfirmarContrasena.gridwidth = 2;
         gbc_textFieldConfirmarContrasena.fill = GridBagConstraints.BOTH;

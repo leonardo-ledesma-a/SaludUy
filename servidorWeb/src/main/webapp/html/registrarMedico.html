@@ -1,52 +1,121 @@
 <!DOCTYPE html>
+<html lang="es - UY">
 <head>
- <title>Registrarse Médico</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrarse Médico</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<h1>Registrar Médico</h1>
-<form id="formReg" enctype="multipart/form-data">
-  <fieldset id="camposReg">
-  <label for="nickname">Nickname:</label> 
-  <input name="nickname" id="nickname" type="text" required><br><br>
-  <label for="nombre">Nombre:</label>
-  <input name="nombre" id="nombre" type="text" required><br><br>
-  <label for="apellido">Apellido:</label>
-  <input name="apellido" id="apelldio" type="text" required><br><br>
-  <label for="nombre">Correo:</label>
-  <input name="correo" id="correo" type="email" required><br><br> 
-  <label for="nroReg">Nro. Registro:</label>
-  <input name="nroReg" id="nroReg" type="text" required><br><br>
-  <label for="mesLic">Mes de Licencia:</label>
-  <select id="meses" name="meses">
-    <option value="01">Enero</option>
-    <option value="02">Febrero</option>
-    <option value="03">Marzo</option>
-    <option value="04">Abril</option>
-    <option value="05">Mayo</option>
-    <option value="06">Junio</option>
-    <option value="07">Julio</option>
-    <option value="08">Agosto</option>
-    <option value="09">Septiembre</option>
-    <option value="10">Octubre</option>
-    <option value="11">Noviembre</option>
-    <option value="12">Diciembre</option>
-  </select><br><br>
-  <label for="linkWeb">(*) Página Web:</label>
-  <input name="linkWeb" type="url"><br><br>
-  <label for="especialidades">Especialidades:</label><br>
-  <label for="costo">Porcentaje Adicional:</label>
-  <input name="costo" type="number" min=0><br><br>
-  <label for="contrasena">Contraseña:</label>
-  <input name="contrasena" id="contrasena" type="password" required><br><br>
-  <label for="confContr">Confirmar contraseña:</label>
-  <input name="confContr" id="confContr" type="password" required><br><br>
-  <label for="foto">Foto de perfil:</label>
-  <input name="foto" type="file" accept=".png, .jpg, .jpeg"><br><br>
-</form>
-</fieldset>
- 
-  <input name="registrarse" type="submit" value="Registarse">
-  
-  <p>¿Ya está registrado?<a href="iniciarSesion.html"> Iniciar Sesión</a></p>
-  <p>¿Desea registrarse como Paciente?<a href="registrarPaciente.html"> Click aquí</a></p>
+<body class="bg-light">
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+          <h1 class="h3 text-center mb-4">Registrar Médico</h1>
+
+          <form id="formReg" enctype="multipart/form-data">
+            <fieldset id="camposReg">
+              <div class="row g-3">
+
+                <div class="col-md-6">
+                  <label for="nickname" class="form-label">Nickname</label>
+                  <input name="nickname" id="nickname" type="text" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="correo" class="form-label">Correo</label>
+                  <input name="correo" id="correo" type="email" class="form-control" required>
+                </div>
+
+                <div class="col-md-7">
+                  <label for="nombre" class="form-label">Nombre</label>
+                  <input name="nombre" id="nombre" type="text" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="apellido" class="form-label">Apellido</label>
+                  <input name="apellido" id="apellido" type="text" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="nroReg" class="form-label">Nro. Registro</label>
+                  <input name="nroReg" id="nroReg" type="text" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="meses" class="form-label">Mes de Licencia</label>
+                  <select id="meses" name="meses" class="form-select">
+                    <option value="01">Enero</option>
+                    <option value="02">Febrero</option>
+                    <option value="03">Marzo</option>
+                    <option value="04">Abril</option>
+                    <option value="05">Mayo</option>
+                    <option value="06">Junio</option>
+                    <option value="07">Julio</option>
+                    <option value="08">Agosto</option>
+                    <option value="09">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                  </select>
+                </div>
+
+                <div class="col-md-8">
+                  <label for="linkWeb" class="form-label">Página Web <span class="text-muted">(opcional)</span></label>
+                  <input name="linkWeb" id="linkWeb" type="url" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                  <label for="costo" class="form-label">Porcentaje Adicional</label>
+                  <div class="input-group">
+                    <input name="costo" id="costo" type="number" min="0" class="form-control">
+                    <span class="input-group-text">%</span>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="especialidades" class="form-label">Especialidades</label>
+                  <select id="especialidades" name="especialidades" class="form-select" multiple>
+                    <!-- cargar las opciones desde tu backend / JS -->
+                  </select>
+                  <div class="form-text">Mantené Ctrl (o Cmd) para elegir varias.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contrasena" class="form-label">Contraseña</label>
+                  <input name="contrasena" id="contrasena" type="password" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="confContr" class="form-label">Confirmar contraseña</label>
+                  <input name="confContr" id="confContr" type="password" class="form-control" required>
+                </div>
+
+                <div class="col-12">
+                  <label for="foto" class="form-label">Foto de perfil</label>
+                  <input name="foto" id="foto" type="file" accept=".png, .jpg, .jpeg" class="form-control">
+                </div>
+
+                <div class="col-12 d-grid">
+                  <button type="submit" name="registrarse" class="btn btn-primary btn-lg">Registrarse</button>
+                </div>
+
+              </div>
+            </fieldset>
+          </form>
+
+          <hr class="my-4">
+          <p class="mb-1 text-center">¿Ya está registrado? <a href="iniciarSesion.html">Iniciar Sesión</a></p>
+          <p class="mb-0 text-center">¿Desea registrarse como Paciente? <a href="registrarPaciente.html">Click aquí</a></p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
+</html>

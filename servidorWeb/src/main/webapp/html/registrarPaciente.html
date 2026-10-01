@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<head>
+ <title>Registrar Paciente</title>
+</head>
+<body>
+<h1>Registrar Paciente</h1>
+<form id="formReg" enctype="multipart/form-data">
+  <fieldset id="camposReg">
+  <label for="nickname">Nickname:</label> 
+  <input name="nickname" id="nickname" type="text" required><br><br>
+  <label for="nombre">Nombre:</label>
+  <input name="nombre" id="nombre" type="text" required><br><br>
+  <label for="apellido">Apellido:</label>
+  <input name="apellido" id="apelldio" type="text" required><br><br>
+  <label for="nombre">Correo:</label>
+  <input name="correo" id="correo" type="email" required><br><br>
+  <label for="fechaNac">Fecha de Nacimiento:</label>
+  <input name="fechaNac" id="fechaNac" type="date"><br><br>	  
+  <label for="ci">C.I.:</label>
+  <input name="ci" id="ci" type="text"><br><br>
+  <label for="antecedentes">Antecedentes:</label>
+  <input name="antecedentes" id="antecedentes" type="text"><br><br>
+  <label for="contrasena">Contraseña:</label>
+  <input name="contrasena" id="contrasena" type="password" required><br><br>
+  <label for="confContr">Confirmar contraseña:</label>
+  <input name="confContr" id="confContr" type="password" required><br><br>
+  <label for="foto">Foto de perfil:</label>
+  <input name="foto" type="file" accept=".png, .jpg, .jpeg"><br><br>
+  </fieldset>
+</form>
+
+<input name="registrarse" type="submit" value="Registarse">
+  
+<p>¿Ya está registrado?<a href="iniciarSesion.html"> Iniciar Sesión</a></p>
+<p>¿Desea registrarse como Medico?<a href="registrarMedico.html"> Click aquí</a></p>
+</body>

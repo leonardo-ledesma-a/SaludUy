@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<head>
+ <title>Registrarse</title>
+</head>
+<div>
+<button type="button" id="btnMed">Medico</button>
+<button type="button" id="btnPac">Paciente</button>
+</div>
+<form id="formReg" enctype="multipart/form-data">
+  <input type="hidden" name="tipo" id="tipo">
+  <fieldset id="camposReg">
+  <!-- Campos comunes -->
+
+  <label for="nickname">Nickname:</label> 
+  <input name="nickname" type="text" required><br><br>
+  <label for="nombre">Nombre:</label>
+  <input name="nombre" type="text" required><br><br>
+  <label for="apellido">Apellido:</label>
+  <input name="apellido" type="text" required><br><br>
+  <label for="nombre">Correo:</label>
+  <input name="correo" type="email" required><br><br>
+  
+  <!--Campos Medico-->
+  <fieldset id="formMed" hidden disabled> 
+  <label for="nroReg">Nro. Registro:</label>
+  <input name="nroReg" type="text" required><br><br>
+  <label for="mesLic">Mes de Licencia:</label>
+  <select id="meses" name="meses">
+    <option value="01">Enero</option>
+    <option value="02">Febrero</option>
+    <option value="03">Marzo</option>
+    <option value="04">Abril</option>
+    <option value="05">Mayo</option>
+    <option value="06">Junio</option>
+    <option value="07">Julio</option>
+    <option value="08">Agosto</option>
+    <option value="09">Septiembre</option>
+    <option value="10">Octubre</option>
+    <option value="11">Noviembre</option>
+    <option value="12">Diciembre</option>
+  </select><br><br>
+  <label for="linkWeb">(*) Página Web:</label>
+  <input name="linkWeb" type="url"><br><br>
+  <label for="especialidades">Especialidades:</label>
+
+  <label for="costo">Porcentaje Adicional:</label>
+  <input name="costo" type="number"><br><br>		    
+  </fieldset>
+
+  <!--Campos Paciente-->
+  <fieldset id="formPac">
+  <label for="fechaNac">Fecha de Nacimiento:</label>
+  <input name="fechaNac" type="date"><br><br>	  
+  <label for="ci">C.I.:</label>
+  <input name="ci" type="text"><br><br>
+  <label for="antecedentes">Antecedentes:</label>
+  <input name="antecedentes" type="text"><br><br>
+  </fieldset>
+	
+  <!--Contraseña y foto--> 
+  
+  <label for="contrasena">Contraseña:</label>
+  <input name="contrasena" type="password" required><br><br>
+  <label for="confContr">Confirmar contraseña:</label>
+  <input name="confContr" type="password" required><br><br>
+  <label for="foto">Foto de perfil:</label>
+  <input name="foto" type="file" accept=".png, .jpg, .jpeg"><br><br>
+  </fieldset>
+</form>
+
+<input name="registrarse" type="submit" value="Registarse">
+<p>¿Ya está registrado?<a href="iniciarSesion.html"> Iniciar Sesión</a></p>
+<script>
+
+const form = document.getElementById('formReg')
+const formMed = document.getElementById('formMed')
+const formPac = document.getElementById('formPac')
+const inputTipo = document.getElementById('tipo')
+
+function mostrar(tipo) {
+
+  form.hidden = false;
+inputTipo.value = tipo;
+
+formMed.hidden = tipo != 'Med';
+formMed.disabled = tipo != 'Med';
+
+formPac.hidden = tipo != 'Pac';
+formPac.disabled = tipo != 'Pac';
+
+}
+
+document.getElementById('btnMed').addEventListener('click', function () { mostrar('Med'); });
+
+document.getElementById('btnPac').addEventListener('click', function () { mostrar('Pac'); });
+
+
+</script>

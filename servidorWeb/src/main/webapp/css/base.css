@@ -16,18 +16,6 @@ body {
 	background-color:#EAFAF1;
 }
 
-/* Tarjeta blanca */
-.glass {
-    background-color: white;
-    border: 1px solid #e0e0e0;
-    border-radius: 1rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.glass hr {
-    border-color: #dee2e6;
-}
-
 .btn-tile {
   width: 200px;
   height: 170px;

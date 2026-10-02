@@ -32,9 +32,9 @@ body {
   transition: transform .25s, filter .15s;
 }
 .btn-tile:hover {
-  color: #fff;
-  transform: translateY(-3px);
-  filter: brightness(.92);
+  color: #6dbfa5;
+  transform: translateY(-10px);
+  filter: brightness(.9);
 }
 .btn-tile i { font-size: 3.5rem; line-height: 1; }
 

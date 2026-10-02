@@ -3,102 +3,135 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		
 		<title>Cardiología-240826</title>
+		<link rel="icon" type="image/png" href="../img/logo.png">
+		
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-		<link rel="stylesheet" href="css/base.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+		<link rel="stylesheet" href="../css/base.css">
 	</head>
 	<body>
-	<div class="columna-izquierda">
-			<div class ="bloque">
-				<h2 class="bloque-titulo">Mi Perfil</h2>
-				<ul>
-					<li><a href="altaDiaConsulta.html">Alta Día de Consulta</a></li>
-					<li><a href="altaConsulta.html">Alta Consulta</a></li>
-				</ul>
-			</div>
-			
-			<div class="bloque">
-				<h2 class="bloque-titulo">Especialidades</h2>
-				<ul>
-					<li><a href="#">Cardiología</a></li>
-					<li><a href="#">Pediatría</a></li>
-					<li><a href="#">Fisioterapia</a></li>
-					<li><a href="#">Nutrición</a></li>
-					<li><a href="#">Ginecología</a></li>
-					<li><a href="#">Oncología</a></li>
-					<li><a href="#">Medicina General</a></li>
-				</ul>
-			</div>
-		</div>
-		
-		<main class="columna-centro">
-			<article class="detalle">
-				<h1 class="detalle-titulo">Cardiología 240826</h1>
-				<div class="detalle-imagen">Imagen
-					<img src="#" alt="Cardiología 240826">
-				</div>
-				<dl class="datos">
-					<dt>Fecha:</dt>
-					<dd>24/08/2026</dd>
-					
-					<dt>Número de Sala:</dt>
-					<dd>101</dd>
-					
-					<dt>Cantidad de Números:</dt>
-					<dd>3</dd>
-					
-					<dt>Costo:</dt>
-					<dd>$1656</dd>
-				</dl>
-				
-				<section class="reservas">
-					<h2>Reservas</h2>
-					<table class="tabla-reservas">
-						<thead>
-							<tr>
-								<th>Paciente</th>
-								<th>Fecha</th>
-								<th>Número de Paciente</th>
-								<th>Costo</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td><a href="perfilPaciente.html">lgomez</a></td>
-								<td>01/08/2026</td>
-								<td>1</td>
-								<td>$1656.00</td>
-							</tr>
-							<tr>
-								<td><a href="perfilPaciente.html">mar.fernandez</a></td>
-								<td>27/07/2026</td>
-								<td>2</td>
-								<td>$1324.80</td>
-							</tr>
-						</tbody>
-					</table>
-				</section>
-					
-			</article>
-		</main>
-			
-			<div class="columna-derecha">
-			<h2 class="panel-titulo">Día de Consulta</h2>
-			
-			<div class="tarjeta-consulta">
-				<div class="tarjeta-imagen">Imagen
-					<img src="#" alt="Cardiología - Lunes">
-				</div>
-				<a href="consultarDiaConsultaMedico.html">Cardiología - Lunes</a>
-			</div>
-			
-			<h2 class="panel-titulo">Médico</h2>
-				<div class="tarjeta-consulta">
-					<div class="tarjeta-imagen">Imagen
-						<img src="#" alt="Médico">
+	
+	<!-- HEADER COPIADO DE BOOTSTRAP -->
+		<header class="p-2 bg-dark text-white sticky-top" >
+    	  <div class="container-fluid">
+      		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+        		<a href="main.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
+          			<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
+        		</a>
+        		<ul class="nav col-12 col-lg-auto mb-2 justify-content-center mb-md-0">
+          			<li><a href="mainMedico.html" class="nav-link px-2 text-white">Inicio(medico)</a></li>
+          			<li><a href="mainPaciente.html" class="nav-link px-2 text-white">Clinicas(paciente)</a></li>
+          			<li><a href="main.html" class="nav-link px-2 text-white">Consultas</a></li>
+          			<li><a href="main.html" class="nav-link px-2 text-white">Usuarios</a></li>
+          			<li><a href="https://eva.fing.edu.uy" target="_blank" class="nav-link px-2 text-white">Contacto</a></li>
+        		</ul>
+        		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
+        			<form class="d-flex w-100" style="max-width: 600px;" role="search">
+          			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
+          				<button type="submit" class="btn btn-default" aria-label="Buscar">
+            				<i class="bi bi-search"></i>
+         	 			</button>
+        			</form>
+      			</div>
+        		<div class="text-end">
+          			<button type="button" class="btn btn-outline-light me-2" onclick="window.location.href='iniciarSesion.html';">Iniciar sesion</button>
+          			<button type="button" class="btn btn-default" onclick="window.location.href='registrarse.html';">Registrarse</button>
+        		</div>
+      		</div>
+    	  </div>
+  		</header>
+  		
+	<div class="container-fluid my-5">
+  			<div class="row g-4">
+  				<!-- Columna izquierda para las especialidades y operaciones del médico -->
+				<nav class="col-12 col-lg-2">
+					<div class="card mb-3">
+					<h2 class="card-header text-center">Mi Perfil</h2>
+					<div class="list-group list-group-flush">
+							<a href="altaDiaConsulta.html" class="list-group-item list-group-item-action">Alta Día de Consulta</a>
+							<a href="altaConsulta.html" class="list-group-item list-group-item-action">Alta Consulta</a>
 					</div>
-					<a href="perfilMedico.html">ana.perez</a>
+					</div>
+					
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Especialidades</h2>
+						<div class="list-group list-group-flush">
+							<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
+							<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
+							<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
+							<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
+							<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
+							<a href="#" class="list-group-item list-group-item-action">Oncología</a>
+							<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
+						</div>
+					</div>
+				</nav>
+		
+				<main class="col-12 col-lg-7">
+					<article class="card mb-3">
+						<h1 class="card-header text-center">Cardiología 240826</h1>
+						<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto dblock my-3" style="max-height:200px" alt="Cardiología 240826">
+						<div class="card-body">
+							<dl class="row mb-0">
+								<dt class="col-sm-4">Fecha:</dt>
+								<dd class="col-sm-8">24/08/2026</dd>
+								
+								<dt class="col-sm-4">Número de Sala:</dt>
+								<dd class="col-sm-8">101</dd>
+								
+								<dt class="col-sm-4">Cantidad de Números:</dt>
+								<dd class="col-sm-8">3</dd>
+								
+								<dt class="col-sm-4">Costo:</dt>
+								<dd class="col-sm-8">$1656.00</dd>
+							</dl>
+						</div>
+					</article>
+						
+						<section class="card">
+							<h2 class="card-header text-center">Reservas</h2>
+							<table class="table table-striped align-middle">
+								<thead class="table-light">
+									<tr>
+										<th>Paciente</th>
+										<th>Fecha</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td><a href="consultarReservaPaciente.html">lgomez</a></td>
+										<td>01/08/2026</td>
+									</tr>
+									<tr>
+										<td><a href="consultarReservaPaciente.html">mar.fernandez</a></td>
+										<td>27/07/2026</td>
+									</tr>
+								</tbody>
+							</table>
+						</section>
+							
+				</main>
+					
+					<div class="col-12 col-lg-3">
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Día de Consulta</h2>
+						<a href="consultarDiaConsultaMedico.html" class="list-group-item list-group-item-action text-center p-3">
+						<img src="../img/lunes_cardiologia.png" class="img-fluid rounded mx-auto d-block my-3" style="max-height:150px" alt="Cardiología Lunes">
+						<span>Lunes - Cardiología</span>
+						</a>
+					</div>
+					
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Médico</h2>
+							<a href="perfilMedico.html" class="list-group-item list-group-item-action text-center p-3">
+								<i class="bi bi-person-circle d-block mb-2" style="font-size:100px;"></i>
+								<span>ana.perez</span>
+							</a>
+						</div>
 				</div>
+			</div>
 		</div>
 		
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

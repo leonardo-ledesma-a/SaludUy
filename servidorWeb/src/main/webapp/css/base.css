@@ -16,6 +16,20 @@ body {
 	background-color:#EAFAF1;
 }
 
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: .5rem;
+  border-radius: 50%;
+  background: #e9ecef;
+  color: #212529;
+  font-size: .9rem;
+  object-fit: cover; 
+}
+
 .btn-tile {
   width: 200px;
   height: 170px;

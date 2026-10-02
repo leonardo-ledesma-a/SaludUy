@@ -12,21 +12,23 @@
 		<link rel="stylesheet" href="../css/base.css">
 	</head>
 	<body>
-	
-	<!-- HEADER COPIADO DE BOOTSTRAP -->
+		<!-- HEADER COPIADO DE BOOTSTRAP -->
 		<header class="p-2 bg-dark text-white sticky-top" >
     	  <div class="container-fluid">
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-        		<a href="main.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
+    			<!-- IMAGEN CON SU LINK -->
+        		<a href="mainPaciente.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
           			<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
+        		<!-- ENLACES -->
         		<ul class="nav col-12 col-lg-auto mb-2 justify-content-center mb-md-0">
-          			<li><a href="mainMedico.html" class="nav-link px-2 text-white">Inicio(medico)</a></li>
-          			<li><a href="mainPaciente.html" class="nav-link px-2 text-white">Clinicas(paciente)</a></li>
-          			<li><a href="main.html" class="nav-link px-2 text-white">Consultas</a></li>
-          			<li><a href="main.html" class="nav-link px-2 text-white">Usuarios</a></li>
+          			<li><a href="mainPaciente.html" class="nav-link px-2 text-white">Inicio</a></li>
+          			<li><a href="consultarConsultaPaciente.html" class="nav-link px-2 text-white">Consultas</a></li>
+          			<li><a href="consultarDiaConsultaPaciente.html" class="nav-link px-2 text-white">Dias de Consulta</a></li>
+          			<li><a href="#" class="nav-link px-2 text-white">Usuarios</a></li>
           			<li><a href="https://eva.fing.edu.uy" target="_blank" class="nav-link px-2 text-white">Contacto</a></li>
         		</ul>
+        		<!-- BARRA DE BUSQUEDA -->
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
         			<form class="d-flex w-100" style="max-width: 600px;" role="search">
           			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
@@ -35,9 +37,16 @@
          	 			</button>
         			</form>
       			</div>
-        		<div class="text-end">
-          			<button type="button" class="btn btn-outline-light me-2" onclick="window.location.href='iniciarSesion.html';">Iniciar sesion</button>
-          			<button type="button" class="btn btn-default" onclick="window.location.href='registrarse.html';">Registrarse</button>
+      			<div class="dropdown text-end me-2">
+          			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+          				 <img src="../img/defaultIcon.jpg" alt="mdo" width="50" height="50" class="rounded-circle">
+       				</a>
+      				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
+           				<li><a class="dropdown-item" href="perfilUsuarioPaciente.html">Perfil</a></li>
+           				<li><a class="dropdown-item" href="#">Configuración</a></li>
+           				<li><hr class="dropdown-divider"></li>
+           				<li><a class="dropdown-item" href="main.html">Cerrar Sesión</a></li>
+          			</ul>
         		</div>
       		</div>
     	  </div>

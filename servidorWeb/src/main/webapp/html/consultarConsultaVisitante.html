@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<title>Cardiología-Lunes</title>
+		<title>Consulta de Consulta</title>
 		<link rel="icon" type="image/png" href="../img/logo.png">
 		
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -13,7 +13,7 @@
 	</head>
 	<body>
 	
-		<!-- HEADER COPIADO DE BOOTSTRAP -->
+	<!-- HEADER COPIADO DE BOOTSTRAP -->
 		<header class="p-2 bg-dark text-white sticky-top" >
     	  <div class="container-fluid">
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -39,9 +39,9 @@
     	  </div>
   		</header>
   		
-  		<div class="container-fluid my-5">
+	<div class="container-fluid my-5">
   			<div class="row g-4">
-  				<!-- Columna izquierda para las especialidades y operaciones del médico -->
+  				<!-- Columna izquierda para las especialidades -->
 				<nav class="col-12 col-lg-2">
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Especialidades</h2>
@@ -56,55 +56,50 @@
 						</div>
 					</div>
 				</nav>
-				
-				<!-- Columna central con el detalle del día de consulta -->
+		
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center">Cardiología - Lunes</h1>
-						<img src="../img/lunes_cardiologia.png" class="img-fluid rounded mx-auto d-block my-3" style="max-height:200px" alt="Cardiología Lunes">
+						<h1 class="card-header text-center">Cardiología 240826</h1>
+						<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto dblock my-3" style="max-height:200px" alt="Cardiología 240826">
 						<div class="card-body">
 							<dl class="row mb-0">
-								<dt class="col-sm-4">Descripción:</dt>
-								<dd class="col-sm-8">Atención cardiológica semanal para los días lunes.</dd>
+								<dt class="col-sm-4">Fecha:</dt>
+								<dd class="col-sm-8">24/08/2026</dd>
 								
-								<dt class="col-sm-4">Día:</dt>
-								<dd class="col-sm-8">Lunes</dd>
+								<dt class="col-sm-4">Número de Sala:</dt>
+								<dd class="col-sm-8">101</dd>
 								
-								<dt class="col-sm-4">Hora de inicio:</dt>
-								<dd class="col-sm-8">9:00</dd>
-								
-								<dt class="col-sm-4">Especialidad:</dt>
-								<dd class="col-sm-8">Cardiología</dd>
+								<dt class="col-sm-4">Cantidad de Números:</dt>
+								<dd class="col-sm-8">3</dd>
 								
 								<dt class="col-sm-4">Costo:</dt>
-								<dd class="col-sm-8">$1440,00</dd>
+								<dd class="col-sm-8">$1656.00</dd>
 							</dl>
 						</div>
 					</article>
-				</main>
-				
-				<!-- Columna derecha que tiene las consultas asociadas -->
-				<aside class="col-12 col-lg-3">
-					<div class="card">
-						<h2 class="card-header text-center">Consultas</h2>
 						
-						<div class="list-group list-group-flush">
-							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
-								<span>Cardiología 240826</span>
-							</a>
-							
-							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 140926">
-								<span>Cardiología 140926</span>
-							</a>
-						</div>
+				</main>
+					
+					<div class="col-12 col-lg-3">
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Día de Consulta</h2>
+						<a href="consultarDiaConsultaVisitanteDetalle.html" class="list-group-item list-group-item-action text-center p-3">
+						<img src="../img/lunes_cardiologia.png" class="img-fluid rounded mx-auto d-block my-3" style="max-height:150px" alt="Cardiología Lunes">
+						<span>Lunes - Cardiología</span>
+						</a>
 					</div>
-				</aside>
+					
+					<div class="card">
+			   		<h2 class="card-header text-center">Médico</h2>
+			   		<a href="perfilUsuarioMedico.html" class="list-group-item list-group-item-action text-center p-3">
+			       	<img alt= "doctor fiat" src="../img/defaultIconMedico.png" width="150" height="150" class="rounded-circle"><br>
+			       	<span>Dr.Sandia</span>
+		    		</a>
+				</div>
+				</div>
 			</div>
 		</div>
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-		<script src="../js/mainjs.js"></script>
-</body>
+		<script src="../js/mainjs.js"></script></body>
 </html>

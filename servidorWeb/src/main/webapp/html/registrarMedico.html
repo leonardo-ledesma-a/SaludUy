@@ -27,10 +27,12 @@
     <div class="col-12 col-md-8 col-lg-6 col-xl-6">
       <div class="card shadow-lg">
         <div class="card-body p-4">
+          
 
           <h1 class="h3 text-center mb-4">Registrar Médico</h1>
+          <div id="alertas"></div>
 
-          <form id="formReg" enctype="multipart/form-data">
+          <form id="formReg" method="POST" enctype="multipart/form-data" onsubmit="return validarFormularioMedico">
             <fieldset id="camposReg">
               <div class="row g-2">
 
@@ -107,9 +109,21 @@
                 </div>
 
                 <div class="col-12">
-                  <label for="especialidades" class="form-label">Especialidades</label>
-                  <select id="especialidades" name="especialidades" class="form-select" multiple></select>
-                  <div class="form-text">Mantené Ctrl para elegir varias.</div>
+                  <label class="form-label">Especialidades</label>
+                  <div id="especialidades" class="d-flex flex-wrap gap-2 p-2 border rounded" style="max-height: 150px; overflow-y: auto;">
+
+                    <input type="checkbox" class="btn-check" name="especialidades" value="cardiologia" autocomplete="off" id="esp1">
+                    <label class="esp-no-marcada" for="esp1">Cardiología</label>
+
+                    <input type="checkbox" class="btn-check" name="especialidades" value="pediatria" autocomplete="off" id="esp2">
+                    <label class="esp-no-marcada" for="esp2">Pediatría</label>
+
+                    <input type="checkbox" class="btn-check" name="especialidades" value="dermatologia" autocomplete="off" id="esp3">
+                    <label class="esp-no-marcada" for="esp3">Dermatología</label>
+                    
+
+                  </div>
+                  <div class="invalid-feedback"></div>
                 </div>
 
                 <div class="col-md-6">
@@ -121,8 +135,9 @@
 
                 <div class="col-md-6">
                   <div class="form-floating">
-                    <input name="confContrasena" id="confContrasena" type="password" class="form-control" placeholder="Confirmar Contraseña" required>
+                    <input name="confContrasena" id="confContr" type="password" class="form-control" placeholder="Confirmar Contraseña" required>
                     <label for="contrasena" class="form-label">Confirmar Contraseña</label>
+                    <div class="invalid-feedback"></div>
                   </div>
                 </div>
 
@@ -151,7 +166,7 @@
 
 <!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-		<script src="../js/mainjs.js"></script>
+		<script src="../js/validaciones.js"></script>
 </body>
 
 </html>

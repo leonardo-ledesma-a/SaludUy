@@ -71,3 +71,21 @@ body {
 .mt-botonera {
   margin-top: 20vh;
 }
+
+.btn-editar {
+	  background-color:#14D299;
+  border-color: #14D299;
+  color: #000;
+}
+
+.btn-editar:hover {
+  background-color: #7EF1D2;
+  border-color: #7EF1D2;
+  color: #000;
+}
+
+[contenteditable="true"] {
+	  outline: none;
+  background-color: #fff8dc;   /* amarillo suave */
+  border-bottom: 2px solid #198754;
+}

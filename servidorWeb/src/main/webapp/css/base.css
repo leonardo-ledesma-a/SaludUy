@@ -5,12 +5,33 @@
 }
 
 
-.btn-default:hover {
+.btn-default:not(.sin-hover):hover {
   background-color: #7EF1D2;
   border-color: #7EF1D2;
   color: #000;
 }
 
+.esp-no-marcada {
+  display: inline-block;
+  padding: .25rem .85rem;
+  border: 1px solid #6c757d;
+  border-radius: 50rem;
+  background: transparent;
+  color: #5b6268;
+  font-size: .875rem;
+}
+
+.esp-no-marcada:hover {
+  background-color: #7EF1D2;
+  border-color: #7EF1D2;
+  color: #000;
+}
+
+.btn-check:checked + .esp-no-marcada {
+  background-color:#14D299;
+  border-color: #14D299;
+  color: #000;
+}
 
 body {
 	background-color:#EAFAF1;

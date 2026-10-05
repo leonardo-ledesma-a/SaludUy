@@ -2,22 +2,18 @@
 <html lang="es-UY">
 	<head>
 		<meta charset="utf-8">
-		<!-- TITULO QUE APARECE EN LA PESTAñA -->
-		<title>SaludUy</title>
-		<link rel="icon" type="image/png" href="../img/logo.png">
-	
-		<!-- LINK PARA USAR BOOTSTRAP -->
-		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-		<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAñO -->
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<!-- LINKEO A CSS -->	
+		<title>Cardiología-Lunes</title>
+		<link rel="icon" type="image/png" href="../img/logo.png">
+		
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="../css/base.css">
 	</head>
 	<body>
 	
-		<!-- HEADER COPIADO DE BOOTSTRAP -->
+	<!-- HEADER COPIADO DE BOOTSTRAP -->
 		<header class="p-2 bg-dark text-white sticky-top" >
     	  <div class="container-fluid">
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -43,55 +39,86 @@
     	  </div>
   		</header>
   		
-  		<!-- CAJA C -->
-  		<div class="container py-5 position-relative">
-  		<div class="container py-5">
-  		<div class="row justify-content-center">
-    	<div class="col-lg-8">
-      	<div class="card glass shadow-lg">
-        <div class="card-body p-4">
-
-          <h1 class="h3 text-center mb-4">Dias de Consulta</h1>
-
-          <form id="formReg" enctype="multipart/form-data">
-            <fieldset id="camposReg">
-              <div class="row g-3">
-
-             
-
-		<div class="list-group">
-
-   		 <a href="consultarDiaConsultaVisitanteDetalle.html"
-       		class="list-group-item list-group-item-action text-center">
-        	Cardiología - Lunes
-    	</a>
-
-    	<a href="consultarDiaConsultaVisitanteDetalle.html"
-       		class="list-group-item list-group-item-action text-center">
-        	Cardiología - Jueves
-    	</a>
-
-    	<a href="consultarDiaConsultaVisitanteDetalle.html"
-       		class="list-group-item list-group-item-action text-center">
-        	Pediatría - Martes
-    	</a>
-
-    	<a href="consultarDiaConsultaVisitanteDetalle.html"
-       		class="list-group-item list-group-item-action text-center">
-        	Medicina General Central - Miércoles
-    	</a>
-
-    	<a href="consultarDiaConsultaVisitanteDetalle.html"
-       		class="list-group-item list-group-item-action text-center">
-        	Oftalmología - Viernes
-    	</a>
-
+  		<div class="container-fluid my-5">
+  			<div class="row g-4">
+  				<!-- Columna izquierda para las especialidades y operaciones del médico -->
+				<nav class="col-12 col-lg-2">
+					
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Especialidades</h2>
+						<div class="list-group list-group-flush">
+							<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
+							<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
+							<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
+							<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
+							<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
+							<a href="#" class="list-group-item list-group-item-action">Oncología</a>
+							<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
+						</div>
+					</div>
+				</nav>
+				
+				<!-- Columna central con el detalle del día de consulta -->
+				<main class="col-12 col-lg-7">
+					<article class="card mb-3">
+						<h2 class="card-header text-center">Días de Consulta</h2>
+						<div class="list-group list-group-flush">
+						
+							<a href="consultarDiaConsultaVisitanteDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<img src="../img/lunes_cardiologia.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Cardiología - Lunes">
+								<div>
+									<h3 class="h6 mb-1">Cardiología - Lunes</h3>
+									<p class="mb-0 text-secondary small">Atención cardiológica semanal.</p>
+								</div>
+							</a>
+							
+							<a href="consultarDiaConsultaVisitanteDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<img src="../img/martes_pediatria.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Pediatría - Martes">
+								<div>
+									<h3 class="h6 mb-1">Pediatría - Martes</h3>
+									<p class="mb-0 text-secondary-small">Atención pediátrica semanal.</p>
+								</div>
+							</a>
+							
+							<a href="consultarDiaConsultaVisitanteDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<img src="../img/miercoles_medicina_general.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Medicina General Central - Miércoles">
+								<div>
+									<h3 class="h6 mb-1">Medicina General Central - Miércoles</h3>
+									<p class="mb-0 text-scondary small">Consulta general semanal</p>
+								</div>
+							</a>
+							
+							<a href="consultarDiaConsultaVisitanteDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<img src="../img/jueves_cardiologia.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Cardiología - Jueves">
+								<div>
+									<h3 class="h6 mb-1">Cardiología - Jueves</h3>
+									<p class="mb-0 text-secondary small">Atención cardiológica semanal.</p>
+								</div>
+							</a>
+						</div>
+					</article>
+				</main>
+				
+				<!-- Columna derecha que tiene las consultas asociadas -->
+				<aside class="col-12 col-lg-3">
+					<div class="card">
+						<h2 class="card-header text-center">Consultas</h2>
+						
+						<div class="list-group list-group-flush">
+							<a href="consultarConsultaVisitante.html" class="list-group-item list-group-item-action text-center">
+								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
+								<span>Cardiología 240826</span>
+							</a>
+							
+							<a href="consultarConsultaVisitante.html" class="list-group-item list-group-item-action text-center">
+								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 140926">
+								<span>Cardiología 140926</span>
+							</a>
+						</div>
+					</div>
+				</aside>
+			</div>
 		</div>
-		<div class="d-flex justify-content-center gap-8 mt-5">
-    <a href="main.html" class="btn btn-default px-5">
-        Volver
-    </a>
-</div>
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 		<script src="../js/mainjs.js"></script>

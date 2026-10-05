@@ -28,13 +28,15 @@ function cancelarFunction(){
 		campoEdit.contentEditable = "false";
 	});
 		btn.style.display = "block";
-		btnconf.style.display = "none";
 		btnc.style.display = "none";	
+		btnconf.style.display = "none";
 }
 
 function confirmarFunction(){
 	seccion.forEach(function (campoEdit) {
 		campoEdit.contentEditable = "false";
 	});
-		
+	btnconf.style.display = "none";
+	btn.style.display = "block";
+	btnc.style.display = "none";
 }

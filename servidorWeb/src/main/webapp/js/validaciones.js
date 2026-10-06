@@ -43,15 +43,17 @@ for (let i = 0; i < ci.length; i++) {
     }
 }
 
-if (ci[0] === 0 ){
-    mostrarAlerta("ci","El primer dígito no puede ser 0.");
-    return false;
-}
-
 // 7 u 8 digitos
 
 if (ci.length < 7 || ci.length > 8 ){
     mostrarAlerta("ci","La cédula debe ser de 7 u 8 dígitos");
+    return false;
+}
+
+//primer digito distinto de 0 
+
+if (ci[0] === '0' ){
+    mostrarAlerta("ci","El primer dígito no puede ser 0.");
     return false;
 }
 

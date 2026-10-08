@@ -27,6 +27,7 @@
   color: #000;
 }
 
+
 .btn-check:checked + .esp-no-marcada {
   background-color:#14D299;
   border-color: #14D299;

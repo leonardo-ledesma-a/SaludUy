@@ -180,7 +180,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
-	                          float costoAdicional, String web, List<String> especialidades, String foto) throws EspecialidadEnUsoException {
+	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();
 	    Usuario u = hu.obtenerMedico(nickname);
 	    Medico m = (Medico) u;

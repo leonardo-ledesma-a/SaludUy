@@ -27,7 +27,7 @@ abstract class Usuario {
 	 public String getNombre() {return this.nombre;}
 	 
 	 public String getApellido() {return this.apellido;}
-	 
+	  
 	 public String getCorreo() {return this.correo;}
 	 
 	 public String getContrasena() {return this.contrasena;}

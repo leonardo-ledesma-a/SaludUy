@@ -1,3 +1,4 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!doctype html>
 <html lang="es-UY">
 <head>
@@ -66,12 +67,12 @@
 				<div class="card m-3">
 					<h2 class="card-header text-center">Especialidades</h2>
 					<div class="list-group list-group-flush">
-						<a href="#" class="list-group-item list-group-item-action">CardiologÌa</a>
-						<a href="#" class="list-group-item list-group-item-action">PediatrÌa</a>
+						<a href="#" class="list-group-item list-group-item-action">Cardiolog√≠a</a>
+						<a href="#" class="list-group-item list-group-item-action">Pediatr√≠a</a>
 						<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-						<a href="#" class="list-group-item list-group-item-action">NutriciÛn</a>
-						<a href="#" class="list-group-item list-group-item-action">GinecologÌ≠a</a>
-						<a href="#" class="list-group-item list-group-item-action">OncologÌa</a>
+						<a href="#" class="list-group-item list-group-item-action">Nutrici√≥n</a>
+						<a href="#" class="list-group-item list-group-item-action">Ginecolog√≠a</a>
+						<a href="#" class="list-group-item list-group-item-action">Oncolog√≠a</a>
 						<a href="#" class="list-group-item list-group-item-action">Medicina
 							General</a>
 					</div>
@@ -87,12 +88,12 @@
 						class="bi-people-fill"></i> <span>Usuarios</span>
 					</a> <a href="consultarDiaConsultaVisitante.html"
 						class="btn btn-tile botonera-btn-verde shadow-lg"> <i
-						class="bi bi-calendar-fill"></i> <span>DÌas de Consulta</span>
+						class="bi bi-calendar-fill"></i> <span>D√≠as de Consulta</span>
 					</a>
 					<!-- ahora mando al servlet, como no le mando nombre de clinica pordefecto lista todas -->
 					<a href="<%=request.getContextPath()%>/ConsultarClinica"
 						class="btn btn-tile botonera-btn-verde shadow-lg"> <i
-						class="bi bi-hospital-fill"></i> <span>Clinicas</span>
+						class="bi bi-hospital-fill"></i> <span>Cl√≠nicas</span>
 					</a>
 				</div>
 			</div>

@@ -24,6 +24,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+@SuppressWarnings("serial")
 public class DetalleAceptarRechazarConsulta extends JInternalFrame {
 	private JTextField textFieldNombre;
 	private JTextField textFieldMedico;
@@ -168,10 +169,10 @@ public class DetalleAceptarRechazarConsulta extends JInternalFrame {
                             ex.printStackTrace();
                         }
                     }
-                }
+                } 
             }
         });
-        
+         
         //ACEPTAR
         btnAceptar= new JButton("Aceptar");
         btnAceptar.setBounds(30, 377, 110, 25);

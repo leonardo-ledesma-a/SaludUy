@@ -6,26 +6,20 @@ import javax.swing.JOptionPane;
 import javax.swing.JButton;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-import javax.swing.JTextField;
+
 import javax.swing.JComboBox;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 
 import logica.IControladorDiaConsulta;
-import logica.IControladorUsuario;
 
-import excepciones.ConsultaRepetidaException;
-import excepciones.MedicoNoTieneEspecialidadException;
-import excepciones.FechaNoCoincideException;
+
 
 import datatypes.DTDiaConsulta;
-import datatypes.DTUsuario;
+
 import datatypes.DTConsulta;
 
 
 
+@SuppressWarnings("serial")
 public class AceptarRechazarConsulta extends JInternalFrame{
 	private IControladorDiaConsulta ICDC;
 	private ListarConsultasIngresadas ventanaListarConsultasIngresadas;
@@ -34,9 +28,6 @@ public class AceptarRechazarConsulta extends JInternalFrame{
 	private JComboBox<String> comboConsulta;
 	private JLabel lblDiaConsulta;
 
-	private JButton btnAceptarConsulta;
-	private JButton btnRechazarConsulta;
-	private JButton btnCancelar;
 	private JButton btnAceptar;
     
 	public void cargarDiasConsulta() {

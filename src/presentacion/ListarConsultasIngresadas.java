@@ -1,5 +1,6 @@
 package presentacion;
 import logica.IControladorDiaConsulta;
+
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 
@@ -26,6 +27,9 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import java.awt.BorderLayout;
+
+
+@SuppressWarnings("serial")
 public class ListarConsultasIngresadas extends JInternalFrame {
 	private IControladorDiaConsulta controladorDC;
 	private DetalleAceptarRechazarConsulta ventanaDetalleCons;

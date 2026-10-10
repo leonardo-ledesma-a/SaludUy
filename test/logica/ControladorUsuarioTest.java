@@ -318,7 +318,7 @@ class ControladorUsuarioTest {
 			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "", Arrays.asList("Cardiología"),"1234","1234");
 	 
 			IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 	 
 			assertThrows(EspecialidadEnUsoException.class, () -> {
@@ -345,7 +345,7 @@ class ControladorUsuarioTest {
 			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 			
 			IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 			
 			boolean b = ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
@@ -366,7 +366,7 @@ class ControladorUsuarioTest {
 			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 			
 			IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 0, "ana.perez", "Cardiología - Lunes");
 			
 			assertThrows(SinCuposDisponiblesException.class, () -> {
@@ -413,7 +413,7 @@ class ControladorUsuarioTest {
 			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 			
 			IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 			
 
@@ -454,7 +454,7 @@ class ControladorUsuarioTest {
 		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 		
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
 		
 		ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f);
@@ -476,7 +476,7 @@ class ControladorUsuarioTest {
 		 ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 			
 		 IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-		 ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología");
+		 ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 		 ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 0, "ana.perez", "Cardiología - Lunes");
 			
 

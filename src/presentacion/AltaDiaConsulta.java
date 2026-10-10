@@ -165,7 +165,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	            return;
         	        }
         	        try {
-        	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad);
+        	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad, null);
         	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "El Día Consulta fue registrado con éxito",
         	        			"Alta Dia Consulta",JOptionPane.INFORMATION_MESSAGE);
         	        	limpiarCampos();

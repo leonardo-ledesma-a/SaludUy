@@ -10,6 +10,7 @@ import java.time.LocalTime;
 import java.time.LocalDate;
 import java.util.List;
 import datatypes.DTDiaConsulta;
+import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTConsulta;
 //import datatypes.DTConsultaMedico;
 
@@ -26,7 +27,7 @@ public interface IControladorDiaConsulta {
 	List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta);
 	List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta);
 	
-//	DTConsultaMedico consultarConsulta(DTConsulta consulta); 
+	DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia);
 	
 	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) 
 			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;

@@ -2,6 +2,7 @@ package logica;
 
 import datatypes.DiaSemana;
 import datatypes.DTDiaConsulta;
+import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTConsulta;
 import java.time.LocalDate;
 import java.util.List;
@@ -152,14 +153,14 @@ public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int n
 	return 0;
 } */ /* Es una excepcion */
 
-/*public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
+public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	List<DTConsulta> resultado = new ArrayList<>();
 	for (Consulta c : consultas.values()) {
 		resultado.add(c.getDTConsulta());
 	}
 	
-	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado));
-}*/ //comentado por que creo que no se usa
+	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, imagen));
+}
 
 public DTConsulta getConsultaMedico(String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);

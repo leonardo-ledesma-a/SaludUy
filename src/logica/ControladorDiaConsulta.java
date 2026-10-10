@@ -12,6 +12,7 @@ import excepciones.MedicoNoTieneEspecialidadException;
 import datatypes.DiaSemana;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
+import datatypes.DTDiaConsultaDetallado;
 
 public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	
@@ -29,6 +30,15 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		}
 		return null;
 	}
+	
+	@Override
+	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = hdc.getDiaConsulta(nombreDia);
+		DTDiaConsultaDetallado dtdc = dc.getDTDiaConsultaDetallado();
+		return dtdc;
+	}
+	
 	@Override
 	public List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta){
 		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
@@ -38,6 +48,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 	return null;
 	}
+	
 	@Override
 	public List<DTConsulta> listarConsultasDiaConsultaAceptadas(String nombreDiaConsulta){
 		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
@@ -109,12 +120,14 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		DTConsulta dtcm = dc.getConsultaMedico(nombreConsulta);
 		return dtcm;
 	}
+	
 	@Override
 	public 	void aceptarConsulta(String nombreConsulta, String nombreDia) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta DC= hdc.getDiaConsulta(nombreDia);
 		DC.aceptarConsulta(nombreConsulta);
 	}
+	
 	@Override
 	public void rechazarConsulta(String nombreConsulta, String nombreDia) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();

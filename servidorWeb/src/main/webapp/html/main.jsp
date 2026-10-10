@@ -28,7 +28,7 @@
 		<div class="container-fluid">
 			<div
 				class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-				<a href="main.html"
+				<a href="<%= request.getContextPath() %>/inicio"
 					class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
 					<img src="<%= request.getContextPath() %>/img/logo.png"
 					alt="Logo SaludUy" height="50" class="my-n5 me-3">
@@ -64,6 +64,12 @@
 
 			<!-- Lista de especialidades -->
 			<nav class="col-12 col-lg-3">
+				
+				<!-- BOTON DE CARGA DE DATOS -->
+				<div class="m-3 mb-2">
+					<a href="<%= request.getContextPath() %>/cargarDatos" class="btn btn-warning btn-sm">Cargar datos de prueba</a>
+				</div>
+				
 				<div class="card m-3">
 					<h2 class="card-header text-center">Especialidades</h2>
 					<div class="list-group list-group-flush">
@@ -78,6 +84,7 @@
 					</div>
 				</div>
 			</nav>
+			
 
 			<!-- BOTONES FLOTANTES -->
 			<div class="col-12 col-lg-6">

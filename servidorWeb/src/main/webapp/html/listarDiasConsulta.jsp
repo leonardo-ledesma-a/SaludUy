@@ -33,16 +33,8 @@
          	 			</button>
         			</form>
       			</div>
-      			<div class="dropdown text-end">
-          			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="<%= request.getContextPath() %>/img/defaultIconMedico.png" alt="mdo" width="50" height="50" class="rounded-circle">
-       				</a>
-      				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
-           				<li><a class="dropdown-item" href="perfilUsuarioMedico.html">Perfil</a></li>
-           				<li><a class="dropdown-item" href="#">Configuración</a></li>
-           				<li><hr class="dropdown-divider"></li>
-           				<li><a class="dropdown-item" href="main.html">Cerrar Sesión</a></li>
-          			</ul>
+      			<div class="text-end">
+          			<button type="button" class="btn btn-default" onclick="window.location.href='iniciarSesion.html';">Acceder</button>
         		</div>
       		</div>
     	  </div>
@@ -79,15 +71,13 @@
 					<article class="card mb-3">
 						<h2 class="card-header text-center">Días de Consulta</h2>
 						
-						<%
-							List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta");
-						%>
-						<div class="list-group list-group-flush">
+						<% List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
+						<div class="list-group list-group-flush border-bottom-0">
 							<% for (DTDiaConsulta d : diasConsulta){ %>
-								<a href ="<%= request.getContextPath() %>/ConsultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
 									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
 										<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
-												<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:3rem;"></i>
+												<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:5rem;"></i>
 										<% } else { %>
 											<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= d.getNombre() %>">
 										<% } %>
@@ -100,7 +90,14 @@
 								</a>
 							<% } %>
 						</div>
+						<div class="card-body">
+							<!-- Botón de volver -->
+							<div class="d-grid">
+								<a href="<%= request.getContextPath() %>/inicio" class="btn btn-default"> Volver </a>
+							</div>
+						</div>
 					</article>
+					
 				</main>
 				
 				<!-- Columna derecha que tiene las consultas asociadas -->

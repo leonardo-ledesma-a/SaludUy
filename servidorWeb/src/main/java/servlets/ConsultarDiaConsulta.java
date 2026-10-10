@@ -13,7 +13,7 @@ import datatypes.DTDiaConsultaDetallado;
 /**
  * Servlet implementation class ConsultarDiaConsulta
  */
-@WebServlet("/ConsultarDiaConsulta")
+@WebServlet("/consultarDiaConsulta")
 public class ConsultarDiaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
@@ -29,7 +29,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String nombreDia= request.getParameter("nombre"); //Consigo nombre del día de consulta
+		String nombreDia = request.getParameter("nombre"); //Consigo nombre del día de consulta
 		if (nombreDia == null || nombreDia.isBlank()) {
 			response.sendRedirect(request.getContextPath() + "/listarDiasConsulta");
 			return;

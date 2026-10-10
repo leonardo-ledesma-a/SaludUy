@@ -34,16 +34,8 @@
          	 			</button>
         			</form>
       			</div>
-      			<div class="dropdown text-end">
-          			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="<%= request.getContextPath() %>/img/defaultIconMedico.png" alt="mdo" width="50" height="50" class="rounded-circle">
-       				</a>
-      				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
-           				<li><a class="dropdown-item" href="perfilUsuarioMedico.html">Perfil</a></li>
-           				<li><a class="dropdown-item" href="#">Configuración</a></li>
-           				<li><hr class="dropdown-divider"></li>
-           				<li><a class="dropdown-item" href="main.html">Cerrar Sesión</a></li>
-          			</ul>
+      			<div class="text-end">
+          			<button type="button" class="btn btn-default" onclick="window.location.href='iniciarSesion.html';">Acceder</button>
         		</div>
       		</div>
     	  </div>
@@ -81,7 +73,7 @@
 						<h1 class="card-header text-center"><%= dia.getNombre() %></h1>
 						  <div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
 							<% if (dia.getImagen() == null || dia.getImagen().isBlank()) { %>
-									<i class="bi bi-calendar-week text-secondary " style="font-size:6rem;"></i>
+									<i class="bi bi-calendar-week text-secondary " style="font-size:10rem;"></i>
 							<% } else { %>
 								<img src="<%= request.getContextPath() %>/img/<%= dia.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= dia.getNombre() %>">
 							<% } %>
@@ -124,7 +116,7 @@
 						
 						<div class="list-group list-group-flush">
 							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombre=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?dia=<%= dia.getNombre() %>&nombre=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
 									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:4rem;"></i>
 									<% } else { %>

@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 //la idea con este servlet es q mande al main.jsp (al tocar vovler en consultar clinica)
-@WebServlet("/Inicio")
+@WebServlet("/inicio")
 public class Inicio extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        

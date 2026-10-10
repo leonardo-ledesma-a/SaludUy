@@ -21,7 +21,7 @@
     	  <div class="container-fluid">
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
     			<!-- IMAGEN CON SU LINK -->
-        		<a href="mainMedico.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
+        		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
           			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
         		<!-- BARRA DE BUSQUEDA -->
@@ -85,7 +85,11 @@
 						<div class="list-group list-group-flush">
 							<% for (DTDiaConsulta d : diasConsulta){ %>
 								<a href ="<%= request.getContextPath() %>/ConsultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-									<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="max-height:100px" alt="<%= d.getNombre() %>">
+									<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
+										<i class="bi bi-calendar-week text-secondary flex-shrink-0"></i>
+									<% } else { %>
+										<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="max-height:100px" alt="<%= d.getNombre() %>">
+									<% } %>
 									<div>
 										<h3 class="h6 mb-1"><%= d.getNombre() %></h3>
 										<p class="mb-0 text-secondary small"><%= d.getDescripcion() %></p>
@@ -103,13 +107,13 @@
 						
 						<div class="list-group list-group-flush">
 							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="CardiologÃ­a 240826">
-								<span>CardiologÃ­a 240826</span>
+								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
+								<span>Cardiología 240826</span>
 							</a>
 							
 							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="CardiologÃ­a 140926">
-								<span>CardiologÃ­a 140926</span>
+								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 140926">
+								<span>Cardiología 140926</span>
 							</a>
 						</div>
 					</div>

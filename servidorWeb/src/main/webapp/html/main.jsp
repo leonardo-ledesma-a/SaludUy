@@ -86,7 +86,7 @@
 					<a href="consultarUsuarioVisitante.html"
 						class="btn btn-tile botonera-btn-verde shadow-lg"> <i
 						class="bi-people-fill"></i> <span>Usuarios</span>
-					</a> <a href="consultarDiaConsultaVisitante.html"
+					</a> <a href="<%=request.getContextPath()%>/listarDiasConsulta"
 						class="btn btn-tile botonera-btn-verde shadow-lg"> <i
 						class="bi bi-calendar-fill"></i> <span>Días de Consulta</span>
 					</a>

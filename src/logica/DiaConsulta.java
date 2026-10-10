@@ -19,13 +19,14 @@ private String descripcion;
 private DiaSemana dia;
 private LocalTime horaInicio;	
 private float costo;
+private String imagen;
 
 @SuppressWarnings("unused")
 private Clinica clinica;
 private Especialidad especialidad;
 private Map<String, Consulta> consultas;
 
-DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, Clinica clinica, Especialidad especialidad){
+DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, Clinica clinica, Especialidad especialidad, String imagen){
 	this.nombre = nombre;
 	this.descripcion = descripcion;
 	this.dia = dia;
@@ -35,6 +36,7 @@ DiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInic
 	float costoC = clinica.getcostoConsulta();
 	this.costo = (costoC + costoC * (especialidad.getCosto()/100));
 	this.consultas = new HashMap<>();
+	this.imagen = imagen;
 	
 }
 
@@ -62,8 +64,10 @@ public Especialidad getEspecialidad() {return especialidad;}
 
 public float getCosto() {return costo;}
 
+public String getImagen() {return imagen;}
+
 public DTDiaConsulta getDTDiaConsulta() {
-	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo);
+	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo, this.imagen);
 	return dtc;
 }
 
@@ -78,6 +82,8 @@ public void setDia(DiaSemana dia) {this.dia = dia;}
 public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
 
 public void setCosto(float costo) {this.costo = costo;} */
+
+public void setImagen(String imagen) {this.imagen = imagen;}
 
 public List<DTConsulta> getDTConsultas(){
 	List<DTConsulta> res = new ArrayList<>();

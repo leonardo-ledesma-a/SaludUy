@@ -1,15 +1,18 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.List" %>
+<%@ page import="datatypes.DTDiaConsulta" %>
 <!doctype html>
 <html lang="es-UY">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<title>Cardiología-Lunes</title>
-		<link rel="icon" type="image/png" href="../img/logo.png">
+		<title>Días de Consulta | SaludUy</title>
+		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 		
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-		<link rel="stylesheet" href="../css/base.css">
+		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 	</head>
 	<body>
 	
@@ -19,7 +22,7 @@
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
     			<!-- IMAGEN CON SU LINK -->
         		<a href="mainMedico.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
-          			<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
+          			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
         		<!-- BARRA DE BUSQUEDA -->
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
@@ -32,7 +35,7 @@
       			</div>
       			<div class="dropdown text-end">
           			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="../img/defaultIconMedico.png" alt="mdo" width="50" height="50" class="rounded-circle">
+          				 <img src="<%= request.getContextPath() %>/img/defaultIconMedico.png" alt="mdo" width="50" height="50" class="rounded-circle">
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
            				<li><a class="dropdown-item" href="perfilUsuarioMedico.html">Perfil</a></li>
@@ -74,26 +77,21 @@
 				<!-- Columna central con el detalle del día de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center">Cardiología - Lunes</h1>
-						<img src="../img/lunes_cardiologia.png" class="img-fluid rounded mx-auto d-block my-3" style="max-height:200px" alt="Cardiología Lunes">
-						<div class="card-body">
-							<dl class="row mb-0">
-								<dt class="col-sm-4">Descripción:</dt>
-								<dd class="col-sm-8">Atención cardiológica semanal para los días lunes.</dd>
-								
-								<dt class="col-sm-4">Día:</dt>
-								<dd class="col-sm-8">Lunes</dd>
-								
-								<dt class="col-sm-4">Hora de inicio:</dt>
-								<dd class="col-sm-8">9:00</dd>
-								
-								<dt class="col-sm-4">Especialidad:</dt>
-								<dd class="col-sm-8">Cardiología</dd>
-								
-								<dt class="col-sm-4">Costo:</dt>
-								<dd class="col-sm-8">$1440.00</dd>
-								<a href="consultarDiaConsultaMedico.html" class="btn btn-default"> Volver </a>
-							</dl>
+						<h2 class="card-header text-center">Días de Consulta</h2>
+						
+						<%
+							List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta");
+						%>
+						<div class="list-group list-group-flush">
+							<% for (DTDiaConsulta d : diasConsulta){ %>
+								<a href ="<%= request.getContextPath() %>/ConsultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+									<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="max-height:100px" alt="<%= d.getNombre() %>">
+									<div>
+										<h3 class="h6 mb-1"><%= d.getNombre() %></h3>
+										<p class="mb-0 text-secondary small"><%= d.getDescripcion() %></p>
+									</div>
+								</a>
+							<% } %>
 						</div>
 					</article>
 				</main>
@@ -105,13 +103,13 @@
 						
 						<div class="list-group list-group-flush">
 							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
-								<span>Cardiología 240826</span>
+								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="CardiologÃ­a 240826">
+								<span>CardiologÃ­a 240826</span>
 							</a>
 							
 							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 140926">
-								<span>Cardiología 140926</span>
+								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="CardiologÃ­a 140926">
+								<span>CardiologÃ­a 140926</span>
 							</a>
 						</div>
 					</div>
@@ -120,6 +118,6 @@
 		</div>
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-		<script src="../js/mainjs.js"></script>
+		<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
 </body>
 </html>

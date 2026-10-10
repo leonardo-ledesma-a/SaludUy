@@ -80,7 +80,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 
 	@Override
-	public void altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, String clinica, String especialidad) 
+	public void altaDiaConsulta(String nombreDC, String descripcion, DiaSemana dia, LocalTime horaInicio, String clinica, String especialidad, String imagen) 
 									throws DiaConsultaRepetidoException {
 		
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
@@ -95,7 +95,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		HandlerEspecialidades he = HandlerEspecialidades.getInstance();
 		Especialidad objEspecialidad = he.find(especialidad);
 		
-		DiaConsulta diaConsulta = new DiaConsulta(nombreDC, descripcion, dia, horaInicio, objClinica, objEspecialidad);
+		DiaConsulta diaConsulta = new DiaConsulta(nombreDC, descripcion, dia, horaInicio, objClinica, objEspecialidad, imagen);
 		objClinica.add(diaConsulta);
 		objEspecialidad.add(diaConsulta);
 		hdc.add(diaConsulta);

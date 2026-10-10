@@ -1,10 +1,11 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!doctype html>
 <html lang="es-UY">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<title>Cardiología-Lunes</title>
+		<title>CardiologÃ­a-Lunes</title>
 		<link rel="icon" type="image/png" href="../img/logo.png">
 		
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -36,9 +37,9 @@
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
            				<li><a class="dropdown-item" href="perfilUsuarioMedico.html">Perfil</a></li>
-           				<li><a class="dropdown-item" href="#">Configuración</a></li>
+           				<li><a class="dropdown-item" href="#">ConfiguraciÃ³n</a></li>
            				<li><hr class="dropdown-divider"></li>
-           				<li><a class="dropdown-item" href="main.html">Cerrar Sesión</a></li>
+           				<li><a class="dropdown-item" href="main.html">Cerrar SesiÃ³n</a></li>
           			</ul>
         		</div>
       		</div>
@@ -74,40 +75,26 @@
 				<!-- Columna central con el detalle del día de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h2 class="card-header text-center">Días de Consulta</h2>
-						<div class="list-group list-group-flush">
-						
-							<a href="consultarDiaConsultaMedicoDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-								<img src="../img/lunes_cardiologia.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Cardiología - Lunes">
-								<div>
-									<h3 class="h6 mb-1">Cardiología - Lunes</h3>
-									<p class="mb-0 text-secondary small">Atención cardiológica semanal.</p>
-								</div>
-							</a>
-							
-							<a href="consultarDiaConsultaMedicoDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-								<img src="../img/martes_pediatria.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Pediatría - Martes">
-								<div>
-									<h3 class="h6 mb-1">Pediatría - Martes</h3>
-									<p class="mb-0 text-secondary small">Atención pediátrica semanal.</p>
-								</div>
-							</a>
-							
-							<a href="consultarDiaConsultaMedicoDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-								<img src="../img/miercoles_medicina_general.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Medicina General Central - Miércoles">
-								<div>
-									<h3 class="h6 mb-1">Medicina General Central - Miércoles</h3>
-									<p class="mb-0 text-scondary small">Consulta general semanal</p>
-								</div>
-							</a>
-							
-							<a href="consultarDiaConsultaMedicoDetalle.html" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-								<img src="../img/jueves_cardiologia.png" class="rounded flex-shrink-0" style="max-height:100px" alt="Cardiología - Jueves">
-								<div>
-									<h3 class="h6 mb-1">Cardiología - Jueves</h3>
-									<p class="mb-0 text-secondary small">Atención cardiológica semanal.</p>
-								</div>
-							</a>
+						<h1 class="card-header text-center">Cardiología - Lunes</h1>
+						<img src="../img/lunes_cardiologia.png" class="img-fluid rounded mx-auto d-block my-3" style="max-height:200px" alt="Cardiología Lunes">
+						<div class="card-body">
+							<dl class="row mb-0">
+								<dt class="col-sm-4">Descripción:</dt>
+								<dd class="col-sm-8">Atención cardiológica semanal para los días lunes.</dd>
+								
+								<dt class="col-sm-4">Día:</dt>
+								<dd class="col-sm-8">Lunes</dd>
+								
+								<dt class="col-sm-4">Hora de inicio:</dt>
+								<dd class="col-sm-8">9:00</dd>
+								
+								<dt class="col-sm-4">Especialidad:</dt>
+								<dd class="col-sm-8">Cardiología</dd>
+								
+								<dt class="col-sm-4">Costo:</dt>
+								<dd class="col-sm-8">$1440.00</dd>
+								<a href="consultarDiaConsultaMedico.html" class="btn btn-default"> Volver </a>
+							</dl>
 						</div>
 					</article>
 				</main>

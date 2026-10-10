@@ -8,8 +8,8 @@ public class DTDiaConsultaDetallado extends DTDiaConsulta{
 	private final List<DTConsulta> consultas;
 	
 	
-	public DTDiaConsultaDetallado(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, List<DTConsulta> consultas) {
-		super(nombre, descripcion, dia, horaInicio, costo);
+	public DTDiaConsultaDetallado(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, List<DTConsulta> consultas, String imagen) {
+		super(nombre, descripcion, dia, horaInicio, costo, imagen);
 		this.consultas = (consultas == null) ? List.of() : List.copyOf(consultas);
 	}
 	

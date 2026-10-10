@@ -68,7 +68,7 @@ public float getCosto() {return costo;}
 public String getImagen() {return imagen;}
 
 public DTDiaConsulta getDTDiaConsulta() {
-	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo, this.imagen);
+	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo, this.clinica.getNombre(), this.imagen);
 	return dtc;
 }
 
@@ -129,8 +129,8 @@ public boolean existeConsultaNombre(String nombreConsulta) {
 	consultas.put(c.getNombre(), c);
 }*/
 
-public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m) {
-	Consulta c = new Consulta(nombre,fecha,numSala,nroDisp,costo,m,this);
+public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m, String imagen) {
+	Consulta c = new Consulta(nombre,fecha,numSala,nroDisp,costo,m,this,imagen);
 	consultas.put(nombre, c);
 	return c;
 }
@@ -159,7 +159,7 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 		resultado.add(c.getDTConsulta());
 	}
 	
-	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, imagen));
+	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, clinica.getNombre(), especialidad.getNombre(), imagen));
 }
 
 public DTConsulta getConsultaMedico(String nombreConsulta) {

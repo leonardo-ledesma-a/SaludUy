@@ -69,7 +69,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	
 	
 	@Override
-	public void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) 
+	public void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
 								throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
 		
 		HandlerDiaConsulta hd= HandlerDiaConsulta.getInstance();
@@ -86,7 +86,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 
 		
 		float costoConsulta = diaConsulta.getCosto() * (1 + (medico.getCostoAdicional()/100)) ;
-		Consulta c = diaConsulta.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, medico);
+		Consulta c = diaConsulta.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, medico, imagen);
 		c.agregarConjuntoConsultas();
 	}
 

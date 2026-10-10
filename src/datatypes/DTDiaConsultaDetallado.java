@@ -6,12 +6,16 @@ import java.util.List;
 
 public class DTDiaConsultaDetallado extends DTDiaConsulta{
 	private final List<DTConsulta> consultas;
+	private final String especialidad;
 	
 	
-	public DTDiaConsultaDetallado(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, List<DTConsulta> consultas, String imagen) {
-		super(nombre, descripcion, dia, horaInicio, costo, imagen);
+	public DTDiaConsultaDetallado(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, List<DTConsulta> consultas, String clinica, String especialidad, String imagen) {
+		super(nombre, descripcion, dia, horaInicio, costo, clinica, imagen);
 		this.consultas = (consultas == null) ? List.of() : List.copyOf(consultas);
+		this.especialidad = especialidad;
 	}
 	
 	public List<DTConsulta> getConsultas() { return this.consultas; }
+	
+	public String getEspecialidad() { return this.especialidad; }
 }

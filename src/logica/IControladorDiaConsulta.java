@@ -29,7 +29,7 @@ public interface IControladorDiaConsulta {
 	
 	DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia);
 	
-	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta) 
+	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
 			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;
 	
 	DTConsulta seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta);

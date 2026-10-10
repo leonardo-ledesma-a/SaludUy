@@ -78,7 +78,7 @@ class ControladorDiaConsultaTest {
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 
 		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
 		assertNotNull(lista);
@@ -99,10 +99,10 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 
 		assertThrows(ConsultaRepetidaException.class, () -> {
-			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		});
 	}
 
@@ -122,7 +122,7 @@ class ControladorDiaConsultaTest {
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 
 		assertThrows(MedicoNoTieneEspecialidadException.class, () -> {
-			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "bsilva", "Cardiología - Lunes");
+			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "bsilva", "Cardiología - Lunes", null);
 		});
 	}
 
@@ -143,7 +143,7 @@ class ControladorDiaConsultaTest {
 
 		assertThrows(FechaNoCoincideException.class, () -> {
 			//25/08/2026 es un martes, no coincide con el día de consulta (Lunes)
-			ICD.altaConsulta("Cardiología 250826", LocalDate.of(2026, 8, 25), 101, 3, "ana.perez", "Cardiología - Lunes");
+			ICD.altaConsulta("Cardiología 250826", LocalDate.of(2026, 8, 25), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		});
 	}
 
@@ -189,8 +189,8 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 
 		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
 		assertNotNull(lista);
@@ -225,7 +225,7 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 
 		DTConsulta dtc = ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
 		assertNotNull(dtc);
@@ -262,7 +262,7 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		DTConsulta consulta= ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
 		assertEquals(consulta.getEstadoActual(),EstadoConsulta.Ingresada);
 		
@@ -280,7 +280,7 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		DTConsulta consulta= ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
 		ICD.aceptarConsulta(consulta.getNombre(), "Cardiología - Lunes");
 		assertEquals(EstadoConsulta.Aceptada,consulta.getEstadoActual());
@@ -298,7 +298,7 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		DTConsulta consulta= ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
 		ICD.rechazarConsulta(consulta.getNombre(), "Cardiología - Lunes");
 		assertEquals(EstadoConsulta.Rechazada,consulta.getEstadoActual());
@@ -316,10 +316,10 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140925", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140924", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140925", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140924", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		ICD.aceptarConsulta("Cardiología 240826", "Cardiología - Lunes");
 		ICD.aceptarConsulta("Cardiología 140926", "Cardiología - Lunes");
 		List<DTConsulta> consultasIngresadas = ICD.listarConsultasDiaConsultaIngresadas("Cardiología - Lunes");
@@ -341,10 +341,10 @@ class ControladorDiaConsultaTest {
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
-		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140925", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
-		ICD.altaConsulta("Cardiología 140924", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140925", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
+		ICD.altaConsulta("Cardiología 140924", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		ICD.aceptarConsulta("Cardiología 240826", "Cardiología - Lunes");
 		ICD.aceptarConsulta("Cardiología 140926", "Cardiología - Lunes");
 		List<DTConsulta> consultasAceptadas = ICD.listarConsultasDiaConsultaAceptadas("Cardiología - Lunes");

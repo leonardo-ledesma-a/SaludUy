@@ -22,8 +22,9 @@ public class Consulta {
 	private Map<Integer,Reserva> reservas; //usar Integer en el map
 	private DiaConsulta diaConsulta;
 	private EstadoConsulta estadoActual;
+	private String imagen;
 	
-	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta) {
+	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta, String imagen) {
 		this.nroActual = 1;
 		this.nombre=nombre;
 		this.fecha=fecha;
@@ -34,6 +35,7 @@ public class Consulta {
 		this.reservas= new HashMap<>();
 		this.diaConsulta = diaConsulta;
 		estadoActual = EstadoConsulta.Ingresada;
+		this.imagen = imagen;
 		
 	}
 	
@@ -71,7 +73,7 @@ public class Consulta {
 	public DTConsulta getDTConsulta() {
 		List<DTReserva> reservas = this.getDTReservas();
 		String nombreMedico = medico.getNombre();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, estadoActual);
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, estadoActual, imagen);
 		return res;
 	}
 	
@@ -104,6 +106,12 @@ public class Consulta {
 		}
 		return reservs;
 	}*/
+	public String getImagen() {
+		return this.imagen;
+	}
+	public void setImagen(String imagen) {
+		this.imagen = imagen;
+	}
 	
 	public void agregarReserva(Reserva r) {
 		reservas.put(r.getNroPaciente(), r);

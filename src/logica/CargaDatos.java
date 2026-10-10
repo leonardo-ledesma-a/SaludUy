@@ -54,14 +54,14 @@ public class CargaDatos {
 			ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "lunes_cardiologia.png");
 			ICD.altaDiaConsulta("Pediatría - Martes", "Atención pediátrica semanal", DiaSemana.Martes, LocalTime.parse("14:00"), "CASMU", "Pediatría", "martes_pediatria.png");
 			ICD.altaDiaConsulta("Medicina General Central - Miércoles", "Consulta general semanal", DiaSemana.Miercoles, LocalTime.parse("10:30"), "Hospital Británico", "Medicina General", "miercoles_medicina_general.png");
-			ICD.altaDiaConsulta("Cardiología - Jueves", "Atención cardiológica semanal", DiaSemana.Jueves, LocalTime.parse("16:00"), "CASMU", "Cardiología", "jueves_cardiologia.png");
+			ICD.altaDiaConsulta("Cardiología - Jueves", "Atención cardiológica semanal", DiaSemana.Jueves, LocalTime.parse("16:00"), "CASMU", "Cardiología", null);
 			
 			//CONSULTAS
-			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes");
-			ICD.altaConsulta("Pediatría 080926", LocalDate.of(2026, 9, 8), 202, 2, "bsilva", "Pediatría - Martes");
-			ICD.altaConsulta("Medicina General 090926", LocalDate.of(2026, 9, 9), 103, 4, "carla.rodriguez", "Medicina General Central - Miércoles");
-			ICD.altaConsulta("Cardiología 130826", LocalDate.of(2026, 8, 13), 204, 2, "carla.rodriguez", "Cardiología - Jueves");
-			ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes");
+			ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "lunes_24-08-26.png");
+			ICD.altaConsulta("Pediatría 080926", LocalDate.of(2026, 9, 8), 202, 2, "bsilva", "Pediatría - Martes", null);
+			ICD.altaConsulta("Medicina General 090926", LocalDate.of(2026, 9, 9), 103, 4, "carla.rodriguez", "Medicina General Central - Miércoles", null);
+			ICD.altaConsulta("Cardiología 130826", LocalDate.of(2026, 8, 13), 204, 2, "carla.rodriguez", "Cardiología - Jueves", null);
+			ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", "lunes_14-09-26.png");
 			
 			//RESERVAS
 			ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f);

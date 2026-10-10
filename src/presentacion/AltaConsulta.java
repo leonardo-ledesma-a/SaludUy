@@ -170,7 +170,7 @@ public class AltaConsulta extends JInternalFrame {
             			return;
             		}
             		
-        			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta);
+        			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta, null);
         			JOptionPane.showMessageDialog(AltaConsulta.this,"La consulta se ha registrado con éxito",
         					"Alta Consulta",JOptionPane.INFORMATION_MESSAGE);
         			limpiarCampos();

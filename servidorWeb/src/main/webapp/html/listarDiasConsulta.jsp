@@ -85,13 +85,16 @@
 						<div class="list-group list-group-flush">
 							<% for (DTDiaConsulta d : diasConsulta){ %>
 								<a href ="<%= request.getContextPath() %>/ConsultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-									<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
-										<i class="bi bi-calendar-week text-secondary flex-shrink-0"></i>
-									<% } else { %>
-										<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="max-height:100px" alt="<%= d.getNombre() %>">
-									<% } %>
+									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
+										<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
+												<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:3rem;"></i>
+										<% } else { %>
+											<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= d.getNombre() %>">
+										<% } %>
+									</div>
 									<div>
-										<h3 class="h6 mb-1"><%= d.getNombre() %></h3>
+										<h3 class="h6 mb-1 fw-semibold"><%= d.getNombre() %></h3>
+										<p class="mb-1 text-secondary"><%= d.getClinica() %></p>
 										<p class="mb-0 text-secondary small"><%= d.getDescripcion() %></p>
 									</div>
 								</a>

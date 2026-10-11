@@ -1,3 +1,4 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!doctype html>
 <html lang="es-UY">
 
@@ -41,9 +42,9 @@
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
            				<li><a class="dropdown-item" href="perfilUsuarioMedico.html">Perfil</a></li>
-           				<li><a class="dropdown-item" href="#">Configuración</a></li>
+           				<li><a class="dropdown-item" href="#">ConfiguraciÃ³n</a></li>
            				<li><hr class="dropdown-divider"></li>
-           				<li><a class="dropdown-item" href="main.html">Cerrar Sesión</a></li>
+           				<li><a class="dropdown-item" href="main.html">Cerrar SesiÃ³n</a></li>
           			</ul>
         		</div>
       		</div>
@@ -52,12 +53,12 @@
   		
   		<div class="container-fluid my-5">
   			<div class="row g-4">
-  			<!-- Columna izquierda para las especialidades y operaciones del médico -->
+  			<!-- Columna izquierda para las especialidades y operaciones del mÃ©dico -->
 			<nav class="col-12 col-lg-2">
 				<div class="card mb-3">
 					<h2 class="card-header text-center">Mi Perfil</h2>
 					<div class="list-group list-group-flush">
-						<a href="#" class="list-group-item list-group-item-action">Alta Día de Consulta</a>
+						<a href="#" class="list-group-item list-group-item-action">Alta DÃ­a de Consulta</a>
 						<a href="#" class="list-group-item list-group-item-action">Alta Consulta</a>
 					</div>
 				</div>
@@ -65,12 +66,12 @@
 				<div class="card mb-3">
 					<h2 class="card-header text-center">Especialidades</h2>
 					<div class="list-group list-group-flush">
-						<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
-						<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
+						<a href="#" class="list-group-item list-group-item-action">CardiologÃ­a</a>
+						<a href="#" class="list-group-item list-group-item-action">PediatrÃ­a</a>
 						<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-						<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
-						<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
-						<a href="#" class="list-group-item list-group-item-action">Oncología</a>
+						<a href="#" class="list-group-item list-group-item-action">NutriciÃ³n</a>
+						<a href="#" class="list-group-item list-group-item-action">GinecologÃ­a</a>
+						<a href="#" class="list-group-item list-group-item-action">OncologÃ­a</a>
 						<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
 					</div>
 				</div>
@@ -79,22 +80,22 @@
 			<!-- Columna central con el detalle de la reserva de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center">Reserva de Cardiología 240826</h1>
+						<h1 class="card-header text-center">Reserva de CardiologÃ­a 240826</h1>
 						<div class="card-body">
 							<dl class="row mb-0">
 								<dt class="col-sm-4">Paciente:</dt>
 								<dd class="col-sm-8">Tiago.Bald</dd>
 								
-								<dt class="col-sm-4">Médico:</dt>
+								<dt class="col-sm-4">MÃ©dico:</dt>
 								<dd class="col-sm-8">Dr.Blacky</dd>
 								
 								<dt class="col-sm-4">Consulta:</dt>
-								<dd class="col-sm-8">Cardiología 240826</dd>
+								<dd class="col-sm-8">CardiologÃ­a 240826</dd>
 								
 								<dt class="col-sm-4">Fecha:</dt>
 								<dd class="col-sm-8">01/08/2026</dd>
 								
-								<dt class="col-sm-4">Número de Paciente:</dt>
+								<dt class="col-sm-4">NÃºmero de Paciente:</dt>
 								<dd class="col-sm-8">1</dd>
 								
 								<dt class="col-sm-4">Costo:</dt>
@@ -115,8 +116,8 @@
 						
 						<div class="list-group list-group-flush">
 							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
-								<span>Cardiología 240826</span>
+								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="CardiologÃ­a 240826">
+								<span>CardiologÃ­a 240826</span>
 							</a>
 						</div>
 					</div>

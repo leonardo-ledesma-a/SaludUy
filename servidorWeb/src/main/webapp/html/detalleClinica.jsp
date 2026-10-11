@@ -19,7 +19,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 	crossorigin="anonymous">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAÃ±O -->
+<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAÑO -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- LINKEO A CSS -->
@@ -94,7 +94,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 
 					<div class="col-md-6">
 						<label class="form-label">Costo Ticket</label> <input type="text"
-							class="form-control" value="<%= clinica.getCostoTicket() %>"
+							class="form-control" value="$<%= String.format("%.2f", clinica.getCostoTicket()) %>"
 							readonly>
 					</div>
 

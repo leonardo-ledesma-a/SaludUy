@@ -11,6 +11,7 @@ import datatypes.DTUsuario;
 import datatypes.DTBeneficioAnual;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.EspecialidadEnUsoException;
 
@@ -52,5 +53,7 @@ public interface IControladorUsuario {
 	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio);
 
 	List<DTBeneficioAnual> listarBeneficioAnuales(String nickname);
+	
+	void verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
 
 }

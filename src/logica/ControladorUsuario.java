@@ -18,6 +18,7 @@ import datatypes.DTBeneficioAnual;
 import datatypes.Mes;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaIncorrectaException;
@@ -212,4 +213,15 @@ public class ControladorUsuario implements IControladorUsuario{
 	    m.setSitioWeb(web);
 	    m.setEspecialidades(listaEspecialidades);
 	}
+	
+ 	@Override
+	public void verificarCredenciales (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
+ 	
+ 	HandlerUsuario hu = HandlerUsuario.getInstance();
+ 	Usuario usuario = hu.obtenerUsuario(nickname);
+ 	if (usuario == null || !usuario.getContrasena().equals(contrasena)) 
+ 		{throw new UsuarioContrasenaInvalidaException();}
+ 	
+ 	}
+ 	
 }

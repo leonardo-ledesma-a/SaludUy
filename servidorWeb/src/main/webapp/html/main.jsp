@@ -98,7 +98,7 @@
 						class="bi bi-calendar-fill"></i> <span>Días de Consulta</span>
 					</a>
 					<!-- ahora mando al servlet, como no le mando nombre de clinica pordefecto lista todas -->
-					<a href="<%=request.getContextPath()%>/ConsultarClinica"
+					<a href="<%=request.getContextPath()%>/consultarClinica"
 						class="btn btn-tile botonera-btn-verde shadow-lg"> <i
 						class="bi bi-hospital-fill"></i> <span>Clínicas</span>
 					</a>

@@ -1,6 +1,6 @@
 <%@ page import="datatypes.DTClinica"%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%-- Llamo al servlet ConsultarClinica pasando el nombre --%>
+<%-- Llamo al servlet consultarClinica pasando el nombre --%>
 <%
 DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 %>
@@ -8,8 +8,8 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 <html lang="es-UY">
 <head>
 <meta charset="utf-8">
-<!-- TITULO QUE APARECE EN LA PESTAÃ±A -->
-<title>SaludUy</title>
+<!-- TITULO QUE APARECE EN LA PESTAÑA -->
+<title><%= clinica.getNombre() %> | SaludUy</title>
 
 <!-- LINK PARA USAR BOOTSTRAP -->
 <link
@@ -101,13 +101,13 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 					<div class="col-md-6">
 						<label class="form-label">Costo Consulta</label> <input
 							type="text" class="form-control"
-							value="<%= clinica.getCostoConsulta() %>" readonly>
+							value="$<%= String.format("%.2f", clinica.getCostoConsulta()) %>" readonly>
 					</div>
 				</div>
 
 				<div class="text-center mt-4">
 					<!-- LA idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar las clinicas(es un volver inteligente) -->
-					<a href="<%= request.getContextPath() %>/ConsultarClinica"
+					<a href="<%= request.getContextPath() %>/consultarClinica"
 						class="btn btn-default px-5"> Volver </a>
 				</div>
 			</div>

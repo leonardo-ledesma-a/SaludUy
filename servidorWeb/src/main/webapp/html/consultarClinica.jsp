@@ -8,8 +8,8 @@
 <html lang="es-UY">
 <head>
 <meta charset="utf-8">
-<!-- TITULO QUE APARECE EN LA PESTAÃ±A -->
-<title>SaludUy</title>
+<!-- TÍTULO QUE APARECE EN LA PESTAÑA -->
+<title>Clínicas | SaludUy</title>
 
 
 <!-- LINK PARA USAR BOOTSTRAP -->
@@ -20,7 +20,7 @@
 	crossorigin="anonymous">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAÃ±O -->
+<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAÑO -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- LINKEO A CSS -->
@@ -34,7 +34,7 @@
 		<div class="container-fluid">
 			<div
 				class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-				<a href="main.html"
+				<a href="<%= request.getContextPath() %>/inicio"
 					class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
 					<img src="<%= request.getContextPath() %>/img/logo.png"
 					alt="Logo SaludUy" height="50" class="my-n5 me-3">
@@ -82,17 +82,14 @@
 									<div class="row g-3">
 
 
-										<%
-List<String> clinicas =
-    (List<String>) request.getAttribute("nombre");
-%>
+										<% List<String> clinicas = (List<String>) request.getAttribute("nombre"); %>
 
 										<div class="list-group">
 											<% for(String nombreClinica :clinicas){
 %>
-											<%-- Llamo al servlet ConsultarClinica pasando el nombre --%>
+											<%-- Llamo al servlet consultarClinica pasando el nombre --%>
 											<a
-												href="<%= request.getContextPath() %>/ConsultarClinica?nombre=<%= nombreClinica %>"
+												href="<%= request.getContextPath() %>/consultarClinica?nombre=<%= nombreClinica %>"
 												class="list-group-item list-group-item-action text-center">
 												<%= nombreClinica %>
 											</a>
@@ -102,7 +99,7 @@ List<String> clinicas =
 										</div>
 										<div class="d-flex justify-content-center gap-8 mt-5">
 											<!-- -vuelvo al servlet de inicio, el se encarga -->
-											<a href="<%= request.getContextPath() %>/Inicio"
+											<a href="<%= request.getContextPath() %>/inicio"
 												class="btn btn-default px-5"> Volver </a>
 										</div>
 									</div>

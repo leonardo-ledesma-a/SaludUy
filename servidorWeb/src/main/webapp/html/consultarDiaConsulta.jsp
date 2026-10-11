@@ -103,7 +103,7 @@
 							
 							<!-- Botón de volver -->
 							<div class="d-grid mt-3">
-								<a href="<%= request.getContextPath() %>/listarDiasConsulta" class="btn btn-default"> Volver </a>
+								<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-default"> Volver </a>
 							</div>
 						</div>
 					</article>

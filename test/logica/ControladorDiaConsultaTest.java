@@ -283,7 +283,7 @@ class ControladorDiaConsultaTest {
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", null);
 		DTConsulta consulta= ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
 		ICD.aceptarConsulta(consulta.getNombre(), "Cardiología - Lunes");
-		assertEquals(EstadoConsulta.Aceptada,consulta.getEstadoActual());
+		assertEquals(EstadoConsulta.Aprobada,consulta.getEstadoActual());
 	}
 	@Test
 	void testRechazarConsulta()throws Exception{
@@ -350,7 +350,7 @@ class ControladorDiaConsultaTest {
 		List<DTConsulta> consultasAceptadas = ICD.listarConsultasDiaConsultaAceptadas("Cardiología - Lunes");
 		assertEquals(2, consultasAceptadas.size());
 		for(DTConsulta c : consultasAceptadas) {
-			assertEquals(EstadoConsulta.Aceptada,c.getEstadoActual());
+			assertEquals(EstadoConsulta.Aprobada,c.getEstadoActual());
 		}
 	}
 	@Test

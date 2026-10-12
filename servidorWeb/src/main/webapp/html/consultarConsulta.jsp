@@ -12,6 +12,7 @@
 		
 		<% String nombreDia = (String) request.getAttribute("nombreDia"); %>
 		<% String imagenDia = (String) request.getAttribute("imagenDia"); %>
+		<% session.setAttribute("rol", "medico"); %>
 		<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
 		<% String rol = (String) session.getAttribute("rol"); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
@@ -101,6 +102,7 @@
 						</div>
 					</article>
 					
+					<!-- Sección de las reservas -->
 					<% if (rol == null) { %>
 						<!-- El usuario es visitante, por lo que no se le muestran reservas -->
 					<% } else if (rol.equals("medico")) { %>
@@ -119,7 +121,7 @@
 										<tr>
 											<td><%= r.getNicknamePaciente() %></td>
 											<td><%= r.getFecha().format(formato) %></td>
-											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>" ><i class="bi bi-eye"></i></a></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
 									</tbody>

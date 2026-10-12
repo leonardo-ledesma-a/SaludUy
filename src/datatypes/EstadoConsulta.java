@@ -2,6 +2,6 @@ package datatypes;
 
 public enum EstadoConsulta {
 	Ingresada,
-	Aceptada,
+	Aprobada,
 	Rechazada
 }

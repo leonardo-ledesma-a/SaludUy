@@ -97,7 +97,7 @@ public List<DTConsulta> getDTConsultas(){
 public List<DTConsulta> getDTConsultasAceptadas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : consultas.values()) {
-		if(consulta.getDTConsulta().getEstadoActual()==EstadoConsulta.Aceptada)
+		if(consulta.getDTConsulta().getEstadoActual()==EstadoConsulta.Aprobada)
 		res.add(consulta.getDTConsulta());
 	}
 	return res;

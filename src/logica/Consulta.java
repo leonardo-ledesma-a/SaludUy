@@ -132,7 +132,7 @@ public class Consulta {
 		return nroActual;
 	}
 	public void setEstadoAceptada() {
-		this.estadoActual=EstadoConsulta.Aceptada;
+		this.estadoActual=EstadoConsulta.Aprobada;
 	}
 	public void setEstadoRechazada() {
 		this.estadoActual=EstadoConsulta.Rechazada;

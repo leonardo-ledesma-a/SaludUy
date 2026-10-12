@@ -5,9 +5,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import datatypes.DTConsulta;
+import datatypes.DTDiaConsultaDetallado;
+import datatypes.DTReserva;
 
 import java.io.IOException;
 
@@ -30,8 +33,12 @@ public class ConsultarConsulta extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String nombreDia = request.getParameter("dia");
-		String nombreConsulta = request.getParameter("nombre");
+		HttpSession session = request.getSession(false);
+		String rol = (session == null) ? null : (String) session.getAttribute("rol");
+		
+		String nombreConsulta = request.getParameter("nombreConsulta");
+		String nombreDia = icdc.seleccionarConsulta(nombreConsulta).getNombreDia();
+		DTDiaConsultaDetallado dia = icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
 		if (nombreConsulta == null || nombreConsulta.isBlank() || nombreDia == null || nombreDia.isBlank()) {
 			response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta");
 			return;
@@ -42,7 +49,18 @@ public class ConsultarConsulta extends HttpServlet {
 			return;
 		}
 		request.setAttribute("consulta", dc);
-		request.setAttribute("dia", nombreDia);
+		request.setAttribute("nombreDia", nombreDia);
+		request.setAttribute("imagenDia", dia.getImagen());
+		
+		//Se fija si el usuario es paciente, y si tiene una reserva en la consulta, se carga en un atributo
+		if (rol != null && rol.equals("paciente")) {
+			String nickname = (String) session.getAttribute("usuarioLogueado");
+			for (DTReserva r : dc.getReservas()) {
+				if (r.getNicknamePaciente().equals(nickname)) {
+					request.setAttribute("miReserva", r);
+				}
+			}
+		}
 		request.getRequestDispatcher("/html/consultarConsulta.jsp").forward(request, response);
 	}
 

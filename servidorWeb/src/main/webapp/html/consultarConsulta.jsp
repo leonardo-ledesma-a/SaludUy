@@ -1,13 +1,19 @@
-<!doctype html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="datatypes.DTConsulta" %>
+<%@ page import="datatypes.DTReserva" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.net.URLEncoder" %>
+
+<!doctype html>
 <html lang="es-UY">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<% String nombreDia = (String) request.getAttribute("dia"); %>
+		<% String nombreDia = (String) request.getAttribute("nombreDia"); %>
+		<% String imagenDia = (String) request.getAttribute("imagenDia"); %>
 		<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
+		<% String rol = (String) session.getAttribute("rol"); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 		<title><%= consulta.getNombre() %> | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
@@ -51,12 +57,12 @@
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Especialidades</h2>
 						<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
-							<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
+							<a href="#" class="list-group-item list-group-item-action">CardiologÃ­a</a>
+							<a href="#" class="list-group-item list-group-item-action">PediatrÃ­a</a>
 							<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-							<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
-							<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
-							<a href="#" class="list-group-item list-group-item-action">Oncología</a>
+							<a href="#" class="list-group-item list-group-item-action">NutriciÃ³n</a>
+							<a href="#" class="list-group-item list-group-item-action">GinecologÃ­a</a>
+							<a href="#" class="list-group-item list-group-item-action">OncologÃ­a</a>
 							<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
 						</div>
 					</div>
@@ -79,61 +85,98 @@
 								<dt class="col-sm-4">Fecha:</dt>
 								<dd class="col-sm-8"><%= consulta.getFecha().format(formato) %></dd>
 								
-								<dt class="col-sm-4">Número de Sala:</dt>
+								<dt class="col-sm-4">NÃºmero de Sala:</dt>
 								<dd class="col-sm-8"><%= consulta.getNumSala() %></dd>
 								
-								<dt class="col-sm-4">Cantidad de Números Disponibles:</dt>
+								<dt class="col-sm-4">Cantidad de NÃºmeros Disponibles:</dt>
 								<dd class="col-sm-8"><%= consulta.getNroDisp() %></dd>
 								
 								<dt class="col-sm-4">Costo:</dt>
 								<dd class="col-sm-8">$<%= String.format("%.2f", consulta.getCosto()) %></dd>
 							</dl>
-							<!-- Botón de volver -->
+							<!-- BotÃ³n de volver -->
 							<div class="d-grid mt-3">
 								<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= nombreDia %>" class="btn btn-default"> Volver </a>
 							</div>
 						</div>
 					</article>
 					
-					<section class="card">
-							<h2 class="card-header text-center">Reservas</h2>
-							<table class="table table-striped align-middle mb-0">
-								<thead class="table-light">
-									<tr>
-										<th>Paciente</th>
-										<th>Fecha</th>
-										<th></th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>Tiago.Bald</td>
-										<td>01/08/2026</td>
-										<td><a href="consultarReservaMedico.html"><i class="bi bi-eye"></i></a></td>
-									</tr>
-									<tr>
-										<td>mar.fernandez</td>
-										<td>27/07/2026</td>
-										<td><a href="consultarReservaMedico.html"><i class="bi bi-eye"></i></a></td>
-									</tr>
-								</tbody>
-							</table>
-						</section>
+					<% if (rol == null) { %>
+						<!-- El usuario es visitante, por lo que no se le muestran reservas -->
+					<% } else if (rol.equals("medico")) { %>
+							<section class="card">
+								<h2 class="card-header text-center">Reservas</h2>
+								<table class="table table-striped align-middle mb-0">
+									<thead class="table-light">
+										<tr>
+											<th>Paciente</th>
+											<th>Fecha</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+									<% for (DTReserva r : consulta.getReservas()) { %>
+										<tr>
+											<td><%= r.getNicknamePaciente() %></td>
+											<td><%= r.getFecha().format(formato) %></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>" ><i class="bi bi-eye"></i></a></td>
+										</tr>
+									<% } %>
+									</tbody>
+								</table>
+							</section>
 							
+					<% } else if(rol.equals("paciente")) { %>
+							<% DTReserva miReserva = (DTReserva) request.getAttribute("miReserva"); %>
+							<% if (miReserva == null) { %>
+								<!-- No se muestra nada porque el paciente no tiene reserva en esa consulta -->
+							<% } else { %>
+								<section class="card">
+									<h2 class="card-header text-center">Mi Reserva</h2>
+									<table class="table table-striped align-middle mb-0">
+										<thead class="table-light">
+											<tr>
+												<th>Fecha de Reserva</th>
+												<th>NÃºmero de Paciente</th>
+												<th>Costo</th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td><%= miReserva.getFecha().format(formato) %></td>
+												<td><%= miReserva.getNroPaciente() %></td>
+												<td>$<%= String.format("%.2f", miReserva.getCosto()) %></td>
+												<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+											</tr>
+										</tbody>
+									</table>
+								</section>
+							<% } %>
+					<% } %>
+						
 				</main>
 					
-					<!-- Columna derecha con el día de consulta y el médico asociado -->
+					<!-- Columna derecha con el dÃ­a de consulta y el mÃ©dico asociado -->
 					<div class="col-12 col-lg-3">
 					<div class="card mb-3">
-						<h2 class="card-header text-center"><%= nombreDia %></h2>
-						<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= nombreDia %>" class="list-group-item list-group-item-action text-center p-3">
-						<img src="<%= request.getContextPath() %>/img/lunes_cardiologia.png" class="img-fluid rounded mx-auto d-block my-3" style="max-height:150px" alt="Cardiología Lunes">
-						<span><%= nombreDia %></span>
-						</a>
+						<h2 class="card-header text-center">DÃ­a de Consulta</h2>
+						<div class="list-group list-group-flush">
+							<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= nombreDia %>" class="list-group-item list-group-item-action text-center p-3">
+							<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
+								<% if (imagenDia == null || imagenDia.isBlank()) { %>
+										<i class="bi bi-calendar-week text-secondary " style="font-size:6rem;"></i>
+								<% } else { %>
+									<img src="<%= request.getContextPath() %>/img/<%= imagenDia %>" style="width:100%; height:100%; object-fit: cover" alt="<%= nombreDia %>">
+								<% } %>
+							</div>
+							<span class="semi-bold"><%= nombreDia %></span>
+							</a>
+						</div>
 					</div>
 					
 					<div class="card">
-			   		<h2 class="card-header text-center">Médico</h2>
+			   		<h2 class="card-header text-center">MÃ©dico</h2>
 			   		<a href="consultarUsuarioMedicoDetalle.html" class="list-group-item list-group-item-action text-center p-3">
 			       	<img alt= "doctor fiat" src="<%= request.getContextPath() %>/img/defaultIconMedico.png" width="150" height="150" class="rounded-circle"><br>
 			       	<span>Dr.Blacky</span>

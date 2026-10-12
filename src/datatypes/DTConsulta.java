@@ -14,10 +14,11 @@ public class DTConsulta {
 	private final List<DTReserva> reservas;
 	private final String nombreMedico;
 	private final EstadoConsulta estadoActual;
+	private final String nombreDia;
 	private final String imagen;
 	
 
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, EstadoConsulta estadoActual, String imagen) {
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, EstadoConsulta estadoActual,String nombreDia, String imagen) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
@@ -27,6 +28,7 @@ public class DTConsulta {
 		this.reservas = reservas;
 		this.nombreMedico = nombreMedico;
 		this.estadoActual= estadoActual;
+		this.nombreDia = nombreDia;
 		this.imagen = imagen;
 	}
 	
@@ -65,6 +67,9 @@ public class DTConsulta {
 	}
 	public String getNombreMedico() {
 		return nombreMedico;
+	}
+	public String getNombreDia() {
+		return nombreDia;
 	}
 	public String getImagen() {
 		return this.imagen;

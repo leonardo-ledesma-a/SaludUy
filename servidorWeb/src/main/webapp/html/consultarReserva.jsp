@@ -7,7 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<title>Consulta de Reserva de Consulta</title>
-	<link rel="icon" type="image/png" href="../img/logo.png">
+	<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
 		  rel="stylesheet">
@@ -15,7 +15,7 @@
 	<link rel="stylesheet"
 		  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-	<link rel="stylesheet" href="../css/base.css">
+	<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 </head>
 <body>
 
@@ -24,8 +24,8 @@
     	  <div class="container-fluid">
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
     			<!-- IMAGEN CON SU LINK -->
-        		<a href="mainMedico.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
-          			<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
+        		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
+          			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
         		<!-- BARRA DE BUSQUEDA -->
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
@@ -38,13 +38,13 @@
       			</div>
       			<div class="dropdown text-end">
           			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="../img/defaultIconMedico.png" alt="mdo" width="50" height="50" class="rounded-circle">
+          				 <img src="<%= request.getContextPath() %>/img/defaultIconMedico.png" alt="mdo" width="50" height="50" class="rounded-circle">
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
            				<li><a class="dropdown-item" href="perfilUsuarioMedico.html">Perfil</a></li>
-           				<li><a class="dropdown-item" href="#">ConfiguraciÃ³n</a></li>
+           				<li><a class="dropdown-item" href="#">Configuración</a></li>
            				<li><hr class="dropdown-divider"></li>
-           				<li><a class="dropdown-item" href="main.html">Cerrar SesiÃ³n</a></li>
+           				<li><a class="dropdown-item" href="main.html">Cerrar Sesión</a></li>
           			</ul>
         		</div>
       		</div>
@@ -58,7 +58,7 @@
 				<div class="card mb-3">
 					<h2 class="card-header text-center">Mi Perfil</h2>
 					<div class="list-group list-group-flush">
-						<a href="#" class="list-group-item list-group-item-action">Alta DÃ­a de Consulta</a>
+						<a href="#" class="list-group-item list-group-item-action">Alta Día de Consulta</a>
 						<a href="#" class="list-group-item list-group-item-action">Alta Consulta</a>
 					</div>
 				</div>
@@ -66,12 +66,12 @@
 				<div class="card mb-3">
 					<h2 class="card-header text-center">Especialidades</h2>
 					<div class="list-group list-group-flush">
-						<a href="#" class="list-group-item list-group-item-action">CardiologÃ­a</a>
-						<a href="#" class="list-group-item list-group-item-action">PediatrÃ­a</a>
+						<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
+						<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
 						<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-						<a href="#" class="list-group-item list-group-item-action">NutriciÃ³n</a>
-						<a href="#" class="list-group-item list-group-item-action">GinecologÃ­a</a>
-						<a href="#" class="list-group-item list-group-item-action">OncologÃ­a</a>
+						<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
+						<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
+						<a href="#" class="list-group-item list-group-item-action">Oncología</a>
 						<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
 					</div>
 				</div>
@@ -80,22 +80,22 @@
 			<!-- Columna central con el detalle de la reserva de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center">Reserva de CardiologÃ­a 240826</h1>
+						<h1 class="card-header text-center">Reserva de Cardiología 240826</h1>
 						<div class="card-body">
 							<dl class="row mb-0">
 								<dt class="col-sm-4">Paciente:</dt>
 								<dd class="col-sm-8">Tiago.Bald</dd>
 								
-								<dt class="col-sm-4">MÃ©dico:</dt>
+								<dt class="col-sm-4">Médico:</dt>
 								<dd class="col-sm-8">Dr.Blacky</dd>
 								
 								<dt class="col-sm-4">Consulta:</dt>
-								<dd class="col-sm-8">CardiologÃ­a 240826</dd>
+								<dd class="col-sm-8">Cardiología 240826</dd>
 								
 								<dt class="col-sm-4">Fecha:</dt>
 								<dd class="col-sm-8">01/08/2026</dd>
 								
-								<dt class="col-sm-4">NÃºmero de Paciente:</dt>
+								<dt class="col-sm-4">Número de Paciente:</dt>
 								<dd class="col-sm-8">1</dd>
 								
 								<dt class="col-sm-4">Costo:</dt>
@@ -116,8 +116,8 @@
 						
 						<div class="list-group list-group-flush">
 							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="CardiologÃ­a 240826">
-								<span>CardiologÃ­a 240826</span>
+								<img src="<%= request.getContextPath() %>/img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
+								<span>Cardiología 240826</span>
 							</a>
 						</div>
 					</div>
@@ -127,6 +127,6 @@
 		
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-		<script src="../js/mainjs.js"></script>
+		<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
 </body>
 </html>

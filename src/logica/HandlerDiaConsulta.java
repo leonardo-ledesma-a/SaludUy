@@ -4,6 +4,8 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
+
+import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 
 public class HandlerDiaConsulta {
@@ -51,14 +53,24 @@ public class HandlerDiaConsulta {
 	}
 	
 	public boolean existeNombreConsulta(String nom) {
-		for(DiaConsulta d : diasConsulta.values()) {
+		for (DiaConsulta d : diasConsulta.values()) {
 			boolean encontrado = d.existeConsultaNombre(nom);
-			if (encontrado == true) {
+			if (encontrado) {
 				return true;
 			}
 			
 		}
 		return false;
+	}
+	
+	public DTConsulta seleccionarConsulta(String nombreConsulta) {
+		for (DiaConsulta d : diasConsulta.values()) {
+			DTConsulta consulta = d.seleccionarConsulta(nombreConsulta);
+			if (consulta != null) {
+				return consulta;
+			}
+		}
+		return null;
 	}
 
 	public boolean existe(String nombreDC) {

@@ -117,8 +117,14 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	public DTConsulta seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDiaConsulta);
-		DTConsulta dtcm = dc.getConsultaMedico(nombreConsulta);
+		DTConsulta dtcm = dc.seleccionarConsulta(nombreConsulta);
 		return dtcm;
+	}
+	
+	@Override
+	public DTConsulta seleccionarConsulta(String nombreConsulta) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		return hdc.seleccionarConsulta(nombreConsulta);
 	}
 	
 	@Override

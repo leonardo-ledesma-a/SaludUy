@@ -73,7 +73,7 @@ public class Consulta {
 	public DTConsulta getDTConsulta() {
 		List<DTReserva> reservas = this.getDTReservas();
 		String nombreMedico = medico.getNombre();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, estadoActual, imagen);
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, estadoActual, diaConsulta.getNombre() , imagen);
 		return res;
 	}
 	

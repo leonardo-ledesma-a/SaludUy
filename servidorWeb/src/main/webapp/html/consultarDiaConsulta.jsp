@@ -71,7 +71,7 @@
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
 						<h1 class="card-header text-center"><%= dia.getNombre() %></h1>
-						  <div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
+						<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
 							<% if (dia.getImagen() == null || dia.getImagen().isBlank()) { %>
 									<i class="bi bi-calendar-week text-secondary " style="font-size:10rem;"></i>
 							<% } else { %>
@@ -116,9 +116,9 @@
 						
 						<div class="list-group list-group-flush">
 							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?dia=<%= dia.getNombre() %>&nombre=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= dia.getNombre() %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
 									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
-										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:4rem;"></i>
+										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 									<% } else { %>
 										<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
 									<% } %>

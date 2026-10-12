@@ -162,7 +162,7 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, clinica.getNombre(), especialidad.getNombre(), imagen));
 }
 
-public DTConsulta getConsultaMedico(String nombreConsulta) {
+public DTConsulta seleccionarConsulta(String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);
 	if (c != null) {
 		return c.getDTConsulta();

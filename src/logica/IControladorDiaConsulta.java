@@ -33,6 +33,7 @@ public interface IControladorDiaConsulta {
 			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;
 	
 	DTConsulta seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta);
+	DTConsulta seleccionarConsulta(String nombreConsulta);
 	void aceptarConsulta(String nombreConsulta, String nombreDia);
 	void rechazarConsulta(String nombreConsulta, String nombreDia);
 }

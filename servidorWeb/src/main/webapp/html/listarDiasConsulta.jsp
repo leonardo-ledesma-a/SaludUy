@@ -1,6 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="datatypes.DTDiaConsulta" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 	<head>
@@ -74,7 +76,7 @@
 						<% List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
 						<div class="list-group list-group-flush border-bottom-0">
 							<% for (DTDiaConsulta d : diasConsulta){ %>
-								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(d.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
 									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
 										<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
 												<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:5rem;"></i>

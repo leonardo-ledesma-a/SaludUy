@@ -1,6 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="datatypes.DTDiaConsultaDetallado" %>
 <%@ page import="datatypes.DTConsulta" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 	<head>
@@ -116,7 +118,7 @@
 						
 						<div class="list-group list-group-flush">
 							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= dia.getNombre() %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
 									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 									<% } else { %>

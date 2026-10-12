@@ -1,12 +1,21 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="datatypes.DTReserva" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<% DTReserva reserva = (DTReserva) request.getAttribute("reserva");%>
+	<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
+	<% String nombreDia = consulta.getNombreDia(); %>
+	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 
-	<title>Consulta de Reserva de Consulta</title>
+	<title><%= reserva.getFecha().format(formato) %> | SaludUy</title>
 	<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -80,31 +89,34 @@
 			<!-- Columna central con el detalle de la reserva de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center">Reserva de Cardiología 240826</h1>
+						<h1 class="card-header text-center">Reserva de <%= reserva.getNombreConsulta() %></h1>
 						<div class="card-body">
 							<dl class="row mb-0">
 								<dt class="col-sm-4">Paciente:</dt>
-								<dd class="col-sm-8">Tiago.Bald</dd>
-								
-								<dt class="col-sm-4">Médico:</dt>
-								<dd class="col-sm-8">Dr.Blacky</dd>
+								<dd class="col-sm-8"><%= reserva.getNicknamePaciente() %></dd>
 								
 								<dt class="col-sm-4">Consulta:</dt>
-								<dd class="col-sm-8">Cardiología 240826</dd>
+								<dd class="col-sm-8"><%= reserva.getNombreConsulta() %></dd>
 								
 								<dt class="col-sm-4">Fecha:</dt>
-								<dd class="col-sm-8">01/08/2026</dd>
+								<dd class="col-sm-8"><%= reserva.getFecha().format(formato) %></dd>
 								
 								<dt class="col-sm-4">Número de Paciente:</dt>
-								<dd class="col-sm-8">1</dd>
+								<dd class="col-sm-8"><%= reserva.getNroPaciente() %></dd>
 								
 								<dt class="col-sm-4">Costo:</dt>
-								<dd class="col-sm-8">$1656.00</dd>
+								<dd class="col-sm-8">$<%= String.format("%.2f", reserva.getCosto()) %></dd>
 								
 								<dt class="col-sm-4">Usa Beneficio:</dt>
-								<dd class="col-sm-8">No</dd>
-								<a href="consultarConsultaMedico.html" class="btn btn-default"> Volver </a>
+								<% String usaBeneficio = (reserva.getUsaBeneficio()) ? "Si" : "No"; %>
+								<dd class="col-sm-8"><%= usaBeneficio %></dd>
 							</dl>
+							
+							<!-- Botón de volver -->
+							<div class="d-grid mt-3">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="btn btn-default"> Volver </a>
+							</div>
+							
 						</div>
 					</article>
 				</main>
@@ -115,9 +127,15 @@
 						<h2 class="card-header text-center">Consulta</h2>
 						
 						<div class="list-group list-group-flush">
-							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="<%= request.getContextPath() %>/img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
-								<span>Cardiología 240826</span>
+							<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
+								<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
+									<% if (consulta.getImagen() == null || consulta.getImagen().isBlank()) { %>
+										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
+									<% } else { %>
+										<img src="<%= request.getContextPath() %>/img/<%= consulta.getImagen() %>" style="width:100%; height:100%; object-fit: cover;" alt="<%= consulta.getNombre() %>" >
+									<% } %>
+								</div>
+								<span class="semi-bold"><%= consulta.getNombre() %></span>
 							</a>
 						</div>
 					</div>

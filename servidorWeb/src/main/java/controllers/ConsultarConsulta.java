@@ -8,9 +8,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
+import logica.IControladorUsuario;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTReserva;
+import datatypes.DTMedico;
 
 import java.io.IOException;
 
@@ -21,12 +23,14 @@ import java.io.IOException;
 public class ConsultarConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
+	private IControladorUsuario icu;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarConsulta() {
         icdc = Fabrica.getInstance().getIControladorDiaConsulta();
+        icu = Fabrica.getInstance().getIControladorUsuario();
     }
 
 	/**
@@ -37,20 +41,29 @@ public class ConsultarConsulta extends HttpServlet {
 		String rol = (session == null) ? null : (String) session.getAttribute("rol");
 		
 		String nombreConsulta = request.getParameter("nombreConsulta");
-		String nombreDia = icdc.seleccionarConsulta(nombreConsulta).getNombreDia();
-		DTDiaConsultaDetallado dia = icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
-		if (nombreConsulta == null || nombreConsulta.isBlank() || nombreDia == null || nombreDia.isBlank()) {
+		
+		if (nombreConsulta == null || nombreConsulta.isBlank()) {
 			response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta");
 			return;
 		}
-		DTConsulta dc = icdc.seleccionarConsultaMedico(nombreDia, nombreConsulta);
+		
+		DTConsulta dc = icdc.seleccionarConsulta(nombreConsulta);
 		if (dc == null) {
 			response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que muestre mensaje de error y no que redireccione
 			return;
 		}
+		
+		String nombreDia = dc.getNombreDia();
 		request.setAttribute("consulta", dc);
 		request.setAttribute("nombreDia", nombreDia);
-		request.setAttribute("imagenDia", dia.getImagen());
+		
+		DTMedico medico = (DTMedico) icu.seleccionarUsuario(dc.getNicknameMedico());
+		request.setAttribute("medicoConsulta", medico);
+		
+		DTDiaConsultaDetallado dia = icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
+		if (dia != null) {
+			request.setAttribute("imagenDia", dia.getImagen());
+		}
 		
 		//Se fija si el usuario es paciente, y si tiene una reserva en la consulta, se carga en un atributo
 		if (rol != null && rol.equals("paciente")) {

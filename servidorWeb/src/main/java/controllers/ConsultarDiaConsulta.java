@@ -34,7 +34,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String nombreDia = request.getParameter("nombre"); //Obtengo el nombre del día de consulta
+		String nombreDia = request.getParameter("nombreDia"); //Obtengo el nombre del día de consulta
 		if (nombreDia == null || nombreDia.isBlank()) { //Si es null significa que tengo que listar todos los días de consulta
 			
 			List<DTDiaConsulta> diasConsulta = new ArrayList<> (icdc.listarDiasConsultas()); //Consigo la lista de los dias de consulta
@@ -44,7 +44,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 
 		} else { //Si no es null es que quiero el detalle de un día de consulta en concreto
 			
-			DTDiaConsultaDetallado dtdc = icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
+			DTDiaConsultaDetallado dtdc = icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 			if (dtdc == null) {
 				response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que tire un error en vez de un redireccionamiento
 				return;

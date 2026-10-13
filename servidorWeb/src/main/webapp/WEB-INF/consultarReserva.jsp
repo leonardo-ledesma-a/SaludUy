@@ -25,12 +25,14 @@
 		  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 	<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
+	
+	<!-- HEADER -->
+  	<jsp:include page="/header.jsp" />
+  		
 </head>
 <body>
 
-<!-- HEADER -->
-  	<jsp:include page="/WEB-INF/header.jsp" />
-  		
+
   		<div class="container-fluid my-5">
   			<div class="row g-4">
   			<!-- Columna izquierda para las especialidades y operaciones del mÃ©dico -->

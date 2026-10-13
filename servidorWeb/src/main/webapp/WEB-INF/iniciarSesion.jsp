@@ -61,7 +61,7 @@
               </form>
             
           <p>¿No está registrado?</p>
-          <p><a href="<%= request.getContextPath()%>" + "/WEB-INF/registrarPaciente.jsp"> Registrarse como Paciente</a> / <a href="<%= request.getContextPath()%>/WEB-INF/registrarMedico.jsp">Registrarse como Médico</a></p>
+          <p><a href="<%= request.getContextPath()%>" + "/registrarPaciente.jsp"> Registrarse como Paciente</a> / <a href="<%= request.getContextPath()%>/registrarMedico.jsp">Registrarse como Médico</a></p>
 
         </div>
       </div>
@@ -70,6 +70,6 @@
 </div>
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-		<script src="../js/mainjs.js"></script>
+		<script src="<%= request.getContextPath()%>/js/mainjs.js"></script>
 </body>
 </html>

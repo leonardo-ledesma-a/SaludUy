@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
+import logica.IControladorEspecialidad;
 import datatypes.DTConsulta;
 import datatypes.DTReserva;
 
@@ -19,13 +20,14 @@ import datatypes.DTReserva;
 public class ConsultarReserva extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
+	private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarReserva() {
-        super();
-        // TODO Auto-generated constructor stub
+    	icdc = Fabrica.getInstance().getIControladorDiaConsulta();
+        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
@@ -81,6 +83,8 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
+		String[] especialidades = ice.getNombreEspecialidades();
+		request.setAttribute("especialidades", especialidades);
 		request.setAttribute("reserva", reserva);
 		request.setAttribute("consulta", consulta);
 	}

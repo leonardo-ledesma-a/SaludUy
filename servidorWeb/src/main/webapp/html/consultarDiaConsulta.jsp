@@ -19,29 +19,8 @@
 	</head>
 	<body>
 	
-	<!-- HEADER COPIADO DE BOOTSTRAP -->
-		<header class="p-2 bg-dark text-white sticky-top" >
-    	  <div class="container-fluid">
-      		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-    			<!-- IMAGEN CON SU LINK -->
-        		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
-          			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
-        		</a>
-        		<!-- BARRA DE BUSQUEDA -->
-        		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
-        			<form class="d-flex w-100" style="max-width: 600px;" role="search">
-          			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
-          				<button type="submit" class="btn btn-default" aria-label="Buscar">
-            				<i class="bi bi-search"></i>
-         	 			</button>
-        			</form>
-      			</div>
-      			<div class="text-end">
-          			<button type="button" class="btn btn-default" onclick="window.location.href='iniciarSesion.html';">Acceder</button>
-        		</div>
-      		</div>
-    	  </div>
-  		</header>
+	<!-- HEADER -->
+  	<jsp:include page="/WEB-INF/header.jsp" />
   		
   		<div class="container-fluid my-5">
   			<div class="row g-4">
@@ -68,18 +47,9 @@
 				</div>
 				<% } %>			
 				
-					<div class="card mb-3">
-						<h2 class="card-header text-center">Especialidades</h2>
-						<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
-							<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
-							<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-							<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
-							<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
-							<a href="#" class="list-group-item list-group-item-action">Oncología</a>
-							<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
-						</div>
-					</div>
+				<!-- Lista de Especialidades -->
+				<jsp:include page="/html/listarEspecialidades.jsp" />
+				
 				</nav>
 				
 				<!-- Columna central con el detalle del día de consulta -->

@@ -12,6 +12,7 @@ import java.util.List;
 
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
+import logica.IControladorEspecialidad;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
 
@@ -22,12 +23,14 @@ import datatypes.DTDiaConsultaDetallado;
 public class ConsultarDiaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
+	private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarDiaConsulta() {
         icdc = Fabrica.getInstance().getIControladorDiaConsulta();
+        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
@@ -35,6 +38,8 @@ public class ConsultarDiaConsulta extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String nombreDia = request.getParameter("nombreDia"); //Obtengo el nombre del día de consulta
+		String[] especialidades = ice.getNombreEspecialidades();
+		request.setAttribute("especialidades", especialidades);
 		if (nombreDia == null || nombreDia.isBlank()) { //Si es null significa que tengo que listar todos los días de consulta
 			
 			List<DTDiaConsulta> diasConsulta = new ArrayList<> (icdc.listarDiasConsultas()); //Consigo la lista de los dias de consulta
@@ -49,6 +54,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 				response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que tire un error en vez de un redireccionamiento
 				return;
 			}
+
 			request.setAttribute("diaConsulta", dtdc);
 			request.getRequestDispatcher("/html/consultarDiaConsulta.jsp").forward(request, response);
 		}

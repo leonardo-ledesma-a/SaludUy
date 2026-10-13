@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
+import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsultaDetallado;
@@ -24,6 +25,7 @@ public class ConsultarConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
 	private IControladorUsuario icu;
+	private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
@@ -31,6 +33,7 @@ public class ConsultarConsulta extends HttpServlet {
     public ConsultarConsulta() {
         icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         icu = Fabrica.getInstance().getIControladorUsuario();
+        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
@@ -65,12 +68,16 @@ public class ConsultarConsulta extends HttpServlet {
 			request.setAttribute("imagenDia", dia.getImagen());
 		}
 		
+		String[] especialidades = ice.getNombreEspecialidades();
+		request.setAttribute("especialidades", especialidades);
+		
 		//Se fija si el usuario es paciente, y si tiene una reserva en la consulta, se carga en un atributo
-		if (rol != null && rol.equals("paciente")) {
+		if ("paciente".equals(rol)) {
 			String nickname = (String) session.getAttribute("usuarioLogueado");
 			for (DTReserva r : dc.getReservas()) {
 				if (r.getNicknamePaciente().equals(nickname)) {
 					request.setAttribute("miReserva", r);
+					break;
 				}
 			}
 		}

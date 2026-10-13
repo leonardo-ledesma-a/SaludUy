@@ -79,8 +79,9 @@
 						</div>
 						<div class="card-body">
 							<!-- Botón de volver -->
-							<div class="d-grid">
+							<div class="d-grid gap-2">
 								<a href="<%= request.getContextPath() %>/inicio" class="btn btn-default"> Volver </a>
+								<a href="<%= request.getContextPath() %>/"></a>
 							</div>
 						</div>
 					</article>

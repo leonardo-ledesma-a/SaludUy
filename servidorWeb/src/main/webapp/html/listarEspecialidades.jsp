@@ -2,6 +2,10 @@
 <%@ page import="java.net.URLEncoder" %>
 
 <% String[] especialidades = (String[]) request.getAttribute("especialidades"); %>
+<% String destino = (String) request.getAttribute("destinoEspecialidad"); %>
+<% if (destino == null) { %>
+	<% destino="/consultarConsulta"; %>
+<% } %>
 
 <div class="card mb-3">
 	<h2 class="card-header text-center">Especialidades</h2>

@@ -104,7 +104,7 @@
         			</form>
       			</div>
         		<div class="text-end">
-          			<button type="button" class="btn btn-default" onclick="window.location.href='<%= request.getContextPath() %>/iniciarSesion.jsp';">Acceder</button>
+          			<button type="button" class="btn btn-default" onclick="window.location.href='<%= request.getContextPath() %>/iniciarSesion'">Acceder</button>
         		</div>
       		</div>
     	  </div>

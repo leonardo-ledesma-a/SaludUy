@@ -61,7 +61,7 @@
               </form>
             
           <p>¿No está registrado?</p>
-          <p><a href="<%= request.getContextPath()%>" + "/registrarPaciente.jsp"> Registrarse como Paciente</a> / <a href="<%= request.getContextPath()%>/registrarMedico.jsp">Registrarse como Médico</a></p>
+          <p><a href="<%= request.getContextPath() %>/registrarPaciente"> Registrarse como Paciente</a> / <a href="registrarMedico.jsp">Registrarse como Médico</a></p>
 
         </div>
       </div>

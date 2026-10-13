@@ -40,6 +40,14 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 	
 	@Override
+	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(String nombreDia) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = hdc.getDiaConsulta(nombreDia);
+		DTDiaConsultaDetallado dtdc = dc.getDTDiaConsultaDetalladoConsultasAceptadas();
+		return dtdc;
+	}
+	
+	@Override
 	public List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta){
 		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);

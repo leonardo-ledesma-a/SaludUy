@@ -15,11 +15,11 @@
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 	</head>
 <body>
-	<%	String tipo = (String) session.getAttribute("tipo");
+	<%	String rol = (String) session.getAttribute("rol");
 		String foto = (String) session.getAttribute("foto");
 	%>
 
-	<%	if ("medico".equals(tipo)) {
+	<%	if ("medico".equals(rol)) {
 	%>
 		<!-- HEADER MEDICO -->
 		<header class="p-2 bg-dark text-white sticky-top" >
@@ -52,7 +52,7 @@
     	  </div>
   		</header>
 			
-  	<% } else if ("paciente".equals(tipo)) {	
+  	<% } else if ("paciente".equals(rol)) {	
   	%>
   		<!-- HEADER PACIENTE -->
 		<header class="p-2 bg-dark text-white sticky-top" >
@@ -103,7 +103,7 @@
         			</form>
       			</div>
         		<div class="text-end">
-          			<button type="button" class="btn btn-default" onclick="window.location.href='<%= request.getContextPath() %>/iniciarSesion.jsp';">Acceder</button>
+          			<button type="button" class="btn btn-default" onclick="window.location.href='<%= request.getContextPath() %>/iniciarSesion';">Acceder</button>
         		</div>
       		</div>
     	  </div>

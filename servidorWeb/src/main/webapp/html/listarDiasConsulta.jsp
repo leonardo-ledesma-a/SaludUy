@@ -1,12 +1,14 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="datatypes.DTDiaConsulta" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		
+		<% session.setAttribute("rol", "paciente"); %>
 		<title>Días de Consulta | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 		
@@ -42,15 +44,28 @@
   		
   		<div class="container-fluid my-5">
   			<div class="row g-4">
-  				<!-- Columna izquierda para las especialidades y operaciones del médico -->
+  				<!-- Columna izquierda para las especialidades y operaciones del Usuario-->
 				<nav class="col-12 col-lg-2">
+				
+				<% String rol = (String) session.getAttribute("rol"); %>
+				<% if (rol == null) { %>
+					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+				<% } else { %>
 					<div class="card mb-3">
-					<h2 class="card-header text-center">Mi Perfil</h2>
-					<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Alta Día de Consulta</a>
-							<a href="#" class="list-group-item list-group-item-action">Alta Consulta</a>
+						<h2 class="card-header text-center">Mi Perfil</h2>
+						<div class="list-group list-group-flush">
+							<% if ("medico".equals(rol)) { %>
+								<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
+								<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
+								<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+							<% } else { %>
+								<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
+							<% } %>
 					</div>
-					</div>
+				</div>
+				<% } %>					
 					
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Especialidades</h2>
@@ -74,7 +89,7 @@
 						<% List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
 						<div class="list-group list-group-flush border-bottom-0">
 							<% for (DTDiaConsulta d : diasConsulta){ %>
-								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= d.getNombre() %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(d.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
 									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
 										<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
 												<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:5rem;"></i>

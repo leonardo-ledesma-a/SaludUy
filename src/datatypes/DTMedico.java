@@ -12,8 +12,8 @@ public class DTMedico extends DTUsuario {
 	private final List<DTConsulta> consultas;
 	private final List<String> especialidades;
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb){
-		super(nickname, nombre, apellido, correo);
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, String foto){
+		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;
@@ -22,8 +22,8 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional){
-		super(nickname, nombre, apellido, correo);
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String foto){
+		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;
@@ -32,8 +32,8 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<DTConsulta> consultas, List<String> especialidades){
-		super(nickname, nombre, apellido, correo);
+	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<DTConsulta> consultas, List<String> especialidades, String foto){
+		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;

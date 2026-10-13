@@ -28,6 +28,7 @@ public interface IControladorDiaConsulta {
 	List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta);
 	
 	DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia);
+	DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(String nombreDia);
 	
 	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
 			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;

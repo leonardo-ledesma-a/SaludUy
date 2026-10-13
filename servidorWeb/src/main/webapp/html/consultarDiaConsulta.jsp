@@ -1,6 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="datatypes.DTDiaConsultaDetallado" %>
 <%@ page import="datatypes.DTConsulta" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 	<head>
@@ -43,16 +45,29 @@
   		
   		<div class="container-fluid my-5">
   			<div class="row g-4">
-  				<!-- Columna izquierda para las especialidades y operaciones del médico -->
+  				<!-- Columna izquierda para las especialidades y operaciones del Usuario-->
 				<nav class="col-12 col-lg-2">
-					<div class="card mb-3">
-					<h2 class="card-header text-center">Mi Perfil</h2>
-					<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Alta Día de Consulta</a>
-							<a href="#" class="list-group-item list-group-item-action">Alta Consulta</a>
-					</div>
-					</div>
 					
+				<% String rol = (String) session.getAttribute("rol"); %>
+				<% if (rol == null) { %>
+					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+				<% } else { %>
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Mi Perfil</h2>
+						<div class="list-group list-group-flush">
+							<% if ("medico".equals(rol)) { %>
+								<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
+								<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
+								<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+							<% } else { %>
+								<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
+							<% } %>
+					</div>
+				</div>
+				<% } %>			
+				
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Especialidades</h2>
 						<div class="list-group list-group-flush">
@@ -116,7 +131,7 @@
 						
 						<div class="list-group list-group-flush">
 							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= dia.getNombre() %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
 									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 									<% } else { %>

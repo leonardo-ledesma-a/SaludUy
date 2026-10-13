@@ -34,15 +34,15 @@ public class CargaDatos {
 			
 			//USUARIOS
 			//MEDICOS
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "1234");
-			ICU.altaMedico("bsilva", "Bruno", "Silva", "bruno.silva@hospital.com", "REG1002", Mes.Julio, 5f, "", Arrays.asList("Pediatría"),"1234", "1234");
-			ICU.altaMedico("carla.rodriguez", "Carla", "Rodríguez", "carla.rodriguez@hospital.com", "REG1003", Mes.Febrero, 10f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "1234");
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", null);
+			ICU.altaMedico("bsilva", "Bruno", "Silva", "bruno.silva@hospital.com", "REG1002", Mes.Julio, 5f, "", Arrays.asList("Pediatría"),"1234", null);
+			ICU.altaMedico("carla.rodriguez", "Carla", "Rodríguez", "carla.rodriguez@hospital.com", "REG1003", Mes.Febrero, 10f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", null);
 			
 			//PACIENTES
-			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234", "1234");
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234", null);
 			ICU.altaPaciente("mar.fernandez", "Mario", "Fernández", "mario.fernandez@hotmail.com", LocalDate.of(1955, 11, 8), "32145678", LocalDate.of(2022, 6, 15), "Hipertensión arterial diagnosticada en 2018, "
-					+ "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.","1234", "1234");
-			ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.", "1234", "1234");
+					+ "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.","1234", null);
+			ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.", "1234", null);
 			
 			//BENEFICIOSANUALES
 			ICU.altaBeneficioAnual("lgomez", 2025, 2, 3);
@@ -62,6 +62,13 @@ public class CargaDatos {
 			ICD.altaConsulta("Medicina General 090926", LocalDate.of(2026, 9, 9), 103, 4, "carla.rodriguez", "Medicina General Central - Miércoles", null);
 			ICD.altaConsulta("Cardiología 130826", LocalDate.of(2026, 8, 13), 204, 2, "carla.rodriguez", "Cardiología - Jueves", null);
 			ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", "lunes_14-09-26.png");
+			
+			//ACEPTAR CONSULTAS PARA TESTEAR VENTANAS
+			ICD.aceptarConsulta("Cardiología 240826", "Cardiología - Lunes");
+			ICD.aceptarConsulta("Pediatría 080926","Pediatría - Martes");
+			ICD.aceptarConsulta("Medicina General 090926", "Medicina General Central - Miércoles");
+			ICD.aceptarConsulta("Cardiología 130826", "Cardiología - Jueves");
+			ICD.aceptarConsulta("Cardiología 140926", "Cardiología - Lunes");
 			
 			//RESERVAS
 			ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f);

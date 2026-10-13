@@ -44,9 +44,11 @@
   
 	<%@page import="java.util.*" %>
 	<%
-		List<String> clinicas = (List<String>) request.getAttribute("clinica");
+		List<String> clinicas = (List<String>) request.getAttribute("clinicas");
 	%>
-	
+	<%
+		String[] especialidades = (String[]) request.getAttribute("especialidades");	
+	%>
 
 
   <div class="container py-5 position-relative">
@@ -68,13 +70,19 @@
                 <textarea id="descripcion" name="descripcion" class="form-control" rows="3" required></textarea>
               </div>
 
-              <div class="mb-3">
-                <label for="diaSemana" class="form-label">Día de la semana</label>
-                <select id="diaSemana" name="diaSemana" class="form-select" required>
-                  <option value="">Seleccione un día</option>
-                </select>
-              </div>
-
+				<div class="mb-3">
+  						<label for="diaSemana" class="form-label">Día de la semana</label>
+  				<select id="diaSemana" name="diaSemana" class="form-select" required>
+    				<option value="">Seleccione un día</option>
+  					    <option value="Lunes">Lunes</option>
+    					<option value="Martes">Martes</option>
+   						<option value="Miercoles">Miercoles</option>
+    					<option value="Jueves">Jueves</option>
+    					<option value="Viernes">Viernes</option>
+    					<option value="Sabado">Sabado</option>
+    					<option value="Domingo">Domingo</option>
+  				</select>
+				</div>
               <div class="mb-3">
                 <label for="horaInicio" class="form-label">Hora de inicio</label>
                 <input type="time" id="horaInicio" name="horaInicio" class="form-control" required>
@@ -84,6 +92,12 @@
                 <label for="especialidad" class="form-label">Especialidad</label>
                 <select id="especialidad" name="especialidad" class="form-select" required>
                   <option value="">Seleccione una especialidad</option>
+                  <%
+                   if (especialidades != null) {
+                	   for (String e: especialidades){
+                		   %> <option value="<%=e %>"> <%=e %> </option>
+                	   <%}
+                   }%>
                 </select>
               </div>
 

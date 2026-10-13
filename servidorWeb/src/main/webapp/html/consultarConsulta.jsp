@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="datatypes.DTConsulta" %>
 <%@ page import="datatypes.DTReserva" %>
+<%@ page import="datatypes.DTMedico" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="java.net.URLEncoder" %>
 
@@ -12,9 +13,10 @@
 		
 		<% String nombreDia = (String) request.getAttribute("nombreDia"); %>
 		<% String imagenDia = (String) request.getAttribute("imagenDia"); %>
-		<% session.setAttribute("rol", "medico"); %>
 		<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
 		<% String rol = (String) session.getAttribute("rol"); %>
+		<% String nickname = (String) session.getAttribute("usuarioLogueado"); %>
+		<% boolean esElMedico = nickname != null && "medico".equals(rol) &&  nickname.equals(consulta.getNicknameMedico()); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 		<title><%= consulta.getNombre() %> | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
@@ -53,8 +55,28 @@
   		
 	<div class="container-fluid my-5">
   			<div class="row g-4">
-  				<!-- Columna izquierda para las especialidades -->
+  				<!-- Columna izquierda para las especialidades y operaciones del Usuario-->
 				<nav class="col-12 col-lg-2">
+				
+				<% if (rol == null) { %>
+					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+				<% } else { %>
+					<div class="card mb-3">
+						<h2 class="card-header text-center">Mi Perfil</h2>
+						<div class="list-group list-group-flush">
+							<% if ("medico".equals(rol)) { %>
+								<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
+								<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
+								<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+							<% } else { %>
+								<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
+							<% } %>
+					</div>
+				</div>
+				<% } %>
+				
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Especialidades</h2>
 						<div class="list-group list-group-flush">
@@ -95,17 +117,19 @@
 								<dt class="col-sm-4">Costo:</dt>
 								<dd class="col-sm-8">$<%= String.format("%.2f", consulta.getCosto()) %></dd>
 							</dl>
+							
 							<!-- Botón de volver -->
 							<div class="d-grid mt-3">
-								<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= nombreDia %>" class="btn btn-default"> Volver </a>
+								<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>" class="btn btn-default"> Volver </a>
 							</div>
+							
 						</div>
 					</article>
 					
 					<!-- Sección de las reservas -->
 					<% if (rol == null) { %>
 						<!-- El usuario es visitante, por lo que no se le muestran reservas -->
-					<% } else if (rol.equals("medico")) { %>
+					<% } else if (esElMedico) { %>
 							<section class="card">
 								<h2 class="card-header text-center">Reservas</h2>
 								<table class="table table-striped align-middle mb-0">
@@ -121,7 +145,7 @@
 										<tr>
 											<td><%= r.getNicknamePaciente() %></td>
 											<td><%= r.getFecha().format(formato) %></td>
-											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
 									</tbody>
@@ -149,7 +173,7 @@
 												<td><%= miReserva.getFecha().format(formato) %></td>
 												<td><%= miReserva.getNroPaciente() %></td>
 												<td>$<%= String.format("%.2f", miReserva.getCosto()) %></td>
-												<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+												<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
 											</tr>
 										</tbody>
 									</table>
@@ -161,15 +185,17 @@
 					
 					<!-- Columna derecha con el día de consulta y el médico asociado -->
 					<div class="col-12 col-lg-3">
+					
+					<!-- Día consulta asociado -->
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Día de Consulta</h2>
 						<div class="list-group list-group-flush">
-							<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= nombreDia %>" class="list-group-item list-group-item-action text-center p-3">
+							<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombre=<%= URLEncoder.encode(nombreDia, "UTF-8") %>" class="list-group-item list-group-item-action text-center p-3">
 							<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
 								<% if (imagenDia == null || imagenDia.isBlank()) { %>
 										<i class="bi bi-calendar-week text-secondary " style="font-size:6rem;"></i>
 								<% } else { %>
-									<img src="<%= request.getContextPath() %>/img/<%= imagenDia %>" style="width:100%; height:100%; object-fit: cover" alt="<%= nombreDia %>">
+									<img src="<%= request.getContextPath() %>/img/<%= imagenDia %>" style="width:100%; height:100%; object-fit: cover;" alt="<%= nombreDia %>">
 								<% } %>
 							</div>
 							<span class="semi-bold"><%= nombreDia %></span>
@@ -177,13 +203,23 @@
 						</div>
 					</div>
 					
+					<!-- Médico asociado -->
 					<div class="card">
-			   		<h2 class="card-header text-center">Médico</h2>
-			   		<a href="consultarUsuarioMedicoDetalle.html" class="list-group-item list-group-item-action text-center p-3">
-			       	<img alt= "doctor fiat" src="<%= request.getContextPath() %>/img/defaultIconMedico.png" width="150" height="150" class="rounded-circle"><br>
-			       	<span>Dr.Blacky</span>
-		    		</a>
-				</div>
+				   		<h2 class="card-header text-center">Médico</h2>
+				   		<% DTMedico medico = (DTMedico) request.getAttribute("medicoConsulta"); %>
+				   		<div class="list-group list-group-flush">
+					   		<a href="<%= request.getContextPath() %>/consultarUsuario?nickname=<%= URLEncoder.encode(medico.getNickname(), "UTF-8") %>" class="list-group-item list-group-item-action text-center p-3">
+					   		<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded-circle overflow-hidden" style="width:200px; height:200px;">
+						   		<% if (medico.getFoto() == null || medico.getFoto().isBlank()) { %>
+						   			<i class="bi bi-person-circle text-secondary d-block mb-2" style="font-size:6rem;"></i>
+						   		<% } else { %>
+						   			<img src="<%= request.getContextPath() %>/img/<%= medico.getFoto() %>" style="width:100%; height:100%; object-fit:cover;" alt="<%= medico.getNombre() %> <%= medico.getApellido() %>">
+						   		<% } %>
+						   	</div>
+					       	<span class="semi-bold"><%= medico.getNombre() %> <%= medico.getApellido() %></span>
+				    		</a>
+				    	</div>
+					</div>
 				</div>
 			</div>
 		</div>

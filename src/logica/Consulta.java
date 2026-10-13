@@ -56,9 +56,10 @@ public class Consulta {
 		return diaConsulta.getNombre();
 	} */
 	
-	//public EstadoConsulta getEstadoActual() {
-	    //return estadoActual;
-	//}
+public EstadoConsulta getEstadoActual() {
+	return estadoActual;
+}
+
 	
 	public List<DTReserva> getDTReservas(){
 		List<DTReserva> reservs= new ArrayList<>();
@@ -73,7 +74,8 @@ public class Consulta {
 	public DTConsulta getDTConsulta() {
 		List<DTReserva> reservas = this.getDTReservas();
 		String nombreMedico = medico.getNombre();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, estadoActual, diaConsulta.getNombre() , imagen);
+		String nicknameMedico = medico.getNickname();
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, nicknameMedico, estadoActual, diaConsulta.getNombre() , imagen);
 		return res;
 	}
 	
@@ -132,7 +134,7 @@ public class Consulta {
 		return nroActual;
 	}
 	public void setEstadoAceptada() {
-		this.estadoActual=EstadoConsulta.Aprobada;
+		this.estadoActual=EstadoConsulta.Aceptada;
 	}
 	public void setEstadoRechazada() {
 		this.estadoActual=EstadoConsulta.Rechazada;

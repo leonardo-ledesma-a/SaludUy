@@ -4,7 +4,7 @@ package excepciones;
 public class UsuarioContrasenaInvalidaException extends Exception {
 	
 	public UsuarioContrasenaInvalidaException() {
-		super("Contraseña incorrecta");
+		super("Usuario o contraseña incorrectos.");
 	}
 
 }

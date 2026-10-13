@@ -18,7 +18,7 @@
         		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center text-white text-decoration-none">
           			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="me-3">
           		</a>
-          		<a href="<%= request.getContextPath() %>/inicio" class="nav-link px-2 text-white fs-5 px-3">Inicio</a>
+          		<a href="<%= request.getContextPath() %>/inicio" class="nav-link text-white fs-5 px-3">Inicio</a>
       		</div>
     	  </div>
 </header>
@@ -61,7 +61,7 @@
               </form>
             
           <p>¿No está registrado?</p>
-          <p><a href=<%= request.getContextPath() + "html/registrarPaciente.jsp"%>> Registrarse como Paciente</a> / <a href=<%= request.getContextPath() + "html/registrarMedico.jsp"%>>Registrarse como Médico</a></p>
+          <p><a href="<%= request.getContextPath()%>" + "/WEB-INF/registrarPaciente.jsp"> Registrarse como Paciente</a> / <a href="<%= request.getContextPath()%>/WEB-INF/registrarMedico.jsp">Registrarse como Médico</a></p>
 
         </div>
       </div>

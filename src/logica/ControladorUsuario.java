@@ -215,13 +215,14 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
  	@Override
-	public void verificarCredenciales (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
+	public String verificarCredenciales (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
  	
  	HandlerUsuario hu = HandlerUsuario.getInstance();
  	Usuario usuario = hu.obtenerUsuario(nickname);
  	if (usuario == null || !usuario.getContrasena().equals(contrasena)) 
  		{throw new UsuarioContrasenaInvalidaException();}
- 	
+ 	if (usuario instanceof Medico) {return "medico";}
+ 	else {return "paciente";}
  	}
- 	
 }
+ 

@@ -41,15 +41,15 @@
 								<% } else { %>
 									<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
 								<% } %>
+							</div>
 						</div>
-					</div>
-					<% } %>		
+					<% } %>	
 					
 					<!-- Lista de Especialidades -->
 					<jsp:include page="/html/listarEspecialidades.jsp" />
 				</nav>
 				
-				<!-- Columna central con el detalle del día de consulta -->
+				<!-- Columna central con el listado de Días de Consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
 						<h2 class="card-header text-center">Días de Consulta</h2>

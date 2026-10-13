@@ -14,6 +14,7 @@ import datatypes.DTConsulta;
 import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTReserva;
 import datatypes.DTMedico;
+import java.util.List;
 
 import java.io.IOException;
 
@@ -44,6 +45,17 @@ public class ConsultarConsulta extends HttpServlet {
 		String rol = (session == null) ? null : (String) session.getAttribute("rol");
 		
 		String nombreConsulta = request.getParameter("nombreConsulta");
+		String especialidad = request.getParameter("especialidad");
+		
+		//Esto es cuando se selecciona una especialidad en la lista de especialidades y se muestran las consultas con dicha especialidad
+		if (especialidad != null && !especialidad.isBlank()) {
+			List<DTConsulta> consultas = ice.listarConsultasPorEspecialidad(especialidad);
+			request.setAttribute("consultas", consultas);
+			request.setAttribute("especialidadFiltro", especialidad);
+			request.setAttribute("especialidades", ice.getNombreEspecialidades());
+			request.getRequestDispatcher("/html/listarConsultas.jsp").forward(request, response);
+			return;
+		}
 		
 		if (nombreConsulta == null || nombreConsulta.isBlank()) {
 			response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta");

@@ -42,7 +42,7 @@ public class RegistrarPaciente extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doPost(HttpServletRequest request, HttpSer+vletResponse response) throws ServletException, IOException {
 		String nickname = request.getParameter("nickname");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");

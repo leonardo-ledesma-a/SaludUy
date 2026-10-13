@@ -35,11 +35,11 @@ public class ConsultarClinica extends HttpServlet {
 		if(nombreClinica == null) { //el servlet le llega la info de q debe listar ninguna fue elegida
 			List<String> clinicas = icc.listarNombreClinicas();
 			request.setAttribute("nombre", clinicas); //luego el jsp tendra nombre como clave para poder buscar cada clinica
-			request.getRequestDispatcher("/html/consultarClinica.jsp").forward(request,response);
+			request.getRequestDispatcher("WEB-INF/consultarClinica.jsp").forward(request,response);
 		} else { //al servlet le llega el nombre de la clinica a la q debera mostrar
 			DTClinica dt = icc.seleccionarClinica(nombreClinica);
 			request.setAttribute("infoClinica", dt);
-			request.getRequestDispatcher("/html/detalleClinica.jsp").forward(request, response);				
+			request.getRequestDispatcher("WEB-INF/detalleClinica.jsp").forward(request, response);				
 		}
 }
 

@@ -26,8 +26,6 @@
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 		<!-- HEADER -->
   		<jsp:include page="header.jsp" />
-  		<!-- Lista de Especialidades -->			
-  		<jsp:include page="listarEspecialidades.jsp" />
 	</head>
 	<body>
 	
@@ -57,6 +55,8 @@
 						</div>
 					<% } %>
 					
+					<!-- Lista de Especialidades -->			
+  					<jsp:include page="listarEspecialidades.jsp" />
 
 				</nav>
 				

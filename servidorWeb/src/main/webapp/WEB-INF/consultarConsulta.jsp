@@ -25,9 +25,9 @@
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 		<!-- HEADER -->
-  		<jsp:include page="/header.jsp" />
+  		<jsp:include page="header.jsp" />
   		<!-- Lista de Especialidades -->			
-  		<jsp:include page="/listarEspecialidades.jsp" />
+  		<jsp:include page="listarEspecialidades.jsp" />
 	</head>
 	<body>
 	

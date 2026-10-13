@@ -20,7 +20,7 @@
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 		<!-- HEADER -->
-  		<jsp:include page="/header.jsp" />
+  		<jsp:include page="header.jsp" />
 	</head>
 	<body>
 	
@@ -52,7 +52,7 @@
 					<% } %>
 				
 					<!-- Lista de Especialidades -->
-					<jsp:include page="/html/listarEspecialidades.jsp" />
+					<jsp:include page="listarEspecialidades.jsp" />
 				</nav>
 				
 				<!-- Columna central con el listado de Consultas-->

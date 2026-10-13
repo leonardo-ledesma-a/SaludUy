@@ -35,7 +35,7 @@ public class Inicio extends HttpServlet {
 		
 		
 		//ESTO VA SI O SI
-		request.getRequestDispatcher("/html/main.jsp").forward(request, response); //LE DESPACHAMOS AL MAIN JSP LA INFO Y Q EL MANEJE
+		request.getRequestDispatcher("WEB-INF/main.jsp").forward(request, response); //LE DESPACHAMOS AL MAIN JSP LA INFO Y Q EL MANEJE
 	}
 
 	/**

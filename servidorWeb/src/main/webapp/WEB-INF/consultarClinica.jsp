@@ -26,7 +26,7 @@
 <!-- LINKEO A CSS -->
 <link rel="stylesheet"
 	href="<%= request.getContextPath() %>/css/base.css">
-	<jsp:include page="/header.jsp"/>
+	<jsp:include page="header.jsp"/>
 </head>
 <body>
 

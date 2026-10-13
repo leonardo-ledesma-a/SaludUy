@@ -42,7 +42,7 @@ public class RegistrarPaciente extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doPost(HttpServletRequest request, HttpSer+vletResponse response) throws ServletException, IOException {
 		String nickname = request.getParameter("nickname");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
@@ -57,7 +57,6 @@ public class RegistrarPaciente extends HttpServlet {
 		try {
 	
 		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, fechaNac, antecedentes, contrasena, foto);
-		
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", "paciente");
@@ -66,7 +65,7 @@ public class RegistrarPaciente extends HttpServlet {
 		} catch (UsuarioRepetidoException e){ 
 			
 		request.setAttribute("error", e.getMessage());
-		request.getRequestDispatcher("WEB-INF/registarPaciente.jsp").forward(request, response);
+		request.getRequestDispatcher("registarPaciente.jsp").forward(request, response);
 		
 		}
 

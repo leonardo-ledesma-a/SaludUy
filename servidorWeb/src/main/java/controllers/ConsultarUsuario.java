@@ -11,12 +11,19 @@ import java.time.LocalDate;
 
 import logica.Fabrica;
 import logica.IControladorUsuario;
+import logica.IControladorDiaConsulta;
+import datatypes.DTDiaConsulta;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.ArrayList;
 import datatypes.DTUsuario;
 import datatypes.Mes;
 import datatypes.DTMedico;
+import datatypes.DTPaciente;
+import datatypes.DTConsulta;
+import datatypes.EstadoConsulta;
+import datatypes.DTReserva;
 
 
 /**
@@ -26,12 +33,14 @@ import datatypes.DTMedico;
 public class ConsultarUsuario extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorUsuario icu;
+	private IControladorDiaConsulta icd;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarUsuario() {
     	icu=Fabrica.getInstance().getIControladorUsuario();
+    	icd=Fabrica.getInstance().getIControladorDiaConsulta();
     }
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
@@ -41,14 +50,14 @@ public class ConsultarUsuario extends HttpServlet {
 		if(nickUsuario==null) {
 			List<String>usuarios= icu.listarUsuarios();
 			request.setAttribute("usuarios", usuarios);
-			request.getRequestDispatcher("/html/consultarUsuario.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/consultarUsuario.jsp").forward(request, response);
 		}
 		else{ 
 			HttpSession sesion = request.getSession(false); //veo si es alguien q inicio sesion
-			String nickLogueado = null;
+			String usuarioLogueado = null;
 			if (sesion != null)
-				nickLogueado = (String) sesion.getAttribute("nickLogueado"); //si inicio sesion obtengo su nick
-			boolean perfilDeSiMismo = nickUsuario.equals(nickLogueado); //veo si quiere ver su propia info
+				usuarioLogueado = (String) sesion.getAttribute("usuarioLogueado"); //si inicio sesion obtengo su nick
+			boolean perfilDeSiMismo = nickUsuario.equals(usuarioLogueado); //veo si quiere ver su propia info
 			DTUsuario dtu= icu.seleccionarUsuario(nickUsuario);
 			if (dtu == null) {
 			    response.sendError(HttpServletResponse.SC_NOT_FOUND);
@@ -56,13 +65,53 @@ public class ConsultarUsuario extends HttpServlet {
 			}
 			request.setAttribute("usuario", dtu);
 			request.setAttribute("perfilDeSiMismo", perfilDeSiMismo);
-			System.out.println(dtu.getClass().getName());
-			if (dtu instanceof DTMedico)
-				request.getRequestDispatcher("/html/perfilMedico.jsp").forward(request, response);
-			else
-				request.getRequestDispatcher("/html/perfilPaciente.jsp").forward(request, response);
+			if (dtu instanceof DTMedico) {
+				DTMedico med= (DTMedico)dtu;
+				List<DTConsulta> consultas = med.getConsultas();
+				if(perfilDeSiMismo) {	
+			        List<String> consultasIngresadas = new ArrayList<>();
+			        List<String> consultasRechazadas = new ArrayList<>();
+			        if(consultas!=null) {
+			        	for(DTConsulta dc : consultas) {
+			        		EstadoConsulta estado=dc.getEstadoActual();
+			        		if(estado== EstadoConsulta.Ingresada) 
+			        			consultasIngresadas.add(dc.getNombre());
+			        		if(estado == EstadoConsulta.Rechazada) 
+			        			consultasRechazadas.add(dc.getNombre());
+			        	}
+			        }
+				    request.setAttribute("consultasRechazadas", consultasRechazadas);
+				    request.setAttribute("consultasIngresadas", consultasIngresadas);
+				}
+				    request.setAttribute("especialidades", med.getEspecialidades());
+				    List<String> consultasAceptadas= new ArrayList<>();
+				if(consultas!=null) {
+					for(DTConsulta dcc : consultas) {
+						if(dcc.getEstadoActual()==EstadoConsulta.Aceptada) {
+							consultasAceptadas.add(dcc.getNombre());
+						}
+					}
+				}
+				request.setAttribute("consultasAceptadas", consultasAceptadas);
+				request.getRequestDispatcher("/WEB-INF/perfilMedico.jsp").forward(request, response);
+			}
+			else {
+				if(perfilDeSiMismo) {
+					DTPaciente pac= (DTPaciente)dtu;
+					List<DTReserva> reservas= pac.getReservas();
+					List<String> idsReserva=new ArrayList<>();
+					if(reservas!=null) {
+						for(DTReserva dr : reservas) {
+							idsReserva.add(dr.getNombreConsulta());
+						}
+					}
+					request.setAttribute("reservas", idsReserva);
+					}
+				request.getRequestDispatcher("/WEB-INF/perfilPaciente.jsp").forward(request, response);
+			}
 		}
-	}
+}
+
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)

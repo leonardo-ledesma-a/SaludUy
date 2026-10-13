@@ -35,7 +35,7 @@
 	%>
 		<!-- BOTONES FLOTANTES -->  		
   		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+        	<a href="<%= request.getContextPath() %>/ConsultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
         		<i class="bi-people-fill"></i>
         		<span>Lista De Usuarios</span>
         	</a>
@@ -98,7 +98,7 @@
 	%>
 		<!-- BOTONES FLOTANTES -->  		
   		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+        	<a href="<%= request.getContextPath() %>/ConsultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
         		<i class="bi-people-fill"></i>
         		<span>Lista De Usuarios</span>
         	</a>
@@ -171,7 +171,7 @@
 				<!-- BOTONES FLOTANTES --> 
 				<div class="col-12 col-lg-6">		
 			  		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-			        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+			        	<a href="<%= request.getContextPath() %>/ConsultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
 			        		<i class="bi-people-fill"></i>
 			        		<span>Usuarios</span>
 			        	</a>

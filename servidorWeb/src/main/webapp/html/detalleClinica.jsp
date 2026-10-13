@@ -1,6 +1,6 @@
 <%@ page import="datatypes.DTClinica"%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%-- Llamo al servlet consultarClinica pasando el nombre --%>
+<%-- Llamo al servlet consultarClinica  --%>
 <%
 DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 %>

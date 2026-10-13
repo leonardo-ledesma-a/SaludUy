@@ -39,13 +39,7 @@
 					<img src="<%= request.getContextPath() %>/img/logo.png"
 					alt="Logo SaludUy" height="50" class="my-n5 me-3">
 				</a>
-				<ul
-					class="nav col-12 col-lg-auto mb-2 justify-content-center mb-md-0">
-					<li><a href="mainMedico.html" class="nav-link px-2 text-white">Inicio
-							medico</a></li>
-					<li><a href="mainPaciente.html"
-						class="nav-link px-2 text-white">Inicio paciente</a></li>
-				</ul>
+
 				<div
 					class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
 					<form class="d-flex w-100" style="max-width: 600px;" role="search">
@@ -63,9 +57,6 @@
 			</div>
 		</div>
 	</header>
-	<div class="blob blob-1"></div>
-	<div class="blob blob-2"></div>
-	<div class="blob blob-3"></div>
 
 	<div class="container py-5 position-relative">
 

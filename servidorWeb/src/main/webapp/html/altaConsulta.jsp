@@ -41,6 +41,13 @@
       </div>
     </div>
   </header>
+<%@page import="java.util.*" %>
+<%@page import="datatypes.DTDiaConsulta" %>
+<%@page import="datatypes.DiaSemana" %>
+<% 
+	List<DTDiaConsulta> lista = (List<DTDiaConsulta>) request.getAttribute("diasConsulta");
+%>
+
 
   <div class="container py-5 position-relative">
     <div class="row justify-content-center">
@@ -68,49 +75,22 @@
             <form action="altaConsulta" method="post" enctype="multipart/form-data">
 
               <!-- LISTADO DE DÍAS DE CONSULTA -->
-              <div class="mb-4">
-                <label class="form-label">Día de consulta</label>
-                <div class="table-responsive">
-                  <table class="table table-hover align-middle mb-0">
-                    <thead>
-                      <tr>
-                        <th scope="col"></th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Día</th>
-                        <th scope="col">Hora</th>
-                        <th scope="col">Especialidad</th>
-                        <th scope="col">Clínica</th>
-                        <th scope="col">Costo</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <!-- Una fila por día de consulta existente -->
-                      <tr>
-                        <td><input class="form-check-input" type="radio" name="diaConsulta" id="dia1" value="Consulta general lunes" required></td>
-                        <td><label for="dia1">Consulta general lunes</label></td>
-                        <td>Lunes</td>
-                        <td>09:00</td>
-                        <td>Medicina General</td>
-                        <td>Clínica Central</td>
-                        <td>$ 1.200</td>
-                      </tr>
-                      <tr>
-                        <td><input class="form-check-input" type="radio" name="diaConsulta" id="dia2" value="Cardiología miércoles"></td>
-                        <td><label for="dia2">Cardiología miércoles</label></td>
-                        <td>Miércoles</td>
-                        <td>14:30</td>
-                        <td>Cardiología</td>
-                        <td>Clínica del Este</td>
-                        <td>$ 2.000</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
+            <div class="mb-4">
+  <label for="diaConsulta" class="form-label">Día de consulta</label>
+<select id="diaConsulta" name="nomDiaConsulta" class="form-select" required>
+    <option value="">Seleccione un día de consulta</option>
+    <% if (lista != null) {
+        for (DTDiaConsulta dt : lista) { %>
+            <option value="<%= dt.getNombre() %>">
+                <%= dt.getNombre() %>
+            </option>
+    <%  }
+    } %>
+</select>
+    </div>
               <div class="mb-3">
                 <label for="nombre" class="form-label">Nombre de la consulta</label>
-                <input type="text" id="nombre" name="nombre" class="form-control" required>
+                <input type="text" id="nombre" name="nombreConsulta" class="form-control" required>
               </div>
 
               <div class="mb-3">
@@ -121,11 +101,11 @@
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label for="numeroSala" class="form-label">Número de sala</label>
-                  <input type="number" id="numeroSala" name="numeroSala" class="form-control" min="1" required>
+                  <input type="number" id="numeroSala" name="numSala" class="form-control" min="1" required>
                 </div>
                 <div class="col-md-6 mb-3">
                   <label for="cantidadNumeros" class="form-label">Cantidad de números</label>
-                  <input type="number" id="cantidadNumeros" name="cantidadNumeros" class="form-control" min="1" required>
+                  <input type="number" id="cantidadNumeros" name="nroDisp" class="form-control" min="1" required>
                 </div>
               </div>
 

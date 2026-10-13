@@ -12,6 +12,15 @@
 </head>
 
 <body>
+<%
+String nickname = request.getParameter("nickname") != null ? request.getParameter("nickname") : "";
+String nombre = request.getParameter("nombre") != null ? request.getParameter("nombre") : "";
+String apellido = request.getParameter("apellido") != null ? request.getParameter("apellido") : "";
+String correo = request.getParameter("correo") != null ? request.getParameter("correo") : "";
+String ci = request.getParameter("ci") != null ? request.getParameter("ci") : "";
+String antecedentes = request.getParameter("antecedentes") != null ? request.getParameter("antecedentes") : "";
+String fechaNac = request.getParameter("fechaNac") != null ? request.getParameter("fechaNac") : "";
+%>
   
 <header class="p-2 bg-dark text-white sticky-top" >
     	  <div class="container-fluid">
@@ -39,7 +48,7 @@
               
               <div class="col-12">
                 <div class="form-floating">
-                  <input name="nickname" id="nickname" type="text" class="form-control <%= request.getAttribute("error")!= null ? "is-invalid" : "" %>" placeholder="Nickname" oninput="this.classList.remove('is-invalid')" required>
+                  <input name="nickname" id="nickname" type="text" value="<%= nickname%>" class="form-control <%= request.getAttribute("error")!= null ? "is-invalid" : "" %>" placeholder="Nickname" oninput="this.classList.remove('is-invalid')" required>
                   <label for="nickname"  class="form-label">Nickname</label>
                   <% String error = (String) request.getAttribute("error");%>
                   <% if (error != null) { %>
@@ -50,28 +59,28 @@
 
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input name="nombre" id="nombre" type="text" class="form-control" placeholder="Nombre"required>
+                  <input name="nombre" id="nombre" type="text" value="<%=nombre%>" class="form-control" placeholder="Nombre"required>
                   <label for="nombre"  class="form-label">Nombre</label>
                 </div>
               </div>
               
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input name="apellido" id="apellido" type="text" class="form-control" placeholder="Apellido" required>
+                  <input name="apellido" id="apellido" type="text" value="<%=apellido%>" class="form-control" placeholder="Apellido" required>
                   <label for="apellido"  class="form-label">Apellido</label>
                 </div> 
               </div>    
 
               <div class="col-12">
                 <div class="form-floating">
-                  <input name="correo" id="correo" type="email" class="form-control" placeholder="Correo" required>
+                  <input name="correo" id="correo" type="email" value="<%=correo%>" class="form-control" placeholder="Correo" required>
                   <label for="nombre"  class="form-label">Correo</label>
                 </div>
               </div>
               
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input name="fechaNac" id="fechaNac" type="date" class="form-control" placeholder="Fecha de Nacimiento" oninput="this.classList.remove('is-invalid')" required>
+                  <input name="fechaNac" id="fechaNac" type="date" value="<%=fechaNac%>" class="form-control" placeholder="Fecha de Nacimiento" oninput="this.classList.remove('is-invalid')" required>
                   <label for="fechaNac"  class="form-label">Fecha de Nacimiento</label>	
                   <div class="invalid-feedback" ></div>
                 </div>
@@ -79,7 +88,7 @@
               
               <div class="col-md-6">
                 <div class="form-floating">    
-                  <input name="ci" id="ci" type="text" class="form-control" placeholder="C.I." oninput="this.classList.remove('is-invalid')">
+                  <input name="ci" id="ci" type="text" value="<%=ci%>" class="form-control" placeholder="C.I." oninput="this.classList.remove('is-invalid')">
                   <label for="ci"  class="form-label">C.I.</label>
                   <div class="invalid-feedback"></div>
                 </div>
@@ -87,7 +96,7 @@
               
               <div class="col-12">
                 <div class="form-floating">  
-                  <input name="antecedentes" id="antecedentes" type="text" class="form-control" placeholder="Antecedentes">
+                  <input name="antecedentes" id="antecedentes" type="text" value ="<%=antecedentes %>" class="form-control" placeholder="Antecedentes">
                   <label for="antecedentes"  class="form-label">Antecedentes</label>
                 </div>  
               </div>

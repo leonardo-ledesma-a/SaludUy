@@ -66,7 +66,7 @@ public class RegistrarPaciente extends HttpServlet {
 		} catch (UsuarioRepetidoException e){ 
 			
 		request.setAttribute("error", e.getMessage());
-		request.getRequestDispatcher("/html/registarPaciente.jsp").forward(request, response);
+		request.getRequestDispatcher("WEB-INF/registarPaciente.jsp").forward(request, response);
 		
 		}
 

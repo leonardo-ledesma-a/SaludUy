@@ -41,7 +41,7 @@ public class IniciarSesion extends HttpServlet {
 		} catch (UsuarioContrasenaInvalidaException e) {
 			
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("/html/iniciarSesion.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/iniciarSesion.jsp").forward(request, response);
 		}
 		
 		

@@ -45,7 +45,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 			List<DTDiaConsulta> diasConsulta = new ArrayList<> (icdc.listarDiasConsultas()); //Consigo la lista de los dias de consulta
 			diasConsulta.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 			request.setAttribute("diasConsulta", diasConsulta); //El jsp va a buscar la lista de los dias consulta con la clave diasConsulta
-			request.getRequestDispatcher("/html/listarDiasConsulta.jsp").forward(request,response); //Manda al jsp la info necesaria para mostrar
+			request.getRequestDispatcher("WEB-INF/listarDiasConsulta.jsp").forward(request,response); //Manda al jsp la info necesaria para mostrar
 
 		} else { //Si no es null es que quiero el detalle de un día de consulta en concreto
 			
@@ -56,7 +56,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 			}
 
 			request.setAttribute("diaConsulta", dtdc);
-			request.getRequestDispatcher("/html/consultarDiaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/consultarDiaConsulta.jsp").forward(request, response);
 		}
 	}
 

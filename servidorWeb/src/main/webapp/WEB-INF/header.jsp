@@ -10,10 +10,12 @@
 		String foto = (String) session.getAttribute("foto");
 		
 		//SOLO PARA EL CASO DE PRUEBA-----------
-		if (foto == null && "medico".equals(rol)) {
-			foto="/img/defaultIconMedico.png";
-		} else {
-			foto="/img/defaultIcon.jpg";
+		if (foto == null) {
+			if ("medico".equals(rol)){
+				foto="/img/defaultIconMedico.png";
+				} else {
+				foto="/img/defaultIcon.jpg";
+			}
 		}
 		//--------------------------------------
 	%>

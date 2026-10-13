@@ -39,10 +39,14 @@
               
               <div class="col-12">
                 <div class="form-floating">
-                  <input name="nickname" id="nickname" type="text" class="form-control" placeholder="Nickname" required>
-                  <label for="nickname"  class="form-label">Nickname</label> 
-                </div>
-              </div>  
+                  <input name="nickname" id="nickname" type="text" class="form-control <%= request.getAttribute("error")!= null ? "is-invalid" : "" %>" placeholder="Nickname" oninput="this.classList.remove('is-invalid')" required>
+                  <label for="nickname"  class="form-label">Nickname</label>
+                  <% String error = (String) request.getAttribute("error");%>
+                  <% if (error != null) { %>
+    			  <div class="invalid-feedback"><%= error %></div>
+				  <% } %>
+                 </div>
+               </div>
 
               <div class="col-md-6">
                 <div class="form-floating">

@@ -51,6 +51,7 @@ public class RegistrarPaciente extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		//Obtengo los datos enviados por el usuario
 		String nickname = request.getParameter("nickname");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
@@ -60,8 +61,10 @@ public class RegistrarPaciente extends HttpServlet {
 		String antecedentes = request.getParameter("antecedentes");
 		String contrasena = request.getParameter("contrasena");
 		
+		//Obtengo la foto
 		Part foto = request.getPart("foto");
 		String nombreArchivo = null;
+		//Si subió foto, la guardo en img/fotosUsr/
 		if (foto != null && foto.getSize() > 0) {
 			String nombreOriginal = foto.getSubmittedFileName();
 			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
@@ -73,21 +76,27 @@ public class RegistrarPaciente extends HttpServlet {
 		       
 			nombreArchivo = nickname + extension;
 			
-			String rutaAbsoluta = getServletContext().getRealPath("/img/fotoUsr");
-		    foto.write(rutaAbsoluta);
+			String rutaAbsoluta = getServletContext().getRealPath("/img/fotosUsr");
+			File carpeta = new File(rutaAbsoluta);
+			if (!carpeta.exists()) {
+			    carpeta.mkdirs();
+			}
+		    foto.write(new File (carpeta, nombreArchivo).getAbsolutePath());
 		}
 		try {
-	
-		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, fechaNac, antecedentes, contrasena, nombreArchivo);
+		//Doy de alta y redirijo hacia inicio
+		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, nombreArchivo);
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", "paciente");
+		if (nombreArchivo != null) {
+			sesion.setAttribute("foto", "/img/fotosUsr/" + nombreArchivo);}
 		response.sendRedirect(request.getContextPath() + "/inicio");
 		
 		} catch (UsuarioRepetidoException e){ 
 			
 		request.setAttribute("error", e.getMessage());
-		request.getRequestDispatcher("registarPaciente.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);
 		
 		}
 

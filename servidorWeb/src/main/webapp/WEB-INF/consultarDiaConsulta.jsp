@@ -45,18 +45,8 @@
 				</div>
 				<% } %>			
 				
-					<div class="card mb-3">
-						<h2 class="card-header text-center">Especialidades</h2>
-						<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
-							<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
-							<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-							<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
-							<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
-							<a href="#" class="list-group-item list-group-item-action">Oncología</a>
-							<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
-						</div>
-					</div>
+					<!-- Lista de Especialidades -->			
+  					<jsp:include page="listarEspecialidades.jsp" />
 				</nav>
 				
 				<!-- Columna central con el detalle del día de consulta -->

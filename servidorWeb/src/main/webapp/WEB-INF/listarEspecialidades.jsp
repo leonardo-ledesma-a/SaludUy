@@ -4,7 +4,7 @@
 <% String[] especialidades = (String[]) request.getAttribute("especialidades"); %>
 <% String destino = (String) request.getAttribute("destinoEspecialidad"); %>
 <% if (destino == null) { %>
-	<% destino="/consultarConsulta"; %>
+	<% destino="WEB-INF/consultarConsulta"; %>
 <% } %>
 
 <div class="card mb-3">

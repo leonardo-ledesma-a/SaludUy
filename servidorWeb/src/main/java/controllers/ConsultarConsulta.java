@@ -53,7 +53,7 @@ public class ConsultarConsulta extends HttpServlet {
 			request.setAttribute("consultas", consultas);
 			request.setAttribute("especialidadFiltro", especialidad);
 			request.setAttribute("especialidades", ice.getNombreEspecialidades());
-			request.getRequestDispatcher("listarConsultas.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/listarConsultas.jsp").forward(request, response);
 			return;
 		}
 		

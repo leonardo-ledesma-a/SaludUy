@@ -24,12 +24,12 @@
 </head>
 <body>
 
-	<% String tipo = (String) session.getAttribute("tipo");%>
+	<% String rol = (String) session.getAttribute("rol");%>
 	<div class="m-3 mb-2">
     	<a href="<%= request.getContextPath() %>/cargarDatos" class="btn btn-warning btn-sm">Cargar datos de prueba</a>
     </div>
 	
-	<% if ("medico".equals(tipo)) {
+	<% if ("medico".equals(rol)) {
 	%>
 		<!-- BOTONES FLOTANTES -->  		
   		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
@@ -92,7 +92,7 @@
    			</div>
    		</div>
    		
-	<% } else if ("paciente".equals(tipo)) { 
+	<% } else if ("paciente".equals(rol)) { 
 	%>
 		<!-- BOTONES FLOTANTES -->  		
   		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">

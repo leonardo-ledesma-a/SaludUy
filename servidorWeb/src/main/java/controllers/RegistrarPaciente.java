@@ -57,7 +57,6 @@ public class RegistrarPaciente extends HttpServlet {
 		try {
 	
 		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, fechaNac, antecedentes, contrasena, foto);
-		
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", "paciente");
@@ -66,7 +65,7 @@ public class RegistrarPaciente extends HttpServlet {
 		} catch (UsuarioRepetidoException e){ 
 			
 		request.setAttribute("error", e.getMessage());
-		request.getRequestDispatcher("/html/registarPaciente.jsp").forward(request, response);
+		request.getRequestDispatcher("registarPaciente.jsp").forward(request, response);
 		
 		}
 

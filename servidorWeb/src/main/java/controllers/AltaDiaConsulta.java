@@ -1,6 +1,7 @@
 package controllers;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,6 +21,7 @@ import logica.IControladorEspecialidad;
  * Servlet implementation class altaDiaConsulta
  */
 @WebServlet("/altaDiaConsulta")
+@MultipartConfig 
 public class AltaDiaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
@@ -41,8 +43,8 @@ public class AltaDiaConsulta extends HttpServlet {
 		List<String> listaClinicas = icdc.listarNombreClinicas();
 		IControladorEspecialidad ice = fab.getIControladorEspecialidad();
 		String[] listaEspecialidad = ice.getNombreEspecialidades();
-		request.setAttribute("clinica", listaClinicas);
-		request.setAttribute("especialidad", listaEspecialidad);
+		request.setAttribute("clinicas", listaClinicas);
+		request.setAttribute("especialidades", listaEspecialidad);
 		request.getRequestDispatcher("/html/altaDiaConsulta.jsp").forward(request, response);
 	}
 
@@ -63,6 +65,7 @@ public class AltaDiaConsulta extends HttpServlet {
 		IControladorDiaConsulta icdc = fab.getIControladorDiaConsulta();
 		try {
 		icdc.altaDiaConsulta(nombre, desc, dia, horaIni, c, esp, img);
+		response.sendRedirect("/html/main.jsp");
 		}
 		catch (DiaConsultaRepetidoException e) {
 			request.setAttribute("error", e.getMessage());

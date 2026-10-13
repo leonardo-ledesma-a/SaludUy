@@ -1,6 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="datatypes.DTDiaConsultaDetallado" %>
 <%@ page import="datatypes.DTConsulta" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 	<head>
@@ -14,57 +16,37 @@
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
+		<!-- HEADER -->
+  		<jsp:include page="header.jsp" />
 	</head>
 	<body>
-	
-	<!-- HEADER COPIADO DE BOOTSTRAP -->
-		<header class="p-2 bg-dark text-white sticky-top" >
-    	  <div class="container-fluid">
-      		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-    			<!-- IMAGEN CON SU LINK -->
-        		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
-          			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
-        		</a>
-        		<!-- BARRA DE BUSQUEDA -->
-        		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
-        			<form class="d-flex w-100" style="max-width: 600px;" role="search">
-          			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
-          				<button type="submit" class="btn btn-default" aria-label="Buscar">
-            				<i class="bi bi-search"></i>
-         	 			</button>
-        			</form>
-      			</div>
-      			<div class="text-end">
-          			<button type="button" class="btn btn-default" onclick="window.location.href='iniciarSesion.html';">Acceder</button>
-        		</div>
-      		</div>
-    	  </div>
-  		</header>
-  		
   		<div class="container-fluid my-5">
   			<div class="row g-4">
-  				<!-- Columna izquierda para las especialidades y operaciones del médico -->
+  				<!-- Columna izquierda para las especialidades y operaciones del Usuario-->
 				<nav class="col-12 col-lg-2">
-					<div class="card mb-3">
-					<h2 class="card-header text-center">Mi Perfil</h2>
-					<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Alta Día de Consulta</a>
-							<a href="#" class="list-group-item list-group-item-action">Alta Consulta</a>
-					</div>
-					</div>
 					
+				<% String rol = (String) session.getAttribute("rol"); %>
+				<% if (rol == null) { %>
+					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+				<% } else { %>
 					<div class="card mb-3">
-						<h2 class="card-header text-center">Especialidades</h2>
+						<h2 class="card-header text-center">Mi Perfil</h2>
 						<div class="list-group list-group-flush">
-							<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
-							<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
-							<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-							<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
-							<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
-							<a href="#" class="list-group-item list-group-item-action">Oncología</a>
-							<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
-						</div>
+							<% if ("medico".equals(rol)) { %>
+								<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>
+								<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
+								<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
+								<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+							<% } else { %>
+								<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
+							<% } %>
 					</div>
+				</div>
+				<% } %>			
+				
+					<!-- Lista de Especialidades -->			
+  					<jsp:include page="listarEspecialidades.jsp" />
 				</nav>
 				
 				<!-- Columna central con el detalle del día de consulta -->
@@ -116,7 +98,7 @@
 						
 						<div class="list-group list-group-flush">
 							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= dia.getNombre() %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
 									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 									<% } else { %>

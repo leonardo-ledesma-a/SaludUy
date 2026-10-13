@@ -20,12 +20,12 @@ public interface IControladorUsuario {
 	
 	void altaPaciente(String nickname,String nombre,String apellido,String correo,
 					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes,
-					 String contrasena,String confirmarContrasena) throws UsuarioRepetidoException, ContrasenaIncorrectaException;
+					 String contrasena,String foto) throws UsuarioRepetidoException;
 	
 	
 	void altaMedico(String nickname,String nombre,String apellido,String correo,
 				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades,
-				   String contrasena,String confirmarContrasena) throws UsuarioRepetidoException, ContrasenaIncorrectaException;
+				   String contrasena,String foto) throws UsuarioRepetidoException;
 	
 	List<DTUsuario> listarPacientes(); 
 	
@@ -54,6 +54,6 @@ public interface IControladorUsuario {
 
 	List<DTBeneficioAnual> listarBeneficioAnuales(String nickname);
 	
-	void verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
+	String verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
 
 }

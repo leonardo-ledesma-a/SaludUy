@@ -97,7 +97,7 @@ public List<DTConsulta> getDTConsultas(){
 public List<DTConsulta> getDTConsultasAceptadas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : consultas.values()) {
-		if(consulta.getDTConsulta().getEstadoActual()==EstadoConsulta.Aprobada)
+		if(consulta.getDTConsulta().getEstadoActual()==EstadoConsulta.Aceptada)
 		res.add(consulta.getDTConsulta());
 	}
 	return res;
@@ -159,6 +159,16 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 		resultado.add(c.getDTConsulta());
 	}
 	
+	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, clinica.getNombre(), especialidad.getNombre(), imagen));
+}
+
+public DTDiaConsultaDetallado getDTDiaConsultaDetalladoConsultasAceptadas() {
+	List<DTConsulta> resultado = new ArrayList<>();
+	for (Consulta c : consultas.values()) {
+		if (c.getEstadoActual() == EstadoConsulta.Aceptada) {
+			resultado.add(c.getDTConsulta());
+		}
+	}
 	return (new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, clinica.getNombre(), especialidad.getNombre(), imagen));
 }
 

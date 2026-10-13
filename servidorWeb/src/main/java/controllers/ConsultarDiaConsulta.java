@@ -12,6 +12,7 @@ import java.util.List;
 
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
+import logica.IControladorEspecialidad;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
 
@@ -22,35 +23,49 @@ import datatypes.DTDiaConsultaDetallado;
 public class ConsultarDiaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
+	private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarDiaConsulta() {
         icdc = Fabrica.getInstance().getIControladorDiaConsulta();
+        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String nombreDia = request.getParameter("nombre"); //Obtengo el nombre del día de consulta
+		String nombreDia = request.getParameter("nombreDia"); //Obtengo el nombre del día de consulta
+		String[] especialidades = ice.getNombreEspecialidades();
+		request.setAttribute("especialidades", especialidades);
 		if (nombreDia == null || nombreDia.isBlank()) { //Si es null significa que tengo que listar todos los días de consulta
 			
-			List<DTDiaConsulta> diasConsulta = new ArrayList<> (icdc.listarDiasConsultas()); //Consigo la lista de los dias de consulta
+			String especialidad = request.getParameter("especialidad");
+			List<DTDiaConsulta> diasConsulta;			
+			if (especialidad != null && !especialidad.isBlank()) {
+				diasConsulta = new ArrayList<>(ice.listarDiasPorEspecialidad(especialidad));
+				request.setAttribute("especialidadFiltro", especialidad);
+			} else {
+				diasConsulta = new ArrayList<>(icdc.listarDiasConsultas());
+			}
+			
 			diasConsulta.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 			request.setAttribute("diasConsulta", diasConsulta); //El jsp va a buscar la lista de los dias consulta con la clave diasConsulta
-			request.getRequestDispatcher("/html/listarDiasConsulta.jsp").forward(request,response); //Manda al jsp la info necesaria para mostrar
+			request.setAttribute("destinoEspecialidad", "/consultarDiaConsulta");
+			request.getRequestDispatcher("/WEB-INF/listarDiasConsulta.jsp").forward(request,response); //Manda al jsp la info necesaria para mostrar
 
 		} else { //Si no es null es que quiero el detalle de un día de consulta en concreto
 			
-			DTDiaConsultaDetallado dtdc = icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
+			DTDiaConsultaDetallado dtdc = icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 			if (dtdc == null) {
 				response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que tire un error en vez de un redireccionamiento
 				return;
 			}
+
 			request.setAttribute("diaConsulta", dtdc);
-			request.getRequestDispatcher("/html/consultarDiaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/consultarDiaConsulta.jsp").forward(request, response);
 		}
 	}
 

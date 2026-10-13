@@ -4,22 +4,21 @@
 <html>
 <head>
 <meta charset="utf-8">
-
-		<!-- LINK PARA USAR BOOTSTRAP -->
-		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-		<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAñO -->
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		
-		<!-- LINKEO A CSS -->	
-		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
-	</head>
+</head>
 <body>
-	<%	String tipo = (String) session.getAttribute("tipo");
+	<%	String rol = (String) session.getAttribute("rol");
 		String foto = (String) session.getAttribute("foto");
+		
+		//SOLO PARA EL CASO DE PRUEBA-----------
+		if (foto == null && "medico".equals(rol)) {
+			foto="/img/defaultIconMedico.png";
+		} else {
+			foto="/img/defaultIcon.jpg";
+		}
+		//--------------------------------------
 	%>
 
-	<%	if ("medico".equals(tipo)) {
+	<%	if ("medico".equals(rol)) {
 	%>
 		<!-- HEADER MEDICO -->
 		<header class="p-2 bg-dark text-white sticky-top" >
@@ -52,7 +51,7 @@
     	  </div>
   		</header>
 			
-  	<% } else if ("paciente".equals(tipo)) {	
+  	<% } else if ("paciente".equals(rol)) {	
   	%>
   		<!-- HEADER PACIENTE -->
 		<header class="p-2 bg-dark text-white sticky-top" >
@@ -94,6 +93,8 @@
         		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
           			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
+        			<a class="btn btn-default me-2" href="<%= request.getContextPath() %>/inicio?rol=paciente">Paciente</a>
+					<a class="btn btn-default" href="<%= request.getContextPath() %>/inicio?rol=medico">Médico</a>
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
         			<form class="d-flex w-100" style="max-width: 600px;" role="search">
           			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
@@ -111,7 +112,6 @@
   
   	<% } 
   	%>	
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  	
 </body>
 </html>

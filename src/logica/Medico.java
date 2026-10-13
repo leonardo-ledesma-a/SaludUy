@@ -48,6 +48,8 @@ public class Medico extends Usuario {
 		return listaEs;
 	}
 	
+
+	
 	//setters
 	
 	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
@@ -62,7 +64,7 @@ public class Medico extends Usuario {
 	@Override
 	public DTUsuario obtenerDTUsuario() {
 		DTUsuario dtu = new DTMedico(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.nroRegistro, this.licencia, this.costoAdicional, this.sitioWeb, 
-									this.obtenerConsultas(),this.getEspecialidades());
+									this.obtenerConsultas(), this.getEspecialidades(), this.getFoto());
 		return dtu;
 		}
 	

@@ -5,6 +5,8 @@
 <meta charset="utf-8">
 <!-- TITULO QUE APARECE EN LA PESTAñA -->
 <title>SaludUy</title>
+<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
+
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -20,20 +22,20 @@
 <!-- LINKEO A CSS -->
 <link rel="stylesheet"
 	href="<%= request.getContextPath() %>/css/base.css">
-	<jsp:include page="../WEB-INF/header.jsp"/>
+	<jsp:include page="header.jsp"/>
 </head>
 <body>
 
-	<% String tipo = (String) session.getAttribute("tipo");%>
+	<% String rol = (String) session.getAttribute("rol");%>
 	<div class="m-3 mb-2">
     	<a href="<%= request.getContextPath() %>/cargarDatos" class="btn btn-warning btn-sm">Cargar datos de prueba</a>
     </div>
 	
-	<% if ("medico".equals(tipo)) {
+	<% if ("medico".equals(rol)) {
 	%>
 		<!-- BOTONES FLOTANTES -->  		
   		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-        	<a href="<%= request.getContextPath() %>/ConsultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
         		<i class="bi-people-fill"></i>
         		<span>Lista De Usuarios</span>
         	</a>
@@ -92,11 +94,11 @@
    			</div>
    		</div>
    		
-	<% } else if ("paciente".equals(tipo)) { 
+	<% } else if ("paciente".equals(rol)) { 
 	%>
 		<!-- BOTONES FLOTANTES -->  		
   		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-        	<a href="<%= request.getContextPath() %>/ConsultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
         		<i class="bi-people-fill"></i>
         		<span>Lista De Usuarios</span>
         	</a>
@@ -169,7 +171,7 @@
 				<!-- BOTONES FLOTANTES --> 
 				<div class="col-12 col-lg-6">		
 			  		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-			        	<a href="<%= request.getContextPath() %>/ConsultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+			        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
 			        		<i class="bi-people-fill"></i>
 			        		<span>Usuarios</span>
 			        	</a>

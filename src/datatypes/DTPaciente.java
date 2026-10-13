@@ -13,8 +13,8 @@ public class DTPaciente extends DTUsuario{
 	
 
 
-	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, List<DTReserva> reservas) {
-		super(nickname, nombre, apellido, correo);
+	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, List<DTReserva> reservas, String foto) {
+		super(nickname, nombre, apellido, correo, foto);
 		this.fechaNacimiento = fechaNacimiento;
 		this.fechaIngreso = fechaIngreso;
 		this.ci = ci;
@@ -22,8 +22,8 @@ public class DTPaciente extends DTUsuario{
 		this.reservas = reservas;
 	}
 	
-	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
-		super(nickname, nombre, apellido, correo);
+	public DTPaciente (String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, String foto) {
+		super(nickname, nombre, apellido, correo, foto);
 		this.fechaNacimiento = fechaNacimiento;
 		this.fechaIngreso = fechaIngreso;
 		this.ci = ci;

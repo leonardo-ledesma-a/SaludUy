@@ -53,8 +53,8 @@ public class AltaConsulta extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-
-		String nickMedico = request.getSession().getId();
+		
+		String nickMedico = (String) request.getSession().getAttribute("nick");
 		if (nickMedico == null)
 		{
 			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);

@@ -45,7 +45,7 @@ public class AltaDiaConsulta extends HttpServlet {
 		String[] listaEspecialidad = ice.getNombreEspecialidades();
 		request.setAttribute("clinicas", listaClinicas);
 		request.setAttribute("especialidades", listaEspecialidad);
-		request.getRequestDispatcher("/html/altaDiaConsulta.jsp").forward(request, response);
+		request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class AltaDiaConsulta extends HttpServlet {
 		}
 		catch (DiaConsultaRepetidoException e) {
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("/html/altaDiaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
 		}
 	}
 }

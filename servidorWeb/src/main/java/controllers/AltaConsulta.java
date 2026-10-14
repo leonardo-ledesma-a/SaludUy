@@ -45,7 +45,7 @@ public class AltaConsulta extends HttpServlet {
 		String nombreDiaURL = request.getParameter("nombreDia");
 		request.setAttribute("diasConsulta", lista);
 		request.setAttribute("nomDiaConsulta", nombreDiaURL);
-		request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+		request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
 	}
 
 	/**
@@ -57,7 +57,7 @@ public class AltaConsulta extends HttpServlet {
 		String nickMedico = (String) request.getSession().getAttribute("nick");
 		if (nickMedico == null)
 		{
-			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
 		}
 		else 
 		{
@@ -74,15 +74,15 @@ public class AltaConsulta extends HttpServlet {
 		}
 		catch (FechaNoCoincideException e) {
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
 		}
 		catch (MedicoNoTieneEspecialidadException e){
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
 		}
 		catch (ConsultaRepetidaException e) {
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
 		}
 		}
 	}

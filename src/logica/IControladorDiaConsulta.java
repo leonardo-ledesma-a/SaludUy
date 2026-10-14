@@ -22,6 +22,7 @@ public interface IControladorDiaConsulta {
 			String especialidad, String imagen) throws DiaConsultaRepetidoException;
 	
 	List<DTDiaConsulta> listarDiasConsultas();
+	List<DTConsulta> listarTodasConsultasAceptada();
 	
 	List<DTConsulta> listarConsultasDiaConsultaAceptadas(String nombreDiaConsulta);
 	List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta);

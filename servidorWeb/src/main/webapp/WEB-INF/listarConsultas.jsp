@@ -62,7 +62,7 @@
 						
 						<div class="list-group list-group-flush border-bottom-0">
 							<% for (DTConsulta c : consultas){ %>
-								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(c.getNombreDia(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+								<a href ="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
 									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
 										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 												<i class="bi bi-clipboard2-pulse text-secondary flex-shrink-0" style="font-size:5rem;"></i>

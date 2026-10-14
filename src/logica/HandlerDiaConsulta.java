@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
+import datatypes.DTDiaConsultaDetallado;
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;
@@ -49,7 +50,14 @@ public class HandlerDiaConsulta {
 			
 		}
 		return dias;
-		
+	}
+	
+	public List<DTConsulta> getDTTodasConsultasAceptadas() {
+		List<DTConsulta> resultado = new ArrayList<>();
+		for (DiaConsulta d : diasConsulta.values()) {
+			resultado.addAll(d.getDTConsultasAceptadas());
+		}
+		return resultado;
 	}
 	
 	public boolean existeNombreConsulta(String nom) {

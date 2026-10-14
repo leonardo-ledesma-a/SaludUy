@@ -15,7 +15,7 @@
 		<% String imagenDia = (String) request.getAttribute("imagenDia"); %>
 		<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
 		<% String rol = (String) session.getAttribute("rol"); %>
-		<% String nickname = (String) session.getAttribute("usuarioLogueado"); %>
+		<% String nickname = (String) session.getAttribute("nickname"); %>
 		<% boolean esElMedico = nickname != null && "medico".equals(rol) &&  nickname.equals(consulta.getNicknameMedico()); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 		<title><%= consulta.getNombre() %> | SaludUy</title>

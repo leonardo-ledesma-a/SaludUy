@@ -13,6 +13,7 @@ import java.util.List;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
+import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
 
@@ -44,16 +45,23 @@ public class ConsultarDiaConsulta extends HttpServlet {
 			
 			String especialidad = request.getParameter("especialidad");
 			List<DTDiaConsulta> diasConsulta;			
+			List<DTConsulta> todasConsultas;
 			if (especialidad != null && !especialidad.isBlank()) {
+				//Esto es cuando se quiere filtrar los días de consulta por especialidad
 				diasConsulta = new ArrayList<>(ice.listarDiasPorEspecialidad(especialidad));
+				todasConsultas = new ArrayList<>(ice.listarConsultasPorEspecialidad(especialidad));
 				request.setAttribute("especialidadFiltro", especialidad);
 			} else {
+				//Esto es cuando se quiere todos los días de consulta del sistema
 				diasConsulta = new ArrayList<>(icdc.listarDiasConsultas());
+				todasConsultas = new ArrayList<>(icdc.listarTodasConsultasAceptada());
 			}
 			
 			diasConsulta.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 			request.setAttribute("diasConsulta", diasConsulta); //El jsp va a buscar la lista de los dias consulta con la clave diasConsulta
 			request.setAttribute("destinoEspecialidad", "/consultarDiaConsulta");
+			todasConsultas.sort(Comparator.comparing(DTConsulta::getNombreClinica).thenComparing(DTConsulta::getFecha)); //Ordena por clínicas y luego por orden de fecha
+			request.setAttribute("todasConsultas", todasConsultas);
 			request.getRequestDispatcher("/WEB-INF/listarDiasConsulta.jsp").forward(request,response); //Manda al jsp la info necesaria para mostrar
 
 		} else { //Si no es null es que quiero el detalle de un día de consulta en concreto

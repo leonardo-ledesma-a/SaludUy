@@ -17,10 +17,11 @@ public class DTConsulta {
 	private final String nicknameMedico;
 	private final EstadoConsulta estadoActual;
 	private final String nombreDia;
+	private final String nombreClinica;
 	private final String imagen;
 	
 
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual,String nombreDia, String imagen) {
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
@@ -33,6 +34,7 @@ public class DTConsulta {
 		this.nicknameMedico = nicknameMedico;
 		this.estadoActual= estadoActual;
 		this.nombreDia = nombreDia;
+		this.nombreClinica = nombreClinica;
 		this.imagen = imagen;
 	}
 	
@@ -83,6 +85,9 @@ public class DTConsulta {
 	}
 	public String getImagen() {
 		return this.imagen;
+	}
+	public String getNombreClinica() {
+		return this.nombreClinica;
 	}
 	@Override
 	public String toString() {

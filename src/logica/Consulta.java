@@ -76,7 +76,8 @@ public EstadoConsulta getEstadoActual() {
 		String nombreMedico = medico.getNombre();
 		String nicknameMedico = medico.getNickname();
 		String apellidoMedico = medico.getApellido();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre() , imagen);
+		String nombreClinica = diaConsulta.getNombreClinica();
+		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen);
 		return res;
 	}
 	

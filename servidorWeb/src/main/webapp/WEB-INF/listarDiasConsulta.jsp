@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="datatypes.DTDiaConsulta" %>
+<%@ page import="datatypes.DTConsulta" %>
 <%@ page import="java.net.URLEncoder" %>
 
 <!doctype html>
@@ -47,8 +48,8 @@
 						</div>
 					<% } %>	
 					
-					  	<!-- Lista de Especialidades -->
-						<jsp:include page="listarEspecialidades.jsp" />
+					<!-- Lista de Especialidades -->
+					<jsp:include page="listarEspecialidades.jsp" />
 				</nav>
 				
 				<!-- Columna central con el listado de Días de Consulta -->
@@ -85,21 +86,28 @@
 					
 				</main>
 				
-				<!-- Columna derecha que tiene las consultas asociadas -->
+				<!-- Columna derecha que tiene todas las consultas aceptadas asociadas a todos los días de consulta -->
 				<aside class="col-12 col-lg-3">
 					<div class="card">
 						<h2 class="card-header text-center">Consultas</h2>
 						
 						<div class="list-group list-group-flush">
-							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_24-08-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 240826">
-								<span>Cardiología 240826</span>
-							</a>
-							
-							<a href="consultarConsultaMedico.html" class="list-group-item list-group-item-action text-center">
-								<img src="../img/lunes_14-09-26.png" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="Cardiología 140926">
-								<span>Cardiología 140926</span>
-							</a>
+						<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("todasConsultas"); %>
+							<% for (DTConsulta c : consultas) { %>
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(c.getNombreDia(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+									<div class="d-flex align-items-center justify-content-center mx-auto mb-2" style="width:64px; height:64px;">
+										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
+											<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:4rem;"></i>
+										<% } else { %>
+											<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= c.getNombre() %>">
+										<% } %>
+									</div>
+									<div>
+										<h3 class="h6 mb-1 fw-semibold"><%= c.getNombre() %></h3>
+										<p class="mb-0 text-secondary small"><%= c.getNombreClinica() %></p>
+									</div>
+								</a>
+							<% } %>
 						</div>
 					</div>
 				</aside>

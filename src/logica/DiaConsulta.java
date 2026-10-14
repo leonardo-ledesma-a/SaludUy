@@ -102,6 +102,7 @@ public List<DTConsulta> getDTConsultasAceptadas(){
 	}
 	return res;
 }
+
 public List<DTConsulta> getDTConsultasIngresadas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : consultas.values()) {
@@ -109,6 +110,10 @@ public List<DTConsulta> getDTConsultasIngresadas(){
 		res.add(consulta.getDTConsulta());
 	}
 	return res;
+}
+
+public String getNombreClinica() {
+	return clinica.getNombre();
 }
 
 

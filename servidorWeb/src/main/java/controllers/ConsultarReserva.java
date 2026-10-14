@@ -50,7 +50,7 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
-		String nickname = (session == null) ? null : (String) session.getAttribute("usuarioLogueado");
+		String nickname = (session == null) ? null : (String) session.getAttribute("nickname");
 		
 		if (rol == null) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
@@ -87,7 +87,8 @@ public class ConsultarReserva extends HttpServlet {
 		request.setAttribute("especialidades", especialidades);
 		request.setAttribute("reserva", reserva);
 		request.setAttribute("consulta", consulta);
-	}
+		request.getRequestDispatcher("/WEB-INF/consultarReserva.jsp").forward(request, response);
+}
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)

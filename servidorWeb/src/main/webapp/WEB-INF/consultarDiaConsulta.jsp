@@ -93,12 +93,12 @@
 				
 				<!-- Columna derecha que tiene las consultas asociadas -->
 				<aside class="col-12 col-lg-3">
-					<div class="card">
+					<div class="card mb-3" >
 						<h2 class="card-header text-center">Consultas</h2>
 						
-						<div class="list-group list-group-flush">
+						<div class="list-group list-group-flush border-bottom-0">
 							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
 									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 									<% } else { %>
@@ -108,6 +108,15 @@
 								</a>
 							<% } %>
 						</div>
+						
+						<!-- Botón para crear una consulta -->
+						<% if ("medico".equals(rol)) { %>
+							<div class="card-body">
+								<div class="d-grid">
+									<a href="<%= request.getContextPath() %>/altaConsulta" class="btn btn-default"> Crear Consulta</a>
+								</div>
+							</div>
+						<% } %>
 					</div>
 				</aside>
 			</div>

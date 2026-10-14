@@ -111,8 +111,8 @@ boolean perfilDeSiMismo = Boolean.TRUE.equals(
     				<%} %>
 					</div>
 				<div class="text-center mt-4">
-					<!-- LA idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar las clinicas(es un volver inteligente) -->
-					<a href="<%= request.getContextPath() %>/ConsultarUsuario"
+					<!-- La idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar los usuarios (es un volver inteligente) -->
+					<a href="<%= request.getContextPath() %>/consultarUsuario"
 						class="btn btn-default px-5"> Volver </a>
 				</div>
 				</div>

@@ -29,7 +29,7 @@ import datatypes.DTReserva;
 /**
  * Servlet implementation class ConsultarUsuario
  */
-@WebServlet("/ConsultarUsuario")
+@WebServlet("/consultarUsuario")
 public class ConsultarUsuario extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorUsuario icu;

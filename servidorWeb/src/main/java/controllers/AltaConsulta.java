@@ -54,7 +54,7 @@ public class AltaConsulta extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		
-		String nickMedico = (String) request.getSession().getAttribute("nick");
+		String nickMedico = (String) request.getSession().getAttribute("nickname");
 		if (nickMedico == null)
 		{
 			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
@@ -70,7 +70,7 @@ public class AltaConsulta extends HttpServlet {
 		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		try {
 			icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, img);
-			response.sendRedirect("/html/main.jsp");
+			response.sendRedirect("WEB-INF/main.jsp");
 		}
 		catch (FechaNoCoincideException e) {
 			request.setAttribute("error", e.getMessage());

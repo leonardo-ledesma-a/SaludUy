@@ -65,7 +65,7 @@ public class AltaDiaConsulta extends HttpServlet {
 		IControladorDiaConsulta icdc = fab.getIControladorDiaConsulta();
 		try {
 		icdc.altaDiaConsulta(nombre, desc, dia, horaIni, c, esp, img);
-		response.sendRedirect("/html/main.jsp");
+		response.sendRedirect(request.getContextPath() + "/inicio");
 		}
 		catch (DiaConsultaRepetidoException e) {
 			request.setAttribute("error", e.getMessage());

@@ -53,13 +53,20 @@ public class AltaConsulta extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		String nombre = request.getParameter("nombreConsulta");
-		LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
-		int nroSala = Integer.parseInt(request.getParameter("numSala"));
-		int nroDisp = Integer.parseInt(request.getParameter("nroDisp"));
+
 		String nickMedico = request.getSession().getId();
-		String nomDiaConsulta = request.getParameter("nomDiaConsulta");
-		String img = request.getParameter("imagen");
+		if (nickMedico == null)
+		{
+			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+		}
+		else 
+		{
+			String nombre = request.getParameter("nombreConsulta");
+			LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
+			int nroSala = Integer.parseInt(request.getParameter("numSala"));
+			int nroDisp = Integer.parseInt(request.getParameter("nroDisp"));
+			String nomDiaConsulta = request.getParameter("nomDiaConsulta");
+			String img = request.getParameter("imagen");
 		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		try {
 			icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, img);
@@ -76,6 +83,7 @@ public class AltaConsulta extends HttpServlet {
 		catch (ConsultaRepetidaException e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("/html/altaConsulta.jsp").forward(request, response);
+		}
 		}
 	}
 

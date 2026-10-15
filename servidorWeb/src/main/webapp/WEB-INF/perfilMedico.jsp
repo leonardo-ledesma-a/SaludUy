@@ -164,9 +164,7 @@ boolean perfilDeSiMismo = Boolean.TRUE.equals(
 
 				<% } %>	
 				<div class="text-center mt-4">
-					<!-- La idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar los usuarios (es un volver inteligente) -->
-					<a href="<%= request.getContextPath() %>/consultarUsuario"
-						class="btn btn-default px-5"> Volver </a>
+					<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
 				</div>
 			</div>
 		</div>

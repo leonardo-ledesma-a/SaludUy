@@ -85,7 +85,7 @@
 							
 							<!-- Botón de volver -->
 							<div class="d-grid mt-3">
-								<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-default"> Volver </a>
+								<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
 							</div>
 						</div>
 					</article>

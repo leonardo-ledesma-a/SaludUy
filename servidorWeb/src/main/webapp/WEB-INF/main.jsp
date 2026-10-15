@@ -89,74 +89,78 @@
 		   		
 		   		<!-- Consultas del médico -->
 			   	<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
-			   	<% if (consultas != null && !consultas.isEmpty()) { %>
 			   		<div class="card">
 		   				<h2 class="card-header text-center">Mis Consultas</h2>
-		   				<div class="table-responsive">
-		   					<table class="table table-striped table-hover align-middle mb-0">
-								<thead class="table-light">
-									<tr>
-										<th>Foto</th>
-										<th>Consulta</th>
-										<th>Fecha de Consulta</th>
-										<th>Número de Sala</th>
-										<th>Estado</th>
-										<th></th>
-									</tr>
-								</thead>
-								<tbody>
-								<% for (DTConsulta c : consultas) { %>
-									<tr>
-										<td><img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="avatar"></td>
-										<td><%= c.getNombre() %></td>
-										<td><%= c.getFecha().format(formato) %></td>
-										<td><%= c.getNumSala() %></td>
-										<td><%= c.getEstadoActual() %></td>
-										<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
-									</tr>
-								<% } %>
-								</tbody>
-							</table>
-						</div>
+		   				<% if (consultas != null && !consultas.isEmpty()) { %>
+			   				<div class="table-responsive">
+			   					<table class="table table-striped table-hover align-middle mb-0">
+									<thead class="table-light">
+										<tr>
+											<th>Foto</th>
+											<th>Consulta</th>
+											<th>Fecha de Consulta</th>
+											<th>Número de Sala</th>
+											<th>Estado</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+									<% for (DTConsulta c : consultas) { %>
+										<tr>
+											<td><img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="avatar"></td>
+											<td><%= c.getNombre() %></td>
+											<td><%= c.getFecha().format(formato) %></td>
+											<td><%= c.getNumSala() %></td>
+											<td><%= c.getEstadoActual() %></td>
+											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+										</tr>
+									<% } %>
+									</tbody>
+								</table>
+							</div>
+						<% } else { %>
+							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay consultas</div>
+						<% } %>
 					</div>
-			   	<% } %>
 			   		
 		   	<!-- Perfil del paciente -->
 			<% } else if ("paciente".equals(rol)) { %>
 			
 		   		<!-- Reservas del paciente -->
 		   		<% List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas"); %>
-		   		<% if (reservas != null && !reservas.isEmpty()) {%>
 		   			<div class="card">
-		   				<h2 class="card-header">Mis Reservas</h2>
-		   				<div class="table-responsive">
-		   					<table class="table table-striped table-hover align-middle mb-0">
-								<thead class="table-light">
-									<tr>
-										<th>Consulta</th>
-										<th>Fecha de Reserva</th>
-										<th>Número de Paciente</th>
-										<th>Costo</th>
-										<th></th>
-									</tr>
-								</thead>
-								<tbody>
-								<% for (DTReserva r : reservas) { %>
-									<tr>
-										<td><%= r.getNombreConsulta() %></td>
-										<td><%= r.getFecha().format(formato) %></td>
-										<td><%= r.getNroPaciente() %></td>
-										<td>$<%= String.format("%.2f", r.getCosto()) %></td>
-										<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>"><i class="bi bi-eye"></i></a></td>
-									</tr>
-								<% } %>
-								</tbody>
-							</table>
-						</div>
+		   				<h2 class="card-header text-center">Mis Reservas</h2>
+		   				<% if (reservas != null && !reservas.isEmpty()) {%>
+			   				<div class="table-responsive">
+			   					<table class="table table-striped table-hover align-middle mb-0">
+									<thead class="table-light">
+										<tr>
+											<th>Consulta</th>
+											<th>Fecha de Reserva</th>
+											<th>Número de Paciente</th>
+											<th>Costo</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+									<% for (DTReserva r : reservas) { %>
+										<tr>
+											<td><%= r.getNombreConsulta() %></td>
+											<td><%= r.getFecha().format(formato) %></td>
+											<td><%= r.getNroPaciente() %></td>
+											<td>$<%= String.format("%.2f", r.getCosto()) %></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>"><i class="bi bi-eye"></i></a></td>
+										</tr>
+									<% } %>
+									</tbody>
+								</table>
+							</div>
+						<% } else { %>
+							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay reservas</div>
+						<% } %>
 					</div>
 				<% } %>
 			</div>
-			<% } %>
 		</div>
 	</div>
 	

@@ -15,13 +15,11 @@
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
-		<!-- HEADER -->
-  		<jsp:include page="header.jsp" />
 
 	</head>
 	<body>
-	
-	
+		<!-- HEADER -->
+  		<jsp:include page="header.jsp" />
   		
   		<div class="container-fluid my-5">
   			<div class="row g-4">
@@ -59,27 +57,31 @@
 						
 						<% List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
 						<div class="list-group list-group-flush border-bottom-0">
-							<% for (DTDiaConsulta d : diasConsulta){ %>
-								<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(d.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
-										<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
-												<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:5rem;"></i>
-										<% } else { %>
-											<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= d.getNombre() %>">
-										<% } %>
-									</div>
-									<div>
-										<h3 class="h6 mb-1 fw-semibold"><%= d.getNombre() %></h3>
-										<p class="mb-1 text-secondary"><%= d.getClinica() %></p>
-										<p class="mb-0 text-secondary small"><%= d.getDescripcion() %></p>
-									</div>
-								</a>
+							<% if (diasConsulta != null && !diasConsulta.isEmpty()) { %>
+								<% for (DTDiaConsulta d : diasConsulta){ %>
+									<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(d.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+										<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
+											<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
+													<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:5rem;"></i>
+											<% } else { %>
+												<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= d.getNombre() %>">
+											<% } %>
+										</div>
+										<div>
+											<h3 class="h6 mb-1 fw-semibold"><%= d.getNombre() %></h3>
+											<p class="mb-1 text-secondary"><%= d.getClinica() %></p>
+											<p class="mb-0 text-secondary small"><%= d.getDescripcion() %></p>
+										</div>
+									</a>
+								<% } %>
+							<% } else { %>
+								<div class="list-group-item text-secondary text-center mt-3">No hay días de consulta</div>
 							<% } %>
 						</div>
 						<div class="card-body">
 							<!-- Botón de volver -->
 							<div class="d-grid">
-								<a href="<%= request.getContextPath() %>/inicio" class="btn btn-default"> Volver </a>
+								<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
 							</div>
 						</div>
 					</article>
@@ -93,20 +95,24 @@
 						
 						<div class="list-group list-group-flush">
 						<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("todasConsultas"); %>
-							<% for (DTConsulta c : consultas) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(c.getNombreDia(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
-									<div class="d-flex align-items-center justify-content-center mx-auto mb-2" style="width:64px; height:64px;">
-										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
-											<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:4rem;"></i>
-										<% } else { %>
-											<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= c.getNombre() %>">
-										<% } %>
-									</div>
-									<div>
-										<h3 class="h6 mb-1 fw-semibold"><%= c.getNombre() %></h3>
-										<p class="mb-0 text-secondary small"><%= c.getNombreClinica() %></p>
-									</div>
-								</a>
+							<% if (consultas != null && !consultas.isEmpty()) { %>
+								<% for (DTConsulta c : consultas) { %>
+									<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(c.getNombreDia(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
+										<div class="d-flex align-items-center justify-content-center mx-auto mb-2" style="width:64px; height:64px;">
+											<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
+												<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:4rem;"></i>
+											<% } else { %>
+												<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= c.getNombre() %>">
+											<% } %>
+										</div>
+										<div>
+											<h3 class="h6 mb-1 fw-semibold"><%= c.getNombre() %></h3>
+											<p class="mb-0 text-secondary small"><%= c.getNombreClinica() %></p>
+										</div>
+									</a>
+								<% } %>
+							<% } else { %>
+								<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay consultas</div>
 							<% } %>
 						</div>
 					</div>

@@ -16,10 +16,10 @@
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
-		<!-- HEADER -->
-  		<jsp:include page="header.jsp" />
 	</head>
 	<body>
+		<!-- HEADER -->
+  		<jsp:include page="header.jsp" />
   		<div class="container-fluid my-5">
   			<div class="row g-4">
   				<!-- Columna izquierda para las especialidades y operaciones del Usuario-->
@@ -97,15 +97,19 @@
 						<h2 class="card-header text-center">Consultas</h2>
 						
 						<div class="list-group list-group-flush border-bottom-0">
-							<% for (DTConsulta c : dia.getConsultas()) { %>
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
-									<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
-										<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
-									<% } else { %>
-										<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
-									<% } %>
-									<span><%= c.getNombre() %></span>
-								</a>
+							<% if (dia.getConsultas() != null && !dia.getConsultas().isEmpty()) { %>
+								<% for (DTConsulta c : dia.getConsultas()) { %>
+									<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
+										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
+											<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
+										<% } else { %>
+											<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
+										<% } %>
+										<span><%= c.getNombre() %></span>
+									</a>
+								<% } %>
+							<% } else { %>
+								<div class="list-group-item text-secondary text-center mt-3">No hay consultas</div>
 							<% } %>
 						</div>
 						

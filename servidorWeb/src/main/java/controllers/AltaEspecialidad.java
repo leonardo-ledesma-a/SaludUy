@@ -55,7 +55,7 @@ public class AltaEspecialidad extends HttpServlet {
 			return;
 		}
 		
-		String nombreEspecialidad = request.getParameter("nombreEspecialidad");
+		String nombreEspecialidad = request.getParameter("nombreEspecialidad").trim();
 		float costo = Float.parseFloat(request.getParameter("porcentajeAdicional"));
 		IControladorEspecialidad ice = Fabrica.getInstance().getIControladorEspecialidad();
 		

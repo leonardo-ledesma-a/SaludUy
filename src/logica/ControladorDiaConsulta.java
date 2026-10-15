@@ -41,16 +41,22 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDia);
-		DTDiaConsultaDetallado dtdc = dc.getDTDiaConsultaDetallado();
-		return dtdc;
+		if (dc != null) {
+			DTDiaConsultaDetallado dtdc = dc.getDTDiaConsultaDetallado();
+			return dtdc;
+		}
+		return null;
 	}
 	
 	@Override
 	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(String nombreDia) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dc = hdc.getDiaConsulta(nombreDia);
-		DTDiaConsultaDetallado dtdc = dc.getDTDiaConsultaDetalladoConsultasAceptadas();
-		return dtdc;
+		if (dc != null) {
+			DTDiaConsultaDetallado dtdc = dc.getDTDiaConsultaDetalladoConsultasAceptadas();
+			return dtdc;
+		}
+		return null;
 	}
 	
 	@Override

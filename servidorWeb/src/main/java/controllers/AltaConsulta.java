@@ -20,6 +20,8 @@ import excepciones.MedicoNoTieneEspecialidadException;
 import logica.IControladorDiaConsulta;
 import logica.Fabrica;
 import datatypes.DTDiaConsulta;
+
+import java.util.Comparator;
 import java.util.List;
 /**
  * Servlet implementation class AltaConsulta
@@ -52,6 +54,7 @@ public class AltaConsulta extends HttpServlet {
 		
 		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
+		lista.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 		String nombreDiaURL = request.getParameter("nombreDia");
 		request.setAttribute("diasConsulta", lista);
 		request.setAttribute("nomDiaConsulta", nombreDiaURL);
@@ -85,6 +88,7 @@ public class AltaConsulta extends HttpServlet {
 		if (img != null && img.getSize() > 0) {
 			String nombreOriginal = img.getSubmittedFileName();
 			int punto = nombreOriginal.lastIndexOf(".");
+			//Se fija que el archivo subido tenga un punto
 			if (punto < 0) {
 				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Formato no permitido.");
 				return;

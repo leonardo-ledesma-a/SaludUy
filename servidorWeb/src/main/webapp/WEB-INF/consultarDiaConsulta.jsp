@@ -113,7 +113,7 @@
 						<% if ("medico".equals(rol)) { %>
 							<div class="card-body">
 								<div class="d-grid">
-									<a href="<%= request.getContextPath() %>/altaConsulta" class="btn btn-default"> Crear Consulta</a>
+									<a href="<%= request.getContextPath() %>/altaConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>" class="btn btn-default"> Crear Consulta</a>
 								</div>
 							</div>
 						<% } %>

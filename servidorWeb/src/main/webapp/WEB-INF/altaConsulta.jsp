@@ -1,5 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@page import="java.util.*" %>
+<%@page import="datatypes.DTDiaConsulta" %>
+<%@page import="datatypes.DiaSemana" %>
+
 <!DOCTYPE html>
 <html lang="es-UY">
 
@@ -8,6 +12,7 @@
 
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<title>Alta Consulta | SaludUy</title>
 
 <!-- LINK PARA USAR BOOTSTRAP -->
 <link
@@ -24,13 +29,14 @@
 	<jsp:include page="header.jsp"/>
 </head>
 <body>
-<%@page import="java.util.*" %>
-<%@page import="datatypes.DTDiaConsulta" %>
-<%@page import="datatypes.DiaSemana" %>
 <% 
 	List<DTDiaConsulta> lista = (List<DTDiaConsulta>) request.getAttribute("diasConsulta");
 %>
-
+<% String diaSeleccionado = (String) request.getAttribute("nomDiaConsulta"); %>
+<% if (diaSeleccionado == null) { %>
+	<!-- Me tengo que fijar si vengo de un forward del detalle del día de consulta o de un POST fallido -->
+	<% diaSeleccionado = request.getParameter("nomDiaConsulta"); %>
+<% } %>
 
   <div class="container py-5 position-relative">
     <div class="row justify-content-center">
@@ -64,7 +70,7 @@
     <option value="">Seleccione un día de consulta</option>
     <% if (lista != null) {
         for (DTDiaConsulta dt : lista) { %>
-            <option value="<%= dt.getNombre() %>">
+            <option value="<%= dt.getNombre() %>" <%= dt.getNombre().equals(diaSeleccionado) ? "selected" : ""%>>
                 <%= dt.getNombre() %>
             </option>
     <%  }
@@ -98,7 +104,7 @@
               </div>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <a href="mainMedico.html" class="btn btn-default">Cancelar</a>
+                <button type="button" class="btn btn-default" onclick="history.back()">Cancelar</button>
                 <button type="submit" class="btn btn-default">Dar de alta</button>
               </div>
             </form>

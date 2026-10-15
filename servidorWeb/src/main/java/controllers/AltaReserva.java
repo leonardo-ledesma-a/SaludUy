@@ -1,0 +1,64 @@
+package controllers;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+import logica.Fabrica;
+import logica.IControladorDiaConsulta;
+import datatypes.DTDiaConsulta;
+import java.time.LocalDate;
+
+/**
+ * Servlet implementation class AltaReserva
+ */
+@WebServlet("/altaReserva")
+public class AltaReserva extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public AltaReserva() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta(); 
+		request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
+		
+		//ME FIJO SI SE SELECCIONA EL DIA
+		String dia = request.getParameter("dia");
+		if (dia != null && !dia.isEmpty()) {
+			request.setAttribute("diaElegido", dia);
+			request.setAttribute("consultas", icdc.listarConsultasDiaConsultaAceptadasConCupo(dia));
+		}
+		
+		//ME FIJO SI SE SELECCIONA CONSULTA
+		String consulta = request.getParameter("consulta");
+		if (consulta != null && !consulta.isEmpty()) {
+			request.setAttribute("consultaElegida", consulta);
+		}
+		request.getRequestDispatcher("WEB-INF/altaReserva.jsp").forward(request, response);
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String dia = request.getParameter("dia");
+		String consulta = request.getParameter("consulta");
+		LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
+		
+		
+		
+	}
+
+}

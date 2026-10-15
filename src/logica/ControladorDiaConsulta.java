@@ -72,7 +72,16 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	}
 	return null;
 	}
-
+	
+	@Override
+	public List<DTConsulta> listarConsultasDiaConsultaAceptadasConCupo(String nombreDiaConsulta){
+		HandlerDiaConsulta dtc = HandlerDiaConsulta.getInstance();
+		DiaConsulta dc = dtc.getDiaConsulta(nombreDiaConsulta);
+		if (dc != null) {
+		return (dc.getDTConsultasAceptadasConCupo());
+	}
+	return null;
+	}
 	
 	/*@Override
 	public int seleccionarPacienteConsulta(String nicknameP,String nombreC,String nombreDC) {

@@ -25,6 +25,7 @@ public interface IControladorDiaConsulta {
 	List<DTConsulta> listarTodasConsultasAceptada();
 	
 	List<DTConsulta> listarConsultasDiaConsultaAceptadas(String nombreDiaConsulta);
+	List<DTConsulta> listarConsultasDiaConsultaAceptadasConCupo(String nombreDiaConsulta);
 	List<DTConsulta> listarConsultasDiaConsultaIngresadas(String nombreDiaConsulta);
 	List<DTConsulta> listarConsultasDiaConsulta(String nombreDiaConsulta);
 	

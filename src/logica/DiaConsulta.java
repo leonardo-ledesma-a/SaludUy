@@ -103,6 +103,16 @@ public List<DTConsulta> getDTConsultasAceptadas(){
 	return res;
 }
 
+public List<DTConsulta> getDTConsultasAceptadasConCupo(){
+	List<DTConsulta> res = new ArrayList<>();
+	for (Consulta consulta : consultas.values()) {
+		DTConsulta cons = consulta.getDTConsulta();
+		if(cons.getEstadoActual() == EstadoConsulta.Aceptada && cons.getNroDisp() > 0)
+		res.add(consulta.getDTConsulta());
+	}
+	return res;
+}
+
 public List<DTConsulta> getDTConsultasIngresadas(){
 	List<DTConsulta> res = new ArrayList<>();
 	for (Consulta consulta : consultas.values()) {

@@ -47,7 +47,7 @@
                  </div>
                  
                  <% if (request.getAttribute("error") != null) { %>
-  				 <div class="alert alert-danger" role="alert">
+  				 <div class="text-danger">
   				 	<%= request.getAttribute("error") %>
   				 </div>
 				<% } %>
@@ -61,7 +61,7 @@
               </form>
             
           <p>¿No está registrado?</p>
-          <p><a href="<%= request.getContextPath() %>/registrarPaciente"> Registrarse como Paciente</a> / <a href="registrarMedico.jsp">Registrarse como Médico</a></p>
+          <p><a href="<%= request.getContextPath() %>/registrarUsuario?rol=paciente"> Registrarse como Paciente</a> / <a href="<%= request.getContextPath() %>/registrarUsuario?rol=medico">Registrarse como Médico</a></p>
 
         </div>
       </div>

@@ -7,8 +7,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+import jakarta.servlet.http.HttpSession;
+
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
+import logica.IControladorUsuario;
 import datatypes.DTDiaConsulta;
 import java.time.LocalDate;
 
@@ -18,12 +21,15 @@ import java.time.LocalDate;
 @WebServlet("/altaReserva")
 public class AltaReserva extends HttpServlet {
 	private static final long serialVersionUID = 1L;
+	private IControladorUsuario icu;
+	private IControladorDiaConsulta icdc;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AltaReserva() {
-        super();
+    	IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
+		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         // TODO Auto-generated constructor stub
     }
 
@@ -31,8 +37,8 @@ public class AltaReserva extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta(); 
 		request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
+		
 		
 		//ME FIJO SI SE SELECCIONA EL DIA
 		String dia = request.getParameter("dia");
@@ -53,9 +59,11 @@ public class AltaReserva extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String dia = request.getParameter("dia");
+		HttpSession sesion = request.getSession(false);
 		String consulta = request.getParameter("consulta");
 		LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
+		float costo = icdc.seleccionarConsulta(consulta).getCosto();
+		String nickname = (String) sesion.getAttribute("nickname");
 		
 		
 		

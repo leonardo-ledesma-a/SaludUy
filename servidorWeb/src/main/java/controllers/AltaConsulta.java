@@ -70,19 +70,19 @@ public class AltaConsulta extends HttpServlet {
 		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		try {
 			icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, img);
-			response.sendRedirect("WEB-INF/main.jsp");
+			
 		}
 		catch (FechaNoCoincideException e) {
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
+			response.sendRedirect("altaConsulta");
 		}
 		catch (MedicoNoTieneEspecialidadException e){
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
+			response.sendRedirect("altaConsulta");
 		}
 		catch (ConsultaRepetidaException e) {
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("WEB-INF/altaConsulta.jsp").forward(request, response);
+			response.sendRedirect("altaConsulta");
 		}
 		}
 	}

@@ -69,7 +69,7 @@ public class AltaDiaConsulta extends HttpServlet {
 		}
 		catch (DiaConsultaRepetidoException e) {
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
+			response.sendRedirect("altaDiaConsulta");
 		}
 	}
 }

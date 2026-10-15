@@ -65,7 +65,7 @@
 					<article class="card mb-3">
 						<div class="card-header text-center position-relative">
 							<h1><%= consulta.getNombre() %></h1>
-							<% if ("paciente".equals(rol)) { %>
+							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
 								<a href="<%= request.getContextPath() %>/altaReserva" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</a>
 							<% } %>
 						</div>

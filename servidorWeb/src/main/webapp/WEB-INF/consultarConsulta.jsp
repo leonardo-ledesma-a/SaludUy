@@ -126,7 +126,7 @@
 								</table>
 							</section>
 							
-					<% } else if(rol.equals("paciente")) { %>
+					<% } else if (rol.equals("paciente")) { %>
 							<% DTReserva miReserva = (DTReserva) request.getAttribute("miReserva"); %>
 							<% if (miReserva == null) { %>
 								<!-- No se muestra nada porque el paciente no tiene reserva en esa consulta -->

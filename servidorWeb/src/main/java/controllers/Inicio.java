@@ -5,6 +5,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import logica.Fabrica;
+import logica.IControladorEspecialidad;
+import logica.IControladorUsuario;
+import datatypes.DTPaciente;
+import datatypes.DTMedico;
 
 import java.io.IOException;
 
@@ -12,13 +18,15 @@ import java.io.IOException;
 @WebServlet("/inicio")
 public class Inicio extends HttpServlet {
 	private static final long serialVersionUID = 1L;
+	private IControladorEspecialidad ice;
+	private IControladorUsuario icu;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public Inicio() {
-        super();
-        // TODO Auto-generated constructor stub
+    	ice = Fabrica.getInstance().getIControladorEspecialidad();
+    	icu = Fabrica.getInstance().getIControladorUsuario();
     }
 
 	/**
@@ -27,15 +35,32 @@ public class Inicio extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 		//PARA PROBAR DISTINTOS ROLES
-		String rol = request.getParameter("rol");
-		if (rol != null) {
-		    request.getSession().setAttribute("rol", rol);
+		HttpSession session = request.getSession(false);
+		String rol = (session == null) ? null : (String) session.getAttribute("rol");
+		
+		//Visitante
+		if (rol == null) {
+			request.setAttribute("especialidades", ice.getNombreEspecialidades());
+			
+		//Paciente
+		} else { 
+			String nickname = (String) session.getAttribute("nickname");
+			if ("paciente".equals(rol)){
+
+				DTPaciente paciente = (DTPaciente) icu.seleccionarUsuario(nickname);
+				request.setAttribute("reservas", paciente.getReservas());
+				
+			//Médico
+			} else if ("medico".equals(rol)) {
+				DTMedico medico = (DTMedico) icu.seleccionarUsuario(nickname);
+				request.setAttribute("consultas", medico.getConsultas());
+			}
 		}
-		//PARA PROBAR DISTINTOS ROLES
+		
 		
 		
 		//ESTO VA SI O SI
-		request.getRequestDispatcher("WEB-INF/main.jsp").forward(request, response); //LE DESPACHAMOS AL MAIN JSP LA INFO Y Q EL MANEJE
+		request.getRequestDispatcher("/WEB-INF/main.jsp").forward(request, response); //LE DESPACHAMOS AL MAIN JSP LA INFO Y Q EL MANEJE
 	}
 
 	/**

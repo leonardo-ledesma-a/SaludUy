@@ -95,8 +95,6 @@
         		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
           			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
-        			<a class="btn btn-default me-2" href="<%= request.getContextPath() %>/inicio?rol=paciente">Paciente</a>
-					<a class="btn btn-default" href="<%= request.getContextPath() %>/inicio?rol=medico">Médico</a>
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
         			<form class="d-flex w-100" style="max-width: 600px;" role="search">
           			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">

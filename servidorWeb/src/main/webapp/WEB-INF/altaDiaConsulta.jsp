@@ -103,8 +103,8 @@
               </div>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <a href="mainMedico.html" class="btn btn-default">Cancelar</a>
                 <button type="submit" class="btn btn-default">Dar de alta</button>
+                <button type="button" class="btn btn-default" onclick="history.back()">Cancelar</button>
               </div>
             </form>
           </div>

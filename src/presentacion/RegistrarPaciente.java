@@ -4,7 +4,6 @@ import javax.swing.JInternalFrame;
 
 
 import excepciones.UsuarioRepetidoException;
-import excepciones.ContrasenaIncorrectaException;
 import logica.IControladorUsuario;
 
 import javax.swing.JLabel;
@@ -104,6 +103,18 @@ public class RegistrarPaciente extends JInternalFrame {
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
+        //Validar contraseñas
+        boolean contrasenaValida = contrasena.equals(confirmacionContrasena);
+
+        if (!contrasenaValida) {
+            JOptionPane.showMessageDialog(
+                RegistrarPaciente.this,
+                "Las contraseñas no coinciden.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
         
         //Validar y crear paciente
         try {
@@ -117,6 +128,7 @@ public class RegistrarPaciente extends JInternalFrame {
         	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
 
     	}
+
     	}
     	
     }

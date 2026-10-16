@@ -3,7 +3,6 @@ package presentacion;
 import javax.swing.JInternalFrame;
 
 import excepciones.UsuarioRepetidoException;
-import excepciones.ContrasenaIncorrectaException;
 import logica.IControladorUsuario;
 import logica.IControladorEspecialidad;
 import datatypes.Mes;
@@ -98,6 +97,7 @@ public class RegistrarMedico extends JInternalFrame{
         JOptionPane.showMessageDialog(null, "El porcentaje adicional debe ser un número.", "Error de formato", JOptionPane.ERROR_MESSAGE);
         return;
         }
+        
         boolean contrasenaValida = contrasena.equals(confirmacionContrasena);
 
         if (!contrasenaValida) {

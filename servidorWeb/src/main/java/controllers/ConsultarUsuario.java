@@ -93,7 +93,7 @@ public class ConsultarUsuario extends HttpServlet {
 					}
 				}
 				request.setAttribute("consultasAceptadas", consultasAceptadas);
-				request.getRequestDispatcher("/WEB-INF/perfilMedico.jsp").forward(request, response);
+				request.getRequestDispatcher("/perfil").forward(request, response);
 			}
 			else {
 				if(perfilDeSiMismo) {
@@ -107,7 +107,7 @@ public class ConsultarUsuario extends HttpServlet {
 					}
 					request.setAttribute("reservas", idsReserva);
 					}
-				request.getRequestDispatcher("/WEB-INF/perfilPaciente.jsp").forward(request, response);
+				request.getRequestDispatcher("/perfil").forward(request, response);
 			}
 		}
 }

@@ -8,16 +8,6 @@
 <body>
 	<%	String rol = (String) session.getAttribute("rol");
 		String foto = (String) session.getAttribute("foto");
-		
-		//SOLO PARA EL CASO DE PRUEBA-----------
-		if (foto == null) {
-			if ("medico".equals(rol)){
-				foto="/img/defaultIconMedico.png";
-				} else {
-				foto="/img/defaultIcon.jpg";
-			}
-		}
-		//--------------------------------------
 	%>
 
 	<%	if ("medico".equals(rol)) {

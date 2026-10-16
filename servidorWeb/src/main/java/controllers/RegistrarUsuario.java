@@ -13,6 +13,7 @@ import logica.IControladorEspecialidad;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import datatypes.Mes;
@@ -29,6 +30,8 @@ import excepciones.UsuarioRepetidoException;
 @MultipartConfig(maxFileSize = 5 * 1024 * 1024)
 public class RegistrarUsuario extends HttpServlet {
 	
+	private static final String defaultImgMed = "img/defaultMedico.jpg";
+	private static final String defaultImgPac = "img/defaultPaciente.jpg";
 	private IControladorUsuario ICU;
 	private IControladorEspecialidad ICE;
 	private static final long serialVersionUID = 1L;
@@ -90,6 +93,7 @@ public class RegistrarUsuario extends HttpServlet {
 			ruta = "img/" + nombreArchivo;
 			String rutaCarpeta = getServletContext().getRealPath("/img");
 		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
+		    
 		}
 		
 	
@@ -98,6 +102,9 @@ public class RegistrarUsuario extends HttpServlet {
 		LocalDate fechaNac = LocalDate.parse(request.getParameter("fechaNac"));
 		String ci = request.getParameter("ci");
 		String antecedentes = request.getParameter("antecedentes");
+		if (ruta == null){
+			ruta = defaultImgPac;
+		}
 		try {
 		//Doy de alta y redirijo hacia inicio
 		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, ruta);
@@ -115,19 +122,15 @@ public class RegistrarUsuario extends HttpServlet {
 		
 		String nroRegistro = request.getParameter("nroReg");
 		Mes licencia = Mes.values()[Integer.parseInt(request.getParameter("meses"))];
-		String pagWeb = request.getParameter("web");
-		List<String> espSeleccioandas = new ArrayList<String>();
-		String[] espDisponibles = (String[]) request.getAttribute("listaEsp");
-		if (espDisponibles == null) {
-			espDisponibles = new String[0];
-		}
-		for (String esp: espDisponibles) {
-			if (request.getParameter("esp") != null) {espSeleccioandas.add(esp);}
-		}
+		String pagWeb = request.getParameter("linkWeb");
+		String[] marcadas = request.getParameterValues("especialidades");
+		List<String> espSeleccionadas = (marcadas != null) ? Arrays.asList(marcadas) : new ArrayList<>();
 		float porAdic = Float.parseFloat(request.getParameter("costo"));
-		
+		if (ruta == null){
+			ruta = defaultImgMed;
+		}
 		try {
-		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccioandas, contrasena, ruta);
+		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccionadas, contrasena, ruta);
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", rol);

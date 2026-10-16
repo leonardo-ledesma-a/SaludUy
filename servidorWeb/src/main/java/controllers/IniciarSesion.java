@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import logica.Fabrica;
 import logica.IControladorUsuario;
+import datatypes.DTUsuario;
 
 @WebServlet("/iniciarSesion")
 public class IniciarSesion extends HttpServlet {
@@ -29,6 +30,11 @@ public class IniciarSesion extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String nickname = request.getParameter("nickname");
 		String contrasena = request.getParameter("contrasena");
+		DTUsuario dtu = ICU.seleccionarUsuario(nickname);
+		String foto = null;
+		if (dtu != null) {
+			foto = dtu.getFoto();
+		}
 		
 		try {
 			
@@ -36,6 +42,7 @@ public class IniciarSesion extends HttpServlet {
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", rol);
+		sesion.setAttribute("foto", foto);
 		response.sendRedirect(request.getContextPath() + "/inicio");
 		
 		} catch (UsuarioContrasenaInvalidaException e) {

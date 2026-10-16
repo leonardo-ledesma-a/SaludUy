@@ -35,9 +35,16 @@
 	
 	<% String rol = (String) session.getAttribute("rol");%>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
-	<div class="m-3 mb-2">
-    	<a href="<%= request.getContextPath() %>/cargarDatos" class="btn btn-warning btn-sm">Cargar datos de prueba</a>
-    </div>
+	
+	<!-- Botón para cargar datos de prueba -->
+	<% Boolean datosCargados = (Boolean) Boolean.TRUE.equals(request.getAttribute("datosCargados")); %>
+	<% if (!datosCargados) { %>
+		<div class="m-3 mb-2">
+			<form action="<%= request.getContextPath() %>/cargarDatos" method="post">
+				<button type="submit" class="btn btn-warning btn-sm">Cargar datos de prueba</button>
+			</form>
+    	</div>
+    <% } %>
 	
 	<div class="container-fluid my-5">
   		<div class="row g-4">
@@ -68,10 +75,10 @@
   		<!-- BOTONES FLOTANTES para todos -->  		
   		<div class="col-12 col-lg-8">
 			<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-		      	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
-		       		<i class="bi-people-fill"></i>
-		       		<span>Lista De Usuarios</span>
-		       	</a>
+			   	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+			       	<i class="bi-people-fill"></i>
+			    	<span>Lista De Usuarios</span>
+			   	</a>
 		       
 		       	<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-tile botonera-btn-verde shadow-lg">
 		       		<i class="bi bi-calendar-fill"></i>

@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import logica.CargaDatos;
 import logica.Fabrica;
 import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
@@ -34,9 +35,9 @@ public class Inicio extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		//PARA PROBAR DISTINTOS ROLES
 		HttpSession session = request.getSession(false);
 		String rol = (session == null) ? null : (String) session.getAttribute("rol");
+		request.setAttribute("datosCargados", CargaDatos.estanCargados());
 		
 		//Visitante
 		if (rol == null) {

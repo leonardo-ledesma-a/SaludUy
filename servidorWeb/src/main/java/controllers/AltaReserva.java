@@ -9,10 +9,11 @@ import java.io.IOException;
 
 import jakarta.servlet.http.HttpSession;
 
+import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinCuposDisponiblesException;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorUsuario;
-import datatypes.DTDiaConsulta;
 import java.time.LocalDate;
 
 /**
@@ -64,8 +65,18 @@ public class AltaReserva extends HttpServlet {
 		LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
 		float costo = icdc.seleccionarConsulta(consulta).getCosto();
 		String nickname = (String) sesion.getAttribute("nickname");
-		
-		
+		try {
+			icu.altaReserva(nickname, consulta, fecha, costo);
+			response.sendRedirect(request.getContextPath() + "inicio");
+		} 
+		catch (PacienteYaTieneReservaException e){
+			request.setAttribute("error", e.getMessage());
+			request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
+		}
+		catch (SinCuposDisponiblesException e) {
+			request.setAttribute("error", e.getMessage());
+			request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
+		}
 		
 	}
 

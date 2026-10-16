@@ -7,14 +7,16 @@ public class DTClinica{
 	private final String sitioWeb;
 	private final float costoTicket;
 	private final float costoConsulta;
+	private final String foto;
 	public DTClinica(String nombre, String descripcion, String direccion, String sitioWeb, 
-			float costoTicket, float costoConsulta) {
+			float costoTicket, float costoConsulta, String foto) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.direccion = direccion;
 		this.sitioWeb = sitioWeb;
 		this.costoTicket = costoTicket;
 		this.costoConsulta = costoConsulta;
+		this.foto=foto;
 	}
 	public String getNombre() {
 		return nombre;
@@ -34,5 +36,8 @@ public class DTClinica{
 	public float getCostoConsulta() {
 		return costoConsulta;
 	};
+	public String getFoto() {
+		return foto;
+	}
 	
 };

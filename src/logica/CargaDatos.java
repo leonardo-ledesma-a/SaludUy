@@ -36,13 +36,12 @@ public class CargaDatos {
 	        ICE.crearEspecialidad("Traumatología", 18);
 
 	        //CLINICAS
-	        //FALTA AGREGARLES LAS IMAGENES PORQUE EL CONSTRUCTOR NO ACEPTA IMAGENES TODAVÍA
-	        ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/");
-	        ICC.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, "https://www.casmu.com.uy/");
-	        ICC.altaClinica("Médica Uruguaya", "Institución de asistencia médica", "Av. 8 de Octubre 2492", 280, 1050, "https://www.medicauruguaya.com.uy/");
-	        ICC.altaClinica("Asociación Española", "Institución de salud privada", "Bulevar Artigas 1525", 310, 1100, "https://www.asesp.com.uy/");
-	        ICC.altaClinica("Hospital Evangélico", "Centro de salud", "Bv. Artigas 1985", 250, 980, "https://www.hospitalevangelico.com/");
-	        ICC.altaClinica("Hospital de Clínicas", "Hospital universitario", "Av. Italia s/n", 180, 800, "https://www.hc.edu.uy/");
+	        ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
+	        ICC.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, "https://www.casmu.com.uy/", "CL02.jpeg");
+	        ICC.altaClinica("Médica Uruguaya", "Institución de asistencia médica", "Av. 8 de Octubre 2492", 280, 1050, "https://www.medicauruguaya.com.uy/", "CL03.jpeg");
+	        ICC.altaClinica("Asociación Española", "Institución de salud privada", "Bulevar Artigas 1525", 310, 1100, "https://www.asesp.com.uy/", null);
+	        ICC.altaClinica("Hospital Evangélico", "Centro de salud", "Bv. Artigas 1985", 250, 980, "https://www.hospitalevangelico.com/", "CL05.png");
+	        ICC.altaClinica("Hospital de Clínicas", "Hospital universitario", "Av. Italia s/n", 180, 800, "https://www.hc.edu.uy/", "CL06.jpg");
 
 	        //USUARIOS
 	        //MEDICOS

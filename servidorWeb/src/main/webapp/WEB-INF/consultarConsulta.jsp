@@ -106,6 +106,7 @@
 					<% } else if (esElMedico) { %>
 							<section class="card">
 								<h2 class="card-header text-center">Reservas</h2>
+								<% if (consulta.getReservas() != null && !consulta.getReservas().isEmpty()) { %>
 								<table class="table table-striped align-middle mb-0">
 									<thead class="table-light">
 										<tr>
@@ -125,6 +126,9 @@
 									</tbody>
 								</table>
 							</section>
+							<% } else { %>
+								<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay reservas</div>
+							<% } %>
 							
 					<% } else if (rol.equals("paciente")) { %>
 							<% DTReserva miReserva = (DTReserva) request.getAttribute("miReserva"); %>

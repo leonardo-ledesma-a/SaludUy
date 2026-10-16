@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.Arrays;
+
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
@@ -83,7 +85,8 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
-		String[] especialidades = ice.getNombreEspecialidades();
+		String[] especialidades = (String[]) ice.getNombreEspecialidades();
+		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("especialidades", especialidades);
 		request.setAttribute("reserva", reserva);
 		request.setAttribute("consulta", consulta);

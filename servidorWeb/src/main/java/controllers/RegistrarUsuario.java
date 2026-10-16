@@ -68,17 +68,24 @@ public class RegistrarUsuario extends HttpServlet {
 		String contrasena = request.getParameter("contrasena");
 
 		Part foto = request.getPart("foto");
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
 		String ruta = null;
 		//Si subió foto, la guardo en img/
-		if (foto != null && foto.getSize() > 0) {
-			String nombreOriginal = foto.getSubmittedFileName();
+		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
 			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
 			
 		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
 	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
-	                this.doGet(request, response);
-	                return;
+	                if("paciente".equals(rol)) { 
+	                request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);
+	                }
+	                else {
+	                request.setAttribute("listaEsp", ICE.getNombreEspecialidades());
+	                request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);
+	                }
+	           return;     
 		    }
+		    
 		    String nombreArchivo = nickname + extension;
 			ruta = "img/" + nombreArchivo;
 			String rutaCarpeta = getServletContext().getRealPath("/img");

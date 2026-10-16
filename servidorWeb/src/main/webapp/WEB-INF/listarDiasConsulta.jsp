@@ -81,7 +81,7 @@
 						<div class="card-body">
 							<!-- Botón de volver -->
 							<div class="d-grid">
-								<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
+								<a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>
 							</div>
 						</div>
 					</article>

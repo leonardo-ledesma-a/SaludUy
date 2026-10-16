@@ -114,7 +114,7 @@
 						</div>
 						
 						<!-- Botón para crear una consulta -->
-						<% if ("medico".equals(rol)) { %>
+						<% if (Boolean.TRUE.equals(request.getAttribute("puedoCrearConsulta"))) { %>
 							<div class="card-body">
 								<div class="d-grid">
 									<a href="<%= request.getContextPath() %>/altaConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>" class="btn btn-default"> Crear Consulta</a>

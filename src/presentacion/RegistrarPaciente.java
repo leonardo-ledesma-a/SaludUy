@@ -115,9 +115,8 @@ public class RegistrarPaciente extends JInternalFrame {
         
         } catch (UsuarioRepetidoException e) {
         	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
-        } catch (ContrasenaIncorrectaException e) {
-      	  JOptionPane.showMessageDialog(this,e.getMessage(),"Alta Usuario",JOptionPane.ERROR_MESSAGE);
-        }
+
+    	}
     	}
     	
     }

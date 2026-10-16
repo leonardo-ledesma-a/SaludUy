@@ -122,9 +122,7 @@ public class RegistrarMedico extends JInternalFrame{
         } catch (UsuarioRepetidoException e) {
         	// Muestro error de registro
         	JOptionPane.showMessageDialog(this, e.getMessage(), "Alta Usuario", JOptionPane.ERROR_MESSAGE);
-          }catch (ContrasenaIncorrectaException e) {
-        	  JOptionPane.showMessageDialog(this,e.getMessage(),"Alta Usuario",JOptionPane.ERROR_MESSAGE);
-    	}
+        }
      
         }
     

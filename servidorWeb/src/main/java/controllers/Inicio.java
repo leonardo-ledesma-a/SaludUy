@@ -11,9 +11,12 @@ import logica.Fabrica;
 import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
 import datatypes.DTPaciente;
+import datatypes.DTConsulta;
 import datatypes.DTMedico;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Comparator;
 
 
 @WebServlet("/inicio")
@@ -41,7 +44,9 @@ public class Inicio extends HttpServlet {
 		
 		//Visitante
 		if (rol == null) {
-			request.setAttribute("especialidades", ice.getNombreEspecialidades());
+			String[] especialidades = (String[]) ice.getNombreEspecialidades();
+			Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
+			request.setAttribute("especialidades", especialidades);
 			
 		//Paciente
 		} else { 

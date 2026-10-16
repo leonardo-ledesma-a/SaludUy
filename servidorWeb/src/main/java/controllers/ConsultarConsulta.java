@@ -14,6 +14,8 @@ import datatypes.DTConsulta;
 import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTReserva;
 import datatypes.DTMedico;
+
+import java.util.Arrays;
 import java.util.List;
 
 import java.io.IOException;
@@ -52,7 +54,9 @@ public class ConsultarConsulta extends HttpServlet {
 			List<DTConsulta> consultas = ice.listarConsultasPorEspecialidad(especialidad);
 			request.setAttribute("consultas", consultas);
 			request.setAttribute("especialidadFiltro", especialidad);
-			request.setAttribute("especialidades", ice.getNombreEspecialidades());
+			String[] especialidades = (String[]) ice.getNombreEspecialidades();
+			Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
+			request.setAttribute("especialidades", especialidades);
 			request.getRequestDispatcher("WEB-INF/listarConsultas.jsp").forward(request, response);
 			return;
 		}
@@ -80,7 +84,8 @@ public class ConsultarConsulta extends HttpServlet {
 			request.setAttribute("imagenDia", dia.getImagen());
 		}
 		
-		String[] especialidades = ice.getNombreEspecialidades();
+		String[] especialidades = (String[]) ice.getNombreEspecialidades();
+		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("especialidades", especialidades);
 		
 		//Se fija si el usuario es paciente, y si tiene una reserva en la consulta, se carga en un atributo

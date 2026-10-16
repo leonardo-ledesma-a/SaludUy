@@ -9,7 +9,7 @@
 <%
 String rol = (String) request.getAttribute("rol");
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
-String[] especialidades = (String[]) request.getAttribute("especialidades");
+List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
 String ctx = request.getContextPath();
 DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
@@ -139,35 +139,35 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
         <div class="card h-100">
           <div class="card-body d-flex flex-column">
 
-            <% if ("medico".equals(rol)) { %>
-
+            <% if (usuario instanceof DTMedico) { 
+            		DTMedico med = (DTMedico) usuario; 		%>
               <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
               <hr class="mt-0">
 
               <div class="row py-3 fs-6">
                 <div class="col-sm-4"><p class="mb-0 fw-bold">Nº registro</p></div>
-                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= ((DTMedico) usuario).getNroRegistro() %></p></div>
+                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= med.getNroRegistro() %></p></div>
               </div>
               <hr class="my-0">
 
               <div class="row py-3 fs-6">
                 <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
-                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= ((DTMedico) usuario).getSitioWeb() %></p></div>
+                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= med.getSitioWeb() %></p></div>
               </div>
               <hr class="my-0">
 
               <div class="row py-3 fs-6">
                 <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
-                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= ((DTMedico) usuario).getLicencia() %></p></div>
+                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= med.getLicencia() %></p></div>
               </div>
               <hr class="my-0">
 
               <div class="row py-3 fs-6">
                 <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
-                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= String.format("%.2f", ((DTMedico) usuario).getCostoAdicional()) %></p></div>
+                <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= String.format("%.2f", med.getCostoAdicional()) %></p></div>
               </div>
 
-            <% } else if ("paciente".equals(rol)) { %>
+            <% } else if (usuario instanceof DTPaciente) { %>
               <% DTPaciente paciente = (DTPaciente) usuario; %>
 
               <h5 class="fw-bold fs-4 mb-3">Información del paciente</h5>

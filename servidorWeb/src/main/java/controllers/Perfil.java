@@ -47,37 +47,71 @@ public class Perfil extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		 HttpSession session = request.getSession(false);
-		String nickUsuario = request.getParameter("nick");
-		String nick = (String) session.getAttribute("nickname");
-		String rol = (String) session.getAttribute("rol");
-		DTUsuario dtu = icu.seleccionarUsuario(nick);
-		request.setAttribute("rol", rol);
-		if ("medico".equals(rol)) {
-		String[] listaEsp = ice.getNombreEspecialidades();
-		/* no toquen el perfil de usuario, ya sé la solución, lo implementé mal */
-		request.setAttribute("usuario", dtu);
-		List<DTConsulta> consultas = ((DTMedico) dtu).getConsultas();
-		List<DTConsulta> consultasAceptadas = new ArrayList<>();
-        if(consultas!=null) {
-        	for(DTConsulta dc : consultas) {
-        		if(dc.getEstadoActual()==EstadoConsulta.Aceptada) 
-					consultasAceptadas.add(dc);
-        	}
-        }
-        request.setAttribute("consultas", consultasAceptadas);
-		request.setAttribute("especialidades", listaEsp);
+		String nickUsuarioSolicitado = request.getParameter("nick");
+		String nickUsuarioSesion = (String) session.getAttribute("nickname");
+		String rolUsuarioSolicitado = (String) request.getAttribute("rol");
+		String rolUsuarioLogueado = (String) request.getAttribute("rol");
+		DTUsuario DTUsuarioLogueado = icu.seleccionarUsuario(nickUsuarioSesion);
+		DTUsuario DTUsuarioSolicitado = icu.seleccionarUsuario(nickUsuarioSolicitado);
+		boolean tienenMismoNick = nickUsuarioSolicitado.equals(nickUsuarioSesion);
 		
-		if (nickUsuario != null && nickUsuario.equals(nick)) {	
-			request.setAttribute("consultas", consultas);
-			request.setAttribute("perfilDeSiMismo", true);
-		}
+		if (DTUsuarioLogueado == null || DTUsuarioSolicitado == null) {
+	        response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
+	        return;
+	    }
+
+		List<DTConsulta> consultas = null;
 		
-		}
-		else if ("paciente".equals(rol) && (nickUsuario != null && nickUsuario.equals(nick))) {
-			List<DTReserva> reservas = ((DTPaciente) dtu).getReservas();
-			request.setAttribute("reservas", reservas);
+		/* me estoy viendo mi propio perfil */
+		if (nickUsuarioSolicitado != null && tienenMismoNick) {
+			 request.setAttribute("usuario", DTUsuarioLogueado);
+			 request.setAttribute("perfilDeSiMismo", true);
+			 String imagenlog = (String) session.getAttribute("imagen");
+			 request.setAttribute("imagen", imagenlog);
+
+			 /* soy paciente */ 
+			 if (DTUsuarioLogueado instanceof DTPaciente){
+				List<DTReserva> reservas = ((DTPaciente) DTUsuarioLogueado).getReservas();
+				request.setAttribute("reservas", reservas);
+
+			 }
+				/* soy médico */ 
+			 else if (DTUsuarioLogueado instanceof DTMedico) {
+				 consultas = ((DTMedico) DTUsuarioLogueado).getConsultas();
+					request.setAttribute("consultas", consultas);
+					List<String> listEsp = ((DTMedico) DTUsuarioLogueado).getEspecialidades();
+					request.setAttribute("especialidades", listEsp);
+				}
+				request.setAttribute("rol", rolUsuarioLogueado);
+				
 			}
 		
+		
+	   /* controlo cuando no son la misma persona y seteo todos los atributos para el mismo */
+		else if (!tienenMismoNick) {	
+			
+			if (DTUsuarioSolicitado instanceof DTMedico) {
+				consultas = ((DTMedico) DTUsuarioSolicitado).getConsultas();
+				List<String> listaEsp = ((DTMedico) DTUsuarioSolicitado).getEspecialidades();
+				request.setAttribute("especialidades", listaEsp); 
+				List<DTConsulta> consultasAceptadas = new ArrayList<>();
+				
+				 if(consultas!=null) {
+			        	for(DTConsulta dc : consultas) {
+			        		if(dc.getEstadoActual()==EstadoConsulta.Aceptada) 
+								consultasAceptadas.add(dc);
+			        	}
+			}
+				 request.setAttribute("consultas", consultasAceptadas);
+				
+			}
+			request.setAttribute("usuario", DTUsuarioSolicitado);
+			request.setAttribute("perfildeSiMismo", false);
+			String imagenreq = (String) request.getParameter("imagen");
+			request.setAttribute("imagen", imagenreq);
+			request.setAttribute("rol", rolUsuarioSolicitado);
+			}
+			
 		 request.getRequestDispatcher("/WEB-INF/perfil.jsp").forward(request, response);
 }
 

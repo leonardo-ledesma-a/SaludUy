@@ -26,12 +26,10 @@
 
 	<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 	
-	<!-- HEADER -->
-  	<jsp:include page="header.jsp" />
-  		
 </head>
 <body>
-
+	<!-- HEADER -->
+  	<jsp:include page="header.jsp" />
 
   		<div class="container-fluid my-5">
   			<div class="row g-4">
@@ -91,7 +89,7 @@
 							
 							<!-- Botón de volver -->
 							<div class="d-grid mt-3">
-								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(nombreDia, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="btn btn-default"> Volver </a>
+								<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
 							</div>
 							
 						</div>

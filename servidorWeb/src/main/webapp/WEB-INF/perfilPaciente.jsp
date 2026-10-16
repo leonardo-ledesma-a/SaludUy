@@ -82,6 +82,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + paciente.getFoto() : ctx + "/img/de
             </p>
           </div>
 
+
         </div>
       </div>
     </div>
@@ -161,5 +162,32 @@ String srcFoto = tieneFoto ? ctx + "/img/" + paciente.getFoto() : ctx + "/img/de
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
 <script src="<%= ctx %>/js/mainjs.js"></script>
+
+    				<div class="col-md-6">
+        				<h5 class="text-center">Reservas</h5>
+        					<div class="list-group">
+            					<% if (reservas != null) {
+                					for (String reserva : reservas) { %>
+                					<a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= java.net.URLEncoder.encode(reserva, "UTF-8") %>"
+   										class="list-group-item list-group-item-action text-center">
+    									<%= reserva %>
+									</a>
+            						<%  }
+               					} %>
+        					</div>
+    				</div>
+
+					</div>
+				<div class="text-center mt-4">
+					<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
+				</div>
+				</div>
+			</div>
+		</div>
+	<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
 </body>
 </html>

@@ -20,6 +20,8 @@ String correo = request.getParameter("correo") != null ? request.getParameter("c
 String ci = request.getParameter("ci") != null ? request.getParameter("ci") : "";
 String antecedentes = request.getParameter("antecedentes") != null ? request.getParameter("antecedentes") : "";
 String fechaNac = request.getParameter("fechaNac") != null ? request.getParameter("fechaNac") : "";
+
+String error = (String) request.getAttribute("error");
 %>
   
 <header class="p-2 bg-dark text-white sticky-top" >
@@ -45,15 +47,13 @@ String fechaNac = request.getParameter("fechaNac") != null ? request.getParamete
         <form id="formReg" method="POST" onsubmit="return validarFormularioPaciente()" enctype="multipart/form-data">
           <fieldset id="camposReg">
             <div class="row g-2">
-              
+                  
+             <input type="hidden" name="rol" value="paciente">
+             
               <div class="col-12">
                 <div class="form-floating">
-                  <input name="nickname" id="nickname" type="text" value="<%= nickname%>" class="form-control <%= request.getAttribute("error")!= null ? "is-invalid" : "" %>" placeholder="Nickname" oninput="this.classList.remove('is-invalid')" required>
+                  <input name="nickname" id="nickname" type="text" value="<%= nickname%>" class="form-control" placeholder="Nickname" oninput="this.classList.remove('is-invalid')" required>
                   <label for="nickname"  class="form-label">Nickname</label>
-                  <% String error = (String) request.getAttribute("error");%>
-                  <% if (error != null) { %>
-    			  <div class="invalid-feedback"><%= error %></div>
-				  <% } %>
                  </div>
                </div>
 
@@ -120,7 +120,13 @@ String fechaNac = request.getParameter("fechaNac") != null ? request.getParamete
                 <label for="foto" class="form-label">Foto de Perfil</label>
                 <input name="foto" id="foto" type="file" accept=".png, .jpg, .jpeg" class="form-control" placeholder="Foto de Perfil">
               </div>
-
+			
+				<% if (error != null) { %>
+  				 <div class="text-danger">
+  				 	<%= error %>
+  				 </div>
+				<% } %>
+				
               <div class="col-12 d-grid">
                 <button type="submit" name="registrarse" class="btn btn-default">Registrarse</button>
               </div>
@@ -129,8 +135,8 @@ String fechaNac = request.getParameter("fechaNac") != null ? request.getParamete
         </form>
   
         <hr class="my-4">
-        <p class="mb-1 text-center">¿Ya está registrado? <a href="<%= request.getContextPath() %>iniciarSesion.jsp">Iniciar Sesión</a></p>
-        <p class="mb-0 text-center">¿Desea registrarse como Médico? <a href="<%= request.getContextPath() %>registrarMedico.jsp">Click aquí</a></p>
+        <p class="mb-1 text-center">¿Ya está registrado? <a href="<%= request.getContextPath() %>/iniciarSesion">Iniciar Sesión</a></p>
+        <p class="mb-0 text-center">¿Desea registrarse como Médico? <a href="<%= request.getContextPath() %>/registrarUsuario?rol=medico">Click aquí</a></p>
 
         </div>
       </div>

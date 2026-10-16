@@ -1,9 +1,15 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="datatypes.DTReserva" %>
+<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.net.URLEncoder" %>
+
 <!doctype html>
 <html lang="es-UY">
 <head>
 <meta charset="utf-8">
-<!-- TITULO QUE APARECE EN LA PESTAñA -->
+<!-- TITULO QUE APARECE EN LA PESTAÑA -->
 <title>SaludUy</title>
 <link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 
@@ -16,181 +22,148 @@
 	rel="stylesheet"
 	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
 	crossorigin="anonymous">
-<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAñO -->
+<!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAÑO -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- LINKEO A CSS -->
 <link rel="stylesheet"
 	href="<%= request.getContextPath() %>/css/base.css">
-	<jsp:include page="header.jsp"/>
+	
 </head>
 <body>
-
+	<jsp:include page="header.jsp"/>
+	
 	<% String rol = (String) session.getAttribute("rol");%>
+	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 	<div class="m-3 mb-2">
     	<a href="<%= request.getContextPath() %>/cargarDatos" class="btn btn-warning btn-sm">Cargar datos de prueba</a>
     </div>
 	
-	<% if ("medico".equals(rol)) {
-	%>
-		<!-- BOTONES FLOTANTES -->  		
-  		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
-        		<i class="bi-people-fill"></i>
-        		<span>Lista De Usuarios</span>
-        	</a>
-        
-        	<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-tile botonera-btn-verde shadow-lg">
-        		<i class="bi bi-calendar-fill"></i>
-        		<span>Días de Consulta</span>
-        	</a>
-    	
-        	<a href="<%= request.getContextPath() %>/consultarClinica" class="btn btn-tile botonera-btn-verde shadow-lg">
-        		<i class="bi bi-hospital-fill"></i>
-        		<span>Clínicas</span>
-        	</a>
-   		</div>
-   		
-   		<!-- Consultas del médico -->
-   		<div class="container mb-5">
-   			<div class="card">
-   				<h2 class="card-header">Mis Consultas</h2>
-   				<div class="table-responsive">
-   					<table class="table table-striped table-hover align-middle mb-0">
-   						<thead class="table-light">
-   							<tr>
-   								<th>Foto</th>
-   								<th>Consulta</th>
-   								<th>Fecha de Consulta</th>
-   								<th>Número de Sala</th>
-   								<th>Estado</th>
-   							</tr>
-   						</thead>
-   						<tbody>
-   							<tr>
-   								<td><img src="<%= request.getContextPath() %>/img/lunes_24-08-26.png" class="avatar" alt="Lunes 240826"></td>
-	   							<td><a href="<%= request.getContextPath() %>/consultarConsulta">Cardiología 240826</a></td>
-	   							<td>24/08/2026</td>
-	   							<td>101</td>
-	   							<td>Aceptada</td>
-	   						</tr>
-	   						<tr>
-	   							<td><img src="../img/lunes_14-09-26.png" class="avatar" alt="Lunes 140926"></td>
-	   							<td><a href="<%= request.getContextPath() %>/consultarConsulta">Cardiología 140926</a></td>
-	   							<td>14/09/2026</td>
-	   							<td>101</td>
-	   							<td>Aceptada</td>
-	   						</tr>
-	   						<tr>
-	   						<td><img src="<%= request.getContextPath() %>/img/miercoles_medicina_general.png" class="avatar" alt="Miercoles"></td>
-	   						<td><a href="#">Medicina General 14102026</a></td>
-	   						<td>14/10/2026</td>
-	   						<td>105</td>
-	   						<td>Rechazada</td>
-	   						</tr>
-   						</tbody>
-   					</table>
-   				</div>
-   			</div>
-   		</div>
-   		
-	<% } else if ("paciente".equals(rol)) { 
-	%>
-		<!-- BOTONES FLOTANTES -->  		
-  		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
-        		<i class="bi-people-fill"></i>
-        		<span>Lista De Usuarios</span>
-        	</a>
-        
-        	<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-tile botonera-btn-verde shadow-lg">
-        		<i class="bi bi-calendar-fill"></i>
-        		<span>Días de Consulta</span>
-        	</a>
-
-        	<a href="<%= request.getContextPath() %>/consultarClinica" class="btn btn-tile botonera-btn-verde shadow-lg">
-        		<i class="bi bi-hospital-fill"></i>
-        		<span>Clínicas</span>
-        	</a>
-   		</div>
-   		
-   		<!-- Reservas del paciente -->
-   		<div class="container mb-5">
-   			<div class="card">
-   				<h2 class="card-header">Mis Reservas</h2>
-   				<div class="table-responsive">
-   					<table class="table table-striped table-hover align-middle mb-0">
-   						<thead class="table-light">
-   							<tr>
-   								<th>Consulta</th>
-   								<th>Fecha de Reserva</th>
-   								<th>Fecha de Consulta</th>
-   								<th>Costo</th>
-   							</tr>
-   						</thead>
-   						<tbody>
-   							<tr>
-	   							<td><a href="<%= request.getContextPath() %>/consultarConsulta">Cardiología 240826</a></td>
-	   							<td><a href="<%= request.getContextPath() %>/consultarReserva">01/09/2026</a></td>
-	   							<td>24/08/2026</td>
-	   							<td>$1656.00</td>
-	   						</tr>
-	   						<tr>
-	   							<td><a href="consultarConsultaPaciente.html">Pediatría 080926</a></td>
-	   							<td><a href="consultarReservaPaciente.html">28/08/2026</a></td>
-	   							<td>08/07/2026</td>
-	   							<td>$1097.25</td>
-	   						</tr>
-   						</tbody>
-   					</table>
-   				</div>
-   			</div>
-   		</div>
+	<div class="container-fluid my-5">
+  		<div class="row g-4">
+  		<!-- Perfil del visitante -->
+  		<nav class="col-12 col-lg-2">
+			<% if (rol == null) { %>
+				<!-- Lista de Especialidades para visitantes -->			
+		  		<jsp:include page="listarEspecialidades.jsp" />
+			<% } else { %>
+			<!-- Bloque de Mi Perfil para médicos y pacientes -->
+			<div class="card mb-3">
+				<h2 class="card-header text-center">Mi Perfil</h2>
+				<div class="list-group list-group-flush">
+				<% if ("medico".equals(rol)) { %>
+					<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
+					<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>
+					<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
+					<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
+					<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+				<% } else if ("paciente".equals(rol)) { %>
+					<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
+				<% } %>
+				</div>
+			</div>
+			<% } %>
+		</nav>
 		
-	<% } else { 
-	%>
-		<div class="container-fluid my-5">
-  			<div class="row g-4">
-  			
-  			<!-- Lista de especialidades -->
-		   		<nav class="col-12 col-lg-3">
-			   			<div class="card m-3">
-							<h2 class="card-header text-center">Especialidades</h2>
-							<div class="list-group list-group-flush">
-								<a href="#" class="list-group-item list-group-item-action">Cardiología</a>
-								<a href="#" class="list-group-item list-group-item-action">Pediatría</a>
-								<a href="#" class="list-group-item list-group-item-action">Fisioterapia</a>
-								<a href="#" class="list-group-item list-group-item-action">Nutrición</a>
-								<a href="#" class="list-group-item list-group-item-action">Ginecología</a>
-								<a href="#" class="list-group-item list-group-item-action">Oncología</a>
-								<a href="#" class="list-group-item list-group-item-action">Medicina General</a>
+  		<!-- BOTONES FLOTANTES para todos -->  		
+  		<div class="col-12 col-lg-8">
+			<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
+		      	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
+		       		<i class="bi-people-fill"></i>
+		       		<span>Lista De Usuarios</span>
+		       	</a>
+		       
+		       	<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-tile botonera-btn-verde shadow-lg">
+		       		<i class="bi bi-calendar-fill"></i>
+		       		<span>Días de Consulta</span>
+		       	</a>
+			   	
+		       	<a href="<%= request.getContextPath() %>/consultarClinica" class="btn btn-tile botonera-btn-verde shadow-lg">
+		       		<i class="bi bi-hospital-fill"></i>
+		       		<span>Clínicas</span>
+		       	</a>
+			</div>
+					   	
+			<!-- Perfil del médico -->
+			<% if ("medico".equals(rol)) { %>
+		   		
+		   		<!-- Consultas del médico -->
+			   	<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
+			   		<div class="card">
+		   				<h2 class="card-header text-center">Mis Consultas</h2>
+		   				<% if (consultas != null && !consultas.isEmpty()) { %>
+			   				<div class="table-responsive">
+			   					<table class="table table-striped table-hover align-middle mb-0">
+									<thead class="table-light">
+										<tr>
+											<th>Foto</th>
+											<th>Consulta</th>
+											<th>Fecha de Consulta</th>
+											<th>Número de Sala</th>
+											<th>Estado</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+									<% for (DTConsulta c : consultas) { %>
+										<tr>
+											<td><img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="avatar"></td>
+											<td><%= c.getNombre() %></td>
+											<td><%= c.getFecha().format(formato) %></td>
+											<td><%= c.getNumSala() %></td>
+											<td><%= c.getEstadoActual() %></td>
+											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+										</tr>
+									<% } %>
+									</tbody>
+								</table>
 							</div>
-						</div>
-				</nav>
-				
-				<!-- BOTONES FLOTANTES --> 
-				<div class="col-12 col-lg-6">		
-			  		<div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mt-botonera">
-			        	<a href="<%= request.getContextPath() %>/consultarUsuario" class="btn btn-tile botonera-btn-verde shadow-lg">
-			        		<i class="bi-people-fill"></i>
-			        		<span>Usuarios</span>
-			        	</a>
-			        
-			        	<a href="<%= request.getContextPath() %>/consultarDiaConsulta" class="btn btn-tile botonera-btn-verde shadow-lg">
-			        		<i class="bi bi-calendar-fill"></i>
-			        		<span>Días de Consulta</span>
-			        	</a>	
-			        
-			        	<a href="<%=request.getContextPath()%>/consultarClinica" class="btn btn-tile botonera-btn-verde shadow-lg">
-			        		<i class="bi bi-hospital-fill"></i>
-			        		<span>Clínicas</span>
-			        	</a>
-			   		</div>
-			   	</div>
+						<% } else { %>
+							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay consultas</div>
+						<% } %>
+					</div>
+			   		
+		   	<!-- Perfil del paciente -->
+			<% } else if ("paciente".equals(rol)) { %>
+			
+		   		<!-- Reservas del paciente -->
+		   		<% List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas"); %>
+		   			<div class="card">
+		   				<h2 class="card-header text-center">Mis Reservas</h2>
+		   				<% if (reservas != null && !reservas.isEmpty()) {%>
+			   				<div class="table-responsive">
+			   					<table class="table table-striped table-hover align-middle mb-0">
+									<thead class="table-light">
+										<tr>
+											<th>Consulta</th>
+											<th>Fecha de Reserva</th>
+											<th>Número de Paciente</th>
+											<th>Costo</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+									<% for (DTReserva r : reservas) { %>
+										<tr>
+											<td><%= r.getNombreConsulta() %></td>
+											<td><%= r.getFecha().format(formato) %></td>
+											<td><%= r.getNroPaciente() %></td>
+											<td>$<%= String.format("%.2f", r.getCosto()) %></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>"><i class="bi bi-eye"></i></a></td>
+										</tr>
+									<% } %>
+									</tbody>
+								</table>
+							</div>
+						<% } else { %>
+							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay reservas</div>
+						<% } %>
+					</div>
+				<% } %>
 			</div>
 		</div>
-	<% } 
-	%>
+	</div>
+	
 
 	<!-- JAVASCRIPT -->
 	<script

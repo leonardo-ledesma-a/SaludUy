@@ -63,12 +63,18 @@ public class CargaDatos {
 			ICD.altaConsulta("Cardiología 130826", LocalDate.of(2026, 8, 13), 204, 2, "carla.rodriguez", "Cardiología - Jueves", null);
 			ICD.altaConsulta("Cardiología 140926", LocalDate.of(2026, 9, 14), 101, 3, "ana.perez", "Cardiología - Lunes", "lunes_14-09-26.png");
 			
+			
+			//PACIENTE Y MÉDICO PARA TESTEAR
+			ICU.altaPaciente("paciente", "Lucas", "Negrito", "negrito@gmail.com", LocalDate.of(1950, 4, 12), "49800091", LocalDate.of(2024, 3, 1), "Negrito.","1234", "lgomez.png");
+			ICU.altaMedico("medico", "Thiago", "Pelado", "peladovich@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "anaperez.png");
+			
 			//ACEPTAR CONSULTAS PARA TESTEAR VENTANAS
 			ICD.aceptarConsulta("Cardiología 240826", "Cardiología - Lunes");
 			ICD.aceptarConsulta("Pediatría 080926","Pediatría - Martes");
 			ICD.aceptarConsulta("Medicina General 090926", "Medicina General Central - Miércoles");
 			ICD.aceptarConsulta("Cardiología 130826", "Cardiología - Jueves");
 			ICD.aceptarConsulta("Cardiología 140926", "Cardiología - Lunes");
+
 			
 			//RESERVAS
 			ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f);

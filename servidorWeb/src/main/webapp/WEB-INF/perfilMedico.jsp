@@ -1,25 +1,29 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="datatypes.DTUsuario"%>
 <%@ page import="java.util.List"%>
+<%@ page import="datatypes.DTPaciente" %>
+<%@ page import="datatypes.DTMedico" %>
 <%-- Llamo al servlet consultarUsuario --%>
 <%
-
-DTUsuario nickUsuario = (DTUsuario) request.getAttribute("usuario");
+String rol = (String) request.getAttribute("rol");
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<String> consultas = (List<String>) request.getAttribute("consultasAceptadas");
 String ctx = request.getContextPath();
 
-boolean tieneFoto = nickUsuario.getFoto() != null && !nickUsuario.getFoto().isBlank();
-String srcFoto = tieneFoto ? ctx + "/img/" + nickUsuario.getFoto() : ctx + "/img/defaultIconMedico.png";
-String rol = (String) request.getAttribute("rol");
+
+DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
+
+boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
+String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultIconMedico.png";
+
 %>
 <!DOCTYPE html>
 <html lang="es-UY">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%=nickUsuario.getNickname()%> | SaludUy</title>
+  <title><%=usuario.getNickname()%> | SaludUy</title>
   <link rel="icon" type="image/png" href="<%= ctx %>/img/logo.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -61,26 +65,26 @@ String rol = (String) request.getAttribute("rol");
               <% } %>
             </div>
 
-            <h5 class="fs-3 mt-2"><%= nickUsuario.getNickname() %></h5>
+            <h5 class="fs-3 mt-2"><%= usuario.getNickname() %></h5>
             <h6 class="text-muted mt-0 fs-5">Medico</h6>
           </div>
 
           <div class="px-4">
             <p class="mb-2">
               <span class="fw-bold">Nickname:</span>
-              <span class="text-muted ms-1"><%= nickUsuario.getNickname() %></span>
+              <span class="text-muted ms-1"><%= usuario.getNickname() %></span>
             </p>
             <p class="mb-2">
               <span class="fw-bold">Nombre:</span>
-              <span class="text-muted ms-1 campoEdit"><%= nickUsuario.getNombre() %></span>
+              <span class="text-muted ms-1 campoEdit"><%= usuario.getNombre() %></span>
             </p>
             <p class="mb-2">
               <span class="fw-bold">Apellido:</span>
-              <span class="text-muted ms-1 campoEdit"><%= nickUsuario.getApellido() %></span>
+              <span class="text-muted ms-1 campoEdit"><%= usuario.getApellido() %></span>
             </p>
             <p class="mb-2">
               <span class="fw-bold">Correo:</span>
-              <span class="text-muted ms-1"><%= nickUsuario.getCorreo() %></span>
+              <span class="text-muted ms-1"><%= usuario.getCorreo() %></span>
             </p>
           </div>
 
@@ -89,82 +93,7 @@ String rol = (String) request.getAttribute("rol");
     </div>
 
 <% if ("medico".equals(rol)) {%>
-    <!-- Columna derecha -->
-    <div class="col-lg-8" id="carta-2">
-      <div class="card h-100">
-        <div class="card-body d-flex flex-column">
-
-          <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
-          <hr class="mt-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Nº registro</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= nickUsuario.getNroRegistro() %></p></div>
-          </div>
-          <hr class="my-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= nickUsuario.getSitioWeb() %></p></div>
-          </div>
-          <hr class="my-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= nickUsuario.getLicencia() %></p></div>
-          </div>
-          <hr class="my-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= String.format("%.2f", nickUsuario.getCostoAdicional()) %></p></div>
-          </div>
-          <% } %>
-          
-      <% if ("paciente".equals(rol)) {%>    
-           <!-- Columna derecha -->
-    <div class="col-lg-8" id="carta-2">
-      <div class="card h-100">
-        <div class="card-body d-flex flex-column">
-
-          <h5 class="fw-bold fs-4 mb-3">Información del paciente</h5>
-          <hr class="mt-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Fecha nacimiento</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= nickUsuario.getFechaNacimiento() %></p></div>
-          </div>
-          <hr class="my-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Fecha ingreso</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= nickUsuario.getFechaIngreso() %></p></div>
-          </div>
-          <hr class="my-0">
-
-          <div class="row py-3 fs-6">
-            <div class="col-sm-4"><p class="mb-0 fw-bold">Antecedentes</p></div>
-            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= nickUsuario.getAntecedentes() %></p></div>
-          </div>
-		<%} %>
-          <% if (perfilDeSiMismo) { %>
-          <!-- Botones abajo a la derecha (solo perfil propio) -->
-          <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
-            <div class="d-flex gap-2">
-              <button class="btn btn-danger" id="btn-cancelar">Cancelar</button>
-              <button class="btn btn-success" id="btn-confirmar">Confirmar</button>
-            </div>
-            <button class="btn btn-editar" id="btn-editar">Editar perfil</button>
-          </div>
-          <% } %>
-
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Especialidades del médico -->
+	  <!-- Especialidades del médico -->
   <div class="card mt-3" id="carta-3">
     <div class="card-body">
 
@@ -198,6 +127,83 @@ String rol = (String) request.getAttribute("rol");
 
     </div>
   </div>
+    <!-- Columna derecha -->
+    <div class="col-lg-8" id="carta-2">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+
+          <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
+          <hr class="mt-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Nº registro</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= ((DTMedico) usuario).getNroRegistro() %></p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= ((DTMedico) usuario).getSitioWeb() %></p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= ((DTMedico) usuario).getLicencia() %></p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= String.format("%.2f", ((DTMedico) usuario).getCostoAdicional()) %></p></div>
+          </div>
+          <% } %>
+          
+      <%if ("paciente".equals(rol)){  %> 
+      <%DTPaciente paciente = (DTPaciente) usuario; %>
+           <!-- Columna derecha -->
+    <div class="col-lg-8" id="carta-2">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+
+          <h5 class="fw-bold fs-4 mb-3">Información del paciente</h5>
+          <hr class="mt-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Fecha nacimiento</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= paciente.getFechaNacimiento() %></p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Fecha ingreso</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= paciente.getFechaIngreso() %></p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Antecedentes</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= paciente.getAntecedentes() %></p></div>
+          </div>
+		 <%}%>
+          <% if (perfilDeSiMismo) { %>
+          <!-- Botones abajo a la derecha (solo perfil propio) -->
+          <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
+            <div class="d-flex gap-2">
+              <button class="btn btn-danger" id="btn-cancelar">Cancelar</button>
+              <button class="btn btn-success" id="btn-confirmar">Confirmar</button>
+            </div>
+            <button class="btn btn-editar" id="btn-editar">Editar perfil</button>
+          </div>
+          <% } %>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
 
   <!-- Consultas aceptadas (visible para todos) -->
   <div class="card mt-3" id="carta-4">

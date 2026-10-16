@@ -12,6 +12,8 @@ import java.io.IOException;
 import logica.Fabrica;
 import logica.IControladorUsuario;
 import datatypes.DTUsuario;
+import datatypes.DTPaciente;
+import datatypes.DTMedico;
 import logica.IControladorEspecialidad;
 
 /**
@@ -42,21 +44,18 @@ public class Perfil extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		String nick = (String) session.getAttribute("nickname");
 		String rol = (String) session.getAttribute("rol");
-		
-		
 		if (request.getAttribute("nickname").equals(session.getAttribute("nickname"))) {
-		DTUsuario dtu = icu.seleccionarUsuario(nick);
 		request.setAttribute("perfilDeSiMismo", true);
-		
+		DTUsuario dtu = icu.seleccionarUsuario(nick);
+		request.setAttribute("usuario", dtu);
 		if ("medico".equals(rol)) {
-			request.setAttribute("usuario", dtu);
 			String[] listaEsp = ice.getNombreEspecialidades();
 			request.setAttribute("especialidades", listaEsp);
 			request.getRequestDispatcher("WEB-INF/perfilMedico.jsp").forward(request, response);
 		}
 		else {
 			request.setAttribute("usuario", dtu);
-			request.getRequestDispatcher("WEB-INF/perfilPaciente.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/perfilMedico.jsp").forward(request, response);
 		}
 		}
 		

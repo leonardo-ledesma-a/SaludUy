@@ -5,6 +5,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -13,9 +15,12 @@ import java.util.List;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
+import logica.IControladorUsuario;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
+import datatypes.DTMedico;
+import datatypes.DTUsuario;
 
 /**
  * Servlet implementation class ConsultarDiaConsulta
@@ -25,6 +30,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
 	private IControladorEspecialidad ice;
+	private IControladorUsuario icu;
        
     /**
      * @see HttpServlet#HttpServlet()
@@ -32,6 +38,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
     public ConsultarDiaConsulta() {
         icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         ice = Fabrica.getInstance().getIControladorEspecialidad();
+        icu = Fabrica.getInstance().getIControladorUsuario();
     }
 
 	/**
@@ -68,10 +75,21 @@ public class ConsultarDiaConsulta extends HttpServlet {
 			
 			DTDiaConsultaDetallado dtdc = icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 			if (dtdc == null) {
-				response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que tire un error en vez de un redireccionamiento
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
 				return;
 			}
-
+			
+			boolean puedoCrearConsulta = false;
+			HttpSession sesion = request.getSession(false);
+			String nickname = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
+			if (nickname != null) {
+				DTUsuario usuario = icu.seleccionarUsuario(nickname);
+				if (usuario instanceof DTMedico medico) {
+					puedoCrearConsulta = medico.getEspecialidades().contains(dtdc.getEspecialidad());
+				}
+			}
+			request.setAttribute("puedoCrearConsulta", puedoCrearConsulta);
+			
 			request.setAttribute("diaConsulta", dtdc);
 			request.getRequestDispatcher("/WEB-INF/consultarDiaConsulta.jsp").forward(request, response);
 		}

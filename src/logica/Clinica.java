@@ -10,9 +10,10 @@ public class Clinica {
 	private float costoTicket;
 	private float costoConsulta;
 	private HashMap<String, DiaConsulta> diasconsulta;
+	private String foto;
 
 	public Clinica(String nombre, String descripcion,
-			String direccion, float costoTicket, float costoConsulta,String sitioWeb){
+			String direccion, float costoTicket, float costoConsulta,String sitioWeb, String foto){
 		    this.nombre = nombre;
 		    this.descripcion = descripcion;
 		    this.direccion = direccion;
@@ -20,6 +21,7 @@ public class Clinica {
 		    this.costoTicket = costoTicket;
 		    this.costoConsulta = costoConsulta;
 		    this.diasconsulta = new HashMap<>();
+		    this.foto=foto;
 
 	};
 	public Clinica(String nombre, String descripcion,
@@ -83,7 +85,7 @@ public class Clinica {
 	
 	public DTClinica getDTClinica() {
 		DTClinica DT = new DTClinica(this.nombre, this.descripcion, this.direccion, 
-				this.sitioWeb, this.costoTicket, this.costoConsulta);
+				this.sitioWeb, this.costoTicket, this.costoConsulta, this.foto);
 		return DT;
 		
 	}

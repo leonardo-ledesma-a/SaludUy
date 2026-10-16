@@ -38,6 +38,19 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 				<h2 class="text-center mb-4">Información sobre la Clínica</h2>
 
 				<div class="row g-4">
+				<div class="col-md-7">
+					</div>
+					<% if (clinica.getFoto() != null && !clinica.getFoto().isBlank()) { %>
+    					<div class="col-12 text-center">
+        					
+        					<div>
+            					<img src="<%= request.getContextPath() + "/" + clinica.getFoto() %>"
+                 				class="img-fluid rounded"
+                 				style="max-height: 300px;"
+                 				alt="Imagen de la clínica">
+        					</div>
+    					</div>
+					<% } %>
 					<div class="col-md-6">
 						<label class="form-label">Nombre</label> <input type="text"
 							class="form-control" value="<%= clinica.getNombre() %>" readonly>
@@ -56,9 +69,11 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 					</div>
 
 					<div class="col-md-6">
-						<label class="form-label">Sitio Web</label> <input type="text"
-							class="form-control" value="<%= clinica.getSitioWeb() %>"
-							readonly>
+    					<label class="form-label">Sitio Web</label>
+    					<input type="text"
+        				class="form-control"
+        				value="<%= clinica.getSitioWeb() == null ? "" : clinica.getSitioWeb() %>"
+        				readonly>
 					</div>
 
 					<div class="col-md-6">
@@ -71,16 +86,14 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 						<label class="form-label">Costo Consulta</label> <input
 							type="text" class="form-control"
 							value="$<%= String.format("%.2f", clinica.getCostoConsulta()) %>" readonly>
-					</div>
 				</div>
-
 				<div class="text-center mt-4">
 					<!-- LA idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar las clinicas(es un volver inteligente) -->
 					<a href="<%= request.getContextPath() %>/consultarClinica"
 						class="btn btn-default px-5"> Volver </a>
+					</div>
 				</div>
 			</div>
-		</div>
 	</div>
 	<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 	<script

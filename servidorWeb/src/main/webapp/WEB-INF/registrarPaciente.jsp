@@ -21,7 +21,9 @@ String ci = request.getParameter("ci") != null ? request.getParameter("ci") : ""
 String antecedentes = request.getParameter("antecedentes") != null ? request.getParameter("antecedentes") : "";
 String fechaNac = request.getParameter("fechaNac") != null ? request.getParameter("fechaNac") : "";
 
+String errorFormato = (String) request.getAttribute("errorFormato");
 String error = (String) request.getAttribute("error");
+
 %>
   
 <header class="p-2 bg-dark text-white sticky-top" >
@@ -125,7 +127,11 @@ String error = (String) request.getAttribute("error");
   				 <div class="text-danger">
   				 	<%= error %>
   				 </div>
-				<% } %>
+				<% } else if (errorFormato != null){%>
+				 <div class="text-danger">
+  				 	<%= errorFormato %>
+  				 </div>
+  				<%} %>
 				
               <div class="col-12 d-grid">
                 <button type="submit" name="registrarse" class="btn btn-default">Registrarse</button>

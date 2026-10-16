@@ -33,6 +33,7 @@ if (espSeleccionadas == null){
 		espSeleccionadas = new ArrayList<>();
 	}
 
+String errorFormato = (String) request.getAttribute("errorFormato");
 String error = (String) request.getAttribute("error");
 %>	
 
@@ -58,7 +59,7 @@ String error = (String) request.getAttribute("error");
           <h1 class="h3 text-center mb-4">Registrar Médico</h1>
           <div id="alertas"></div>
 
-          <form id="formReg" method="POST" enctype="multipart/form-data" onsubmit="return validarFormularioMedico">
+          <form id="formReg" method="POST" enctype="multipart/form-data" onsubmit="return validarFormularioMedico()">
             <fieldset id="camposReg">
               <div class="row g-2">
 
@@ -119,7 +120,7 @@ String error = (String) request.getAttribute("error");
 
                 <div class="col-md-7">
                   <div class="form-floating">
-                    <input name="linkWeb" id="linkWeb" type="url" class="form-control" placeholder="Página Web">
+                    <input name="linkWeb" id="linkWeb" type="text" class="form-control" placeholder="Página Web">
                     <label for="linkWeb" class="form-label">Página Web <span class="text-muted">(opcional)</span></label>
                   </div>
                 </div>
@@ -170,8 +171,12 @@ String error = (String) request.getAttribute("error");
   				 <div class="text-danger">
   				 	<%= error %>
   				 </div>
-				<% } %>
-
+				<% } else if (errorFormato != null){%>
+				 <div class="text-danger">
+  				 	<%= errorFormato %>
+  				 </div>
+  				<%} %>
+  				
                 <div class="col-12 d-grid">
                   <button type="submit" name="registrarse" class="btn btn-default">Registrarse</button>
                 </div>
@@ -192,7 +197,7 @@ String error = (String) request.getAttribute("error");
 
 <!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-		<script src="../js/validaciones.js"></script>
+		<script src="<%= request.getContextPath() %>/js/validaciones.js"></script>
 </body>
 
 </html>

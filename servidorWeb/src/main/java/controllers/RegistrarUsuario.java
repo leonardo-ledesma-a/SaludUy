@@ -68,22 +68,21 @@ public class RegistrarUsuario extends HttpServlet {
 		String contrasena = request.getParameter("contrasena");
 
 		Part foto = request.getPart("foto");
-		String nombreArchivo = null;
-		//Si subió foto, la guardo en img/fotosUsr/
+		String ruta = null;
+		//Si subió foto, la guardo en img/
 		if (foto != null && foto.getSize() > 0) {
 			String nombreOriginal = foto.getSubmittedFileName();
 			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
 			
 		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg, png." );
+	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
 	                this.doGet(request, response);
 	                return;
 		    }
-			nombreArchivo = nickname + extension;
-			String rutaAbsoluta = getServletContext().getRealPath("/img/fotosUsr");
-			File carpeta = new File(rutaAbsoluta);
-			if (!carpeta.exists()) {carpeta.mkdirs();}
-		    foto.write(new File (carpeta, nombreArchivo).getAbsolutePath());
+		    String nombreArchivo = nickname + extension;
+			ruta = "img/" + nombreArchivo;
+			String rutaCarpeta = getServletContext().getRealPath("/img");
+		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
 		}
 		
 	
@@ -94,10 +93,11 @@ public class RegistrarUsuario extends HttpServlet {
 		String antecedentes = request.getParameter("antecedentes");
 		try {
 		//Doy de alta y redirijo hacia inicio
-		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, nombreArchivo);
+		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, ruta);
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", rol);
+		sesion.setAttribute("foto", ruta);
 		response.sendRedirect(request.getContextPath() + "/inicio");
 		} catch (UsuarioRepetidoException e){ 
 		request.setAttribute("error", e.getMessage());
@@ -120,10 +120,12 @@ public class RegistrarUsuario extends HttpServlet {
 		float porAdic = Float.parseFloat(request.getParameter("costo"));
 		
 		try {
-		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccioandas, contrasena, nombreArchivo);
+		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccioandas, contrasena, ruta);
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", rol);
+		sesion.setAttribute("foto", ruta);
+		response.sendRedirect(request.getContextPath() + "/inicio");
 		} catch (UsuarioRepetidoException e) {	
 		request.setAttribute("error", e.getMessage());
 		request.setAttribute("listaEsp", ICE.getNombreEspecialidades());

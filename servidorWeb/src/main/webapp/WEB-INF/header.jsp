@@ -31,7 +31,7 @@
       			</div>
       			<div class="dropdown text-end">
           			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="<%= request.getContextPath() %>/<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
+          				 <img src="<%= request.getContextPath() %>/img/<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
            				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/perfil">Perfil</a></li>
@@ -64,7 +64,7 @@
       			</div>
       			<div class="dropdown text-end me-2">
           			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="<%= request.getContextPath() %>/<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
+          				 <img src="<%= request.getContextPath() %>/img/<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
            				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/perfil">Perfil</a></li>

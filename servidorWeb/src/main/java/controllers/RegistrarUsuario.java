@@ -30,8 +30,8 @@ import excepciones.UsuarioRepetidoException;
 @MultipartConfig(maxFileSize = 5 * 1024 * 1024)
 public class RegistrarUsuario extends HttpServlet {
 	
-	private static final String defaultImgMed = "img/defaultMedico.jpg";
-	private static final String defaultImgPac = "img/defaultPaciente.jpg";
+	private static final String defaultImgMed = "defaultMedico.jpg";
+	private static final String defaultImgPac = "defaultPaciente.jpg";
 	private IControladorUsuario ICU;
 	private IControladorEspecialidad ICE;
 	private static final long serialVersionUID = 1L;
@@ -70,7 +70,7 @@ public class RegistrarUsuario extends HttpServlet {
 
 		Part foto = request.getPart("foto");
 		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
-		String ruta = null;
+		String nombreArchivo = null;
 		//Si subió foto, la guardo en img/
 		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
 			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
@@ -87,8 +87,7 @@ public class RegistrarUsuario extends HttpServlet {
 	           return;     
 		    }
 		    
-		    String nombreArchivo = nickname + extension;
-			ruta = "img/" + nombreArchivo;
+		    nombreArchivo = nickname + extension;
 			String rutaCarpeta = getServletContext().getRealPath("/img");
 		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
 		    
@@ -100,16 +99,16 @@ public class RegistrarUsuario extends HttpServlet {
 		LocalDate fechaNac = LocalDate.parse(request.getParameter("fechaNac"));
 		String ci = request.getParameter("ci");
 		String antecedentes = request.getParameter("antecedentes");
-		if (ruta == null){
-			ruta = defaultImgPac;
+		if (nombreArchivo == null){
+			nombreArchivo = defaultImgPac;
 		}
 		try {
 		//Doy de alta y redirijo hacia inicio
-		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, ruta);
+		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, nombreArchivo);
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", rol);
-		sesion.setAttribute("foto", ruta);
+		sesion.setAttribute("foto", nombreArchivo);
 		response.sendRedirect(request.getContextPath() + "/inicio");
 		} catch (UsuarioRepetidoException e){ 
 		request.setAttribute("error", e.getMessage());
@@ -124,15 +123,15 @@ public class RegistrarUsuario extends HttpServlet {
 		String[] marcadas = request.getParameterValues("especialidades");
 		List<String> espSeleccionadas = (marcadas != null) ? Arrays.asList(marcadas) : new ArrayList<>();
 		float porAdic = Float.parseFloat(request.getParameter("costo"));
-		if (ruta == null){
-			ruta = defaultImgMed;
+		if (nombreArchivo == null){
+			nombreArchivo = defaultImgMed;
 		}
 		try {
-		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccionadas, contrasena, ruta);
+		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccionadas, contrasena, nombreArchivo);
 		HttpSession sesion = request.getSession();
 		sesion.setAttribute("nickname", nickname);
 		sesion.setAttribute("rol", rol);
-		sesion.setAttribute("foto", ruta);
+		sesion.setAttribute("foto", nombreArchivo);
 		response.sendRedirect(request.getContextPath() + "/inicio");
 		} catch (UsuarioRepetidoException e) {	
 		request.setAttribute("error", e.getMessage());

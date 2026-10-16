@@ -124,7 +124,7 @@ public class AltaClinica extends JInternalFrame {
                 			JOptionPane.showMessageDialog(AltaClinica.this, "Debe Ingresar costos mayores o iguales a cero","Error" ,JOptionPane.ERROR_MESSAGE);
                 			return;
                 		}
-        	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden,Web);
+        	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden, Web, null);
         	        	JOptionPane.showMessageDialog(AltaClinica.this,"La Clinica fue registrada con exito",
         	        		    "AltaClinica",JOptionPane.INFORMATION_MESSAGE);
         	        	limpiarCampos();

@@ -37,7 +37,7 @@ public interface IControladorUsuario {
 	
 	List<DTReserva> listarReservas(String nickname);
 	
-	List<String> listarUsuarios();
+	List<DTUsuario> listarUsuarios();
 	
 	DTUsuario seleccionarUsuario(String nickname);
 	

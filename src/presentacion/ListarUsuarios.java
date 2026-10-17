@@ -117,9 +117,11 @@ public class ListarUsuarios extends JInternalFrame {
 	
 	public boolean cargarUsuarios() {
         DefaultListModel<String> modeloLista = new DefaultListModel<String>();
-        List<String> usuarios = controladorU.listarUsuarios();
+        List<DTUsuario> usuarios = controladorU.listarUsuarios();
         if (usuarios != null && !usuarios.isEmpty()) {
-            modeloLista.addAll(usuarios);
+        	for (DTUsuario u : usuarios) {
+        		modeloLista.addElement(u.getNickname());
+        	} 
             listaU.setModel(modeloLista);
             return true;
         } else {

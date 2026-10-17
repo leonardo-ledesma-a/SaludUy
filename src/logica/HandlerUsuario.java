@@ -95,10 +95,10 @@ public List<DTMedico> listarMedicos(){
     return medicos;
 }
 
-public List<String> listarUsuarios(){
-	List<String> usuarios = new ArrayList<>();
+public List<DTUsuario> listarUsuarios(){
+	List<DTUsuario> usuarios = new ArrayList<>();
 	for (Usuario u : users.values()) {
-		usuarios.add(u.getNickname());
+		usuarios.add(u.obtenerDTUsuario());
 	}
 	return usuarios;
 }

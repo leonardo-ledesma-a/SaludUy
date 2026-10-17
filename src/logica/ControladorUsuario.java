@@ -120,7 +120,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public List<String> listarUsuarios() {
+	public List<DTUsuario> listarUsuarios() {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		return hu.listarUsuarios();
 	}

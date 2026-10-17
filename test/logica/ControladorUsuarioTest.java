@@ -166,7 +166,7 @@ class ControladorUsuarioTest {
 			ICU.altaPaciente("mar.fernandez", "Mario", "Fernández", "mario.fernandez@hotmail.com", LocalDate.of(1955, 11, 8), "32145678", LocalDate.of(2022, 6, 15), "Hipertensión arterial diagnosticada en 2018, "
 					+ "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.","1234","1234");
 			ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.","1234","1234");
-			List<String> lista = ICU.listarUsuarios();
+			List<DTUsuario> lista = ICU.listarUsuarios();
 			assertNotNull(lista);
 			assertEquals(3, lista.size());
 		}
@@ -174,7 +174,7 @@ class ControladorUsuarioTest {
 	@Test
 		void testListarUsuariosVacio() {
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			List<String> lista = ICU.listarUsuarios();
+			List<DTUsuario> lista = ICU.listarUsuarios();
 			assertNotNull(lista);
 			assertTrue(lista.isEmpty());
 		}

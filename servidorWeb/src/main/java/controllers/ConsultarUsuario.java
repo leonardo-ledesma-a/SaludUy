@@ -48,9 +48,9 @@ public class ConsultarUsuario extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String nickUsuario= request.getParameter("nick");
 		if(nickUsuario==null) {
-			List<String>usuarios= icu.listarUsuarios();
+			List<DTUsuario> usuarios = icu.listarUsuarios();
 			request.setAttribute("usuarios", usuarios);
-			request.getRequestDispatcher("/WEB-INF/consultarUsuario.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/listarUsuarios.jsp").forward(request, response);
 		}
 		else{ 
 			HttpSession sesion = request.getSession(false); //veo si es alguien q inicio sesion

@@ -90,37 +90,26 @@ public class AltaClinica extends HttpServlet {
 		if (sitioWeb != null && sitioWeb.isBlank()) { //por si no tiene sitio web para evitar probelmas con ""
 		    sitioWeb = null;
 		}
-		Part foto = request.getPart("foto"); //recibimos el archivo temporalemnte en una variable
-		//obtenemos el nombre original
-		String nombreOriginal;
-		if (foto != null) { //chequeamos q hayamos recibido realmente la foto
-		    nombreOriginal = foto.getSubmittedFileName();
-		} else {
-		    nombreOriginal = null;
-		}
-		String ruta = null; //variable q contendra la dir de la imagen
-		if (nombreOriginal != null && !nombreOriginal.isBlank()) { //como es opcional la imagen chequeamos
-			//obtenemos la extension del archivo y lo convertimos a .png, si el usuario sube otro archivo ej PNG lo podemos reconocer como png 
-			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf(".")).toLowerCase();
-		    //verificamos q el formato este en la lista que nosotros elegimos como formatos posibles
-			if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-				request.setAttribute("error", "El formato debe ser jpg, jpeg o png.");
-				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response); //volvemos amostrar el formulario si hubo error
-				return;
-			}
-			//generamos nombnre unico para el archivo q contiene la foto
-			String nombreArchivo = UUID.randomUUID().toString() + extension;
-			//creamos ahora si la ruta (q contiene la imagen)q se le pasara al controlador
-			ruta = "img/" + nombreArchivo;
-			//obtenemos la dir de la carpeta d nuestras imagenes
+		Part foto = request.getPart("foto");
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
+		String nombreArchivo = "defaultClinica.jpg";
+		//Si subió foto, la guardo en img/
+		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
+			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
+			
+		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
+	                request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+	           return;     
+		    }
+		    
+		    nombreArchivo = nickname + extension;
 			String rutaCarpeta = getServletContext().getRealPath("/img");
-			//crear la carpeta si no existe
-			Files.createDirectories(Path.of(rutaCarpeta));
-			//guardamos la foto en la carpeta
-			foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
+		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
+		    
 		}
 		try {
-			icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb,ruta);
+			icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb,nombreArchivo);
 			sesion.setAttribute("mensaje", "Alta de clínica realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;

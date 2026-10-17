@@ -44,7 +44,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
     					<div class="col-12 text-center">
         					
         					<div>
-            					<img src="<%= request.getContextPath() + "/" + clinica.getFoto() %>"
+            					<img src="<%= request.getContextPath() + "/img/" + clinica.getFoto() %>"
                  				class="img-fluid rounded"
                  				style="max-height: 300px;"
                  				alt="Imagen de la clínica">

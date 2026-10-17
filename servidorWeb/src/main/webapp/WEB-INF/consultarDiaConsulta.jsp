@@ -52,7 +52,13 @@
 				<!-- Columna central con el detalle del día de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center"><%= dia.getNombre() %></h1>
+						<div class="card-header text-center position-relative">
+							<h1><%= dia.getNombre() %></h1>
+							<!-- Botón de reservar -->
+							<% if ("paciente".equals(rol)) { %>
+								<a href="<%= request.getContextPath() %>/altaReserva?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</a>
+							<% } %>
+						</div>
 						<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
 							<% if (dia.getImagen() == null || dia.getImagen().isBlank()) { %>
 									<i class="bi bi-calendar-week text-secondary " style="font-size:10rem;"></i>

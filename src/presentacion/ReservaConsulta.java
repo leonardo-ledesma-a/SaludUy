@@ -70,7 +70,7 @@ public class ReservaConsulta extends JInternalFrame {
                 DTUsuario dt = getPacienteSeleccionado();
                 DTConsulta dtc = getConsultaSeleccionada();
                 try {
-                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getCosto());
+                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getCosto(), 0);
                     if (altaExitosa) {
                         JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
                         setVisible(false);
@@ -147,7 +147,7 @@ public class ReservaConsulta extends JInternalFrame {
     }
 
     public void agregarPacientes() {
-    	List<DTUsuario> pacientes = ICU.listarPacientes();
+    	List<DTPaciente> pacientes = ICU.listarPacientes();
     	DefaultComboBoxModel<DTUsuario> listapacientes = new DefaultComboBoxModel<DTUsuario>();
     	listapacientes.addAll(pacientes);
     	comboBoxPaciente.setModel(listapacientes);

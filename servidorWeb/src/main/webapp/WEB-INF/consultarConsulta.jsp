@@ -65,6 +65,7 @@
 					<article class="card mb-3">
 						<div class="card-header text-center position-relative">
 							<h1><%= consulta.getNombre() %></h1>
+							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
 								<a href="<%= request.getContextPath() %>/altaReserva?nombreDia=<%= URLEncoder.encode(consulta.getNombreDia(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</a>
 							<% } %>

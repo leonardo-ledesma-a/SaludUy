@@ -32,6 +32,7 @@
 </head>
 <body>
 	<jsp:include page="header.jsp"/>
+	<jsp:include page="mensajeExito.jsp"/>
 	
 	<% String rol = (String) session.getAttribute("rol");%>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
@@ -96,7 +97,7 @@
 		   		
 		   		<!-- Consultas del médico -->
 			   	<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
-			   		<div class="card">
+			   		<div class="card mt-5">
 		   				<h2 class="card-header text-center">Mis Consultas</h2>
 		   				<% if (consultas != null && !consultas.isEmpty()) { %>
 			   				<div class="table-responsive">
@@ -135,7 +136,7 @@
 			
 		   		<!-- Reservas del paciente -->
 		   		<% List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas"); %>
-		   			<div class="card">
+		   			<div class="card mt-5">
 		   				<h2 class="card-header text-center">Mis Reservas</h2>
 		   				<% if (reservas != null && !reservas.isEmpty()) {%>
 			   				<div class="table-responsive">

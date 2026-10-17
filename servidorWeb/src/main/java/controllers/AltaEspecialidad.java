@@ -61,6 +61,7 @@ public class AltaEspecialidad extends HttpServlet {
 		
 		try {
 			ice.crearEspecialidad(nombreEspecialidad, costo);
+			sesion.setAttribute("mensaje", "Alta de especialidad realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}

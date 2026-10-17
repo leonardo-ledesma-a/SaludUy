@@ -57,7 +57,7 @@ public class ConsultarConsulta extends HttpServlet {
 			String[] especialidades = (String[]) ice.getNombreEspecialidades();
 			Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 			request.setAttribute("especialidades", especialidades);
-			request.getRequestDispatcher("WEB-INF/listarConsultas.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/listarConsultas.jsp").forward(request, response);
 			return;
 		}
 		
@@ -98,7 +98,7 @@ public class ConsultarConsulta extends HttpServlet {
 				}
 			}
 		}
-		request.getRequestDispatcher("WEB-INF/consultarConsulta.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/consultarConsulta.jsp").forward(request, response);
 	}
 
 	/**

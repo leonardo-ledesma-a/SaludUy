@@ -6,6 +6,8 @@ import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
+import datatypes.DTMedico;
+import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DTBeneficioAnual;
@@ -27,11 +29,11 @@ public interface IControladorUsuario {
 				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades,
 				   String contrasena,String foto) throws UsuarioRepetidoException;
 	
-	List<DTUsuario> listarPacientes(); 
+	List<DTPaciente> listarPacientes(); 
 	
-	List<DTUsuario> listarMedicos();
+	List<DTMedico> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
+	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
 	
 	List<DTReserva> listarReservas(String nickname);
 	

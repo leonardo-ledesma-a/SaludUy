@@ -1,5 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
+<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="datatypes.DTDiaConsulta" %>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -25,5 +29,81 @@
 <body>
 	<!-- HEADER -->
 	<jsp:include page="header.jsp"/>
+	<!-- Función que permite que si hay un error al momento de dar de alta, los datos ingresados queden cargados -->
+	<%! private String valor(HttpServletRequest req, String campo) {
+			String v = req.getParameter(campo);
+			return (v == null) ? "" : v;
+		}
+	%>
+	<% 	List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasDeConsulta"); %>
+	<% 	List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
+	<%	String consultaSeleccionada = (String) request.getAttribute("consultaElegida"); %>
+	<%	String diaSeleccionado = (String) request.getAttribute("diaElegido"); %>
+	<% if (diaSeleccionado == null) {
+		//ME TENGO QUE FIJAR SI VENGO DE UN FORWARD O POST FALLIDO
+		diaSeleccionado = request.getParameter("dia");
+		%>
+	<% } %>
+	<% if (consultaSeleccionada == null) {
+		//ME TENGO QUE FIJAR SI VENGO DE UN FORWARD O POST FALLIDO
+		consultaSeleccionada = request.getParameter("consulta");
+		%>
+	<% } %>
+
+  <div class="container py-5 position-relative">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card glass shadow-lg">
+          <div class="card-body p-4">
+            <h1 class="h3 text-center mb-4">Reserva</h1>
+            
+            <!-- Mensaje de error -->
+            <% String error = (String) request.getAttribute("error"); %>
+    		<% if (error != null) { %>
+      			<div class="alert alert-danger"><%= error %></div>
+ 			<% } %>
+
+            <form action="<%= request.getContextPath() %>/altaReserva" method="post">
+
+				<div class="mb-3">
+  					<label for="diaConsulta" class="form-label">Día de Consulta</label>
+  					<select id="diaConsulta" name="dia" class="form-select" required 
+  						onchange="window.location='<%= request.getContextPath() %>/altaReserva?nombreDia=' + encodeURIComponent(this.value)">
+  					<option value="">Seleccione un día</option>
+  					<% for(DTDiaConsulta dia : diasConsulta) { %>
+  						<option value ="<%= dia.getNombre() %>" <%= dia.getNombre().equals(diaSeleccionado) ? "selected" : "" %>>
+  							<%= dia %>
+  						</option>
+  					<% } %>
+  				</select>
+				</div>
+        
+              <div class="mb-3">
+                <label for="consulta" class="form-label">Consulta</label>
+                <select id="consulta" name="consulta" class="form-select" required>
+                  <option value="">Seleccione una consulta</option>
+                  <% if(consultas != null) { %>
+                  	<% for(DTConsulta consulta : consultas) { %>
+  						<option value ="<%= consulta.getNombre() %>" <%= consulta.getNombre().equals(consultaSeleccionada) ? "selected" : "" %>>
+  							<%= consulta %>
+  						</option>
+  					<% } %>
+  					<% } %>
+                </select>
+              </div>
+
+              <div class="d-flex justify-content-center gap-2 mt-4">
+                <button type="submit" class="btn btn-default">Dar de alta</button>
+                <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+	
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="<%= request.getContextPath() %>/js/mainjs.js"></script>	
 </body>
 </html>

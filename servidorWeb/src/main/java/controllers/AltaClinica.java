@@ -81,7 +81,7 @@ public class AltaClinica extends HttpServlet {
 			return;
 		} 
 
-		String nombreClinica= request.getParameter("nombreClinica");
+		String nombreClinica= request.getParameter("nombreClinica").trim();
 		String descripcion= request.getParameter("descripcion");
 		String direccion= request.getParameter("direccion");
 		float costoTicketMedicamento= Float.parseFloat(request.getParameter("costoTicketMedicamento"));

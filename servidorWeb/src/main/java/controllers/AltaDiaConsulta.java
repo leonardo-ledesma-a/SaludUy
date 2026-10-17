@@ -58,7 +58,7 @@ public class AltaDiaConsulta extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		String nombre = request.getParameter("nombre");
+		String nombre = request.getParameter("nombre").trim();
 		String desc = request.getParameter("descripcion");
 		String hora = request.getParameter("horaInicio");
 		LocalTime horaIni = LocalTime.parse(hora);

@@ -1,6 +1,7 @@
 package controllers;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -8,6 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,9 +23,11 @@ import datatypes.DTConsulta;
 import datatypes.DTMedico;
 import logica.IControladorEspecialidad;
 import excepciones.EspecialidadEnUsoException;
+import datatypes.Mes;
 /**
  * Servlet implementation class ModificarUsuario
  */
+@MultipartConfig(maxFileSize = 5 * 1024 * 1024)
 @WebServlet("/perfil")
 public class Perfil extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -126,21 +130,35 @@ public class Perfil extends HttpServlet {
 		// TODO Auto-generated method stub
 		HttpSession session = request.getSession(false);
 		String nick = (String) session.getAttribute("nickname");
+		String nombre = (String) request.getParameter("nombre");
+		String apellido = (String) request.getParameter("apellido");
 		DTUsuario usuario = icu.seleccionarUsuario(nick);
 		
 		if (usuario instanceof DTMedico) {
 					try {
-							
-							icu.editarMedico(nick, nick, nick, nick, null, serialVersionUID, nick, null);
+						String registro = (String) request.getParameter("nroRegistro");
+						Mes mesLicencia =  Mes.valueOf(request.getParameter("mesLicencia"));
+						float costoAdicional = Float.parseFloat((request.getParameter("costoAdicional")).replace(',', '.'));
+						String web = request.getParameter("sitioWeb");
+						List<String> especialidades = ((DTMedico) usuario).getEspecialidades();
+							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades);
+						    response.sendRedirect(request.getContextPath() + "/perfil?nick="
+						            + java.net.URLEncoder.encode(nick, "UTF-8"));
 						}
 					catch (EspecialidadEnUsoException e) {
 						request.setAttribute("error", e.getMessage());
-						request.getRequestDispatcher("/WEB-INF/perfil.jsp").forward(request, response);
+						request.setAttribute("mensaje", e.getMessage());
+						response.sendRedirect(request.getContextPath() + "WEB-INF/perfil.jsp");
 					}
-		}
+					}
 		else if (usuario instanceof DTPaciente) {
-			icu.editarPaciente(nick, nick, nick, null, null, nick, nick);
-		}
-		doGet(request, response);
+			LocalDate fechaNacimiento = LocalDate.parse(request.getParameter("fechaNacimiento"));
+			LocalDate fechaIngreso = LocalDate.parse(request.getParameter("fechaIngreso"));
+			String ci = request.getParameter("ci");
+			String antecedentes = request.getParameter("antecedentes");
+			icu.editarPaciente(nick, nombre, apellido, fechaNacimiento, fechaIngreso, ci, antecedentes);
+		    response.sendRedirect(request.getContextPath() + "/perfil?nick="
+		            + java.net.URLEncoder.encode(nick, "UTF-8"));
 		}
 }
+	}

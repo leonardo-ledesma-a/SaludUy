@@ -18,9 +18,9 @@ btnc.style.display = "none";
 
 
 function editFunction(){
+		btnEditar.style.display = "none";
 	btnCancelar.style.display = "block";
 	btnConfirmar.style.display = "block"
-	btnEditar.style.display = "none";
 	document.querySelectorAll('.campoEdit').forEach(function (c){
 		c.readOnly = false;
 	});

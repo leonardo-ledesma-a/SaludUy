@@ -83,11 +83,11 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
               </p>
               <p class="mb-2">
                 <span class="fw-bold">Nombre:</span>
-                <span class="text-muted ms-1 campoEdit"><%= usuario.getNombre() %></span>
+                <input type="text" name="nombre" form="formPerfil" class="form-control-plaintext text-muted ms-1 p-0 d-inline-block w-auto campoEdit" value="<%= usuario.getNombre() %>" readonly>
               </p>
               <p class="mb-2">
                 <span class="fw-bold">Apellido:</span>
-                <span class="text-muted ms-1 campoEdit"><%= usuario.getApellido() %></span>
+                <input type="text" name="apellido" form="formPerfil" class="form-control-plaintext text-muted ms-1 p-0 d-inline-block w-auto campoEdit" value="<%= usuario.getApellido() %>" readonly>
               </p>
               <p class="mb-2">
                 <span class="fw-bold">Correo:</span>
@@ -100,8 +100,9 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
       </div>
 
-	   <form id="formPerfil" action="${pageContext.request.contextPath}/perfil" method="post" class="col-lg-8">
-	   	        <% if ("medico".equals(rol)) { %>
+      <form id="formPerfil" action="<%= request.getContextPath() %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post" enctype="multipart/form-data" class="col-lg-8">
+
+        <% if ("medico".equals(rol)) { %>
           <!-- Especialidades del médico -->
           <div class="card mt-3" id="carta-3">
             <div class="card-body">
@@ -118,11 +119,11 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                   <div class="col-sm-9"><p class="mb-0"><%= especialidad %></p></div>
                   <div class="col-sm-3 text-end">
                     <% if (perfilDeSiMismo) { %>
-                     		 <button class="btn btn-delete">
-  				<span class="mdi mdi-delete mdi-24px"></span>
-  	<span class="mdi mdi-delete-empty mdi-24px"></span>
- 				 <span>Borrar</span>
-							</button>
+                      <button type="button" class="btn btn-delete">
+                        <span class="mdi mdi-delete mdi-24px"></span>
+                        <span class="mdi mdi-delete-empty mdi-24px"></span>
+                        <span>Borrar</span>
+                      </button>
                     <% } %>
                   </div>
                 </div>
@@ -140,83 +141,112 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
             </div>
           </div>
         <% } %>
-				      <div id="carta-2" class="h-100">
+
+        <div id="carta-2" class="h-100">
           <div class="card h-100">
-          <div class="card-body d-flex flex-column">
+            <div class="card-body d-flex flex-column">
 
-            <% if (usuario instanceof DTMedico) {
-            		DTMedico med = (DTMedico) usuario; 		%>
-              <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
-              <hr class="mt-0">
+              <% if (usuario instanceof DTMedico) {
+                   DTMedico med = (DTMedico) usuario; %>
+                <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
+                <hr class="mt-0">
 
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Nº registro</p></div>
-                <div class="col-sm-8"><input type="text" name="nroRegistro" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getNroRegistro() %>" readonly ></div>
-              </div>
-              <hr class="my-0">
-
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
-                <div class="col-sm-8"><input type="text" name="sitioWeb" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getSitioWeb() %>" readonly> </div>
-              </div>
-              <hr class="my-0">
-
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
-                <div class="col-sm-8"><input type="text" name="mesLicencia" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getLicencia() %>" readonly>
-              </div>
-              <hr class="my-0">
-
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
-                <div class="col-sm-8"><input type="text" name="costoAdicional" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= String.format("%.2f", med.getCostoAdicional()) %>" readonly></div>
-              </div>
-
-            <% } else if (usuario instanceof DTPaciente) { %>
-              <% DTPaciente paciente = (DTPaciente) usuario; %>
-
-              <h5 class="fw-bold fs-4 mb-3">Información del paciente</h5>
-              <hr class="mt-0">
-
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold"> Fecha nacimiento</p></div>
-                <div class="col-sm-8"><input type="text" name="fechaNacimiento" class ="form-control-plaintext text-muted mb-0 p-0 campoEdit">"<%= paciente.getFechaNacimiento() %>"readonly
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4"><p class="mb-0 fw-bold">Nº registro</p></div>
+                  <div class="col-sm-8"><input type="text" name="nroRegistro" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getNroRegistro() %>" readonly></div>
                 </div>
-              </div>
-              <hr class="my-0">
+                <hr class="my-0">
 
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Fecha ingreso</p></div>
-                <div class="col-sm-8"><input type="text" name="fechaIngreso" class="form-control-plaintext text-muted mb-0 p-0 campoEdit"> value="<%= paciente.getFechaIngreso() %>"readonly>
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
+                  <div class="col-sm-8"><input type="text" name="sitioWeb" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getSitioWeb() %>" readonly></div>
                 </div>
-              </div>
-              <hr class="my-0">
+                <hr class="my-0">
 
-              <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Antecedentes</p></div>
-                <div class="col-sm-8"><input type="text" name="antecedentes" class="form-control-plaintext text-muted mb-0 p-0 campoEdit">value="<%= paciente.getAntecedentes() %>"readonly
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
+                  <div class="col-sm-8"><input type="text" name="mesLicencia" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getLicencia() %>" readonly></div>
                 </div>
-              </div>
+                <hr class="my-0">
 
-            <% } %>
-
-            <% if (perfilDeSiMismo) { %>
-              <!-- Botones abajo a la derecha (solo perfil propio) -->
-              <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
-                <div class="d-flex gap-2">
-                  <button class="btn btn-danger" id="btn-cancelar">Cancelar</button>
-                  <button type = "submit" class="btn btn-success" id="btn-confirmar">Confirmar</button>
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
+                  <div class="col-sm-8"><input type="text" name="costoAdicional" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= String.format("%.2f", med.getCostoAdicional()) %>" readonly></div>
                 </div>
-                <button class ="btn btn-editar" id="btn-editar">Editar perfil</button>
-              </div>
-            <% } %>
 
+              <% } else if (usuario instanceof DTPaciente) { %>
+                <% DTPaciente paciente = (DTPaciente) usuario; %>
+
+                <h5 class="fw-bold fs-4 mb-3">Información del paciente</h5>
+                <hr class="mt-0">
+
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4">
+                    <p class="mb-0 fw-bold">Cédula identidad</p>
+                  </div>
+                  <div class="col-sm-8">
+                    <input type="text" name="ci"
+                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                           value="<%= paciente.getCi() %>" readonly>
+                  </div>
+                </div>
+                <hr class="my-0">
+
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4">
+                    <p class="mb-0 fw-bold">Fecha nacimiento</p>
+                  </div>
+                  <div class="col-sm-8">
+                    <input type="text" name="fechaNacimiento"
+                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                           value="<%= paciente.getFechaNacimiento() %>" readonly>
+                  </div>
+                </div>
+                <hr class="my-0">
+
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4">
+                    <p class="mb-0 fw-bold">Fecha ingreso</p>
+                  </div>
+                  <div class="col-sm-8">
+                    <input type="text" name="fechaIngreso"
+                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                           value="<%= paciente.getFechaIngreso() %>" readonly>
+                  </div>
+                </div>
+                <hr class="my-0">
+
+                <div class="row py-3 fs-6">
+                  <div class="col-sm-4">
+                    <p class="mb-0 fw-bold">Antecedentes</p>
+                  </div>
+                  <div class="col-sm-8">
+                    <input type="text" name="antecedentes"
+                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                           value="<%= paciente.getAntecedentes() %>" readonly>
+                  </div>
+                </div>
+
+              <% } %>
+
+              <% if (perfilDeSiMismo) { %>
+                <!-- Botones abajo a la derecha (solo perfil propio) -->
+                <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-danger" onclick="cancelarFunction()" id="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn btn-success" onclick="confirmarFunction()" id="btn-confirmar">Confirmar</button>
+                  </div>
+                  <button type="button" class="btn btn-editar" id="btn-editar" onclick="editFunction()">Editar perfil</button>
+                </div>
+              <% } %>
+
+            </div>
           </div>
         </div>
-      </div>
-	   </form>
+
+      </form>
     </div>
-	    <!-- Fin row -->
+    <!-- Fin row -->
 
     <!-- Consultas (solo médico) -->
     <% if (usuario instanceof DTMedico) { %>

@@ -9,6 +9,7 @@ import java.io.IOException;
 
 import jakarta.servlet.http.HttpSession;
 
+import datatypes.DTConsulta;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import logica.Fabrica;
@@ -22,15 +23,11 @@ import java.time.LocalDate;
 @WebServlet("/altaReserva")
 public class AltaReserva extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorUsuario icu;
-	private IControladorDiaConsulta icdc;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AltaReserva() {
-    	IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
-		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         // TODO Auto-generated constructor stub
     }
 
@@ -38,18 +35,18 @@ public class AltaReserva extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
 		
-		
 		//ME FIJO SI SE SELECCIONA EL DIA
-		String dia = request.getParameter("dia");
+		String dia = request.getParameter("nombreDia");
 		if (dia != null && !dia.isEmpty()) {
 			request.setAttribute("diaElegido", dia);
 			request.setAttribute("consultas", icdc.listarConsultasDiaConsultaAceptadasConCupo(dia));
 		}
 		
 		//ME FIJO SI SE SELECCIONA CONSULTA
-		String consulta = request.getParameter("consulta");
+		String consulta = request.getParameter("nombreConsulta");
 		if (consulta != null && !consulta.isEmpty()) {
 			request.setAttribute("consultaElegida", consulta);
 		}
@@ -60,22 +57,26 @@ public class AltaReserva extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
+		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		HttpSession sesion = request.getSession(false);
-		String consulta = request.getParameter("consulta");
-		LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
-		float costo = icdc.seleccionarConsulta(consulta).getCosto();
+		String nomConsulta = request.getParameter("consulta");
+		DTConsulta consulta = icdc.seleccionarConsulta(nomConsulta);
+		LocalDate fecha = consulta.getFecha();
+		float costo = consulta.getCosto();
 		String nickname = (String) sesion.getAttribute("nickname");
 		try {
-			icu.altaReserva(nickname, consulta, fecha, costo);
-			response.sendRedirect(request.getContextPath() + "inicio");
+			icu.altaReserva(nickname, nomConsulta, fecha, costo);
+			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 
-		catch (PacienteYaTieneReservaException e){
+		catch (PacienteYaTieneReservaException | SinCuposDisponiblesException e){
 			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
-		}
-		catch (SinCuposDisponiblesException e) {
-			request.setAttribute("error", e.getMessage());
-			request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
+			request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
+			String dia = request.getParameter("dia");
+			request.setAttribute("diaElegido", dia);
+			request.setAttribute("consultaElegida", nomConsulta);
+			request.setAttribute("consultas", icdc.listarConsultasDiaConsultaAceptadasConCupo(dia));
+			request.getRequestDispatcher("WEB-INF/altaReserva.jsp").forward(request, response);
 		}
 		
 	}

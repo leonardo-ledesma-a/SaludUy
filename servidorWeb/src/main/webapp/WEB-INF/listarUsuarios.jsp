@@ -52,7 +52,7 @@
 	                <% for (DTUsuario u : usuarios) { %>
 	                	<tr>
 	                		<td><img src="<%= request.getContextPath() %>/img/<%= u.getFoto() %>" class="avatar"></td>
-	                		<td><a href="consultarUsuario?nick=<%= u.getNickname() %>" class="text-decoration-none"><%= u.getNickname() %></a>
+	                		<td><a href="<%= request.getContextPath() %>/consultarUsuario?nick=<%= u.getNickname() %>" class="text-decoration-none"><%= u.getNickname() %></a>
 	                		<% String tipo = (u instanceof DTMedico) ? "Médico" : "Paciente"; %>
 	                		<td><%= tipo %></td>
 	                	</tr>

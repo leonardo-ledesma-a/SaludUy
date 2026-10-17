@@ -93,7 +93,7 @@ public class ConsultarUsuario extends HttpServlet {
 					}
 				}
 				request.setAttribute("consultasAceptadas", consultasAceptadas);
-				response.sendRedirect("/perfil");
+				response.sendRedirect("perfil");
 			}
 			else {
 				if(perfilDeSiMismo) {
@@ -107,7 +107,7 @@ public class ConsultarUsuario extends HttpServlet {
 					}
 					request.setAttribute("reservas", idsReserva);
 					}
-				response.sendRedirect("/perfil");
+				response.sendRedirect("perfil");
 			}
 		}
 }

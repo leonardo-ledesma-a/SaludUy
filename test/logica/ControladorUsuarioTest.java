@@ -25,6 +25,7 @@ import excepciones.ClinicaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.BeneficioAnualRepetidoException;
 
@@ -579,8 +580,55 @@ class ControladorUsuarioTest {
 			    assertEquals(8, beneficio.getCantidadTickets());
 			    assertEquals("lgomez", beneficio.getNicknamePaciente());
 		}
-		//Alta Usuario nuevos tests:
 		
+		//Verificación de contraseña
+		@Test
+			void testVerificarCredencialesPaciente() throws UsuarioRepetidoException, UsuarioContrasenaInvalidaException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
+			assertEquals(ICU.verificarCredenciales("lgomez", "1234"), "paciente");
+		}
+		
+		@Test
+			void testVerificarCredencialesNoExistePaciente() throws UsuarioRepetidoException, UsuarioContrasenaInvalidaException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			assertThrows(UsuarioContrasenaInvalidaException.class, () -> {
+				ICU.verificarCredenciales("lgomez", "1234");
+			});
+		}
+		
+		@Test
+			void testVerificarCredencialesContrasenaPaciente() throws UsuarioRepetidoException, UsuarioContrasenaInvalidaException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
+			assertThrows(UsuarioContrasenaInvalidaException.class, () -> {
+				ICU.verificarCredenciales("lgomez", "5678");
+			});
+		}
+		
+		@Test
+			void testVerificarCredencialesMedico() throws UsuarioRepetidoException, UsuarioContrasenaInvalidaException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
+			assertEquals(ICU.verificarCredenciales("ana.perez", "1234"), "medico");
+		}
+		
+		@Test
+			void testVerificarCredencialesNoExisteMedico() throws UsuarioRepetidoException, UsuarioContrasenaInvalidaException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			assertThrows(UsuarioContrasenaInvalidaException.class, () -> {
+				ICU.verificarCredenciales("ana.perez", "1234");
+			});
+		}
+		
+		@Test
+			void testVerificarCredencialesContrasenaIncorrecta() throws UsuarioRepetidoException, UsuarioContrasenaInvalidaException {
+			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
+			assertThrows(UsuarioContrasenaInvalidaException.class, () -> {
+				ICU.verificarCredenciales("ana.perez", "5678");
+			});
+		}
 		
 }
 

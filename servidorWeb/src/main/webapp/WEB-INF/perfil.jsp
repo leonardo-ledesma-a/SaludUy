@@ -4,13 +4,17 @@
 <%@ page import="datatypes.DTPaciente" %>
 <%@ page import="datatypes.DTMedico" %>
 <%@ page import="datatypes.DTConsulta" %>
+<%@ page import="datatypes.DTReserva" %>
 <%@ page import="datatypes.EstadoConsulta" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 <%-- Llamo al servlet Perfil --%>
 <%
 String rol = (String) request.getAttribute("rol");
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
+List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas");
+DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 String ctx = request.getContextPath();
 DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
 
@@ -139,7 +143,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
         <div class="card h-100">
           <div class="card-body d-flex flex-column">
 
-            <% if (usuario instanceof DTMedico) { 
+            <% if (usuario instanceof DTMedico) {
             		DTMedico med = (DTMedico) usuario; 		%>
               <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
               <hr class="mt-0">
@@ -193,14 +197,16 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
             <% } %>
 
             <% if (perfilDeSiMismo) { %>
+            <form action="<%= request.getContextPath() %>/altaDiaConsulta" method="post" enctype="multipart/form-data">
               <!-- Botones abajo a la derecha (solo perfil propio) -->
               <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
                 <div class="d-flex gap-2">
                   <button class="btn btn-danger" id="btn-cancelar">Cancelar</button>
                   <button class="btn btn-success" id="btn-confirmar">Confirmar</button>
                 </div>
-                <button class="btn btn-editar" id="btn-editar">Editar perfil</button>
+                <button type = "submit" class ="btn btn-editar" id="btn-editar">Editar perfil</button>
               </div>
+              </form>
             <% } %>
 
           </div>
@@ -209,9 +215,11 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
       <!-- Fin columna derecha -->
 
     </div>
+
     <!-- Fin row -->
 
-    <!-- Consultas -->
+    <!-- Consultas (solo médico) -->
+    <% if (usuario instanceof DTMedico) { %>
     <div class="card mt-3" id="carta-4">
       <div class="card-body">
 
@@ -238,6 +246,42 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
       </div>
     </div>
+    <% } %>
+
+    <!-- Reservas del paciente (solo paciente viendo su propio perfil) -->
+    <% if (usuario instanceof DTPaciente && perfilDeSiMismo) { %>
+    <div class="card mt-3" id="carta-5">
+      <h2 class="card-header text-center">Mis Reservas</h2>
+      <% if (reservas != null && !reservas.isEmpty()) { %>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Consulta</th>
+                <th>Fecha de Reserva</th>
+                <th>Número de Paciente</th>
+                <th>Costo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+            <% for (DTReserva r : reservas) { %>
+              <tr>
+                <td><%= r.getNombreConsulta() %></td>
+                <td><%= r.getFecha().format(formato) %></td>
+                <td><%= r.getNroPaciente() %></td>
+                <td>$<%= String.format("%.2f", r.getCosto()) %></td>
+                <td><a href="<%= ctx %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>"><i class="bi bi-eye"></i></a></td>
+              </tr>
+            <% } %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="list-group-item text-secondary text-center mt-2 mb-2">No hay reservas</div>
+      <% } %>
+    </div>
+    <% } %>
 
     <% if (perfilDeSiMismo) { %>
       <script src="<%= ctx %>/js/modificarDatosUsuario.js"></script>

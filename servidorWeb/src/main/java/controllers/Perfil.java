@@ -20,7 +20,7 @@ import datatypes.DTReserva;
 import datatypes.DTConsulta;
 import datatypes.DTMedico;
 import logica.IControladorEspecialidad;
-
+import excepciones.EspecialidadEnUsoException;
 /**
  * Servlet implementation class ModificarUsuario
  */
@@ -53,7 +53,11 @@ public class Perfil extends HttpServlet {
 		String rolUsuarioLogueado = (String) request.getAttribute("rol");
 		DTUsuario DTUsuarioLogueado = icu.seleccionarUsuario(nickUsuarioSesion);
 		DTUsuario DTUsuarioSolicitado = icu.seleccionarUsuario(nickUsuarioSolicitado);
-		boolean tienenMismoNick = nickUsuarioSolicitado.equals(nickUsuarioSesion);
+		boolean tienenMismoNick;
+		if (nickUsuarioSolicitado != null)
+			tienenMismoNick = nickUsuarioSolicitado.equals(nickUsuarioSesion);
+		else 
+			tienenMismoNick = false;
 		
 		if (DTUsuarioLogueado == null || DTUsuarioSolicitado == null) {
 	        response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
@@ -121,7 +125,22 @@ public class Perfil extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		HttpSession sesion = request.getSession(false);
+		String nick = (String) sesion.getAttribute("nickname");
+		DTUsuario usuario = icu.seleccionarUsuario(nick);
+		
+		if (usuario instanceof DTMedico) {
+					try {
+							icu.editarMedico(nick, nick, nick, nick, null, serialVersionUID, nick, null);
+						}
+					catch (EspecialidadEnUsoException e) {
+						request.setAttribute("error", e.getMessage());
+						request.getRequestDispatcher("/WEB-INF/perfil.jsp").forward(request, response);
+					}
+		}
+		else if (usuario instanceof DTPaciente) {
+			icu.editarPaciente(nick, nick, nick, null, null, nick, nick);
+		}
 		doGet(request, response);
-	}
-
+		}
 }

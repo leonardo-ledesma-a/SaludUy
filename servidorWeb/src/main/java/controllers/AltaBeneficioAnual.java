@@ -18,7 +18,7 @@ import excepciones.BeneficioAnualRepetidoException;
 /**
  * Servlet implementation class AltaBeneficioAnual
  */
-@WebServlet("/AltaBeneficioAnual")
+@WebServlet("/altaBeneficioAnual")
 public class AltaBeneficioAnual extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private static  IControladorUsuario icu;
@@ -36,38 +36,41 @@ public class AltaBeneficioAnual extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession sesion = request.getSession(false);
 		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
-		String nicknamePaciente = (String) request.getParameter("nicknamePaciente");
 		if (!"medico".equals(rol)) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
-		if (nicknamePaciente == null) {
-			List<DTPaciente> pacientes = (List<DTPaciente>) icu.listarPacientes();
-			request.setAttribute("pacientes", pacientes);
-			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
-		} else {
-			int anio = Integer.parseInt(request.getParameter("anio"));
-			int cantOrdenes = Integer.parseInt(request.getParameter("cantOrdenes"));
-			int cantTickets = Integer.parseInt(request.getParameter("cantTickets"));
-				
-			try {
-				icu.altaBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
-				sesion.setAttribute("mensaje", "Alta de beneficio anual realizada con éxito");
-				response.sendRedirect(request.getContextPath() + "/inicio");
-			}
-			catch (BeneficioAnualRepetidoException e){
-				request.setAttribute("error", e.getMessage());
-				request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
-			}
-		}
+		List<DTPaciente> pacientes = (List<DTPaciente>) icu.listarPacientes();
+		request.setAttribute("pacientes", pacientes);
+		request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
 	}
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		HttpSession sesion = request.getSession(false);
+		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+		if (!"medico".equals(rol)) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
+		String nicknamePaciente = (String) request.getParameter("nicknamePaciente");
+		int anio = Integer.parseInt(request.getParameter("anio"));
+		int cantOrdenes = Integer.parseInt(request.getParameter("cantOrdenes"));
+		int cantTickets = Integer.parseInt(request.getParameter("cantTickets"));
+		
+		try {
+			icu.altaBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
+			sesion.setAttribute("mensaje", "Alta de beneficio anual realizada con éxito");
+			response.sendRedirect(request.getContextPath() + "/inicio");
+		}
+		catch (BeneficioAnualRepetidoException e){
+			request.setAttribute("error", e.getMessage());
+			List<DTPaciente> pacientes = (List<DTPaciente>) icu.listarPacientes();
+			request.setAttribute("pacientes", pacientes);
+			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
+		}
 	}
 
 }

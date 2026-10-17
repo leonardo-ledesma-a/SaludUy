@@ -1,6 +1,7 @@
 package presentacion;
 
 import logica.IControladorUsuario;
+import datatypes.DTPaciente;
 import datatypes.DTUsuario;
 import java.util.ArrayList;
 import java.util.List;
@@ -110,7 +111,7 @@ public class ListarPacientes extends JInternalFrame {
 	
 	public boolean cargarPacientes() {
         DefaultListModel<String> modeloLista = new DefaultListModel<String>();
-        List<DTUsuario> listaPacientes = controladorU.listarPacientes();
+        List<DTPaciente> listaPacientes = controladorU.listarPacientes();
         List<String> pacientes = new ArrayList<>();
         for (DTUsuario dtpaciente : listaPacientes) {
         	pacientes.add(dtpaciente.toString());

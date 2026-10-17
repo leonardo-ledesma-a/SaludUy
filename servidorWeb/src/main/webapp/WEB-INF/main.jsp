@@ -32,6 +32,7 @@
 </head>
 <body>
 	<jsp:include page="header.jsp"/>
+	<jsp:include page="mensajeExito.jsp"/>
 	
 	<% String rol = (String) session.getAttribute("rol");%>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>

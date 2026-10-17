@@ -67,6 +67,7 @@ public class AltaReserva extends HttpServlet {
 		String nickname = (String) sesion.getAttribute("nickname");
 		try {
 			icu.altaReserva(nickname, nomConsulta, fecha, costo);
+			sesion.setAttribute("mensaje", "Reserva realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 
 		catch (PacienteYaTieneReservaException | SinCuposDisponiblesException e){

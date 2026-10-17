@@ -88,32 +88,24 @@ public class AltaConsulta extends HttpServlet {
 	    String nomDiaConsulta = request.getParameter("nomDiaConsulta");
 
 	    //Obtengo la imagen
-	    Part img = request.getPart("imagen");
-	    String nombreArchivo = null;
-	    //Si subió un archivo la guardo en /img
-	    if (img != null && img.getSize() > 0) {
-	        String nombreOriginal = img.getSubmittedFileName();
-	        int punto = nombreOriginal.lastIndexOf(".");
-	        //Se fija que el archivo subido tenga un punto
-	        if (punto < 0) {
-	            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Formato no permitido.");
-	            return;
-	        }
-	        String extension = nombreOriginal.substring(punto).toLowerCase();
-	        if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-	            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Formato no permitido.");
-	            return;
-	        }
-	        //Nombre de la consulta codificado para que no haya tildes ni espacios
-	        nombreArchivo = nombre.replaceAll("[^a-zA-Z0-9]", "_") + extension;
-
-	        String rutaAbsoluta = getServletContext().getRealPath("/img");
-	        File carpeta = new File(rutaAbsoluta);
-	        if (!carpeta.exists()) {
-	            carpeta.mkdirs();
-	        }
-	        img.write(new File(carpeta, nombreArchivo).getAbsolutePath());
-	    }
+		Part foto = request.getPart("foto");
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
+		String nombreArchivo = "defaultConsulta.jpg";
+		//Si subió foto, la guardo en img/
+		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
+			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
+			
+		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
+	                request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+	           return;     
+		    }
+		    
+		    nombreArchivo = nombre + extension;
+			String rutaCarpeta = getServletContext().getRealPath("/img");
+		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
+		    
+		}
 
 	    try {
 	        icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, nombreArchivo);

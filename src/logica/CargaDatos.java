@@ -84,7 +84,7 @@ public class CargaDatos {
 	        ICD.altaDiaConsulta("Pediatría - Martes", "Atención pediátrica semanal", DiaSemana.Martes, LocalTime.parse("14:00"), "CASMU", "Pediatría", "DC02.png");
 	        ICD.altaDiaConsulta("Medicina General Central - Miércoles", "Consulta general semanal", DiaSemana.Miercoles, LocalTime.parse("10:30"), "Hospital Británico", "Medicina General", "DC03.jpeg");
 	        ICD.altaDiaConsulta("Cardiología - Jueves", "Atención cardiológica semanal", DiaSemana.Jueves, LocalTime.parse("16:00"), "CASMU", "Cardiología", "DC04.jpeg");
-	        ICD.altaDiaConsulta("Cardiología - Lunes - Turno 1", "Atención de cardiología en Hospital Británico", DiaSemana.Lunes, LocalTime.parse("08:00"), "Hospital Británico", "Cardiología", null);
+	        ICD.altaDiaConsulta("Cardiología - Lunes - Turno 1", "Atención de cardiología en Hospital Británico", DiaSemana.Lunes, LocalTime.parse("08:00"), "Hospital Británico", "Cardiología", "defaultDiaConsulta.jpg");
 	        ICD.altaDiaConsulta("Pediatría - Martes - Turno 1", "Atención de pediatría en Asociación Española", DiaSemana.Martes, LocalTime.parse("09:30"), "Asociación Española", "Pediatría", "DC06.jpeg");
 	        ICD.altaDiaConsulta("Medicina General - Miércoles - Turno 1", "Atención de medicina general en Hospital Británico", DiaSemana.Miercoles, LocalTime.parse("10:00"), "Hospital Británico", "Medicina General", "DC07.jpeg");
 	        ICD.altaDiaConsulta("Fisioterapia - Jueves", "Atención de fisioterapia en Asociación Española", DiaSemana.Jueves, LocalTime.parse("11:30"), "Asociación Española", "Fisioterapia", "DC08.png");
@@ -100,7 +100,7 @@ public class CargaDatos {
 	        ICD.altaConsulta("Cardiología 121026 6", LocalDate.of(2026, 10, 12), 100, 3, "ana.perez", "Cardiología - Lunes", "CO06.jpeg");
 	        ICD.altaConsulta("Pediatría 131026 7", LocalDate.of(2026, 10, 13), 101, 4, "bsilva", "Pediatría - Martes", "CO07.jpeg");
 	        ICD.altaConsulta("Medicina General 141026 8", LocalDate.of(2026, 10, 28), 102, 5, "ana.perez", "Medicina General Central - Miércoles", "CO08.png");
-	        ICD.altaConsulta("Cardiología 151026 9", LocalDate.of(2026, 10, 15), 103, 6, "ana.perez", "Cardiología - Jueves", null);
+	        ICD.altaConsulta("Cardiología 151026 9", LocalDate.of(2026, 10, 15), 103, 6, "ana.perez", "Cardiología - Jueves", "defaultConsulta.jpg");
 	        ICD.altaConsulta("Cardiología 121026 10", LocalDate.of(2026, 10, 12), 104, 7, "ana.perez", "Cardiología - Lunes - Turno 1", "CO10.jpeg");
 	        ICD.altaConsulta("Pediatría 131026 11", LocalDate.of(2026, 10, 27), 105, 8, "bsilva", "Pediatría - Martes - Turno 1", "CO11.jpeg");
 	        ICD.altaConsulta("Medicina General 141026 12", LocalDate.of(2026, 10, 28), 106, 9, "ana.perez", "Medicina General - Miércoles - Turno 1", "CO12.jpeg");

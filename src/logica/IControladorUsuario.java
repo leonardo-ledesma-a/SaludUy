@@ -1,7 +1,6 @@
 package logica;
 
 import excepciones.PacienteYaTieneReservaException;
-import excepciones.ContrasenaIncorrectaException;
 import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;

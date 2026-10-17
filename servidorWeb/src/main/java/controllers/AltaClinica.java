@@ -103,7 +103,7 @@ public class AltaClinica extends HttpServlet {
 	           return;     
 		    }
 		    
-		    nombreArchivo = nickname + extension;
+		    nombreArchivo = nombreClinica + extension;
 			String rutaCarpeta = getServletContext().getRealPath("/img");
 		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
 		    

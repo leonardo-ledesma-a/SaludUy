@@ -4,6 +4,9 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
+
+import datatypes.DTMedico;
+import datatypes.DTPaciente;
 import datatypes.DTUsuario;
 
 
@@ -54,9 +57,9 @@ public void agregarMedico(Medico m) {
     users.put(m.getNickname(), m);
 }
 
-public List<DTUsuario> listarPacientes() {
+public List<DTPaciente> listarPacientes() {
 
-    List<DTUsuario> pacientes = new ArrayList<>();
+    List<DTPaciente> pacientes = new ArrayList<>();
 
     for (Usuario u : users.values()) {
 
@@ -64,7 +67,7 @@ public List<DTUsuario> listarPacientes() {
 
             Paciente p = (Paciente) u;
 
-            DTUsuario dtp = p.obtenerDTUsuario();
+            DTPaciente dtp = (DTPaciente) p.obtenerDTUsuario();
 
             pacientes.add(dtp);
         }
@@ -73,9 +76,9 @@ public List<DTUsuario> listarPacientes() {
     return pacientes;
 }
 
-public List<DTUsuario> listarMedicos(){
+public List<DTMedico> listarMedicos(){
 
-    List<DTUsuario> medicos = new ArrayList<>();
+    List<DTMedico> medicos = new ArrayList<>();
 
     for (Usuario u : users.values()) {
 
@@ -83,7 +86,7 @@ public List<DTUsuario> listarMedicos(){
 
             Medico m = (Medico) u;
 
-            DTUsuario dtp = m.obtenerDTUsuario();
+            DTMedico dtp = (DTMedico) m.obtenerDTUsuario();
 
             medicos.add(dtp);
         }

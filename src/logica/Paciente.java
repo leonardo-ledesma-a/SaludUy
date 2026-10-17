@@ -63,16 +63,18 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) throws PacienteYaTieneReservaException{
+	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, int anioBeneficio) throws PacienteYaTieneReservaException{
 		Reserva re;
 		for (Reserva r: reservas)
 		{
-
-		if (r.getNombreConsulta().equals(nombreConsulta)) {
-			throw new PacienteYaTieneReservaException();
+			if (r.getNombreConsulta().equals(nombreConsulta)) {
+				throw new PacienteYaTieneReservaException();
+			}
 		}
-	
-	}
+		boolean usaBeneficio = (anioBeneficio != 0);
+		if (usaBeneficio) {
+			beneficiosPorAnio.get(anioBeneficio).usarReserva();
+		}
 		re = new Reserva(fecha, nroPaciente, costo, usaBeneficio, this);
 		reservas.add(re);
 		return re;

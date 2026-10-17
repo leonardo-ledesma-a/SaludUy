@@ -7,6 +7,7 @@ import java.util.List;
 
 
 import datatypes.DTBeneficioAnual;
+import datatypes.DTMedico;
 import datatypes.DTPaciente;
 
 import excepciones.EspecialidadEnUsoException;
@@ -70,29 +71,34 @@ public class ControladorUsuario implements IControladorUsuario{
 		}
 
 	@Override
-	public List<DTUsuario> listarPacientes() {
+	public List<DTPaciente> listarPacientes() {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
-		List<DTUsuario> pacientes = hu.listarPacientes();
+		List<DTPaciente> pacientes = hu.listarPacientes();
 		return pacientes;
 	}
 	
 	@Override
-	public List<DTUsuario> listarMedicos(){
+	public List<DTMedico> listarMedicos(){
 		HandlerUsuario hu= HandlerUsuario.getInstance();
-		List<DTUsuario> medicos= hu.listarMedicos();
+		List<DTMedico> medicos= hu.listarMedicos();
 		return medicos;
 	}
 
 	@Override
 	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha,
-			float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
+			float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
 		
 		HandlerUsuario hp = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
 		int edadPaciente = Period.between(p.getFechaNacimiento(), LocalDate.now()).getYears();	//edad del paciente
 		
-		if (edadPaciente >= 60) 
-			{ costoReserva = (float) (costoReserva*0.8);}					//bonificacion del 20% si es mayor de 60
+		if (anioBeneficio != 0) {
+			costoReserva = 0;
+		} else {
+			if (edadPaciente >= 60) {
+				costoReserva = (float) (costoReserva*0.8);
+			}//bonificacion del 20% si es mayor de 60
+		}
 		
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		
@@ -100,7 +106,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		throw new SinCuposDisponiblesException();
 		}
 		int nroPaciente = hdc.getNroActualConsulta(nombreConsulta);
-		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, false);
+		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, anioBeneficio);
 		return hdc.agregarReservaConsulta(r, nombreConsulta);
 		
 	}

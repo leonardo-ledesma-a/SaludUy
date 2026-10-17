@@ -51,19 +51,19 @@ public class CargaDatos {
 	        ICU.altaMedico("diego.acosta7", "Diego", "Acosta", "diego.acosta7@hospital.com", "REG1007", Mes.Enero, 5f, "", Arrays.asList("Cardiología", "Fisioterapia"), "dacosta123", "US07.jpeg");
 	        ICU.altaMedico("elena.benítez8", "Elena", "Benítez", "elena.benítez8@clinicas.com", "REG1008", Mes.Marzo, 10f, "", Arrays.asList("Pediatría", "Nutrición"), "ebenitez123", "US08.jpeg");
 	        ICU.altaMedico("federico.cabrera9", "Federico", "Cabrera", "federico.cabrera9@hospital.com", "REG1009", Mes.Junio, 12f, "", Arrays.asList("Medicina General", "Ginecología"), "fcabrero123", "US09.jpeg");
-	        ICU.altaMedico("gabriela.díaz10", "Gabriela", "Díaz", "gabriela.díaz10@hospital.com", "REG1010", Mes.Agosto, 15f, "", Arrays.asList("Fisioterapia", "Oncología"), "gdiaz123", null);
-	        ICU.altaMedico("hernán.estevez11", "Hernán", "Estevez", "hernán.estevez11@clinica.com", "REG1011", Mes.Noviembre, 20f, "", Arrays.asList("Nutrición", "Oftalmología"), "hestevez123", null);
+	        ICU.altaMedico("gabriela.díaz10", "Gabriela", "Díaz", "gabriela.díaz10@hospital.com", "REG1010", Mes.Agosto, 15f, "", Arrays.asList("Fisioterapia", "Oncología"), "gdiaz123", "defaultMedico.jpg");
+	        ICU.altaMedico("hernán.estevez11", "Hernán", "Estevez", "hernán.estevez11@clinica.com", "REG1011", Mes.Noviembre, 20f, "", Arrays.asList("Nutrición", "Oftalmología"), "hestevez123", "defaultMedico.jpg");
 
 	        //PACIENTES
 	        ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.", "lgomez123", "US04.jpeg");
 	        ICU.altaPaciente("mar.fernandez", "Mario", "Fernández", "mario.fernandez@hotmail.com", LocalDate.of(1955, 11, 8), "32145678", LocalDate.of(2022, 6, 15), "Hipertensión arterial diagnosticada en 2018, "
 	                + "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.", "mfernandez123", "US05.jpeg");
-	        ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.", "slopez123", null);
+	        ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.", "slopez123", "defaultPaciente.jpg");
 	        ICU.altaPaciente("andrés.núñez19", "Andrés", "Núñez", "andrés.núñez19@gmail.com", LocalDate.of(1947, 1, 1), "30248729", LocalDate.of(2022, 1, 1), "Sin antecedentes relevantes.", "añunez123", "US12.jpeg");
 	        ICU.altaPaciente("beatriz.ortiz20", "Beatriz", "Ortiz", "beatriz.ortiz20@hotmail.com", LocalDate.of(1952, 2, 3), "30261820", LocalDate.of(2023, 2, 2), "Alergia estacional al polen.", "bortiz123", "US13.jpeg");
 	        ICU.altaPaciente("camila.pereira21", "Camila", "Pereira", "camila.pereira21@hotmail.com", LocalDate.of(1960, 3, 5), "30274911", LocalDate.of(2024, 3, 3), "Hipertensión arterial controlada.", "cpereira123", "US14.png");
 	        ICU.altaPaciente("daniel.quintana22", "Daniel", "Quintana", "daniel.quintana22@gmail.com", LocalDate.of(1975, 4, 7), "30288002", LocalDate.of(2025, 4, 4), "Antecedentes de asma leve.", "dquintana123", "US15.jpeg");
-	        ICU.altaPaciente("emilia.ramos23", "Emilia", "Ramos", "emilia.ramos23@gmail.com", LocalDate.of(1985, 5, 9), "30301093", LocalDate.of(2026, 5, 5), "Cirugía de apéndice sin complicaciones.", "eramos123", null);
+	        ICU.altaPaciente("emilia.ramos23", "Emilia", "Ramos", "emilia.ramos23@gmail.com", LocalDate.of(1985, 5, 9), "30301093", LocalDate.of(2026, 5, 5), "Cirugía de apéndice sin complicaciones.", "eramos123", "defaultPaciente.jpg");
 
 	        //BENEFICIOSANUALES
 	        ICU.altaBeneficioAnual("lgomez", 2025, 2, 3);

@@ -64,7 +64,7 @@
 	         	<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay usuarios</div>
 			<% } %>
           <div class="d-flex justify-content-center mt-4">
-            <a href="mainMedico.html" class="btn btn-default">Volver</a>
+            <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>
           </div>
         </div>
       </div>

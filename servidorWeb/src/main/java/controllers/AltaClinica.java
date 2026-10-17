@@ -29,7 +29,7 @@ import excepciones.ClinicaRepetidaException;
 /**
  * Servlet implementation class AltaClinica
  */
-@WebServlet("/AltaClinica") 
+@WebServlet("/altaClinica") 
 @MultipartConfig
 public class AltaClinica extends HttpServlet {
 	private static final long serialVersionUID = 1L;

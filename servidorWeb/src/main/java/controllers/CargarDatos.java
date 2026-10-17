@@ -5,6 +5,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import logica.CargaDatos;
 
@@ -34,7 +36,20 @@ public class CargarDatos extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		CargaDatos.cargar();
+		try {	
+			CargaDatos.cargar();
+			HttpSession sesion = request.getSession(false);
+			if (sesion != null) {
+				sesion.setAttribute("mensaje", "Carga de datos realizada con éxito");
+			}
+		}
+		
+		catch (RuntimeException e) {
+			HttpSession sesion = request.getSession(false);
+			if (sesion != null) {
+				sesion.setAttribute("errorGlobal", e.getMessage());
+			}
+		}
 		response.sendRedirect(request.getContextPath() + "/inicio");
 	}
 

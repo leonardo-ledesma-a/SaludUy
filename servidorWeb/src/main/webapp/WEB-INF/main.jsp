@@ -4,6 +4,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="java.net.URLEncoder" %>
+<%@ page import="jakarta.servlet.http.HttpSession" %>
 
 <!doctype html>
 <html lang="es-UY">
@@ -34,7 +35,8 @@
 	<jsp:include page="header.jsp"/>
 	<jsp:include page="mensajeExito.jsp"/>
 	
-	<% String rol = (String) session.getAttribute("rol");%>
+	<% HttpSession sesion = request.getSession(false); %>
+	<% String rol = (sesion == null) ? null : (String) session.getAttribute("rol");%>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 	
 	<!-- Botón para cargar datos de prueba -->
@@ -62,7 +64,7 @@
 				<% if ("medico".equals(rol)) { %>
 					<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
 					<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>
-					<a href="<%= request.getContextPath() %>/AltaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
+					<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
 					<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
 					<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
 				<% } else if ("paciente".equals(rol)) { %>

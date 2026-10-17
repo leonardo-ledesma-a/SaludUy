@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import excepciones.EspecialidadRepetidaException;
+
 class CargaDatosTest {
 
 	@BeforeEach
@@ -51,5 +53,29 @@ class CargaDatosTest {
 			assertEquals(10, ICE.getNombreEspecialidades().length);
 			
 			assertEquals(8, ICU.listarMedicos().size());
+	}
+	
+	@Test
+	void estanCargadosReflejaElEstado() {
+	    assertFalse(CargaDatos.estanCargados());
+
+	    CargaDatos.cargar();
+	    assertTrue(CargaDatos.estanCargados());
+
+	    CargaDatos.reiniciar();
+	    assertFalse(CargaDatos.estanCargados());
+	}
+	
+	@Test
+	void cargarFallaSiYaExisteUnDato() throws Exception {
+	    IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+	    ICE.crearEspecialidad("Cardiología", 20);
+
+	    RuntimeException e = assertThrows(RuntimeException.class, () -> CargaDatos.cargar());
+
+	    assertTrue(e.getMessage().startsWith("No se pudieron cargar los datos de prueba"));
+	    assertTrue(e.getCause() instanceof EspecialidadRepetidaException);
+
+	    assertFalse(CargaDatos.estanCargados());
 	}
 }

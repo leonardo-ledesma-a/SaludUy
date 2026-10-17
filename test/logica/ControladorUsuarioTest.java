@@ -33,6 +33,7 @@ class ControladorUsuarioTest {
 	
 	@BeforeEach
 	void setUp() {
+		Fabrica.getInstance().limpiarInstancia();
 		HandlerUsuario.getInstance().limpiarInstancia();
 		HandlerDiaConsulta.getInstance().limpiarInstancia();
 		HandlerClinica.getInstance().limpiarInstancia();

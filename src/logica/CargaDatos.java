@@ -145,7 +145,7 @@ public class CargaDatos {
 	        ICU.altaReserva("emilia.ramos23", "Medicina General 141026 8", LocalDate.of(2026, 10, 10), 1380f,0);
 	    }
 	    catch (Exception e) {
-	        e.printStackTrace();
+	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    cargados = true;
 	}

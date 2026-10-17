@@ -7,6 +7,14 @@ import logica.IControladorUsuario;
 import logica.IControladorEspecialidad;
 import datatypes.Mes;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.io.File;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JCheckBox;
@@ -30,6 +38,10 @@ import java.awt.event.ActionEvent;
 @SuppressWarnings("serial")
 public class RegistrarMedico extends JInternalFrame{
 	
+	private File archivoFoto;
+	private static final String CARPETA_FOTOS = "img";
+	private static final String fotoDefault = "defaultMedico.jpg";
+	
 	private IControladorUsuario controlUsr;
 	private IControladorEspecialidad controlEsp;
 	private JTextField textFieldNick;
@@ -44,8 +56,9 @@ public class RegistrarMedico extends JInternalFrame{
     private JPanel panelEspecialidades;
     private List<JCheckBox> checkBoxEspecialidades;
     private JTextField textFieldPorcentajeAdicional;
+    private JTextField textFieldFoto;
     
-    
+    private JLabel lblFotoPerfil;
     private JLabel lblIngreseNroRegistro;
     private JLabel lblIngreseMesLicencia;
     private JLabel lblIngreseWeb;
@@ -59,13 +72,10 @@ public class RegistrarMedico extends JInternalFrame{
     private JLabel lblIngreseCorreo;
     private JLabel lblContrasena;
     private JLabel lblConfirmarContrasena;
+    private JButton btnSeleccionarFoto;
     private JButton btnAceptar;
     private JButton btnCancelar;
 
-    
-    
-    
-    
     	protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
     	
     	if (!checkFormulario()) {
@@ -83,7 +93,16 @@ public class RegistrarMedico extends JInternalFrame{
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
         List<String> especialidades = getEspecialidadesSeleccionadas();
+        String nombreFoto = fotoDefault;
         
+        if (archivoFoto != null) {
+        try {
+        nombreFoto = copiarFoto (nickname);}
+        catch (IOException e) {
+        	JOptionPane.showMessageDialog(null,"Error al subir la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+        }
+        }
         
 
         //Verificar y guardar porcentajeAdicional
@@ -114,7 +133,7 @@ public class RegistrarMedico extends JInternalFrame{
         //Verificar y crear el Medico
         try {
         	controlUsr.altaMedico(nickname, nombre, apellido, correo, nroRegistro, mesLicencia, porAdicional, 
-        			sitioWeb, especialidades,contrasena,confirmacionContrasena);
+        			sitioWeb, especialidades,contrasena,nombreFoto);
         	// Muestro éxito de la operación
         	JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario",JOptionPane.INFORMATION_MESSAGE);
         	limpiarFormulario();
@@ -149,7 +168,40 @@ public class RegistrarMedico extends JInternalFrame{
         	return false;}
         return true;
     }
-    
+    	
+    	
+    	
+    	private void seleccionarFoto() {
+    	    JFileChooser chooser = new JFileChooser();
+    	    chooser.setFileFilter(new FileNameExtensionFilter(
+    	            "Imágenes (jpg, jpeg, png)", "jpg", "jpeg", "png"));
+
+    	    if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+    	        archivoFoto = chooser.getSelectedFile();
+    	        textFieldFoto.setText(archivoFoto.getName());
+    	    }
+    	}
+    	
+    	
+    	
+    	private String copiarFoto(String nickname) throws IOException {
+    	    if (archivoFoto == null) {
+    	        return null; // la foto es opcional
+    	    }
+    	    String nombre = archivoFoto.getName();
+    	    int punto = nombre.lastIndexOf('.');
+    	    String extension = (punto >= 0) ? nombre.substring(punto) : "";
+
+    	    Path carpeta = Paths.get(CARPETA_FOTOS);
+    	    Files.createDirectories(carpeta); // crea "img" si no existe
+
+    	    String nombreFinal = nickname + extension;
+    	    Files.copy(archivoFoto.toPath(), carpeta.resolve(nombreFinal),
+    	               StandardCopyOption.REPLACE_EXISTING);
+    	    return nombreFinal;
+    	}
+    	
+    	
     	
         private void limpiarFormulario() {
         textFieldNick.setText("");	
@@ -165,6 +217,8 @@ public class RegistrarMedico extends JInternalFrame{
         }
         textFieldContrasena.setText("");
         textFieldConfirmarContrasena.setText("");
+        textFieldFoto.setText("");
+        archivoFoto = null;
     }
     
     public RegistrarMedico(IControladorUsuario icu, IControladorEspecialidad ice) {
@@ -181,7 +235,7 @@ public class RegistrarMedico extends JInternalFrame{
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Alta de Médico");
-        setBounds(10, 40, 550, 525);
+        setBounds(10, 40, 550,600);
        
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0, 0, 0 };
@@ -449,6 +503,39 @@ public class RegistrarMedico extends JInternalFrame{
         getContentPane().add(textFieldConfirmarContrasena, gbc_textFieldConfirmarContrasena);
         textFieldConfirmarContrasena.setColumns(10);
         
+        //
+        
+        lblFotoPerfil = new JLabel("* Foto de Perfil:");
+        lblFotoPerfil.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblFotoPerfil = new GridBagConstraints();
+        gbc_lblFotoPerfil.fill = GridBagConstraints.BOTH;
+        gbc_lblFotoPerfil.insets = new Insets(0, 0, 5, 5);
+        gbc_lblFotoPerfil.gridx = 0;
+        gbc_lblFotoPerfil.gridy = 12;
+        getContentPane().add(lblFotoPerfil, gbc_lblFotoPerfil);
+
+        textFieldFoto = new JTextField();
+        textFieldFoto.setEditable(false);
+        GridBagConstraints gbc_textFieldFoto = new GridBagConstraints();
+        gbc_textFieldFoto.fill = GridBagConstraints.BOTH;
+        gbc_textFieldFoto.insets = new Insets(0, 0, 5, 5);
+        gbc_textFieldFoto.gridx = 1;
+        gbc_textFieldFoto.gridy = 12;
+        getContentPane().add(textFieldFoto, gbc_textFieldFoto);
+
+        btnSeleccionarFoto = new JButton("Seleccionar...");
+        btnSeleccionarFoto.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                seleccionarFoto();
+            }
+        });
+        GridBagConstraints gbc_btnSeleccionarFoto = new GridBagConstraints();
+        gbc_btnSeleccionarFoto.fill = GridBagConstraints.BOTH;
+        gbc_btnSeleccionarFoto.insets = new Insets(0, 0, 5, 0);
+        gbc_btnSeleccionarFoto.gridx = 2;
+        gbc_btnSeleccionarFoto.gridy = 12;
+        getContentPane().add(btnSeleccionarFoto, gbc_btnSeleccionarFoto);
+        
         //opcional
         
     	lblOpcional = new JLabel("(*) opcional");
@@ -458,7 +545,7 @@ public class RegistrarMedico extends JInternalFrame{
     	gbc_lblOpcional.insets = new Insets(10, 10, 20, 10);
     	gbc_lblOpcional.gridwidth = 2; 
     	gbc_lblOpcional.gridx = 1;
-    	gbc_lblOpcional.gridy = 12;
+    	gbc_lblOpcional.gridy = 13;
     	getContentPane().add(lblOpcional, gbc_lblOpcional);
     	
     	
@@ -474,7 +561,7 @@ public class RegistrarMedico extends JInternalFrame{
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(0, 0, 0, 5);
         gbc_btnAceptar.gridx = 1;
-        gbc_btnAceptar.gridy = 13;
+        gbc_btnAceptar.gridy = 14;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
       
 
@@ -489,7 +576,7 @@ public class RegistrarMedico extends JInternalFrame{
         GridBagConstraints gbc_btnCancelar = new GridBagConstraints();
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 13;
+        gbc_btnCancelar.gridy = 14;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
         
         

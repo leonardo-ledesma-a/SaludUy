@@ -10,10 +10,12 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
-
-
 import javax.swing.JTextField;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.io.File;
+
 import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
@@ -39,7 +41,12 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldAntecedentes;
     private JTextField textFieldFechaNacimiento; 
     private JTextField textFieldFechaIngreso;
-    
+    private JTextField textFieldFoto;
+   
+    private static final String CARPETA_FOTOS = "img";
+    private static final String fotoDefault = "defaultPaciente.jpg";
+    private File archivoFoto;
+
     private JLabel lblIngreseTitulo;
     private JLabel lblIngreseNick;
     private JLabel lblIngreseNombre;
@@ -51,8 +58,13 @@ public class RegistrarPaciente extends JInternalFrame {
     private JLabel lblIngreseFechaIngreso;
     private JLabel lblIngreseCi;
     private JLabel lblIngreseAntecedentes;
+    private JLabel lblFotoPerfil;
+    
+    private JButton btnSeleccionarFoto;
     private JButton btnAceptar;
     private JButton btnCancelar;
+
+	
 
 	
    
@@ -119,7 +131,7 @@ public class RegistrarPaciente extends JInternalFrame {
         //Validar y crear paciente
         try {
         	controlUsr.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, ci , 
-        			fechaIngreso, antecedentes,contrasena,confirmacionContrasena);
+        			fechaIngreso, antecedentes,contrasena, "hola" );
             JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario", JOptionPane.INFORMATION_MESSAGE);
             limpiarFormulario();
             setVisible(false);
@@ -154,7 +166,20 @@ public class RegistrarPaciente extends JInternalFrame {
                     JOptionPane.ERROR_MESSAGE);
         	return false;}
         return true;
-    }
+    }	
+    	
+    	
+    	private void seleccionarFoto() {
+    	    JFileChooser chooser = new JFileChooser();
+    	    chooser.setFileFilter(new FileNameExtensionFilter(
+    	            "Imágenes (jpg, jpeg, png)", "jpg", "jpeg", "png"));
+
+    	    if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+    	        archivoFoto = chooser.getSelectedFile();
+    	        textFieldFoto.setText(archivoFoto.getName());
+    	    }
+    	}
+
     
     	
         private void limpiarFormulario() {
@@ -168,10 +193,14 @@ public class RegistrarPaciente extends JInternalFrame {
         textFieldFechaIngreso.setText("");
         textFieldContrasena.setText("");
         textFieldConfirmarContrasena.setText("");
+        textFieldFoto.setText("");
+        archivoFoto = null;
         
     }
    
     
+
+
     public RegistrarPaciente(IControladorUsuario icu) {
         // Se inicializa con el controlador de usuarios
         controlUsr = icu;
@@ -184,13 +213,13 @@ public class RegistrarPaciente extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Alta de Paciente");
-        setBounds(10, 40, 575, 430);
+        setBounds(10, 40, 600, 490);
         
         GridBagLayout gridBagLayout = new GridBagLayout();
         gridBagLayout.columnWidths = new int[] { 100, 120, 120, 0, 0, 0 };
-        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30 ,30};
+        gridBagLayout.rowHeights = new int[] { 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30 ,30, 30, 30};
         gridBagLayout.columnWeights = new double[] { 0.5, 0.5, 0.5, 0.5, Double.MIN_VALUE };
-        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
+        gridBagLayout.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE };
         getContentPane().setLayout(gridBagLayout);
         
         lblIngreseTitulo = new JLabel("Datos del Paciente:");
@@ -416,7 +445,38 @@ public class RegistrarPaciente extends JInternalFrame {
         getContentPane().add(textFieldConfirmarContrasena, gbc_textFieldConfirmarContrasena);
         textFieldConfirmarContrasena.setColumns(10);
         
+        //Foto
         
+        lblFotoPerfil = new JLabel("* Foto de Perfil:");
+        lblFotoPerfil.setHorizontalAlignment(SwingConstants.RIGHT);
+        GridBagConstraints gbc_lblFotoPerfil = new GridBagConstraints();
+        gbc_lblFotoPerfil.fill = GridBagConstraints.BOTH;
+        gbc_lblFotoPerfil.insets = new Insets(0, 0, 5, 5);
+        gbc_lblFotoPerfil.gridx = 0;
+        gbc_lblFotoPerfil.gridy = 11;
+        getContentPane().add(lblFotoPerfil, gbc_lblFotoPerfil);
+
+        textFieldFoto = new JTextField();
+        textFieldFoto.setEditable(false);
+        GridBagConstraints gbc_textFieldFoto = new GridBagConstraints();
+        gbc_textFieldFoto.fill = GridBagConstraints.BOTH;
+        gbc_textFieldFoto.insets = new Insets(0, 0, 5, 5);
+        gbc_textFieldFoto.gridx = 1;
+        gbc_textFieldFoto.gridy = 11;
+        getContentPane().add(textFieldFoto, gbc_textFieldFoto);
+
+        btnSeleccionarFoto = new JButton("Seleccionar...");
+        btnSeleccionarFoto.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                seleccionarFoto();
+            }
+        });
+        GridBagConstraints gbc_btnSeleccionarFoto = new GridBagConstraints();
+        gbc_btnSeleccionarFoto.fill = GridBagConstraints.BOTH;
+        gbc_btnSeleccionarFoto.insets = new Insets(0, 0, 5, 0);
+        gbc_btnSeleccionarFoto.gridx = 2;
+        gbc_btnSeleccionarFoto.gridy = 11;
+        getContentPane().add(btnSeleccionarFoto, gbc_btnSeleccionarFoto);
         
         
         btnAceptar = new JButton("Aceptar");
@@ -424,7 +484,7 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_btnAceptar.fill = GridBagConstraints.BOTH;
         gbc_btnAceptar.insets = new Insets(0, 0, 5, 5);
         gbc_btnAceptar.gridx = 1;
-        gbc_btnAceptar.gridy = 11;
+        gbc_btnAceptar.gridy = 13;
         getContentPane().add(btnAceptar, gbc_btnAceptar);
         btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -445,7 +505,7 @@ public class RegistrarPaciente extends JInternalFrame {
         gbc_btnCancelar.fill = GridBagConstraints.BOTH;
         gbc_btnCancelar.insets = new Insets(0,0,5,5);
         gbc_btnCancelar.gridx = 2;
-        gbc_btnCancelar.gridy = 11;
+        gbc_btnCancelar.gridy = 13;
         getContentPane().add(btnCancelar, gbc_btnCancelar);
 
         

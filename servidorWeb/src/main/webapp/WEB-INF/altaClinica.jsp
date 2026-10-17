@@ -67,7 +67,7 @@
             			<div class="mb-3">
     						<label for="foto" class="form-label">Imagen de la Clinica <span class="text-muted">(opcional)</span></label>
     						<input type="file" id="foto" name="foto"
-           					class="form-control" accept=".jpg,.jpeg,.png">
+           					class="form-control" accept=".png, .jpg, .jpeg">
 						</div>
 						<div class="d-flex justify-content-center gap-2">
     						<button type="submit" class="btn btn-default">Confirmar</button>

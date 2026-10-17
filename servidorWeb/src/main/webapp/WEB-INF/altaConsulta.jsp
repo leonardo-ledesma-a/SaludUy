@@ -97,7 +97,7 @@
 
               <div class="mb-3">
                 <label for="imagen" class="form-label">Imagen (opcional)</label>
-                <input type="file" id="imagen" name="imagen" class="form-control" accept="image/*">
+                <input type="file" id="imagen" name="foto" class="form-control" accept=".png, .jpg, .jpeg">
               </div>
 
               <div class="d-flex justify-content-center gap-2 mt-4">

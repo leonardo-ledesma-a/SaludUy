@@ -88,7 +88,7 @@ public class AltaConsulta extends HttpServlet {
 	    String nomDiaConsulta = request.getParameter("nomDiaConsulta");
 
 	    //Obtengo la imagen
-		Part foto = request.getPart("imagen");
+		Part foto = request.getPart("foto");
 		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
 		String nombreArchivo = "defaultConsulta.jpg";
 		//Si subió foto, la guardo en img/

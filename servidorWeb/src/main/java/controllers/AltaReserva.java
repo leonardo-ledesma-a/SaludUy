@@ -10,12 +10,15 @@ import java.io.IOException;
 import jakarta.servlet.http.HttpSession;
 
 import datatypes.DTConsulta;
+import datatypes.DTDiaConsulta;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorUsuario;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Comparator;
 
 /**
  * Servlet implementation class AltaReserva
@@ -35,8 +38,19 @@ public class AltaReserva extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		HttpSession sesion = request.getSession(false);
+		String nickPaciente = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
+		
+		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+		if (nickPaciente == null || !"paciente".equals(rol)) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
+		
 		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
-		request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
+		List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
+		request.setAttribute("diasDeConsulta", lista);
+		lista.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 		
 		//ME FIJO SI SE SELECCIONA EL DIA
 		String dia = request.getParameter("nombreDia");
@@ -57,6 +71,7 @@ public class AltaReserva extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
 		IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
 		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
 		HttpSession sesion = request.getSession(false);

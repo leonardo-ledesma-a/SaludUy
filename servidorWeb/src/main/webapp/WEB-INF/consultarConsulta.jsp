@@ -67,7 +67,11 @@
 							<h1><%= consulta.getNombre() %></h1>
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
-								<a href="<%= request.getContextPath() %>/altaReserva?nombreDia=<%= URLEncoder.encode(consulta.getNombreDia(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</a>
+								<form action="<%= request.getContextPath() %>/altaReserva" method="POST">
+    								<input type="hidden" name="dia" value="<%= consulta.getNombreDia() %>">
+    								<input type="hidden" name="consulta" value="<%= consulta.getNombre() %>">
+    								<button type="submit" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</button>
+								</form>
 							<% } %>
 						</div>
 						<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">

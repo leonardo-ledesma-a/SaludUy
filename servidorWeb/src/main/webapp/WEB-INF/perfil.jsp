@@ -178,7 +178,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
               <hr class="mt-0">
 
               <div class="row py-3 fs-6">
-                <div class="col-sm-4"><p class="mb-0 fw-bold">Fecha nacimiento</p></div>
+                <div class="col-sm-4"><p class="mb-0 fw-bold"> Fecha nacimiento</p></div>
                 <div class="col-sm-8"><p class="text-muted mb-0 campoEdit"><%= paciente.getFechaNacimiento() %></p></div>
               </div>
               <hr class="my-0">

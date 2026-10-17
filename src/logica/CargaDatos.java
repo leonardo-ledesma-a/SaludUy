@@ -154,4 +154,9 @@ public class CargaDatos {
 	public static boolean estanCargados() {
 		return cargados;
 	}
+	
+	//Para hacer test
+	public static void reiniciar() {
+		cargados = false;
+	}
 }

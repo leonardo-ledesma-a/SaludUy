@@ -202,11 +202,11 @@ public boolean hayCuposConsulta(String nombreConsulta) {
 
 void aceptarConsulta(String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);
-	c.setEstadoAceptada();
+	c.setEstadoActual(EstadoConsulta.Aceptada);
 		
 }
 void rechazarConsulta(String nombreConsulta) {
 	Consulta c = consultas.get(nombreConsulta);
-	c.setEstadoRechazada();
+	c.setEstadoActual(EstadoConsulta.Rechazada);
 }
 }

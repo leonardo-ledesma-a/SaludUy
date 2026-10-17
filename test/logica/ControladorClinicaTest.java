@@ -7,6 +7,8 @@ import excepciones.ClinicaRepetidaException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 class ControladorClinicaTest {
 	private IControladorClinica controlador;
 	@BeforeEach
@@ -19,29 +21,110 @@ class ControladorClinicaTest {
 	}
 	@Test
 	void testExitoAlta() throws ClinicaRepetidaException {
-		controlador.altaClinica("ClinicaTest", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
-		DTClinica dt = controlador.seleccionarClinica("ClinicaTest");
-		assertNotNull(dt);
+	    controlador.altaClinica("ClinicaTest", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
+
+	    DTClinica dt = controlador.seleccionarClinica("ClinicaTest");
+	    assertNotNull(dt);
+	    assertEquals("ClinicaTest", dt.getNombre());
+	    assertEquals("DescripcionTest", dt.getDescripcion());
+	    assertEquals("Avenida Julio Herrera y Reissig 565", dt.getDireccion());
+	    assertEquals(100, dt.getCostoTicket());
+	    assertEquals(10, dt.getCostoConsulta());
+	    assertEquals("clinicatest@test.com", dt.getSitioWeb());
+	    assertEquals("CL01.jpg", dt.getFoto());
+	}
+	
+	@Test
+	void testAltaSinSitioWebNiFoto() throws ClinicaRepetidaException {
+	    controlador.altaClinica("SinExtras", "DescripcionTest", "Dirección", 50, 20, null, null);
+
+	    DTClinica dt = controlador.seleccionarClinica("SinExtras");
+	    assertNotNull(dt);
+	    assertNull(dt.getSitioWeb());
+	    assertNull(dt.getFoto());
+	}
+	
+	@Test
+	void testAltaSoloConSitioWeb() throws ClinicaRepetidaException {
+	    controlador.altaClinica("SoloWeb", "DescripcionTest", "Dirección", 0, 0, "https://www.ejemplo.com/", null);
+
+	    DTClinica dt = controlador.seleccionarClinica("SoloWeb");
+	    assertNotNull(dt);
+	    assertEquals("https://www.ejemplo.com/", dt.getSitioWeb());
+	    assertNull(dt.getFoto());
 	}
 	
 	@Test
 	void testFallidoAlta() throws ClinicaRepetidaException {
-		controlador.altaClinica("TestRepetido", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
-		assertThrows(ClinicaRepetidaException.class, ()->{
-		  controlador.altaClinica("TestRepetido", "DescripcionTest diff", "Avenida Julio Herrera y Reissig 565 diff", 90, 20, "clinicatestdiff@test.com", "CL02.jpeg");
-		});
+	    controlador.altaClinica("TestRepetido", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
+
+	    assertThrows(ClinicaRepetidaException.class, () -> {
+	        controlador.altaClinica("TestRepetido", "DescripcionTest diff", "Dirección diff", 90, 20, "clinicatestdiff@test.com", "CL02.jpeg");
+	    });
+	    
+	    assertEquals(1, controlador.listarNombreClinicas().size());
+	    assertEquals("DescripcionTest", controlador.seleccionarClinica("TestRepetido").getDescripcion());
 	}
+	
 	@Test
-	void testFallidoListaAlta() throws ClinicaRepetidaException {
-		controlador.altaClinica("a", "a", "a", 10, 10, null, null);
-		controlador.altaClinica("b", "a", "a", 10, 10, null, null);
-		controlador.altaClinica("c", "a", "a", 10, 10, null, null);
-		controlador.altaClinica("d", "a", "a", 10, 10, null, null);
-		assertEquals(4, controlador.listarNombreClinicas().size());
+	void testListaAlta() throws ClinicaRepetidaException {
+	    assertTrue(controlador.listarNombreClinicas().isEmpty());
+
+	    controlador.altaClinica("a", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("b", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("c", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("d", "a", "a", 10, 10, null, null);
+
+	    List<String> nombres = controlador.listarNombreClinicas();
+	    assertEquals(4, nombres.size());
+	    assertTrue(nombres.contains("a"));
+	    assertTrue(nombres.contains("d"));
 	}
+	
 	@Test
-	void testLinkWeb() throws ClinicaRepetidaException {
-		controlador.altaClinica("a", "a", "a", 0, 0, "a", null);
+	void testSeleccionarClinicaInexistente() {
+	    assertNull(controlador.seleccionarClinica("No existe"));
+	}
+	
+	@Test
+	void altaClinicaCorrecta() throws Exception {
+	    IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+
+	    ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
+
+	    DTClinica c = ICC.seleccionarClinica("Hospital Británico");
+	    assertNotNull(c);
+	    assertEquals("Hospital Británico", c.getNombre());
+	    assertEquals("Av. Italia 2420", c.getDireccion());
+	    assertEquals(350, c.getCostoTicket());
+	    assertEquals(1200, c.getCostoConsulta());
+	    assertEquals("https://www.hospitalbritanico.org.uy/", c.getSitioWeb());
+	    assertEquals("CL01.jpg", c.getFoto());
+	}
+	
+	@Test
+	void altaClinicaSinSitioWebNiFoto() throws Exception {
+	    IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+
+	    ICC.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
+
+	    DTClinica c = ICC.seleccionarClinica("CASMU");
+	    assertNotNull(c);
+	    assertNull(c.getSitioWeb());
+	    assertNull(c.getFoto());
+	}
+	
+	@Test
+	void altaClinicaRepetida() throws Exception {
+	    IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+
+	    ICC.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
+
+	    assertThrows(ClinicaRepetidaException.class, () -> {
+	        ICC.altaClinica("CASMU", "Otra descripción", "Otra dirección", 100, 100, null, null);
+	    });
+
+	    assertEquals(1, ICC.listarNombreClinicas().size());
 	}
 }
  	

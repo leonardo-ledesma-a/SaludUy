@@ -66,7 +66,7 @@ public class AltaReserva extends HttpServlet {
 		float costo = consulta.getCosto();
 		String nickname = (String) sesion.getAttribute("nickname");
 		try {
-			icu.altaReserva(nickname, nomConsulta, fecha, costo);
+			icu.altaReserva(nickname, nomConsulta, fecha, costo,0);
 			sesion.setAttribute("mensaje", "Reserva realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 

@@ -27,7 +27,6 @@ import excepciones.FechaNoCoincideException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.BeneficioAnualRepetidoException;
-import excepciones.ContrasenaIncorrectaException;
 
 class ControladorUsuarioTest {
 	
@@ -41,107 +40,118 @@ class ControladorUsuarioTest {
 	
 	//ALTA PACIENTE
 	@Test
-		void testAltaPaciente() throws UsuarioRepetidoException, ContrasenaIncorrectaException {
+		void testAltaPaciente() throws UsuarioRepetidoException {
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
-			DTUsuario dtu = ICU.seleccionarUsuario("lgomez");
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
+			DTPaciente dtu = (DTPaciente) ICU.seleccionarUsuario("lgomez");
 			assertNotNull(dtu);
 			assertEquals("lgomez", dtu.getNickname());
 			assertEquals("Laura", dtu.getNombre());
 			assertEquals("Gómez", dtu.getApellido());
 			assertEquals("laura.gomez@gmail.com", dtu.getCorreo());
+			assertEquals(LocalDate.of(1990, 4, 12), dtu.getFechaNacimiento());
+			assertEquals("45678901", dtu.getCi());
+			assertEquals(LocalDate.of(2024,  3, 1), dtu.getFechaIngreso());
+			assertEquals("Sin antecedentes relevantes.", dtu.getAntecedentes());
+			assertEquals("US04.jpeg", dtu.getFoto());
 		}
 	
 	@Test
-		void testAltaPacienteNicknameRepetido() throws UsuarioRepetidoException,ContrasenaIncorrectaException  {
+		void testAltaPacienteNicknameRepetido() throws UsuarioRepetidoException  {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
 		assertThrows(UsuarioRepetidoException.class, () -> {
-			ICU.altaPaciente("lgomez", "Lucia", "Gómez", "lucia.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45688901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+			ICU.altaPaciente("lgomez", "Lucia", "Gómez", "lucia.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45688901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
 		});
 	}
 	
 	@Test
-	void testAltaPacienteCorreoRepetido() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+	void testAltaPacienteCorreoRepetido() throws UsuarioRepetidoException {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaPaciente("lgonzalez", "Laura", "Gonzalez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+		ICU.altaPaciente("lgonzalez", "Laura", "Gonzalez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234", "US04.jpeg");
 		assertThrows(UsuarioRepetidoException.class, () -> {
-			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
 		});
 	}
 	
 	@Test
-	void testAltaPacienteNicknameYCorreoRepetido() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+	void testAltaPacienteNicknameYCorreoRepetido() throws UsuarioRepetidoException {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
 		assertThrows(UsuarioRepetidoException.class, () -> {
-			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","US04.jpeg");
 		});
 	}
 	
 	@Test
 	void testAltaPacienteNicknameYCorreoRepetidos() throws Exception {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes.","1234","1234");
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes.","1234","US04.jpeg");
 		UsuarioRepetidoException ex = assertThrows(UsuarioRepetidoException.class, () -> {
-			ICU.altaPaciente("lgomez", "Otra", "Persona", "laura.gomez@gmail.com", LocalDate.of(1985, 1, 1), "11111111", LocalDate.of(2024, 1, 1), "", "1234", "1234");
+			ICU.altaPaciente("lgomez", "Otra", "Persona", "laura.gomez@gmail.com", LocalDate.of(1985, 1, 1), "11111111", LocalDate.of(2024, 1, 1), "", "1234", "US04.jpeg");
 		});
 		assertTrue(ex.getMessage().contains("nickname") && ex.getMessage().contains("correo"));
 	}
 	
 	//ALTA MEDICO
 	@Test
-		void testAltaMedico() throws UsuarioRepetidoException, EspecialidadRepetidaException,ContrasenaIncorrectaException {
+		void testAltaMedico() throws UsuarioRepetidoException, EspecialidadRepetidaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
 			
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
-			DTUsuario dtu = ICU.seleccionarUsuario("ana.perez");
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
+			DTMedico dtu = (DTMedico) ICU.seleccionarUsuario("ana.perez");
 			assertNotNull(dtu);
 			assertEquals("ana.perez", dtu.getNickname());
 			assertEquals("Ana", dtu.getNombre());
 			assertEquals("Pérez", dtu.getApellido());
 			assertEquals("ana.perez@tuclinica.com", dtu.getCorreo());
+			assertEquals("REG1001", dtu.getNroRegistro());
+			assertEquals(Mes.Enero, dtu.getLicencia());
+			assertEquals(15f, dtu.getCostoAdicional());
+			assertEquals("https://www.hospitalbritanico.org.uy/", dtu.getSitioWeb());
+			assertEquals(Arrays.asList("Cardiología", "Medicina General"), dtu.getEspecialidades());
+			assertEquals("US01.jpeg", dtu.getFoto());
 		}
 	
 	@Test
-		void testAltaMedicoNicknameRepetido() throws UsuarioRepetidoException, EspecialidadRepetidaException,ContrasenaIncorrectaException {
+		void testAltaMedicoNicknameRepetido() throws UsuarioRepetidoException, EspecialidadRepetidaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
 		
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
 			assertThrows(UsuarioRepetidoException.class, () -> {
-				ICU.altaMedico("ana.perez", "Ana", "Peralta", "ana.perez@gmail.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+				ICU.altaMedico("ana.perez", "Ana", "Peralta", "ana.perez@gmail.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
 			});
 		}
 	
 	@Test
-		void testAltaMedicoCorreoRepetido() throws UsuarioRepetidoException, EspecialidadRepetidaException,ContrasenaIncorrectaException {
+		void testAltaMedicoCorreoRepetido() throws UsuarioRepetidoException, EspecialidadRepetidaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
 			
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
 			assertThrows(UsuarioRepetidoException.class, () -> {
-				ICU.altaMedico("juancito.gomes", "Ana", "Peralta", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+				ICU.altaMedico("juancito.gomes", "Ana", "Peralta", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
 			});
 		}
 	
 	@Test
-		void testAltaMedicoNicknameYCorreoRepetido() throws UsuarioRepetidoException, EspecialidadRepetidaException,ContrasenaIncorrectaException {
+		void testAltaMedicoNicknameYCorreoRepetido() throws UsuarioRepetidoException, EspecialidadRepetidaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
 			
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
 			assertThrows(UsuarioRepetidoException.class, () -> {
-				ICU.altaMedico("ana.perez", "Ana", "Peralta", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+				ICU.altaMedico("ana.perez", "Ana", "Peralta", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234", "US01.jpeg");
 			});
 		}
 	
@@ -152,7 +162,7 @@ class ControladorUsuarioTest {
  
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "",
-				Arrays.asList("Cardiología", "EspecialidadQueNoExiste"),"1234","1234");
+				Arrays.asList("Cardiología", "EspecialidadQueNoExiste"),"1234","US01.jpeg");
 		DTMedico dtm = (DTMedico) ICU.seleccionarUsuario("ana.perez");
 		assertEquals(1, dtm.getEspecialidades().size());
 		assertEquals("Cardiología", dtm.getEspecialidades().get(0));
@@ -160,12 +170,12 @@ class ControladorUsuarioTest {
 	
 	//LISTAR USUARIOS
 	@Test 
-		void testListarUsuarios() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+		void testListarUsuarios() throws UsuarioRepetidoException {
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
+			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234", "US04.jpeg");
 			ICU.altaPaciente("mar.fernandez", "Mario", "Fernández", "mario.fernandez@hotmail.com", LocalDate.of(1955, 11, 8), "32145678", LocalDate.of(2022, 6, 15), "Hipertensión arterial diagnosticada en 2018, "
-					+ "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.","1234","1234");
-			ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.","1234","1234");
+					+ "actualmente controlada con tratamiento farmacológico. Antecedentes de colesterol elevado y episodios ocasionales de migraña. En 2022 fue intervenido quirúrgicamente por una hernia inguinal, sin complicaciones posteriores.","1234","US05.jpeg");
+			ICU.altaPaciente("s.lopez", "Sofía", "López", "sofia.lopez@gmail.com", LocalDate.of(2014, 9, 20), "58963214", LocalDate.of(2025, 2, 10), "Alergia a penicilina.","1234", "defaultMedico.jpg");
 			List<DTUsuario> lista = ICU.listarUsuarios();
 			assertNotNull(lista);
 			assertEquals(3, lista.size());
@@ -183,7 +193,7 @@ class ControladorUsuarioTest {
 	
 	//LISTAR PACIENTES
 	@Test 
-		void testListarPacientes() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+		void testListarPacientes() throws UsuarioRepetidoException {
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 			ICU.altaPaciente("mar.fernandez", "Mario", "Fernández", "mario.fernandez@hotmail.com", LocalDate.of(1955, 11, 8), "32145678", LocalDate.of(2022, 6, 15), "Hipertensión arterial diagnosticada en 2018, "
@@ -204,15 +214,15 @@ class ControladorUsuarioTest {
 	
 	//LISTAR MEDICOS
 	@Test 
-		void testListarMedicos() throws UsuarioRepetidoException, EspecialidadRepetidaException,ContrasenaIncorrectaException {
+		void testListarMedicos() throws UsuarioRepetidoException, EspecialidadRepetidaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
 			
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+			ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","US01.jpeg");
 			ICU.altaMedico("bsilva", "Bruno", "Silva", "bruno.silva@hospital.com", "REG1002", Mes.Julio, 5f, "", Arrays.asList("Pediatría"),"1234","1234");
-			ICU.altaMedico("carla.rodriguez", "Carla", "Rodríguez", "carla.rodriguez@hospital.com", "REG1003", Mes.Febrero, 10f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","1234");
+			ICU.altaMedico("carla.rodriguez", "Carla", "Rodríguez", "carla.rodriguez@hospital.com", "REG1003", Mes.Febrero, 10f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","US03.jpeg");
 			List<DTMedico> lista = ICU.listarMedicos();
 			assertNotNull(lista);
 			assertEquals(3, lista.size());
@@ -228,7 +238,7 @@ class ControladorUsuarioTest {
 	
 	//EDITAR PACIENTE
 	@Test
-		void testEditarPaciente() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+		void testEditarPaciente() throws UsuarioRepetidoException {
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 		HandlerUsuario hu = HandlerUsuario.getInstance();
@@ -332,7 +342,7 @@ class ControladorUsuarioTest {
 	
 	//ALTA RESERVA
 	@Test
-		void testAltaReserva() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException,ContrasenaIncorrectaException {
+		void testAltaReserva() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -353,7 +363,7 @@ class ControladorUsuarioTest {
 	}
 	
 	@Test
-		void testAltaReservaSinCuposDisponibles() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException,ContrasenaIncorrectaException {
+		void testAltaReservaSinCuposDisponibles() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -389,7 +399,7 @@ class ControladorUsuarioTest {
 	}
 	
 	@Test
-	void testAgregarReservaConsultaInexistente() throws UsuarioRepetidoException,ContrasenaIncorrectaException{
+	void testAgregarReservaConsultaInexistente() throws UsuarioRepetidoException{
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 	    ICU.altaPaciente("lgomez","Laura","Gómez","laura.gomez@gmail.com",LocalDate.of(1990, 4, 12),"45678901",LocalDate.of(2024, 3, 1),"Sin antecedentes relevantes.","1234","1234");
 	    HandlerUsuario hu = HandlerUsuario.getInstance();
@@ -400,7 +410,7 @@ class ControladorUsuarioTest {
 	}
 	
 	@Test
-		void testAltaReservaConsultaRepetida() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException,ContrasenaIncorrectaException {
+		void testAltaReservaConsultaRepetida() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			ICE.crearEspecialidad("Cardiología", 20);
 			ICE.crearEspecialidad("Medicina General", 0);
@@ -425,7 +435,7 @@ class ControladorUsuarioTest {
 	
 	//SELECCIONAR USUARIO
 	@Test
-		void testSeleccionarUsuario() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+		void testSeleccionarUsuario() throws UsuarioRepetidoException {
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
 			DTUsuario dtu = ICU.seleccionarUsuario("lgomez");
@@ -441,7 +451,7 @@ class ControladorUsuarioTest {
 	
 	//LISTAR RESERVAS
 	@Test
-		void listarReservas() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException,ContrasenaIncorrectaException {
+		void listarReservas() throws SinCuposDisponiblesException, EspecialidadRepetidaException, DiaConsultaRepetidoException, ConsultaRepetidaException, UsuarioRepetidoException, ClinicaRepetidaException, MedicoNoTieneEspecialidadException, FechaNoCoincideException, PacienteYaTieneReservaException {
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		ICE.crearEspecialidad("Cardiología", 20);
 		ICE.crearEspecialidad("Medicina General", 0);
@@ -463,7 +473,7 @@ class ControladorUsuarioTest {
 		
 	}
 	@Test
-	     void TestSinConsultas() throws SinCuposDisponiblesException, DiaConsultaRepetidoException, FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException, ClinicaRepetidaException, UsuarioRepetidoException, EspecialidadRepetidaException,ContrasenaIncorrectaException {
+	     void TestSinConsultas() throws SinCuposDisponiblesException, DiaConsultaRepetidoException, FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException, ClinicaRepetidaException, UsuarioRepetidoException, EspecialidadRepetidaException {
 		 IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
 		 IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		 
@@ -487,7 +497,7 @@ class ControladorUsuarioTest {
 	
 	//ALTABENEFICIOANUAL
 		@Test
-			void altaBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException,ContrasenaIncorrectaException {
+			void altaBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
 			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
 			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
@@ -503,7 +513,7 @@ class ControladorUsuarioTest {
 			}
 
 		@Test
-			void altaBeneficioAnualRepetidoTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException,ContrasenaIncorrectaException {
+			void altaBeneficioAnualRepetidoTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
 			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
 			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
@@ -515,7 +525,7 @@ class ControladorUsuarioTest {
 			}
 
 		@Test
-			void altaBeneficioAnualDosAniosTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException,ContrasenaIncorrectaException {
+			void altaBeneficioAnualDosAniosTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
 			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
 			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
@@ -528,7 +538,7 @@ class ControladorUsuarioTest {
 
 		//EDITAR BENEFICIO ANUAL
 		@Test
-			void editarBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException,ContrasenaIncorrectaException {
+			void editarBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
 			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
 			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
@@ -544,7 +554,7 @@ class ControladorUsuarioTest {
 
 		//LISTARBENEFICIOSANUALES
 		@Test
-			void listarBeneficiosAnualesVacioTest() throws UsuarioRepetidoException,ContrasenaIncorrectaException {
+			void listarBeneficiosAnualesVacioTest() throws UsuarioRepetidoException {
 			    IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			    ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
 			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
@@ -556,7 +566,7 @@ class ControladorUsuarioTest {
 				
 	//CONSULTAR BENEFICIO ANUAL:
 		@Test
-			void consultarBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException, ContrasenaIncorrectaException {
+			void consultarBeneficioAnualTest() throws UsuarioRepetidoException, BeneficioAnualRepetidoException {
 			 	IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			 	ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com",
 			            LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.","1234","1234");
@@ -570,24 +580,7 @@ class ControladorUsuarioTest {
 			    assertEquals("lgomez", beneficio.getNicknamePaciente());
 		}
 		//Alta Usuario nuevos tests:
-		//(Paciente no coincide contrasena)
-		@Test
-		void testAltaPacienteContrasenasNoCoinciden() {
-			IControladorUsuario ICU =Fabrica.getInstance().getIControladorUsuario();
-			assertThrows(ContrasenaIncorrectaException.class, () -> {
-			ICU.altaPaciente("lgomez","Laura","Gómez","laura@gmail.com",LocalDate.of(1990, 4, 12),"45678901",LocalDate.of(2024, 3, 1),"","1234","5678");
-		    });
-		}
-		//Medico no coincide contraseña
-		@Test
-		void testAltaMedicoContrasenasNoCoinciden() throws Exception {
-			IControladorEspecialidad ICE =Fabrica.getInstance().getIControladorEspecialidad();
-			ICE.crearEspecialidad("Cardiología", 20);
-			IControladorUsuario ICU =Fabrica.getInstance().getIControladorUsuario();
-			assertThrows(ContrasenaIncorrectaException.class, () -> {
-				ICU.altaMedico("ana.perez","Ana","Pérez","ana.perez@tuclinica.com","REG1001",Mes.Enero,15f,"",Arrays.asList("Cardiología"),"1234","5678");
-			});
-		}
+		
 		
 }
 

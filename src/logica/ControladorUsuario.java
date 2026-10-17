@@ -22,7 +22,6 @@ import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
-import excepciones.ContrasenaIncorrectaException;
 
 @SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{

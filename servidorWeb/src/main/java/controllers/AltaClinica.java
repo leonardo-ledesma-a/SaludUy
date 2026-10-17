@@ -120,9 +120,10 @@ public class AltaClinica extends HttpServlet {
 			foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
 		}
 		try {
-				icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb,ruta);
-				response.sendRedirect(request.getContextPath() + "/inicio");
-				return;
+			icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb,ruta);
+			sesion.setAttribute("mensaje", "Alta de clínica realizada con éxito");
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
 		}
 		catch (ClinicaRepetidaException e) {
 			request.setAttribute("error", e.getMessage());

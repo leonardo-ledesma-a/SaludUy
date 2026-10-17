@@ -6,6 +6,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
 import java.io.File;
@@ -96,8 +97,10 @@ public class AltaDiaConsulta extends HttpServlet {
 		IControladorClinica icc = fab.getIControladorClinica();
 		IControladorEspecialidad ice = fab.getIControladorEspecialidad();
 		try {
-		icdc.altaDiaConsulta(nombre, desc, dia, horaIni, c, esp, nombreArchivo);
-		response.sendRedirect(request.getContextPath() + "/inicio");
+			HttpSession sesion = request.getSession(false);
+			icdc.altaDiaConsulta(nombre, desc, dia, horaIni, c, esp, nombreArchivo);
+			sesion.setAttribute("mensaje", "Alta de día de consulta realizada con éxito");
+			response.sendRedirect(request.getContextPath() + "/inicio");
 		}
 		catch (DiaConsultaRepetidoException e) {
 			request.setAttribute("error", e.getMessage());

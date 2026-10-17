@@ -117,6 +117,7 @@ public class AltaConsulta extends HttpServlet {
 
 	    try {
 	        icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, nombreArchivo);
+	        sesion.setAttribute("mensaje", "Alta de consulta realizada con éxito");
 	        response.sendRedirect(request.getContextPath() + "/inicio");
 	    }
 	    catch (FechaNoCoincideException | MedicoNoTieneEspecialidadException | ConsultaRepetidaException e) {

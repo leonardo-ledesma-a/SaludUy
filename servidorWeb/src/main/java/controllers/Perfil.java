@@ -48,21 +48,20 @@ public class Perfil extends HttpServlet {
 		// TODO Auto-generated method stub
 		 HttpSession session = request.getSession(false);
 		String nickUsuarioSolicitado = request.getParameter("nick");
-		String nickUsuarioSesion = (String) session.getAttribute("nickname");
+		String nickUsuarioSesion = (session != null) ? (String) session.getAttribute("nickname") : null;
 		String rolUsuarioSolicitado = (String) request.getAttribute("rol");
 		String rolUsuarioLogueado = (String) request.getAttribute("rol");
-		DTUsuario DTUsuarioLogueado = icu.seleccionarUsuario(nickUsuarioSesion);
+		DTUsuario DTUsuarioLogueado = (nickUsuarioSesion != null) ? icu.seleccionarUsuario(nickUsuarioSesion) : null;
 		DTUsuario DTUsuarioSolicitado = icu.seleccionarUsuario(nickUsuarioSolicitado);
 		boolean tienenMismoNick;
 		if (nickUsuarioSolicitado != null)
 			tienenMismoNick = nickUsuarioSolicitado.equals(nickUsuarioSesion);
 		else 
 			tienenMismoNick = false;
-		
-		if (DTUsuarioLogueado == null || DTUsuarioSolicitado == null) {
-	        response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
-	        return;
-	    }
+		if (DTUsuarioSolicitado == null) {
+		    response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
+		    return;
+		}
 
 		List<DTConsulta> consultas = null;
 		

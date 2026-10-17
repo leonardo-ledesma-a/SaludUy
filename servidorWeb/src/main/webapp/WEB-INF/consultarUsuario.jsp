@@ -46,7 +46,7 @@
 											for (String nickUsuario:usuarios){%>
 										<!-- LLamo al servlet consultarUsuario pasando el nick -->
 										<a
-											href= "<%= request.getContextPath()%>/consultarUsuario?nick=<%= nickUsuario %> "
+											href= "<%= request.getContextPath()%>/perfil?nick=<%= nickUsuario %> "
 											class= "list-group-item list-group-item-action text-center">
 											<%= nickUsuario %>
 										</a>

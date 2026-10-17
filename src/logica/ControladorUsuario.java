@@ -194,22 +194,27 @@ public class ControladorUsuario implements IControladorUsuario{
 	    
 	    HandlerEspecialidades he = HandlerEspecialidades.getInstance();
 	    List<String> especialidadesActuales = m.getEspecialidades();
+	    if (especialidadesActuales != null) {
 	    for (String especialidadVieja : especialidadesActuales) {
-	        if (!especialidades.contains(especialidadVieja)) {
+	        if (especialidades!=null && !especialidades.contains(especialidadVieja)) {
 	            Especialidad objEspecialidadVieja = he.find(especialidadVieja);
 	            if (objEspecialidadVieja != null && m.tieneConsultaConEspecialidad(objEspecialidadVieja)) {
 	                throw new EspecialidadEnUsoException(especialidadVieja);
 	            }
 	        } 
 	    }
+	    }
 	    
 	    List<Especialidad> listaEspecialidades = new ArrayList<>();
+	    if (especialidades != null)
+	    {
 	    for (String especialidad : especialidades) {
 	        Especialidad objEspecialidad = he.find(especialidad);
 	        if (objEspecialidad != null) {
 	            listaEspecialidades.add(objEspecialidad);
 	        }
 	    
+	    }
 	    }
 	    m.setNombre(nombre);
 	    m.setApellido(apellido);

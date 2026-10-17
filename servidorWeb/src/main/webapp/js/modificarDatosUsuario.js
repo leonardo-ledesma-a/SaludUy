@@ -1,42 +1,47 @@
-const btn = document.getElementById("btn-editar");
-btn.addEventListener("click", editFunction);
+const form = document.getElementById("formPerfil");
+const btnEditar = document.getElementById("btn-editar");
+const btnCancelar = document.getElementById("btn-cancelar");
+const btnConfirmar = document.getElementById("btn-confirmar");
 
-const btnc = document.getElementById("btn-cancelar");
-btnc.addEventListener("click", cancelarFunction);
+btnCancelar.style.display = "none";
+btnConfirmar.style.display = "none"; 
 
-const btnconf = document.getElementById("btn-confirmar");
-btnconf.addEventListener("click", confirmarFunction);
+btnEditar.addEventListener("click", editFunction);
+btnCancelar.addEventListener("click", cancelarFunction);
+btnConfirmar.addEventListener("click", confirmarFunction);
 
-const seccion = document.querySelectorAll("#carta-1 .campoEdit, #carta-2 .campoEdit");
+
 const seccionAnt = seccion;
 btnconf.style.display ="none";
 btnc.style.display = "none";
 
-function editFunction(){
-	
 
-	seccion.forEach(function (campoEdit) {
-		campoEdit.contentEditable = "true";
+
+function editFunction(){
+	btnCancelar.style.display = "block";
+	btnConfirmar.style.display = "block"
+	btnEditar.style.display = "none";
+	document.querySelectorAll('.campoEdit').forEach(function (c){
+		c.readOnly = false;
 	});
-	btn.style.display = "none";
-	btnc.style.display = "block";
-	btnconf.style.display = "block";
 }
 
 function cancelarFunction(){
-	seccion.forEach(function (campoEdit) {
-		campoEdit.contentEditable = "false";
+	btnCancelar.style.display = "none";
+	btnConfirmar.style.display = "none";
+	btnEditar.style.display = "block";
+	document.querySelectorAll('.campoEdit').forEach(function (c){
+		c.readOnly = true; 
+		form.reset();
 	});
-		btn.style.display = "block";
-		btnc.style.display = "none";	
-		btnconf.style.display = "none";
 }
 
 function confirmarFunction(){
+	btnCancelar.style.display = "none";
+	btnConfirmar.style.display = "none";
+	btnEditar.style.display = "block";
 	seccion.forEach(function (campoEdit) {
 		campoEdit.contentEditable = "false";
 	});
-	btnconf.style.display = "none";
-	btn.style.display = "block";
-	btnc.style.display = "none";
+	c.readOnly = true;
 }

@@ -159,3 +159,29 @@ body {
   border-radius: 4px;
   white-space: nowrap;
 }
+
+.btn-delete {
+  font-size: 16px;
+  color: red;
+}
+
+.btn-delete > .mdi-delete-empty {
+  display: none;
+}
+
+.btn-delete:hover {
+  background-color: #fff5f5;
+}
+
+.btn-delete:hover > .mdi-delete-empty {
+  display: block;
+}
+
+.btn-delete:hover > .mdi-delete {
+  display: none;
+}
+
+.btn-delete:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px #ffcccc;
+}

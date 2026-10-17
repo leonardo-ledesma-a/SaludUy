@@ -124,12 +124,13 @@ public class Perfil extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		HttpSession sesion = request.getSession(false);
-		String nick = (String) sesion.getAttribute("nickname");
+		HttpSession session = request.getSession(false);
+		String nick = (String) session.getAttribute("nickname");
 		DTUsuario usuario = icu.seleccionarUsuario(nick);
 		
 		if (usuario instanceof DTMedico) {
 					try {
+							
 							icu.editarMedico(nick, nick, nick, nick, null, serialVersionUID, nick, null);
 						}
 					catch (EspecialidadEnUsoException e) {

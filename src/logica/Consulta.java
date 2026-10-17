@@ -135,11 +135,9 @@ public EstadoConsulta getEstadoActual() {
 	public int getNroActual() {
 		return nroActual;
 	}
-	public void setEstadoAceptada() {
-		this.estadoActual=EstadoConsulta.Aceptada;
-	}
-	public void setEstadoRechazada() {
-		this.estadoActual=EstadoConsulta.Rechazada;
+	
+	public void setEstadoActual(EstadoConsulta estado) {
+		this.estadoActual = estado;
 	}
 
 /* public boolean yaReservado(String nicknamePaciente) {

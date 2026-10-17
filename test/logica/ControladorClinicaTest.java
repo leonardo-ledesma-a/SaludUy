@@ -19,16 +19,16 @@ class ControladorClinicaTest {
 	}
 	@Test
 	void testExitoAlta() throws ClinicaRepetidaException {
-		controlador.altaClinica("ClinicaTest", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, null, null);
+		controlador.altaClinica("ClinicaTest", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
 		DTClinica dt = controlador.seleccionarClinica("ClinicaTest");
 		assertNotNull(dt);
 	}
 	
 	@Test
 	void testFallidoAlta() throws ClinicaRepetidaException {
-		controlador.altaClinica("TestRepetido", null, null, 0, 0, null, null);
+		controlador.altaClinica("TestRepetido", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
 		assertThrows(ClinicaRepetidaException.class, ()->{
-		  controlador.altaClinica("TestRepetido", null, null, 0, 0, null, null);
+		  controlador.altaClinica("TestRepetido", "DescripcionTest diff", "Avenida Julio Herrera y Reissig 565 diff", 90, 20, "clinicatestdiff@test.com", "CL02.jpeg");
 		});
 	}
 	@Test

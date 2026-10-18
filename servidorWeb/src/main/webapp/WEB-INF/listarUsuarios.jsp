@@ -43,7 +43,7 @@
 	            <table class="table table-hover text-center align-middle">
 	              <thead>
 	                <tr> 
-	                  <th>Foto</th>
+	                  <th></th>
 	                  <th>Nombre</th>
 	                  <th>Tipo</th>
 	                </tr>

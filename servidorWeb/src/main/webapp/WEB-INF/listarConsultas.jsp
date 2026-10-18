@@ -59,25 +59,28 @@
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
 						<h2 class="card-header text-center">Consultas de <%= especialidadFiltro %></h2>
-						
-						<div class="list-group list-group-flush border-bottom-0">
-							<% for (DTConsulta c : consultas){ %>
-								<a href ="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
-									<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
-										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
-												<i class="bi bi-clipboard2-pulse text-secondary flex-shrink-0" style="font-size:5rem;"></i>
-										<% } else { %>
-											<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= c.getNombre() %>">
-										<% } %>
-									</div>
-									<div>
-										<h3 class="h6 mb-1 fw-semibold"><%= c.getNombre() %></h3>
-										<p class="mb-1 text-secondary"><%= c.getNombreMedico() %> <%= c.getApellidoMedico() %></p>
-										<p class="mb-0 text-secondary small"><%= c.getFecha().format(formato) %></p>
-									</div>
-								</a>
-							<% } %>
-						</div>
+						<% if (consultas != null && !consultas.isEmpty()) { %>
+							<div class="list-group list-group-flush border-bottom-0">
+								<% for (DTConsulta c : consultas){ %>
+									<a href ="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
+										<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
+											<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
+													<i class="bi bi-clipboard2-pulse text-secondary flex-shrink-0" style="font-size:5rem;"></i>
+											<% } else { %>
+												<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= c.getNombre() %>">
+											<% } %>
+										</div>
+										<div>
+											<h3 class="h6 mb-1 fw-semibold"><%= c.getNombre() %></h3>
+											<p class="mb-1 text-secondary"><%= c.getNombreMedico() %> <%= c.getApellidoMedico() %></p>
+											<p class="mb-0 text-secondary small"><%= c.getFecha().format(formato) %></p>
+										</div>
+									</a>
+								<% } %>
+							</div>
+						<% } else { %>
+							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay consultas de <%= especialidadFiltro %></div>
+						<% } %>
 						<div class="card-body">
 							<!-- Botón de volver -->
 							<div class="d-grid gap-2">

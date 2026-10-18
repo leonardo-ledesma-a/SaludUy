@@ -9,4 +9,5 @@ public interface IControladorClinica{
 			float costoTicketMedicamento, float costoOrdenConsulta,String sitioWeb, String foto) throws ClinicaRepetidaException;
  public List<String> listarNombreClinicas();
  public DTClinica seleccionarClinica(String nombreClinica);
+ public List<DTClinica> listarClinicas();
 };

@@ -38,4 +38,9 @@ public class ControladorClinica implements IControladorClinica{
 	    hc.add(clinica);
 	}
 	    
+	@Override
+	public List<DTClinica> listarClinicas() {
+		HandlerClinica hc = HandlerClinica.getInstance();
+		return (hc.listarDTClincas());
+	}
 }

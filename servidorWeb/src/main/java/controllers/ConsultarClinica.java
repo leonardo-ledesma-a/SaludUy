@@ -31,11 +31,11 @@ public class ConsultarClinica extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String nombreClinica=request.getParameter("nombre"); //obtengo el nombre de la clinica q selecciono el user
+		String nombreClinica=request.getParameter("nombreClinica"); //obtengo el nombre de la clinica q selecciono el user
 		if(nombreClinica == null) { //el servlet le llega la info de q debe listar ninguna fue elegida
-			List<String> clinicas = icc.listarNombreClinicas();
-			request.setAttribute("nombre", clinicas); //luego el jsp tendra nombre como clave para poder buscar cada clinica
-			request.getRequestDispatcher("WEB-INF/consultarClinica.jsp").forward(request,response);
+			List<DTClinica> clinicas = icc.listarClinicas();
+			request.setAttribute("clinicas", clinicas); //luego el jsp tendra nombre como clave para poder buscar cada clinica
+			request.getRequestDispatcher("WEB-INF/listarClinicas.jsp").forward(request,response);
 		} else { //al servlet le llega el nombre de la clinica a la q debera mostrar
 			DTClinica dt = icc.seleccionarClinica(nombreClinica);
 			request.setAttribute("infoClinica", dt);

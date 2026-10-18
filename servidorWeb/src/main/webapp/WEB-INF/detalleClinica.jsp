@@ -88,7 +88,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 							value="$<%= String.format("%.2f", clinica.getCostoConsulta()) %>" readonly>
 				</div>
 				<div class="text-center mt-4">
-					<!-- LA idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar las clinicas(es un volver inteligente) -->
+					<!-- La idea es que ahora vuelva al servlet sin un nombre entonces vuelve a listar las clinicas(es un volver inteligente) -->
 					<a href="<%= request.getContextPath() %>/consultarClinica"
 						class="btn btn-default px-5"> Volver </a>
 					</div>

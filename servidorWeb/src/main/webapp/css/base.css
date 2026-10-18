@@ -216,7 +216,3 @@ input[name="nombre"].campoEdit,
 input[name="apellido"].campoEdit {
   width: 200px !important;
 }
-
-.list-group-flush > .list-group-item:last-child {
-    border-bottom-width: 1px;
-}

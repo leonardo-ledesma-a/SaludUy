@@ -2,6 +2,7 @@
 <%@ page import="datatypes.DTUsuario" %>
 <%@ page import="datatypes.DTMedico" %>
 <%@ page import="java.util.List"%>
+<%@ page import="java.net.URLEncoder" %>
 
 <!doctype html>
 
@@ -38,31 +39,30 @@
         <div class="card-body p-4">
           <h1 class="h3 text-center mb-4">Consultar Usuarios</h1>
           <% if (usuarios != null && !usuarios.isEmpty()) { %>
-           
-	          <div class="table-responsive">
-	            <table class="table table-hover text-center align-middle">
-	              <thead>
-	                <tr> 
-	                  <th></th>
-	                  <th>Nombre</th>
-	                  <th>Tipo</th>
-	                </tr>
-	              </thead>
-	              <tbody>
-	                <% for (DTUsuario u : usuarios) { %>
-	                	<tr>
-	                		<td><img src="<%= request.getContextPath() %>/img/<%= u.getFoto() %>" class="avatar"></td>
-	                		<td><a href="<%= request.getContextPath() %>/perfil?nick=<%= u.getNickname() %>" class="text-decoration-none"><%= u.getNickname() %></a>
-	                		<% String tipo = (u instanceof DTMedico) ? "Médico" : "Paciente"; %>
-	                		<td><%= tipo %></td>
-	                	</tr>
-	                <% } %>
-	              </tbody>
-	            </table>
-	          </div>
-	         <% } else { %>
-	         	<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay usuarios</div>
-			<% } %>
+          
+          
+          <!-- Encabezado -->
+        <div class="d-flex align-items-center gap-4 px-3 pb-2 fw-semibold border-bottom">
+            <span style="width: 40px;"></span>
+            <span class="flex-grow-1 text-center px-3">Nickname</span>
+            <span style="px-3">Tipo</span>
+        </div>
+
+    <div class="list-group list-group-flush w-auto mx-auto" style="min-width: 480px;">
+        <% for (DTUsuario u : usuarios) { %>
+            <% String tipo = (u instanceof DTMedico) ? "Médico" : "Paciente"; %>
+            <a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(u.getNickname(), "UTF-8") %>"
+               class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                <img src="<%= request.getContextPath() %>/img/<%= u.getFoto() %>" class="avatar">
+                <span class="flex-grow-1 text-center"><%= u.getNickname() %></span>
+                <span class="text-secondary small"><%= tipo %></span>
+            </a>
+        <% } %>
+    </div>
+
+<% } else { %>
+    <div class="list-group-item text-secondary text-center mt-2 mb-2">No hay usuarios</div>
+<% } %>
           <div class="d-flex justify-content-center mt-4">
             <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>
           </div>

@@ -59,15 +59,18 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
         <div class="card flex-grow-1">
           <div class="card-body">
 
-            <div class="text-center">
-              <div class="foto-perfil">
-                <img src="<%= srcFoto %>" alt="Foto de perfil" class="image rounded-circle">
-                <% if (perfilDeSiMismo) { %>
-                  <div class="middle">
-                    <div class="text">Cambiar foto</div>
-                  </div>
-                <% } %>
-              </div>
+<div class="text-center">
+  <div class="foto-perfil">
+    <img src="<%= srcFoto %>" alt="Foto de perfil" class="image rounded-circle">
+    <% if (perfilDeSiMismo) { %>
+<div class="middle">
+  <label for="imagen" class="btn-default btn btn-sm mb-0">Cambiar foto</label>
+  <input type="file" name="foto" id="imagen" form="perfilForm"
+         accept=".png, .jpg, .jpeg" class="d-none">
+</div>
+    <% } %>
+  </div>
+</div>
 
               <h5 class="fs-3 mt-2"><%= usuario.getNickname() %></h5>
               <% if ("medico".equals(rol)) { %>

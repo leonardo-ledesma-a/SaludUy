@@ -136,7 +136,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento,
-	                            LocalDate fechaIngreso, String ci, String antecedentes) {
+	                            LocalDate fechaIngreso, String ci, String antecedentes, String imagen) {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();
 	    Usuario u = hu.obtenerPaciente(nickname);
 	    Paciente p = (Paciente) u;
@@ -146,6 +146,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	    p.setCi(ci);
 	    p.setFechaIngreso(fechaIngreso);
 	    p.setAntecedentes(antecedentes);
+	    p.setFoto(imagen);
 	}	
 	
 
@@ -192,7 +193,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
-	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
+	                          float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();
 	    Usuario u = hu.obtenerMedico(nickname);
 	    Medico m = (Medico) u;
@@ -221,6 +222,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	    
 	    }
 	    }
+	    m.setFoto(imagen);
 	    m.setNombre(nombre);
 	    m.setApellido(apellido);
 	    m.setNroRegistro(registro);

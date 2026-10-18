@@ -41,10 +41,10 @@ public interface IControladorUsuario {
 	DTUsuario seleccionarUsuario(String nickname);
 	
 	void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento, 
-            LocalDate fechaIngreso, String ci, String antecedentes);	
+            LocalDate fechaIngreso, String ci, String antecedentes, String imagen);	
 	
 	void editarMedico(String nickname,String nombre,String apellido,String registro,
-				      Mes licencia,float costoAdicional,String web,List<String> especialidades) throws EspecialidadEnUsoException;
+				      Mes licencia,float costoAdicional,String web,List<String> especialidades, String imagen) throws EspecialidadEnUsoException;
 	
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
 	

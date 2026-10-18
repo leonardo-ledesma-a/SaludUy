@@ -137,6 +137,7 @@ public class Perfil extends HttpServlet {
 		String nombre = (String) request.getParameter("nombre");
 		String apellido = (String) request.getParameter("apellido");
 		DTUsuario usuario = icu.seleccionarUsuario(nick);
+		String foto = (String) request.getAttribute("foto");
 		if (usuario instanceof DTMedico) {
 					try {
 						String especialidadABorrar = (String) request.getParameter("espElegida");
@@ -152,7 +153,8 @@ public class Perfil extends HttpServlet {
 						Mes mesLicencia =  Mes.valueOf(request.getParameter("mesLicencia"));
 						float costoAdicional = Float.parseFloat((request.getParameter("costoAdicional")).replace(',', '.'));
 						String web = request.getParameter("sitioWeb");
-							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades);
+							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades, foto);
+							
 						    response.sendRedirect(request.getContextPath() + "/perfil?nick="
 						            + java.net.URLEncoder.encode(nick, "UTF-8"));
 						}
@@ -167,7 +169,7 @@ public class Perfil extends HttpServlet {
 			LocalDate fechaIngreso = LocalDate.parse(request.getParameter("fechaIngreso"));
 			String ci = request.getParameter("ci");
 			String antecedentes = request.getParameter("antecedentes");
-			icu.editarPaciente(nick, nombre, apellido, fechaNacimiento, fechaIngreso, ci, antecedentes);
+			icu.editarPaciente(nick, nombre, apellido, fechaNacimiento, fechaIngreso, ci, antecedentes, foto);
 		    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 		}
 }

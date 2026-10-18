@@ -157,8 +157,7 @@ public class Perfil extends HttpServlet {
 			String ci = request.getParameter("ci");
 			String antecedentes = request.getParameter("antecedentes");
 			icu.editarPaciente(nick, nombre, apellido, fechaNacimiento, fechaIngreso, ci, antecedentes);
-		    response.sendRedirect(request.getContextPath() + "/perfil?nick="
-		            + java.net.URLEncoder.encode(nick, "UTF-8"));
+		    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 		}
 }
 	}

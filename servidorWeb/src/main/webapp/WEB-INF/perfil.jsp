@@ -55,7 +55,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
       <!-- Columna izquierda -->
       <div class="col-lg-4 d-flex flex-column">
-        <div class="card mb-2">
+        <div class="card flex-grow-1">
           <div class="card-body">
 
             <div class="text-center">
@@ -83,11 +83,11 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
               </p>
               <p class="mb-2">
                 <span class="fw-bold">Nombre:</span>
-                <input type="text" name="nombre" form="formPerfil" class="form-control-plaintext text-muted ms-1 p-0 d-inline-block w-auto campoEdit" value="<%= usuario.getNombre() %>" readonly>
+                <input type="text" name="nombre" form="formPerfil" class="form-control-plaintext text-muted ms-1 d-inline-block w-auto campoEdit" value="<%= usuario.getNombre() %>" readonly>
               </p>
               <p class="mb-2">
                 <span class="fw-bold">Apellido:</span>
-                <input type="text" name="apellido" form="formPerfil" class="form-control-plaintext text-muted ms-1 p-0 d-inline-block w-auto campoEdit" value="<%= usuario.getApellido() %>" readonly>
+                <input type="text" name="apellido" form="formPerfil" class="form-control-plaintext text-muted ms-1 d-inline-block w-auto campoEdit" value="<%= usuario.getApellido() %>" readonly>
               </p>
               <p class="mb-2">
                 <span class="fw-bold">Correo:</span>
@@ -97,50 +97,10 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
           </div>
         </div>
-
       </div>
 
+      <!-- Columna derecha: solo la info del médico/paciente -->
       <form id="formPerfil" action="<%= request.getContextPath() %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post" enctype="multipart/form-data" class="col-lg-8">
-
-        <% if ("medico".equals(rol)) { %>
-          <!-- Especialidades del médico -->
-          <div class="card mt-3" id="carta-3">
-            <div class="card-body">
-
-              <div class="row fs-6">
-                <div class="col-sm-9"><p class="mb-2 fw-bold">Especialidades</p></div>
-                <div class="col-sm-3"></div>
-              </div>
-              <hr class="mt-0 mb-0">
-
-              <% if (especialidades != null) {
-                   for (String especialidad : especialidades) { %>
-                <div class="row py-3 fs-6 align-items-center">
-                  <div class="col-sm-9"><p class="mb-0"><%= especialidad %></p></div>
-                  <div class="col-sm-3 text-end">
-                    <% if (perfilDeSiMismo) { %>
-                      <button type="button" class="btn btn-delete">
-                        <span class="mdi mdi-delete mdi-24px"></span>
-                        <span class="mdi mdi-delete-empty mdi-24px"></span>
-                        <span>Borrar</span>
-                      </button>
-                    <% } %>
-                  </div>
-                </div>
-                <hr class="my-0">
-              <%   }
-                 } %>
-
-              <% if (perfilDeSiMismo) { %>
-                <div class="pt-3 text-center">
-                  <button type="button" class="btn btn-sm btn-outline-success">
-                    <i class="fa-solid fa-plus"></i> Agregar especialidad
-                  </button>
-                </div>
-              <% } %>
-            </div>
-          </div>
-        <% } %>
 
         <div id="carta-2" class="h-100">
           <div class="card h-100">
@@ -186,7 +146,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                   </div>
                   <div class="col-sm-8">
                     <input type="text" name="ci"
-                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                           class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getCi() %>" readonly>
                   </div>
                 </div>
@@ -197,8 +157,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                     <p class="mb-0 fw-bold">Fecha nacimiento</p>
                   </div>
                   <div class="col-sm-8">
-                    <input type="text" name="fechaNacimiento"
-                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                    <input type="date" name="fechaNacimiento"
+                           class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getFechaNacimiento() %>" readonly>
                   </div>
                 </div>
@@ -209,8 +169,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                     <p class="mb-0 fw-bold">Fecha ingreso</p>
                   </div>
                   <div class="col-sm-8">
-                    <input type="text" name="fechaIngreso"
-                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                    <input type="date" name="fechaIngreso"
+                           class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getFechaIngreso() %>" readonly>
                   </div>
                 </div>
@@ -222,7 +182,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                   </div>
                   <div class="col-sm-8">
                     <input type="text" name="antecedentes"
-                           class="form-control-plaintext text-muted mb-0 p-0 campoEdit"
+                           class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getAntecedentes() %>" readonly>
                   </div>
                 </div>
@@ -233,10 +193,10 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                 <!-- Botones abajo a la derecha (solo perfil propio) -->
                 <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
                   <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-danger" onclick="cancelarFunction()" id="btn-cancelar">Cancelar</button>
-                    <button type="submit" class="btn btn-success" onclick="confirmarFunction()" id="btn-confirmar">Confirmar</button>
+                    <button type="button" class="btn btn-danger" id="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn btn-success" id="btn-confirmar">Confirmar</button>
                   </div>
-                  <button type="button" class="btn btn-editar" id="btn-editar" onclick="editFunction()">Editar perfil</button>
+                  <button type="button" class="btn btn-editar" id="btn-editar">Editar perfil</button>
                 </div>
               <% } %>
 
@@ -248,34 +208,74 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     </div>
     <!-- Fin row -->
 
-    <!-- Consultas (solo médico) -->
     <% if (usuario instanceof DTMedico) { %>
-    <div class="card mt-3" id="carta-4">
-      <div class="card-body">
 
-        <div class="row fs-6">
-          <div class="col-sm-8"><p class="mb-2 fw-bold">Consulta</p></div>
-          <div class="col-sm-4"><p class="mb-2 fw-bold">Estado</p></div>
-        </div>
-        <hr class="mt-0 mb-0">
+      <!-- Especialidades del médico (debajo de las dos cards) -->
+      <div class="card mt-3" id="carta-3">
+        <div class="card-body">
 
-        <% if (consultas != null && !consultas.isEmpty()) {
-             for (DTConsulta dt : consultas) { %>
-          <div class="row py-3 fs-6">
-            <div class="col-sm-8">
-              <a href="<%= ctx %>/consultarConsulta?nombre=<%= java.net.URLEncoder.encode(dt.getNombre(), "UTF-8") %>"
-                 class="text-decoration-none"><%= dt.getNombre() %></a>
-            </div>
-            <div class="col-sm-4">
-              <span class="text-muted"><%= dt.getEstadoActual() %></span>
-            </div>
+          <div class="row fs-6">
+            <div class="col-sm-9"><p class="mb-2 fw-bold">Especialidades</p></div>
+            <div class="col-sm-3"></div>
           </div>
-          <hr class="my-0">
-        <%   }
-           } %>
+          <hr class="mt-0 mb-0">
 
+          <% if (especialidades != null) {
+               for (String especialidad : especialidades) { %>
+            <div class="row py-3 fs-6 align-items-center">
+              <div class="col-sm-9"><p class="mb-0"><%= especialidad %></p></div>
+              <div class="col-sm-3 text-end">
+                <% if (perfilDeSiMismo) { %>
+                  <button type="button" class="btn btn-delete">
+                    <span class="mdi mdi-delete mdi-24px"></span>
+                    <span class="mdi mdi-delete-empty mdi-24px"></span>
+                    <span>Borrar</span>
+                  </button>
+                <% } %>
+              </div>
+            </div>
+            <hr class="my-0">
+          <%   }
+             } %>
+
+          <% if (perfilDeSiMismo) { %>
+            <div class="pt-3 text-center">
+              <button type="button" class="btn btn-sm btn-outline-success">
+                <i class="fa-solid fa-plus"></i> Agregar especialidad
+              </button>
+            </div>
+          <% } %>
+        </div>
       </div>
-    </div>
+
+      <!-- Consultas (debajo de especialidades) -->
+      <div class="card mt-3" id="carta-4">
+        <div class="card-body">
+
+          <div class="row fs-6">
+            <div class="col-sm-8"><p class="mb-2 fw-bold">Consulta</p></div>
+            <div class="col-sm-4"><p class="mb-2 fw-bold">Estado</p></div>
+          </div>
+          <hr class="mt-0 mb-0">
+
+          <% if (consultas != null && !consultas.isEmpty()) {
+               for (DTConsulta dt : consultas) { %>
+            <div class="row py-3 fs-6">
+              <div class="col-sm-8">
+                <a href="<%= ctx %>/consultarConsulta?nombre=<%= java.net.URLEncoder.encode(dt.getNombre(), "UTF-8") %>"
+                   class="text-decoration-none"><%= dt.getNombre() %></a>
+              </div>
+              <div class="col-sm-4">
+                <span class="text-muted"><%= dt.getEstadoActual() %></span>
+              </div>
+            </div>
+            <hr class="my-0">
+          <%   }
+             } %>
+
+        </div>
+      </div>
+
     <% } %>
 
     <!-- Reservas del paciente (solo paciente viendo su propio perfil) -->

@@ -86,7 +86,7 @@ public class AltaConsulta extends HttpServlet {
 	    int nroSala = Integer.parseInt(request.getParameter("numSala"));
 	    int nroDisp = Integer.parseInt(request.getParameter("nroDisp"));
 	    String nomDiaConsulta = request.getParameter("nomDiaConsulta");
-
+	    
 	    //Obtengo la imagen
 		Part foto = request.getPart("foto");
 		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;

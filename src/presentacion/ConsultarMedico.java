@@ -289,20 +289,14 @@ public class ConsultarMedico extends JInternalFrame {
         lblImagenFuente.setIcon(null);
         lblImagenFuente.setText("");
         lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
-
         if (ruta == null || ruta.trim().isEmpty()) {
             lblImagenFuente.setText("Sin imagen");
             return;
         }
-
         File archivo = new File("src/img", ruta);
-        System.out.println("Buscando: " + archivo.getAbsolutePath() + " -> existe: " + archivo.exists());
-
         if (!archivo.exists()) {
             archivo = new File(ruta);
-            System.out.println("Probando ruta directa: " + archivo.getAbsolutePath() + " -> existe: " + archivo.exists());
         }
-
         if (!archivo.exists()) {
             lblImagenFuente.setText("Sin imagen");
             return;

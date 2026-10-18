@@ -278,7 +278,7 @@ public class ConsultarPaciente extends JInternalFrame {
             DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate nuevaFechaNacimiento = LocalDate.parse(textFieldFechaNacimiento.getText(), formato);
             LocalDate nuevaFechaIngreso = LocalDate.parse(textFieldFechaIngreso.getText(), formato);
-            
+            String foto = pacienteActual.getFoto();
             controladorU.editarPaciente(
                 pacienteActual.getNickname(),
                 textFieldNombre.getText(),
@@ -286,7 +286,7 @@ public class ConsultarPaciente extends JInternalFrame {
                 nuevaFechaNacimiento,
                 nuevaFechaIngreso,
                 textFieldCI.getText(),
-                textAreaAntecedentes.getText()
+                textAreaAntecedentes.getText(), foto
             );
             
             modoEdicion = false;

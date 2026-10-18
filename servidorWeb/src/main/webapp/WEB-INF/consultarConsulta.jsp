@@ -128,7 +128,7 @@
 										<tr>
 											<td><%= r.getNicknamePaciente() %></td>
 											<td><%= r.getFecha().format(formato) %></td>
-											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
 									</tbody>
@@ -159,7 +159,7 @@
 												<td><%= miReserva.getFecha().format(formato) %></td>
 												<td><%= miReserva.getNroPaciente() %></td>
 												<td>$<%= String.format("%.2f", miReserva.getCosto()) %></td>
-												<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+												<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
 											</tr>
 										</tbody>
 									</table>

@@ -47,7 +47,7 @@ public class ConsultarDiaConsulta extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String nombreDia = request.getParameter("nombreDia"); //Obtengo el nombre del día de consulta
-		String[] especialidades = (String[]) ice.getNombreEspecialidades();
+		String[] especialidades = ice.getNombreEspecialidades().clone();
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("especialidades", especialidades);
 		if (nombreDia == null || nombreDia.isBlank()) { //Si es null significa que tengo que listar todos los días de consulta

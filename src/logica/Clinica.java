@@ -1,6 +1,11 @@
 package logica;
 import datatypes.DTClinica;
+import datatypes.DTDiaConsultaDetallado;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Clinica {
 	private String nombre;
@@ -9,7 +14,7 @@ public class Clinica {
 	private String sitioWeb;
 	private float costoTicket;
 	private float costoConsulta;
-	private HashMap<String, DiaConsulta> diasconsulta;
+	private Map<String, DiaConsulta> diasconsulta;
 	private String foto;
 
 	public Clinica(String nombre, String descripcion,
@@ -84,8 +89,11 @@ public class Clinica {
 	
 	
 	public DTClinica getDTClinica() {
-		DTClinica DT = new DTClinica(this.nombre, this.descripcion, this.direccion, 
-				this.sitioWeb, this.costoTicket, this.costoConsulta, this.foto);
+		List<DTDiaConsultaDetallado> dias = new ArrayList<>();
+		for (DiaConsulta d : diasconsulta.values()) {
+			dias.add(d.getDTDiaConsultaDetallado());
+		}
+		DTClinica DT = new DTClinica(this.nombre, this.descripcion, this.direccion, this.sitioWeb, this.costoTicket, this.costoConsulta, dias, this.foto);
 		return DT;
 		
 	}

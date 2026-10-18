@@ -79,7 +79,10 @@
 								<dd class="col-sm-8"><%= dia.getHoraInicio() %></dd>
 								
 								<dt class="col-sm-4">Clínica:</dt>
-								<dd class="col-sm-8"><%= dia.getClinica() %></dd>
+								<dd class="col-sm-8"><%= dia.getClinica() %><a href="<%= request.getContextPath() %>/consultarClinica?nombreClinica=<%= URLEncoder.encode(dia.getClinica(), "UTF-8") %>"
+									class="ms-1 text-decoration-none" title="Ver detalle de la clínica">
+									<i class="bi bi-eye"></i>
+								</a></dd>
 								
 								<dt class="col-sm-4">Especialidad:</dt>
 								<dd class="col-sm-8"><%= dia.getEspecialidad() %></dd>

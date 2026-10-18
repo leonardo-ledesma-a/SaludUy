@@ -122,7 +122,7 @@
 											<td><%= c.getFecha().format(formato) %></td>
 											<td><%= c.getNumSala() %></td>
 											<td><%= c.getEstadoActual() %></td>
-											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>"><i class="bi bi-eye"></i></a></td>
+											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la consulta"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
 									</tbody>
@@ -159,7 +159,7 @@
 											<td><%= r.getFecha().format(formato) %></td>
 											<td><%= r.getNroPaciente() %></td>
 											<td>$<%= String.format("%.2f", r.getCosto()) %></td>
-											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>"><i class="bi bi-eye"></i></a></td>
+											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
 									</tbody>

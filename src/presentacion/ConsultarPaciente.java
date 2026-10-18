@@ -5,6 +5,8 @@ import datatypes.DTReserva;
 import logica.IControladorUsuario;
 
 import java.awt.Component;
+import java.awt.Image;
+
 import javax.swing.JTextArea;
 import java.awt.Color;
 import javax.swing.JInternalFrame;
@@ -15,6 +17,7 @@ import javax.swing.JList;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import javax.swing.JButton;
@@ -24,6 +27,7 @@ import javax.swing.JOptionPane;
 import java.time.LocalDate;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.File;
 import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 
@@ -57,6 +61,7 @@ public class ConsultarPaciente extends JInternalFrame {
     private JButton btnEditar;
     private JButton btnCancelar;
     private Boolean modoEdicion;
+    private JLabel lblImagenFuente;
     
     
     public ConsultarPaciente(IControladorUsuario ICU){
@@ -302,6 +307,34 @@ public class ConsultarPaciente extends JInternalFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
+    }
+    
+    private void cargarImagen(String ruta) {
+        lblImagenFuente.setIcon(null);
+        lblImagenFuente.setText("");
+        lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
+
+        if (ruta == null || ruta.trim().isEmpty()) {
+            lblImagenFuente.setText("Sin imagen");
+            return;
+        }
+
+        File archivo = new File("src/img", ruta);
+        if (!archivo.exists()) {
+            archivo = new File(ruta);
+        }
+
+        if (!archivo.exists()) {
+            lblImagenFuente.setText("Sin imagen");
+            return;
+        }
+
+        ImageIcon original = new ImageIcon(archivo.getPath());
+        Image escalada = original.getImage().getScaledInstance(
+                lblImagenFuente.getWidth() - 2,
+                lblImagenFuente.getHeight() - 2,
+                Image.SCALE_SMOOTH);
+        lblImagenFuente.setIcon(new ImageIcon(escalada));
     }
     
     public void llenarCampos(DTPaciente dtp) {

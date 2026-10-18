@@ -150,6 +150,15 @@ public class ConsultarPaciente extends JInternalFrame {
         textFieldFechaNacimiento.setBounds(125, 221, 271, 30);
         panelContenido.add(textFieldFechaNacimiento);
         
+        //IMAGEN
+        
+        JLabel lblImagen = new JLabel("Imagen:");
+        lblImagen.setBounds(10, 664, 65, 14);
+        panelContenido.add(lblImagen);
+        lblImagenFuente = new JLabel();
+        lblImagenFuente.setBounds(110, 650, 100, 100);
+        lblImagenFuente.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+        panelContenido.add(lblImagenFuente);
         
         //FECHA INGRESO
         lblFechaIngreso = new JLabel("Fecha Ingreso:");
@@ -160,6 +169,8 @@ public class ConsultarPaciente extends JInternalFrame {
         textFieldFechaIngreso.setEditable(false);
         textFieldFechaIngreso.setBounds(125, 263, 271, 30);
         panelContenido.add(textFieldFechaIngreso);
+        
+
         
         
         //CI
@@ -349,6 +360,7 @@ public class ConsultarPaciente extends JInternalFrame {
     	textFieldCI.setText(dtp.getCi());
     	textAreaAntecedentes.setText(dtp.getAntecedentes());    	
     	modeloLReservas.clear();
+    	cargarImagen(dtp.getFoto());
     	if(dtp.getReservas() != null) {
     		modeloLReservas.addAll(dtp.getReservas());
     	}

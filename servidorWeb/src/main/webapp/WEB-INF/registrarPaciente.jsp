@@ -76,7 +76,7 @@ String error = (String) request.getAttribute("error");
               <div class="col-12">
                 <div class="form-floating">
                   <input name="correo" id="correo" type="email" value="<%=correo%>" class="form-control" placeholder="Correo" required>
-                  <label for="nombre"  class="form-label">Correo</label>
+                  <label for="correo"  class="form-label">Correo</label>
                 </div>
               </div>
               
@@ -112,8 +112,8 @@ String error = (String) request.getAttribute("error");
 
               <div class="col-md-6">
                 <div class="form-floating"> 
-                  <input name="confContr" id="confContr" type="password" class="form-control" placeholder="Confirmar Contraseña" oninput="this.classList.remove('is-invalid')" required>
-                  <label for="confContr" class="form-label">Confirmar Contraseña</label>
+                  <input name="confContrasena" id="confContr" type="password" class="form-control" placeholder="Confirmar Contraseña" oninput="this.classList.remove('is-invalid')" required>
+                  <label for="confContrasena" class="form-label">Confirmar Contraseña</label>
                   <div class="invalid-feedback"></div>
                 </div>
               </div>

@@ -29,7 +29,9 @@ public class CerrarSesion extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession sesion = request.getSession(false);
-		sesion.invalidate();
+		if (sesion != null) {
+			sesion.invalidate();
+		}
 		response.sendRedirect("inicio");
 		
 	}

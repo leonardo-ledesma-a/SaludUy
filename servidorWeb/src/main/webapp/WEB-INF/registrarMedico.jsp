@@ -137,7 +137,7 @@ String error = (String) request.getAttribute("error");
 
                 <div class="col-12">
                   <label class="form-label">Especialidades</label>
-                  <div id="especialidades" class="d-flex flex-wrap gap-2 p-2 border rounded" style="max-height: 150px; overflow-y: auto;">
+                  <div id="especialidades" class="d-flex flex-wrap gap-2 p-2 border rounded" style="max-height: 150px; overflow-y: auto;" oninput="this.classList.remove('is-invalid')">
 							 
 					 <% for (String esp : listaEsp){ %>
 						<input type="checkbox" class="btn-check" name="especialidades" value="<%=esp%>" autocomplete="off" <%= espSeleccionadas.contains(esp) ? "checked" : "" %> id="<%=esp%>">
@@ -156,8 +156,8 @@ String error = (String) request.getAttribute("error");
 
                 <div class="col-md-6">
                   <div class="form-floating">
-                    <input name="confContrasena" id="confContr" type="password" class="form-control" placeholder="Confirmar Contraseña" required>
-                    <label for="contrasena" class="form-label">Confirmar Contraseña</label>
+                    <input name="confContrasena" id="confContr" type="password" class="form-control" placeholder="Confirmar Contraseña" oninput="this.classList.remove('is-invalid')" required>
+                    <label for="confContrasena" class="form-label">Confirmar Contraseña</label>
                     <div class="invalid-feedback"></div>
                   </div>
                 </div>

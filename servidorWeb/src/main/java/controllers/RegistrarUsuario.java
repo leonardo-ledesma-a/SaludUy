@@ -67,6 +67,17 @@ public class RegistrarUsuario extends HttpServlet {
 		String apellido = request.getParameter("apellido");
 		String correo = request.getParameter("correo");
 		String contrasena = request.getParameter("contrasena");
+		String confContrasena = request.getParameter("confContrasena");
+		
+		if (!contrasena.equals(confContrasena)) {
+			request.setAttribute("error", "La contraseña y la confirmación no coinciden.");
+			if ("medico".equals(rol)) {
+				request.setAttribute("listaEsp", ICE.getNombreEspecialidades());
+				request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);
+			} else {
+				request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);
+			}
+		}
 
 		Part foto = request.getPart("foto");
 		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;

@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpSession;
 
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
+import datatypes.DTBeneficioAnual;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import logica.Fabrica;
@@ -52,6 +53,16 @@ public class AltaReserva extends HttpServlet {
 		request.setAttribute("diasDeConsulta", lista);
 		lista.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 		
+		IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
+		List<DTBeneficioAnual> beneficios = icu.listarBeneficioAnualesConOrdenesDisponibles(nickPaciente);
+		request.setAttribute("beneficios", beneficios);
+		
+		//ME FIJO SI SE SELECCIONA EL BENEFICIO
+		String beneficioElegido = request.getParameter("beneficio");
+		if (beneficioElegido != null && !beneficioElegido.isEmpty()) {
+			request.setAttribute("beneficioElegido", beneficioElegido);
+		}
+		
 		//ME FIJO SI SE SELECCIONA EL DIA
 		String dia = request.getParameter("nombreDia");
 		if (dia != null && !dia.isEmpty()) {
@@ -80,8 +91,12 @@ public class AltaReserva extends HttpServlet {
 		LocalDate fecha = consulta.getFecha();
 		float costo = consulta.getCosto();
 		String nickname = (String) sesion.getAttribute("nickname");
+		String beneficioParam = request.getParameter("beneficio");
+		int anio = (beneficioParam == null || beneficioParam.isBlank())
+		        ? 0
+		        : Integer.parseInt(beneficioParam);
 		try {
-			icu.altaReserva(nickname, nomConsulta, fecha, costo,0);
+			icu.altaReserva(nickname, nomConsulta, fecha, costo,anio);
 			sesion.setAttribute("mensaje", "Reserva realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 
@@ -92,6 +107,8 @@ public class AltaReserva extends HttpServlet {
 			request.setAttribute("diaElegido", dia);
 			request.setAttribute("consultaElegida", nomConsulta);
 			request.setAttribute("consultas", icdc.listarConsultasDiaConsultaAceptadasConCupo(dia));
+			request.setAttribute("beneficioElegido", beneficioParam);
+			request.setAttribute("beneficios", icu.listarBeneficioAnualesConOrdenesDisponibles(nickname));
 			request.getRequestDispatcher("WEB-INF/altaReserva.jsp").forward(request, response);
 		}
 		

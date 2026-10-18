@@ -3,6 +3,7 @@
 <%@ page import="java.util.List"%>
 <%@ page import="datatypes.DTConsulta" %>
 <%@ page import="datatypes.DTDiaConsulta" %>
+<%@ page import="datatypes.DTBeneficioAnual" %>
 
 <!DOCTYPE html>
 <html>
@@ -37,6 +38,7 @@
 	%>
 	<% 	List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasDeConsulta"); %>
 	<% 	List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
+	<% 	List<DTBeneficioAnual> beneficios = (List<DTBeneficioAnual>) request.getAttribute("beneficios"); %>
 	<%	String consultaSeleccionada = (String) request.getAttribute("consultaElegida"); %>
 	<%	String diaSeleccionado = (String) request.getAttribute("diaElegido"); %>
 	<% if (diaSeleccionado == null) {
@@ -91,6 +93,28 @@
   					<% } %>
                 </select>
               </div>
+              
+            <% if (beneficios != null) {%>
+			<div class="mb-3">
+  				<label class="form-label">Beneficio anual <span class="text-muted">(opcional)</span></label>
+  				<div class="list-group">
+
+    			<label class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+      				<input class="form-check-input m-0" type="radio" name="beneficio" value="" checked>
+      				<span class="flex-grow-1">No usar beneficio</span>
+    			</label>
+
+    			<% for (DTBeneficioAnual ben : beneficios) { %>
+    			<label class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+      				<input class="form-check-input m-0" type="radio" name="beneficio" value="<%= ben.getAnio() %>">
+      				<span class="flex-grow-1">Beneficio <%= ben.getAnio() %></span>
+      				<span class="badge text-bg-secondary rounded-pill"><%= ben.getCantidadOrdenes() %> consultas</span>
+    			</label>
+    			<% } %>
+
+  				</div>
+			</div>
+			<% } %>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
                 <button type="submit" class="btn btn-default">Dar de alta</button>

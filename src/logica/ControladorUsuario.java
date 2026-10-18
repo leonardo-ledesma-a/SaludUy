@@ -185,6 +185,12 @@ public class ControladorUsuario implements IControladorUsuario{
 		return p.listarBeneficiosAnual();
 	}
 	
+	public List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerPaciente(nickname);
+		return p.listarBeneficiosAnualConOrdenesDisponibles();
+	}
+	
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
 	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();

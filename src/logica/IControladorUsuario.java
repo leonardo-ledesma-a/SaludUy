@@ -55,6 +55,8 @@ public interface IControladorUsuario {
 
 	List<DTBeneficioAnual> listarBeneficioAnuales(String nickname);
 	
+	List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname);
+	
 	String verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
 
 }

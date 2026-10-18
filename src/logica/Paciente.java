@@ -105,6 +105,17 @@ public class Paciente extends Usuario{
 		}
 		return resultado;
 	}
+	
+	public List<DTBeneficioAnual> listarBeneficiosAnualConOrdenesDisponibles() {
+		List<DTBeneficioAnual> resultado = new ArrayList<>();
+		for (BeneficioAnual b : beneficiosPorAnio.values()) {
+			if (b.getCantidadOrdenes() > 0) {
+			DTBeneficioAnual dtba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
+			resultado.add(dtba);
+			}
+		}
+		return resultado;
+	}
 
 	/*public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() {
 		return beneficiosPorAnio;

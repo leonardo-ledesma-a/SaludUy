@@ -20,14 +20,9 @@ public class BeneficioAnual {
 	public void setCantidadOrdenes(int cantOrdenes) { this.cantidadOrdenes = cantOrdenes; }
 	
 	//SOLO LAS RESERVAS PUEDEN MODIFICAR CANTIDAD(POR AHORA)
-	public boolean usarReserva() {
-		if (cantidadOrdenes >=0) {
-			cantidadOrdenes--;
-			return true;
-		}
-		return false;		
+	public void usarReserva() {
+		cantidadOrdenes--;
 	}
-	
 	public int getCantidadTickets() { return cantidadTickets; }
 	public void setCantidadTickets(int cantTickets) { this.cantidadTickets = cantTickets; }
 	

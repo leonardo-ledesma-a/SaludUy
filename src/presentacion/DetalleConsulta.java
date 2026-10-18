@@ -32,12 +32,14 @@ public class DetalleConsulta extends JInternalFrame {
 	private JTextField textFieldNumSala;
 	private JTextField textFieldNroDisp;
 	private JTextField textFieldCosto;
+	private JTextField textFieldEstado;
 	private JLabel lblNombre;
 	private JLabel lblMedico;
 	private JLabel lblFecha;
 	private JLabel lblNumSala;
 	private JLabel lblNroDisp;
 	private JLabel lblCosto;
+	private JLabel lblEstado;
 	private JLabel lblReservas;
 	private JButton btnCerrar;
 	private JPanel panelContenido;
@@ -118,9 +120,19 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldCosto.setBounds(170, 223, 250, 25);
 		panelContenido.add(textFieldCosto);
 		
+		//ESTADO
+		lblEstado = new JLabel("Estado: ");
+		lblEstado.setBounds(20, 265, 140, 20);
+		panelContenido.add(lblEstado);
+		
+		textFieldEstado = new JTextField();
+		textFieldEstado.setEditable(false);
+		textFieldEstado.setBounds(170, 263, 250, 25);
+		panelContenido.add(textFieldEstado);
+		
 		//RESERVAS
         lblReservas = new JLabel("Reservas:");
-        lblReservas.setBounds(20, 265, 140, 20);
+        lblReservas.setBounds(20, 305, 140, 20);
         panelContenido.add(lblReservas);
         
         listaReservas = new JList<DTReserva>();
@@ -139,13 +151,13 @@ public class DetalleConsulta extends JInternalFrame {
                     return lineas;
                 }
             });
-        listaReservas.setBounds(170, 263, 250, 100);
+        listaReservas.setBounds(170, 303, 250, 100);
         panelContenido.add(listaReservas);
         modeloLReservas = new DefaultListModel<>();
         listaReservas.setModel(modeloLReservas);
         
         JScrollPane scrollReservas = new JScrollPane(listaReservas);
-        scrollReservas.setBounds(170, 263, 250, 100);
+        scrollReservas.setBounds(170, 303, 250, 100);
         panelContenido.add(scrollReservas);
         
         listaReservas.addMouseListener(new MouseAdapter() {
@@ -191,6 +203,7 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
 		textFieldNroDisp.setText(String.valueOf(detalle.getNroDisp()));
 		textFieldCosto.setText("$" + detalle.getCosto());
+		textFieldEstado.setText(String.valueOf(detalle.getEstadoActual()));
 		modeloLReservas.clear();
 		if (detalle.getReservas() != null) {
 			modeloLReservas.addAll(detalle.getReservas());

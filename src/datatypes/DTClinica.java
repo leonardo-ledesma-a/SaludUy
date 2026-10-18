@@ -1,6 +1,7 @@
 package datatypes;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class DTClinica{
 	private final String nombre; 
@@ -20,7 +21,7 @@ public class DTClinica{
 		this.sitioWeb = sitioWeb;
 		this.costoTicket = costoTicket;
 		this.costoConsulta = costoConsulta;
-		this.diasConsulta = (diasConsulta == null) ? List.of() : List.copyOf(diasConsulta);
+		this.diasConsulta = (diasConsulta == null) ? new ArrayList<>() : new ArrayList<>(diasConsulta);
 		this.foto=foto;
 	}
 	public String getNombre() {

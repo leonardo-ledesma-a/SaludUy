@@ -101,6 +101,7 @@ public class AltaReserva extends HttpServlet {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 
 		catch (PacienteYaTieneReservaException | SinCuposDisponiblesException e){
+			//CARGO LOS CAMPOS DE NUEVO
 			request.setAttribute("error", e.getMessage());
 			request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
 			String dia = request.getParameter("dia");

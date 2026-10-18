@@ -88,9 +88,10 @@ public class ConsultarConsulta extends HttpServlet {
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("especialidades", especialidades);
 		
-		//Se fija si el usuario es paciente, y si tiene una reserva en la consulta, se carga en un atributo
+		//Se fija si el usuario es paciente, agrego los beneficios y si tiene una reserva en la consulta, se cargan en atributos
 		if ("paciente".equals(rol)) {
 			String nickname = (String) session.getAttribute("nickname");
+			request.setAttribute("beneficios", icu.listarBeneficioAnualesConOrdenesDisponibles(nickname));
 			for (DTReserva r : dc.getReservas()) {
 				if (r.getNicknamePaciente().equals(nickname)) {
 					request.setAttribute("miReserva", r);

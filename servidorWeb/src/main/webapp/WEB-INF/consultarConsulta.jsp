@@ -4,6 +4,8 @@
 <%@ page import="datatypes.DTMedico" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="java.net.URLEncoder" %>
+<%@ page import="java.util.List" %>
+<%@ page import="datatypes.DTBeneficioAnual" %>
 
 <!doctype html>
 <html lang="es-UY">
@@ -67,11 +69,12 @@
 							<h1><%= consulta.getNombre() %></h1>
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
-								<form action="<%= request.getContextPath() %>/altaReserva" method="POST">
-    								<input type="hidden" name="dia" value="<%= consulta.getNombreDia() %>">
-    								<input type="hidden" name="consulta" value="<%= consulta.getNombre() %>">
-    								<button type="submit" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</button>
-								</form>
+								<!-- ESTO ES PARA LA VENTANA QUE APARECE ARRIBA -->
+    							<button type="button"
+            					class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4"
+            					data-bs-toggle="modal" data-bs-target="#modalBeneficios">
+       							 Reservar
+						    	</button>
 							<% } %>
 						</div>
 						<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
@@ -206,6 +209,41 @@
 				</div>
 			</div>
 		</div>
+		
+		<!-- ESTA MAGIA DE ACA ES PARA LA LEGENDARIA VENTANA DE RESERVAR CON EL BOTON -->
+		<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
+		<% List<DTBeneficioAnual> beneficios = (List<DTBeneficioAnual>) request.getAttribute("beneficios"); %>
+		<div class="modal fade" id="modalBeneficios" tabindex="-1" aria-labelledby="modalBeneficiosLabel" aria-hidden="true">
+ 			<div class="modal-dialog modal-dialog-centered">
+    			<div class="modal-content">
+      				<form action="<%= request.getContextPath() %>/altaReserva" method="post">
+        				<input type="hidden" name="dia" value="<%= consulta.getNombreDia() %>">
+        				<input type="hidden" name="consulta" value="<%= consulta.getNombre() %>">
+
+        				<div class="modal-header">
+          					<h5 class="modal-title" id="modalBeneficiosLabel">Elegí un beneficio</h5>
+          					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        				</div>
+
+        				<div class="modal-body">
+          					<div class="list-group">
+            					<button type="submit" name="beneficio" value="" class="list-group-item list-group-item-action">
+              					No usar beneficio
+            					</button>
+            				<% if (beneficios != null) { for (DTBeneficioAnual ben : beneficios) { %>
+              					<button type="submit" name="beneficio" value="<%= ben.getAnio() %>"
+                      			class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                				Beneficio <%= ben.getAnio() %>
+                					<span class="badge text-bg-secondary rounded-pill"><%= ben.getCantidadOrdenes() %> consultas</span>
+              					</button>
+           					<% } } %>
+          					</div>
+        				</div>
+      				</form>
+    			</div>
+  			</div>
+		</div>
+		<% } %>
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 		<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>

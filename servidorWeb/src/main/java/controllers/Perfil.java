@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import logica.Fabrica;
@@ -87,7 +88,10 @@ public class Perfil extends HttpServlet {
 				 consultas = ((DTMedico) DTUsuarioLogueado).getConsultas();
 					request.setAttribute("consultas", consultas);
 					List<String> listEsp = ((DTMedico) DTUsuarioLogueado).getEspecialidades();
+					List<String> listaEspGlobal = new ArrayList<>(Arrays.asList(ice.getNombreEspecialidades()));
 					request.setAttribute("especialidades", listEsp);
+					listaEspGlobal.removeAll(listEsp);
+					request.setAttribute("especialidadesQueNoTiene", listaEspGlobal);
 				}
 				request.setAttribute("rol", rolUsuarioLogueado);
 				
@@ -133,14 +137,21 @@ public class Perfil extends HttpServlet {
 		String nombre = (String) request.getParameter("nombre");
 		String apellido = (String) request.getParameter("apellido");
 		DTUsuario usuario = icu.seleccionarUsuario(nick);
-		
 		if (usuario instanceof DTMedico) {
 					try {
+						String especialidadABorrar = (String) request.getParameter("espElegida");
+						String especialidadAgregar = (String) request.getParameter("espAgregar");
+						List<String> especialidades = ((DTMedico) usuario).getEspecialidades(); 
+						if (especialidadABorrar != null) {
+						especialidades.remove(especialidadABorrar);	
+						}
+						if (especialidadAgregar != null) {
+						especialidades.add(especialidadAgregar);
+						}
 						String registro = (String) request.getParameter("nroRegistro");
 						Mes mesLicencia =  Mes.valueOf(request.getParameter("mesLicencia"));
 						float costoAdicional = Float.parseFloat((request.getParameter("costoAdicional")).replace(',', '.'));
 						String web = request.getParameter("sitioWeb");
-						List<String> especialidades = ((DTMedico) usuario).getEspecialidades();
 							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades);
 						    response.sendRedirect(request.getContextPath() + "/perfil?nick="
 						            + java.net.URLEncoder.encode(nick, "UTF-8"));
@@ -148,7 +159,7 @@ public class Perfil extends HttpServlet {
 					catch (EspecialidadEnUsoException e) {
 						request.setAttribute("error", e.getMessage());
 						request.setAttribute("mensaje", e.getMessage());
-						response.sendRedirect(request.getContextPath() + "WEB-INF/perfil.jsp");
+						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 					}
 					}
 		else if (usuario instanceof DTPaciente) {

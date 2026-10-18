@@ -12,6 +12,7 @@
 String rol = (String) request.getAttribute("rol");
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
+List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
 List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
 List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas");
 DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -208,7 +209,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     </div>
     <!-- Fin row -->
 
-    <% if (usuario instanceof DTMedico) { %>
+ <% if (usuario instanceof DTMedico) { %>
 
       <!-- Especialidades del médico (debajo de las dos cards) -->
       <div class="card mt-3" id="carta-3">
@@ -226,7 +227,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
               <div class="col-sm-9"><p class="mb-0"><%= especialidad %></p></div>
               <div class="col-sm-3 text-end">
                 <% if (perfilDeSiMismo) { %>
-                  <button type="button" class="btn btn-delete">
+                  <button type="submit" form="formPerfil" name="espElegida"
+                          value="<%= especialidad %>" class="btn btn-delete">
                     <span class="mdi mdi-delete mdi-24px"></span>
                     <span class="mdi mdi-delete-empty mdi-24px"></span>
                     <span>Borrar</span>
@@ -238,13 +240,24 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
           <%   }
              } %>
 
-          <% if (perfilDeSiMismo) { %>
-            <div class="pt-3 text-center">
-              <button type="button" class="btn btn-sm btn-outline-success">
+          <% if (perfilDeSiMismo && especialidadesQueNoTiene != null) { %>
+            <div class="dropdown pt-3 text-center">
+              <button type="button" data-bs-toggle="dropdown"
+                      class="btn btn-sm btn-outline-success dropdown-toggle" id="agregarEsp"
+                      aria-expanded="false">
                 <i class="fa-solid fa-plus"></i> Agregar especialidad
               </button>
+              <div class="dropdown-menu">
+                <% for (String esp : especialidadesQueNoTiene) { %>
+                  <button type="submit" form="formPerfil" name="espAgregar"
+                          value="<%= esp %>" class="dropdown-item">
+                    <%= esp %>
+                  </button>
+                <% } %>
+              </div>
             </div>
           <% } %>
+
         </div>
       </div>
 
@@ -329,6 +342,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
+    
   <script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
 </body>
 </html>

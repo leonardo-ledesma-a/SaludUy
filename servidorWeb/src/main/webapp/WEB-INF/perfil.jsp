@@ -339,7 +339,9 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
     <% } %>
 
     <div class="text-center mt-4">
-      <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>
+      <!-- <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>-->
+      			<!-- <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
+								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
     </div>
 
   </div>

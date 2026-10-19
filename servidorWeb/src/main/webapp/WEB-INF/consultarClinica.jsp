@@ -109,7 +109,8 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 					</div>
 					<div class="text-center mt-4">
 						<!-- Botón de volver -->
-						<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
+						<!--  <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
+						<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
 					</div>
 					</div>
 				</div>

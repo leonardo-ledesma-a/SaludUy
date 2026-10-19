@@ -94,7 +94,8 @@
 							
 							<!-- Botón de volver -->
 							<div class="d-grid mt-3">
-								<button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
+						   <!-- <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
+								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
 							</div>
 						</div>
 					</article>

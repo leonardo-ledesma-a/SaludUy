@@ -47,8 +47,8 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
 
     <!-- Botón volver: arriba a la izquierda -->
     <div class="mt-4 mb-2">
-      <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">
-        <i class="fa-solid fa-arrow-left"></i> Volver
+      <a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i>Volver 
       </a>
     </div>
 
@@ -338,11 +338,6 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
       <script src="<%= ctx %>/js/modificarDatosUsuario.js"></script>
     <% } %>
 
-    <div class="text-center mt-4">
-      <!-- <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>-->
-      			<!-- <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
-								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
-    </div>
 
   </div>
   <!-- Fin container -->

@@ -72,16 +72,17 @@
         						</a>
     						</div>
 							<h1><%= consulta.getNombre() %></h1>
-							<div></div>
+							<div class="text-end">
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
 								<!-- ESTO ES PARA LA VENTANA QUE APARECE ARRIBA -->
     							<button type="button"
-            					class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4"
+            					class="btn btn-default"
             					data-bs-toggle="modal" data-bs-target="#modalBeneficios">
        							 Reservar
 						    	</button>
 							<% } %>
+							</div>
 						</div>
 						<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
 							<% if (consulta.getImagen() == null || consulta.getImagen().isBlank()) { %>

@@ -146,7 +146,7 @@
 									<thead class="table-light">
 										<tr>
 											<th>Consulta</th>
-											<th>Fecha de Reserva</th>
+											<th>Fecha de Consulta</th>
 											<th>Número de Paciente</th>
 											<th>Costo</th>
 											<th></th>

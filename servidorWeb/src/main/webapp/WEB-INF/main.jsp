@@ -59,8 +59,8 @@
 			<% } else { %>
 			<!-- Bloque de Mi Perfil para médicos y pacientes -->
 			<div class="card mb-3">
-				<h2 class="card-header text-center">Mi Perfil</h2>
-				<div class="list-group list-group-flush">
+				<h2 class="card-header text-center">Acciones</h2>
+				<div class="list-group list-group-flush text-center">
 				<% if ("medico".equals(rol)) { %>
 					<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
 					<a href="<%= request.getContextPath() %>/altaConsulta" class="list-group-item list-group-item-action">Alta de Consulta</a>

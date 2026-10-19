@@ -19,11 +19,6 @@
 <body>
   <jsp:include page="mensajeExito.jsp"/> 
   <jsp:include page="header.jsp"/>
-      <div class="mt-4 mb-2">
-      <a href="<%= request.getContextPath() %>/modificarContrasena" class="btn btn-secondary">
-        <i class="fa-solid fa-arrow-left"></i> Volver
-      </a>
-    </div>
   <div class="card mx-auto mt-3" style="max-width: 500px;">
   <div class="card-body">
 
@@ -44,20 +39,14 @@
         <input type="password" class="form-control" id="confirmar" name="confirmar" required>
       </div>
 
-      <div class="text-end">
-        <button type="submit" class="btn btn-success">Confirmar</button>
+      <div class="text-center">
+       <button type="button" class="btn btn-secondary" onclick="history.back()">Volver</button>
+       <button type="submit" class="btn btn-default">Confirmar</button>
       </div>
 
     </form>
   </div>
 </div>
-  
-   <div class="text-center mt-4">
-      <button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
-    </div>
-
-  </div>
-  
   
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

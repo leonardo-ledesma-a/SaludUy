@@ -47,7 +47,7 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
 
     <!-- Botón volver: arriba a la izquierda -->
     <div class="mt-4 mb-2">
-      <a href="<%= ctx %>/consultarUsuario" class="btn btn-secondary">
+      <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">
         <i class="fa-solid fa-arrow-left"></i> Volver
       </a>
     </div>
@@ -274,34 +274,27 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
 
         </div>
       </div>
-		 <% if (!perfilDeSiMismo){ %>
       <!-- Consultas (debajo de especialidades) -->
-      <div class="card mt-3" id="carta-4">
-        <div class="card-body">
-
-          <div class="row fs-6">
-            <div class="col-sm-8"><p class="mb-2 fw-bold">Consulta</p></div>
-            <div class="col-sm-4"><p class="mb-2 fw-bold">Estado</p></div>
-          </div>
-          <hr class="mt-0 mb-0">
-
-          <% if (consultas != null && !consultas.isEmpty()) {
-               for (DTConsulta dt : consultas) { %>
-            <div class="row py-3 fs-6">
-              <div class="col-sm-8">
-                <a href="<%= ctx %>/consultarConsulta?nombre=<%= java.net.URLEncoder.encode(dt.getNombre(), "UTF-8") %>"
-                   class="text-decoration-none"><%= dt.getNombre() %></a>
-              </div>
-              <div class="col-sm-4">
-                <span class="text-muted"><%= dt.getEstadoActual() %></span>
-              </div>
-            </div>
-            <hr class="my-0">
-          <%   }
-             } %>
-
-        </div>
-      </div>
+	  <% if (!perfilDeSiMismo){ %>
+      	<div class="card mt-5">
+		   				<h2 class="card-header text-center">Consultas</h2>
+		   				<% if (consultas != null && !consultas.isEmpty()) {%>
+			   				<div class="table-responsive">
+			   					<table class="table table-striped table-hover align-middle mb-0">
+									<tbody>
+									<% for (DTConsulta consulta : consultas) { %>
+										<tr>
+											<td><%= consulta.getNombre() %></td>
+											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= consulta.getNombre() %>" class="ms-1 text-decoration-none" title="Ver detalle de la consulta"><i class="bi bi-eye"></i></a></td>
+										</tr>
+									<% } %>
+									</tbody>
+								</table>
+							</div>
+						<% } else { %>
+							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay consultas</div>
+						<% } %>
+					</div>
 
     <% } %>
 	<% } %>
@@ -346,7 +339,7 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
     <% } %>
 
     <div class="text-center mt-4">
-      <button type="button" class="btn btn-default" onclick="history.back()">Volver</button>
+      <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>
     </div>
 
   </div>

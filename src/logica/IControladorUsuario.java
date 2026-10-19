@@ -16,6 +16,7 @@ import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
 import excepciones.EspecialidadEnUsoException;
+import excepciones.BeneficioAnualAnioPosteriorException;
 
 @SuppressWarnings("unused")
 public interface IControladorUsuario {
@@ -47,7 +48,7 @@ public interface IControladorUsuario {
 	void editarMedico(String nickname,String nombre,String apellido,String registro,
 				      Mes licencia,float costoAdicional,String web,List<String> especialidades, String imagen) throws EspecialidadEnUsoException;
 	
-	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
+	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException;
 	
 	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets);
 	

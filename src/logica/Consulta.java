@@ -110,12 +110,12 @@ public EstadoConsulta getEstadoActual() {
 		}
 		return reservs;
 	}*/
-	public String getImagen() {
+	/*public String getImagen() {
 		return this.imagen;
 	}
 	public void setImagen(String imagen) {
 		this.imagen = imagen;
-	}
+	}*/
 	
 	public void agregarReserva(Reserva r) {
 		reservas.put(r.getNroPaciente(), r);

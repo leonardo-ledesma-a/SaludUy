@@ -23,6 +23,7 @@ import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
+import excepciones.BeneficioAnualAnioPosteriorException;
 
 @SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{
@@ -152,7 +153,11 @@ public class ControladorUsuario implements IControladorUsuario{
 	
 
 	@Override
-	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException {
+	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException {
+		int anioActual = LocalDate.now().getYear();
+		if (anio > anioActual) {
+			throw new BeneficioAnualAnioPosteriorException(anioActual);
+		}
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hu.obtenerPaciente(nicknamePaciente);
 		if (p.tieneBeneficio(anio)) {

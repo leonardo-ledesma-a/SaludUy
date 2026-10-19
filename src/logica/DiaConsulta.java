@@ -65,7 +65,7 @@ public Especialidad getEspecialidad() {return especialidad;}
 
 public float getCosto() {return costo;}
 
-public String getImagen() {return imagen;}
+//public String getImagen() {return imagen;}
 
 public DTDiaConsulta getDTDiaConsulta() {
 	DTDiaConsulta dtc = new DTDiaConsulta(this.nombre, this.descripcion, this.dia, this.horaInicio, this.costo, this.clinica.getNombre(), this.imagen);
@@ -84,7 +84,7 @@ public void setHoraInicio(LocalTime horaInicio) {this.horaInicio = horaInicio;}
 
 public void setCosto(float costo) {this.costo = costo;} */
 
-public void setImagen(String imagen) {this.imagen = imagen;}
+//public void setImagen(String imagen) {this.imagen = imagen;}
 
 public List<DTConsulta> getDTConsultas(){
 	List<DTConsulta> res = new ArrayList<>();

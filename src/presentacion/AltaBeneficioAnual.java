@@ -10,6 +10,7 @@ import javax.swing.JInternalFrame;
 import logica.IControladorUsuario;
 import datatypes.DTUsuario;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.BeneficioAnualAnioPosteriorException;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -124,7 +125,7 @@ public class AltaBeneficioAnual extends JInternalFrame {
 					return;
 				}
 				if (anio < LocalDate.now().getYear()) {
-					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año debe ser mayor o igual al año actual", "Error", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año debe igual al año actual", "Error", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
 				
@@ -163,6 +164,10 @@ public class AltaBeneficioAnual extends JInternalFrame {
 						limpiarCampos();
 						setVisible(false);
 					}
+				} catch (BeneficioAnualAnioPosteriorException exe) {
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año no puede ser mayor a " + anio + ".", "Alta Beneficio Anual", JOptionPane.WARNING_MESSAGE);
+					limpiarCampos();
+					setVisible(false);
 				}
 			}
 		});

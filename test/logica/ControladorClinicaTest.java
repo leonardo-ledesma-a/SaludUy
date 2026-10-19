@@ -3,10 +3,15 @@ package logica;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import datatypes.DTClinica;
+import datatypes.DiaSemana;
+import datatypes.Mes;
+import datatypes.DTDiaConsultaDetallado;
 import excepciones.ClinicaRepetidaException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalTime;
+import java.util.Arrays;
 import java.util.List;
 
 class ControladorClinicaTest {
@@ -126,6 +131,39 @@ class ControladorClinicaTest {
 
 	    assertEquals(1, ICC.listarNombreClinicas().size());
 	}
-}
+
+	@Test
+	void listarClinicasTest() throws Exception {
+
+		controlador.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
+		controlador.altaClinica("a", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("b", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("c", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("d", "a", "a", 10, 10, null, null);
+		List<DTClinica> lista = controlador.listarClinicas();
+		assertEquals(5,lista.size());
+		assertNotNull(lista.getFirst());
+		assertNotNull(lista.getLast());
+	}
+	
+	@Test
+	void seleccionarClinicaConDiasConsultaAsociados() throws Exception {
+		IControladorDiaConsulta ICDC = Fabrica.getInstance().getIControladorDiaConsulta();
+		controlador.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICDC.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "CASMU", "Cardiología", "DC01.jpeg");
+		ICDC.altaDiaConsulta("Cardiología - Martes", "Atención cardiológica semanal de martes", DiaSemana.Martes, LocalTime.parse("15:00"), "CASMU", "Cardiología", "DC04.jpeg");
+		DTClinica clinica = controlador.seleccionarClinica("CASMU");
+		List<DTDiaConsultaDetallado> dias = clinica.getDiasConsulta();
+		assertEquals("CASMU",clinica.getNombre());
+		assertEquals(2,dias.size());
+		assertNotNull(dias.getFirst());
+	}
+	
+}	
  	
 

@@ -15,6 +15,7 @@ import java.util.List;
 
 import datatypes.DTPaciente;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.BeneficioAnualAnioPosteriorException;
 
 /**
  * Servlet implementation class AltaBeneficioAnual
@@ -83,6 +84,11 @@ public class AltaBeneficioAnual extends HttpServlet {
 		}
 		catch (BeneficioAnualRepetidoException e){
 			request.setAttribute("confirmarEdicion", true);
+			List<DTPaciente> pacientes = (List<DTPaciente>) icu.listarPacientes();
+			request.setAttribute("pacientes", pacientes);
+			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
+		}
+		catch (BeneficioAnualAnioPosteriorException ex) {
 			List<DTPaciente> pacientes = (List<DTPaciente>) icu.listarPacientes();
 			request.setAttribute("pacientes", pacientes);
 			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);

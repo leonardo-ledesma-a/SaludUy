@@ -70,13 +70,13 @@ public class CargaDatos {
 	        ICU.altaBeneficioAnual("lgomez", 2026, 3, 4);
 	        ICU.altaBeneficioAnual("mar.fernandez", 2026, 4, 5);
 	        ICU.altaBeneficioAnual("s.lopez", 2026, 2, 2);
-	        ICU.altaBeneficioAnual("lgomez", 2027, 5, 2);
-	        ICU.altaBeneficioAnual("mar.fernandez", 2027, 1, 3);
-	        ICU.altaBeneficioAnual("s.lopez", 2027, 2, 4);
+	        //ICU.altaBeneficioAnual("lgomez", 2027, 5, 2);
+	        //ICU.altaBeneficioAnual("mar.fernandez", 2027, 1, 3);
+	        //ICU.altaBeneficioAnual("s.lopez", 2027, 2, 4);
 	        ICU.altaBeneficioAnual("andrés.núñez19", 2026, 5, 5);
-	        ICU.altaBeneficioAnual("andrés.núñez19", 2027, 5, 5);
+	        //ICU.altaBeneficioAnual("andrés.núñez19", 2027, 5, 5);
 	        ICU.altaBeneficioAnual("beatriz.ortiz20", 2026, 1, 2);
-	        ICU.altaBeneficioAnual("beatriz.ortiz20", 2027, 1, 2);
+	        //ICU.altaBeneficioAnual("beatriz.ortiz20", 2027, 1, 2);
 	        ICU.altaBeneficioAnual("camila.pereira21", 2026, 2, 3);
 
 	        //DIASCONSULTA

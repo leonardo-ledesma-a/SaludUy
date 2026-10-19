@@ -43,7 +43,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
   <div class="container py-5">
 
     <!-- Botón volver: arriba a la izquierda -->
-    <div class="mt-4 mb-2">
+    <div class="mt-4">
       <a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
         <i class="fa-solid fa-arrow-left"></i>Volver 
       </a>
@@ -54,7 +54,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
       <!-- Columna izquierda -->
       <div class="col-lg-4 d-flex flex-column">
-        <div class="card flex-grow-1">
+        <div class="card flex-grow-1 mt-3">
           <div class="card-body">
 
             <div class="text-center">
@@ -102,7 +102,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
       </div>
 
       <!-- Columna derecha: solo la info del médico/paciente -->
-      <form id="formPerfil" action="<%= request.getContextPath() %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post" enctype="multipart/form-data" class="col-lg-8">
+      <form id="formPerfil" action="<%= request.getContextPath() %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post" enctype="multipart/form-data" class="col-lg-8 mt-3">
 
         <div id="carta-2" class="h-100">
           <div class="card h-100">

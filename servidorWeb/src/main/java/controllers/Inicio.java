@@ -55,7 +55,9 @@ public class Inicio extends HttpServlet {
 
 				DTPaciente paciente = (DTPaciente) icu.seleccionarUsuario(nickname);
 				request.setAttribute("reservas", paciente.getReservas());
-				
+				String[] especialidades = (String[]) ice.getNombreEspecialidades();
+				Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
+				request.setAttribute("especialidades", especialidades);
 			//Médico
 			} else if ("medico".equals(rol)) {
 				DTMedico medico = (DTMedico) icu.seleccionarUsuario(nickname);

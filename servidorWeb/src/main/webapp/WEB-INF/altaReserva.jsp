@@ -117,7 +117,7 @@
 			<% } %>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <button type="submit" class="btn btn-default">Dar de alta</button>
+                <button type="submit" class="btn btn-default">Confirmar</button>
                 <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
               </div>
             </form>

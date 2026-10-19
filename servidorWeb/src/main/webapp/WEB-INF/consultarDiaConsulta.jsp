@@ -38,9 +38,11 @@
 								<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
 								<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
 								<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+								
 							<% } else { %>
 								<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
 							<% } %>
+								
 					</div>
 				</div>
 				<% } %>			
@@ -59,8 +61,7 @@
         						</a>
     						</div>
 
-						<h1><%= dia.getNombre() %></h1>
-							<div></div>
+						<div><h1><%= dia.getNombre() %></h1></div>
 							
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol)) { %>

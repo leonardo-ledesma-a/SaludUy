@@ -69,9 +69,10 @@
 					<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
 				<% } else if ("paciente".equals(rol)) { %>
 					<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
-				<% } %>
 				</div>
 			</div>
+			<jsp:include page="listarEspecialidades.jsp" />
+				<% } %>
 			<% } %>
 		</nav>
 		

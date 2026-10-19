@@ -65,8 +65,8 @@
 				<!-- Columna central con el detalle de la consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<div class="card-header text-center position-relative">
-   							<div>
+						<div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr;">
+							<div>
         						<a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary p-2">
             					<i class="bi bi-arrow-left"></i> Volver
         						</a>
@@ -107,9 +107,7 @@
 							</dl>
 							
 							<!-- Botón de volver -->
-	
 
-							
 						</div>
 					</article>
 					

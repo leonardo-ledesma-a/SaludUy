@@ -65,12 +65,23 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 			
 			<!-- Detalle de la clínica -->
 			<div class="col-12 col-lg-7">
-				<div class="card shadow-sm p-4 rounded-4">
-					<h2 class="text-center mb-4"><%= clinica.getNombre() %></h2>
-	
-					<div class="row g-4">
-					<div class="col-md-7">
-						</div>
+			  <div class="card shadow-sm p-4 rounded-4">
+				<div class="d-grid align-items-center mb-4" style="grid-template-columns: 1fr auto 1fr;">
+
+    			<div class="text-start">
+       				 <a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary">
+            		 <i class="bi bi-arrow-left"></i> Volver
+       				 </a>
+			    </div>
+    			
+    			<h2 class="mb-0 text-center"><%= clinica.getNombre() %></h2>
+    			
+			    <div></div>
+				</div>
+				
+				<div class="row g-4">
+				<div class="col-md-7">
+					</div>
 						<% if (clinica.getFoto() != null && !clinica.getFoto().isBlank()) { %>
 	    					<div class="col-12 text-center">
 	        					
@@ -107,11 +118,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 							<label class="form-label fw-bold">Costo Consulta</label>
 							<p class="form-control-plaintext">$<%= clinica.getCostoConsulta() %></p>
 					</div>
-					<div class="text-center mt-4">
-						<!-- Botón de volver -->
-						<!--  <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
-						<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
-					</div>
+
 					</div>
 				</div>
 			</div>

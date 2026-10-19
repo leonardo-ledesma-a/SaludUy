@@ -43,23 +43,64 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
   <div class="container py-5">
 
     <!-- Botón volver: arriba a la izquierda -->
-    <div class="mt-4 mb-2">
     <div class="mt-4">
       <a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
         <i class="fa-solid fa-arrow-left"></i>Volver 
       </a>
+    </div>
+       <!-- Perfil -->
+    <div class="row" id="carta-1">
 
       <!-- Columna izquierda -->
       <div class="col-lg-4 d-flex flex-column">
-        <div class="card flex-grow-1">
         <div class="card flex-grow-1 mt-3">
           <div class="card-body">
 
             <div class="text-center">
+              <div class="foto-perfil">
+                <img src="<%= srcFoto %>" alt="Foto de perfil" class="image rounded-circle">
+                <% if (perfilDeSiMismo) { %>
+                  <div class="middle">
+                    <label for="imagen" class="btn-default btn btn-sm mb-0">Cambiar foto</label>
+                    <input type="file" name="foto" id="imagen" form="formPerfil"
+                           accept=".png, .jpg, .jpeg" class="d-none" onchange="this.form.requestSubmit()">
+                  </div>
+                <% } %>
+              </div>
+
+              <h5 class="fs-3 mt-2"><%= usuario.getNickname() %></h5>
+              <% if (usuario instanceof DTMedico) { %>
+                <h6 class="text-muted mt-0 fs-5">Médico</h6>
+              <% } else if (usuario instanceof DTPaciente) { %>
+                <h6 class="text-muted mt-0 fs-5">Paciente</h6>
+              <% } %>
+            </div>
+
+          </div>
+
+          <div class="px-4">
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Nickname:</span>
+              <span class="text-muted"><%= usuario.getNickname() %></span>
+            </p>
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Nombre:</span>
+              <input type="text" name="nombre" form="formPerfil" class="form-control-plaintext text-muted p-0 m-0 flex-grow-1 campoEdit" style="width: auto; min-height: 0; line-height: inherit;" value="<%= usuario.getNombre() %>" readonly>
+            </p>
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Apellido:</span>
+              <input type="text" name="apellido" form="formPerfil" class="form-control-plaintext text-muted p-0 m-0 flex-grow-1 campoEdit" style="width: auto; min-height: 0; line-height: inherit;" value="<%= usuario.getApellido() %>" readonly>
+            </p>
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Correo:</span>
+              <span class="text-muted text-break"><%= usuario.getCorreo() %></span>
+            </p>
+          </div>
+
+        </div>
       </div>
 
       <!-- Columna derecha: solo la info del médico/paciente -->
-      <form id="formPerfil" action="<%= request.getContextPath() %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post" enctype="multipart/form-data" class="col-lg-8">
       <form id="formPerfil" action="<%= request.getContextPath() %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post" enctype="multipart/form-data" class="col-lg-8 mt-3">
 
         <div id="carta-2" class="h-100">

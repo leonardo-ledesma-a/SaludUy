@@ -46,12 +46,12 @@
           
           <!-- Encabezado -->
         <div class="d-flex align-items-center gap-4 px-3 pb-2 fw-semibold border-bottom">
-            <span style="width: 40px;"></span>
+            <span></span>
             <span class="flex-grow-1 text-center px-3">Nickname</span>
             <span style="px-3">Tipo</span>
         </div>
 
-    <div class="list-group list-group-flush w-auto mx-auto" style="min-width: 480px;">
+    <div class="list-group list-group-flush w-auto mx-auto">
         <% for (DTUsuario u : usuarios) { %>
             <% String tipo = (u instanceof DTMedico) ? "Médico" : "Paciente"; %>
             <a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(u.getNickname(), "UTF-8") %>"

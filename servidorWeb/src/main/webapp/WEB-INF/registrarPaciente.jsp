@@ -98,7 +98,7 @@ String error = (String) request.getAttribute("error");
               
               <div class="col-12">
                 <div class="form-floating">  
-                  <input name="antecedentes" id="antecedentes" type="text" value ="<%=antecedentes %>" class="form-control" placeholder="Antecedentes">
+                  <textarea name="antecedentes" id="antecedentes" class="form-control" placeholder="Antecedentes"><%=antecedentes %></textarea>
                   <label for="antecedentes"  class="form-label">Antecedentes</label>
                 </div>  
               </div>

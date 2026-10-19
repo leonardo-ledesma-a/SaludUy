@@ -36,7 +36,7 @@
 	return (v == null) ? "" : v;
 	}
 %>
-}
+
 <% List<DTDiaConsulta> lista = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
 <% String diaSeleccionado = (String) request.getAttribute("nomDiaConsulta"); %>
 <% if (diaSeleccionado == null) { %>

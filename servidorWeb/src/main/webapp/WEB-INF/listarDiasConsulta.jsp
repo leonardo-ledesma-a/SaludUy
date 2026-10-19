@@ -15,7 +15,7 @@
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		<link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
-
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 	</head>
 	<body>
 		<!-- HEADER -->
@@ -31,7 +31,7 @@
 						<!--  No se le muestra la parte de Acciones al visitante porque no tiene operaciones de dar de alta -->
 					<% } else { %>
 						<div class="card mb-3">
-							<h2 class="card-header text-center">Acciones</h2>
+								<h2 class="text-center">Acciones</h2>
 							<div class="list-group list-group-flush text-center">
 								<% if ("medico".equals(rol)) { %>
 									<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
@@ -53,7 +53,15 @@
 				<!-- Columna central con el listado de Días de Consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h2 class="card-header text-center">Días de Consulta</h2>
+						<div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr;">
+   							<div>
+        						<a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary p-2">
+            					<i class="bi bi-arrow-left"></i> Volver
+        						</a>
+    						</div>
+    						<h2 class="mb-0 text-center">Días de Consulta</h2>
+    						<div></div>
+						</div>
 						
 						<% List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
 						<div class="list-group list-group-flush border-bottom-0">

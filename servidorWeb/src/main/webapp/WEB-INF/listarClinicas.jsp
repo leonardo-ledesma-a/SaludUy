@@ -22,6 +22,7 @@
 	crossorigin="anonymous">
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- TAMBIEN DE BOOTSTRAP,ES PARA EL TAMAÑO -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -37,6 +38,11 @@
 	    <div class="col-lg-8">
 	      <div class="card glass shadow-lg">
 	        <div class="card-body p-4">
+	        
+				<a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
+        		<i class="fa-solid fa-arrow-left"></i> Volver 
+			    </a>
+			    
 	          <h1 class="h3 text-center mb-4">Consultar Clínicas</h1>
 	          <% if (clinicas != null && !clinicas.isEmpty()) { %>
 				<div class="list-group list-group-flush w-auto mx-auto">
@@ -50,9 +56,7 @@
 			  <% } else { %>
 				<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay clínicas</div>
 			  <% } %>
-	          <div class="d-flex justify-content-center mt-4">
-	            <a href="<%= request.getContextPath() %>/inicio" class="btn btn-default">Volver</a>
-	          </div>
+
 	        </div>
 	      </div>
 	    </div>

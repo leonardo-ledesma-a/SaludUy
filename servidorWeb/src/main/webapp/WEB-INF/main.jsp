@@ -57,7 +57,7 @@
 				<!-- Lista de Especialidades para visitantes -->			
 		  		<jsp:include page="listarEspecialidades.jsp" />
 			<% } else { %>
-			<!-- Bloque de Mi Perfil para médicos y pacientes -->
+			<!-- Bloque de Acciones para médicos y pacientes -->
 			<div class="card mb-3">
 				<h2 class="card-header text-center">Acciones</h2>
 				<div class="list-group list-group-flush text-center">

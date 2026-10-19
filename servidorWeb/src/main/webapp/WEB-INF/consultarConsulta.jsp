@@ -39,7 +39,7 @@
 				<nav class="col-12 col-lg-2">
 				
 					<% if (rol == null) { %>
-						<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+						<!--  No se le muestra la parte de Acciones al visitante porque no tiene operaciones de dar de alta -->
 					<% } else { %>
 						<div class="card mb-3">
 							<h2 class="card-header text-center">Acciones</h2>

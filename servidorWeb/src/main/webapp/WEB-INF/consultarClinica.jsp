@@ -41,10 +41,10 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 				
 				<% String rol = (String) session.getAttribute("rol"); %>
 				<% if (rol == null) { %>
-					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+					<!--  No se le muestra la parte de Acciones al visitante porque no tiene operaciones de dar de alta -->
 				<% } else { %>
 					<div class="card mb-3">
-						<h2 class="card-header text-center">Mi Perfil</h2>
+						<h2 class="card-header text-center">Acciones</h2>
 						<div class="list-group list-group-flush">
 							<% if ("medico".equals(rol)) { %>
 								<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>

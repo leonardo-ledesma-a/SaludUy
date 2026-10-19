@@ -39,7 +39,7 @@
       						<div class="alert alert-danger"><%= error %></div>
  					   	<% } %>
  					   	
-            			<form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post" onsubmit="return validarAnio()">
+            			<form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post" onsubmit="return validarFormularioBeneficioAnual()">
             			
             				<div class="mb-3">
             					<label for="nicknamePaciente" class="form-label">Paciente</label>
@@ -56,19 +56,21 @@
             				</div>
             				
             				<div class="mb-3">
-            					<label for="anio" class="form-label">Año del beneficio anual</label>
-            					<input type="number" id="anio" name="anio" class="form-control" step="1" min="0" required value="<%= valor(request, "anio") %>">
+            					<label for="anioBA" class="form-label">Año del beneficio anual</label>
+            					<input type="number" id="anioBA" name="anio" class="form-control" step="1" min="0" required oninput="this.classList.remove('is-invalid')" value="<%= valor(request, "anio") %>">
             					<div class="invalid-feedback"></div>
             				</div>
             				
             				<div class="mb-3">
             					<label for="cantOrdenes" class="form-label">Cantidad de órdenes de consultas</label>
-            					<input type="number" id="cantOrdenes" name="cantOrdenes" class="form-control" step="1" min="0" required value="<%= valor(request, "cantOrdenes") %>">
+            					<input type="number" id="cantOrdenes" name="cantOrdenes" class="form-control" step="1" min="0" required oninput="this.classList.remove('is-invalid')" value="<%= valor(request, "cantOrdenes") %>">
+            					<div class="invalid-feedback"></div>
             				</div>
             				
             				<div class="mb-3">
             					<label for="cantTickets" class="form-label">Cantidad de tickets de medicamentos</label>
-            					<input type="number" id ="cantTickets" name="cantTickets" class="form-control" step="1" min="0" required value="<%= valor(request, "cantTickets") %>">
+            					<input type="number" id ="cantTickets" name="cantTickets" class="form-control" step="1" min="0" required oninput="this.classList.remove('is-invalid')" value="<%= valor(request, "cantTickets") %>">
+            					<div class="invalid-feedback"></div>
             				</div>
  					   	    
  					   	    <div class="d-flex justify-content-center gap-2">
@@ -111,7 +113,7 @@
 	</div>
 	<!-- JAVASCRIPT -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-	<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
+	<script src="<%= request.getContextPath() %>/js/validaciones.js"></script>
 	<script>
     	window.addEventListener("load", function () {
         	new bootstrap.Modal(document.getElementById("modalConfirmar")).show();

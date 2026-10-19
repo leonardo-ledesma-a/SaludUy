@@ -10,6 +10,7 @@ import logica.Fabrica;
 import logica.IControladorUsuario;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 
 import datatypes.DTPaciente;
@@ -60,6 +61,13 @@ public class AltaBeneficioAnual extends HttpServlet {
 		int anio = Integer.parseInt(request.getParameter("anio"));
 		int cantOrdenes = Integer.parseInt(request.getParameter("cantOrdenes"));
 		int cantTickets = Integer.parseInt(request.getParameter("cantTickets"));
+		
+		if (anio != LocalDate.now().getYear()) {
+		    request.setAttribute("error", "El año ingresado no puede ser distinto del año actual");
+		    request.setAttribute("pacientes", icu.listarPacientes());
+		    request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
+		    return;
+		}
 		
 		if ("true".equals(confirmado)) {
 		    icu.editarBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);

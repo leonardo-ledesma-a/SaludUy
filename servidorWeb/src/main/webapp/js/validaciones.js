@@ -146,3 +146,30 @@ if (!todoOK) {
 }
  return todoOK;
 }
+
+function validarFormularioBeneficioAnual() {
+	const anio = parseInt(document.getElementById("anioBA").value);
+	const cantOrdenes = parseInt(document.getElementById("cantOrdenes").value); 
+	const cantTickets = parseInt(document.getElementById("cantTickets").value);
+	const anioActual = new Date().getFullYear();
+	let anioOK = true;
+	let cantTicketsOK = true;
+	let cantOrdenesOK = true;
+	 
+	 if (anio !== anioActual) {
+	 	mostrarAlerta("anioBA", "El año ingresado no puede ser distinto del año actual");
+	 	anioOK = false;
+	 }
+	 
+	 if (cantOrdenes < 0) {
+		mostrarAlerta("cantOrdenes", "La cantidad de órdenes de consultas no puede ser negativa");
+		cantOrdenes = false;
+	 }
+	 
+	 if (cantTickets < 0) {
+		mostrarAlerta("cantTickets", "La cantidad de tickets de medicamentos no puede ser negativa");
+		cantTicketsOK = false;
+	 }
+	 
+	 return (anioOK && cantOrdenesOK && cantTicketsOK);
+}

@@ -309,7 +309,7 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
             <thead class="table-light">
               <tr>
                 <th>Año del beneficio</th>
-                <th>Cantidad de órdenes de consulta</th>
+                <th>Cantidad de órdenes de consultas</th>
                 <th>Cantidad de tickets de medicamento</th>
               </tr>
             </thead>

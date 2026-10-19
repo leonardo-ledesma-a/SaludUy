@@ -22,6 +22,7 @@ import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.ContrasenaConfirmarException;
 
 @SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{
@@ -242,5 +243,16 @@ public class ControladorUsuario implements IControladorUsuario{
  	if (usuario instanceof Medico) {return "medico";}
  	else {return "paciente";}
  	}
-}
+
  
+public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
+	HandlerUsuario hu = HandlerUsuario.getInstance();
+	Usuario usuario = hu.obtenerUsuario(nick);
+	if (usuario == null || !nueva.equals(confirmar)) {
+		throw new ContrasenaConfirmarException();
+	}
+	else {
+		usuario.setContrasena(nueva);
+	}
+}
+}

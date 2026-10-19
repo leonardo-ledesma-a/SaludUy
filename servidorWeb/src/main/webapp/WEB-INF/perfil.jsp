@@ -9,7 +9,6 @@
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%-- Llamo al servlet Perfil --%>
 <%
-String rol = (String) request.getAttribute("rol");
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
@@ -21,6 +20,8 @@ DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
 
 boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
 String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultIconMedico.png";
+String rolTexto = (usuario instanceof DTMedico) ? "Médico"
+        : (usuario instanceof DTPaciente) ? "Paciente" : "";
 %>
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -39,7 +40,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
   <link rel="stylesheet" href="<%= ctx %>/css/base.css">
 </head>
 <body>
-
+  <jsp:include page="mensajeExito.jsp"/>
   <jsp:include page="header.jsp"/>
 
   <div class="container py-5">
@@ -59,47 +60,47 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
         <div class="card flex-grow-1">
           <div class="card-body">
 
-<div class="text-center">
-  <div class="foto-perfil">
-    <img src="<%= srcFoto %>" alt="Foto de perfil" class="image rounded-circle">
-    <% if (perfilDeSiMismo) { %>
-<div class="middle">
-  <label for="imagen" class="btn-default btn btn-sm mb-0">Cambiar foto</label>
-  <input type="file" name="foto" id="imagen" form="perfilForm"
-         accept=".png, .jpg, .jpeg" class="d-none">
-</div>
-    <% } %>
-  </div>
-</div>
+            <div class="text-center">
+              <div class="foto-perfil">
+                <img src="<%= srcFoto %>" alt="Foto de perfil" class="image rounded-circle">
+                <% if (perfilDeSiMismo) { %>
+                  <div class="middle">
+                    <label for="imagen" class="btn-default btn btn-sm mb-0">Cambiar foto</label>
+                    <input type="file" name="foto" id="imagen" form="formPerfil"
+                           accept=".png, .jpg, .jpeg" class="d-none" onchange="this.form.submit()" >
+                  </div>
+                <% } %>
+              </div>
 
               <h5 class="fs-3 mt-2"><%= usuario.getNickname() %></h5>
-              <% if ("medico".equals(rol)) { %>
+              <% if (usuario instanceof DTMedico) { %>
                 <h6 class="text-muted mt-0 fs-5">Médico</h6>
-              <% } else if ("paciente".equals(rol)) { %>
+              <% } else if (usuario instanceof DTPaciente) { %>
                 <h6 class="text-muted mt-0 fs-5">Paciente</h6>
               <% } %>
             </div>
 
-            <div class="px-4">
-              <p class="mb-2">
-                <span class="fw-bold">Nickname:</span>
-                <span class="text-muted ms-1"><%= usuario.getNickname() %></span>
-              </p>
-              <p class="mb-2">
-                <span class="fw-bold">Nombre:</span>
-                <input type="text" name="nombre" form="formPerfil" class="form-control-plaintext text-muted ms-1 d-inline-block w-auto campoEdit" value="<%= usuario.getNombre() %>" readonly>
-              </p>
-              <p class="mb-2">
-                <span class="fw-bold">Apellido:</span>
-                <input type="text" name="apellido" form="formPerfil" class="form-control-plaintext text-muted ms-1 d-inline-block w-auto campoEdit" value="<%= usuario.getApellido() %>" readonly>
-              </p>
-              <p class="mb-2">
-                <span class="fw-bold">Correo:</span>
-                <span class="text-muted ms-1"><%= usuario.getCorreo() %></span>
-              </p>
-            </div>
-
           </div>
+
+          <div class="px-4">
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Nickname:</span>
+              <span class="text-muted"><%= usuario.getNickname() %></span>
+            </p>
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Nombre:</span>
+              <input type="text" name="nombre" form="formPerfil" class="form-control-plaintext text-muted p-0 m-0 flex-grow-1 campoEdit" style="width: auto; min-height: 0; line-height: inherit;" value="<%= usuario.getNombre() %>" readonly>
+            </p>
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Apellido:</span>
+              <input type="text" name="apellido" form="formPerfil" class="form-control-plaintext text-muted p-0 m-0 flex-grow-1 campoEdit" style="width: auto; min-height: 0; line-height: inherit;" value="<%= usuario.getApellido() %>" readonly>
+            </p>
+            <p class="mb-2 d-flex align-items-center gap-2" style="min-height: 2rem;">
+              <span class="fw-bold">Correo:</span>
+              <span class="text-muted text-break"><%= usuario.getCorreo() %></span>
+            </p>
+          </div>
+
         </div>
       </div>
 
@@ -193,16 +194,26 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
               <% } %>
 
-              <% if (perfilDeSiMismo) { %>
-                <!-- Botones abajo a la derecha (solo perfil propio) -->
-                <div class="mt-auto align-self-end pt-3 d-flex flex-column align-items-end gap-2">
-                  <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-danger" id="btn-cancelar">Cancelar</button>
-                    <button type="submit" class="btn btn-success" id="btn-confirmar">Confirmar</button>
-                  </div>
-                  <button type="button" class="btn btn-editar" id="btn-editar">Editar perfil</button>
-                </div>
-              <% } %>
+<% if (perfilDeSiMismo) { %>
+  <div class="mt-auto pt-3 w-100 d-flex justify-content-between align-items-center">
+
+    <!-- Modificar contraseña: abajo a la izquierda -->
+    <a href="<%= ctx %>/modificarContrasena"
+       class="btn btn-outline-secondary"
+       id="btn-modificar-contrasenia"
+       style="width: fit-content;">
+      <i class="fa-solid fa-key"></i> Modificar contraseña
+    </a>
+
+    <!-- Los tres botones en la misma línea -->
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-danger" id="btn-cancelar">Cancelar</button>
+      <button type="submit" class="btn btn-success" id="btn-confirmar">Confirmar</button>
+      <button type="button" class="btn btn-editar" id="btn-editar">Editar perfil</button>
+    </div>
+
+  </div>
+<% } %>
 
             </div>
           </div>
@@ -263,7 +274,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
         </div>
       </div>
-
+		 <% if (!perfilDeSiMismo){ %>
       <!-- Consultas (debajo de especialidades) -->
       <div class="card mt-3" id="carta-4">
         <div class="card-body">
@@ -293,7 +304,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
       </div>
 
     <% } %>
-
+	<% } %>
+	
     <!-- Reservas del paciente (solo paciente viendo su propio perfil) -->
     <% if (usuario instanceof DTPaciente && perfilDeSiMismo) { %>
     <div class="card mt-3" id="carta-5">

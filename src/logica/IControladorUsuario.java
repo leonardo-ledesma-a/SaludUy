@@ -14,6 +14,7 @@ import java.util.List;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.ContrasenaConfirmarException;
 import excepciones.EspecialidadEnUsoException;
 
 @SuppressWarnings("unused")
@@ -58,5 +59,7 @@ public interface IControladorUsuario {
 	List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname);
 	
 	String verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
+	
+	void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException;
 
 }

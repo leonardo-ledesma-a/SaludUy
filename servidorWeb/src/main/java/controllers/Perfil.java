@@ -7,7 +7,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -74,8 +76,8 @@ public class Perfil extends HttpServlet {
 		if (nickUsuarioSolicitado != null && tienenMismoNick) {
 			 request.setAttribute("usuario", DTUsuarioLogueado);
 			 request.setAttribute("perfilDeSiMismo", true);
-			 String imagenlog = (String) session.getAttribute("imagen");
-			 request.setAttribute("imagen", imagenlog);
+			 String imagenlog = (String) session.getAttribute("foto");
+			 request.setAttribute("foto", imagenlog);
 
 			 /* soy paciente */ 
 			 if (DTUsuarioLogueado instanceof DTPaciente){
@@ -92,6 +94,7 @@ public class Perfil extends HttpServlet {
 					request.setAttribute("especialidades", listEsp);
 					listaEspGlobal.removeAll(listEsp);
 					request.setAttribute("especialidadesQueNoTiene", listaEspGlobal);
+					session.setAttribute("mesLicencia", ((DTMedico) DTUsuarioLogueado).getLicencia().name());
 				}
 				request.setAttribute("rol", rolUsuarioLogueado);
 				
@@ -117,7 +120,7 @@ public class Perfil extends HttpServlet {
 				
 			}
 			request.setAttribute("usuario", DTUsuarioSolicitado);
-			request.setAttribute("perfildeSiMismo", false);
+			request.setAttribute("perfilDeSiMismo", false);
 			String imagenreq = (String) request.getParameter("imagen");
 			request.setAttribute("imagen", imagenreq);
 			request.setAttribute("rol", rolUsuarioSolicitado);
@@ -137,8 +140,25 @@ public class Perfil extends HttpServlet {
 		String nombre = (String) request.getParameter("nombre");
 		String apellido = (String) request.getParameter("apellido");
 		DTUsuario usuario = icu.seleccionarUsuario(nick);
-		String foto = (String) request.getAttribute("foto");
-		if (usuario instanceof DTMedico) {
+		
+		Part part = request.getPart("foto");
+		String nombreOriginal = (part != null) ? part.getSubmittedFileName() : null;
+		String foto = usuario.getFoto();   //conserva la actual
+
+		if (nombreOriginal != null && !nombreOriginal.isBlank()) {
+		    int punto = nombreOriginal.lastIndexOf('.');
+		    String extension = (punto >= 0) ? nombreOriginal.substring(punto).toLowerCase() : "";
+
+		    if (List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+		        foto = nick + extension;
+		        String rutaCarpeta = getServletContext().getRealPath("/img");
+		        part.write(new File(rutaCarpeta, foto).getAbsolutePath());
+		    } else {
+		        session.setAttribute("mensaje", "El formato debe ser jpg, jpeg o png.");
+		    }
+		}
+		
+		if (usuario instanceof DTMedico ) {
 					try {
 						String especialidadABorrar = (String) request.getParameter("espElegida");
 						String especialidadAgregar = (String) request.getParameter("espAgregar");
@@ -150,17 +170,39 @@ public class Perfil extends HttpServlet {
 						especialidades.add(especialidadAgregar);
 						}
 						String registro = (String) request.getParameter("nroRegistro");
-						Mes mesLicencia =  Mes.valueOf(request.getParameter("mesLicencia"));
+						String stringLicenciaMod = request.getParameter("mesLicencia");
+						String stringLicenciaGuardada = (String) session.getAttribute("mesLicencia");
+						if (stringLicenciaMod == null) {
+							throw new NullPointerException();
+						}
+						String stringLicencia = (stringLicenciaMod != null && !stringLicenciaMod.isBlank())
+						        ? stringLicenciaMod
+						        : stringLicenciaGuardada;
+
+						Mes mesLicencia = Mes.valueOf(stringLicencia);
+						    
+
 						float costoAdicional = Float.parseFloat((request.getParameter("costoAdicional")).replace(',', '.'));
 						String web = request.getParameter("sitioWeb");
 							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades, foto);
-							
+							session.setAttribute("foto", foto);
 						    response.sendRedirect(request.getContextPath() + "/perfil?nick="
 						            + java.net.URLEncoder.encode(nick, "UTF-8"));
+						session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
 						}
 					catch (EspecialidadEnUsoException e) {
 						request.setAttribute("error", e.getMessage());
 						request.setAttribute("mensaje", e.getMessage());
+						 session.setAttribute("errorGlobal", "La especialidad no se puede eliminar porque está actualmente en uso.");
+						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
+					
+					}
+					catch (IllegalArgumentException e) {
+						session.setAttribute("errorGlobal", "Por favor, ingrese un mes válido.");
+						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
+					}
+					catch (NullPointerException e) {
+						 session.setAttribute("errorGlobal", "Por favor, ingrese un mes.");
 						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 					}
 					}
@@ -170,6 +212,8 @@ public class Perfil extends HttpServlet {
 			String ci = request.getParameter("ci");
 			String antecedentes = request.getParameter("antecedentes");
 			icu.editarPaciente(nick, nombre, apellido, fechaNacimiento, fechaIngreso, ci, antecedentes, foto);
+			session.setAttribute("foto", foto);
+		    session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
 		    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 		}
 }

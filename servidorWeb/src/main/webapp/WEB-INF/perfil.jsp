@@ -19,7 +19,7 @@ String ctx = request.getContextPath();
 DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
 
 boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
-String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultIconMedico.png";
+String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultMedico.jpg";
 String rolTexto = (usuario instanceof DTMedico) ? "Médico"
         : (usuario instanceof DTPaciente) ? "Paciente" : "";
 %>

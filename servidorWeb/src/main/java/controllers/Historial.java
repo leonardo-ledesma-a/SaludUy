@@ -18,7 +18,7 @@ import java.util.Set;
 /**
  * Servlet Filter implementation class Historial
  */
-@WebFilter(urlPatterns = {"/consultarClinica", "/consultarConsulta", "/consultarDiaConsulta", "/consultarReserva",
+@WebFilter(urlPatterns = {"/consultarClinica", "/consultarConsulta", "/consultarDiaConsulta", "/consultarReserva", "/consultarUsuario",
 							"/listarClinicas", "/listarConsultas", "/listarDiasConsulta", "/listarEspecialidades", "/listarUsuarios",
 							"/perfil", "/inicio" })
 public class Historial extends HttpFilter implements Filter {
@@ -63,7 +63,7 @@ public class Historial extends HttpFilter implements Filter {
 		}
 		
 		System.out.println(historial);
-		String pagAnterior = null;
+		String pagAnterior = "/servidorWeb/inicio";
 		if (historial != null) {
 			if (historial.size() >= 2) { 
 				pagAnterior = historial.get(historial.size() - 2);

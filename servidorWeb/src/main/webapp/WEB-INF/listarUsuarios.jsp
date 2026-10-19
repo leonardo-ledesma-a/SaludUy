@@ -13,9 +13,8 @@
 <title>Usuarios | Salud.uy</title>
 <link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 
-<link rel="stylesheet"
-	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- LINK PARA USAR BOOTSTRAP -->
 <link
 	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -37,9 +36,13 @@
     <div class="col-lg-8">
       <div class="card glass shadow-lg">
         <div class="card-body p-4">
-          <h1 class="h3 text-center mb-4">Consultar Usuarios</h1>
-          <% if (usuarios != null && !usuarios.isEmpty()) { %>
-          
+        
+		<a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Volver 
+	    </a>
+        <h1 class="h3 text-center mb-4">Consultar Usuarios</h1>
+        
+        <% if (usuarios != null && !usuarios.isEmpty()) { %>
           
           <!-- Encabezado -->
         <div class="d-flex align-items-center gap-4 px-3 pb-2 fw-semibold border-bottom">

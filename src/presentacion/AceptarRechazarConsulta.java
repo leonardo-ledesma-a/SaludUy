@@ -58,7 +58,7 @@ public class AceptarRechazarConsulta extends JInternalFrame{
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
-        setBounds(10, 40, 500, 340);
+        setBounds(10, 40, 500, 200);
         getContentPane().setLayout(null);
         
         lblDiaConsulta= new JLabel("Dia Consulta:");

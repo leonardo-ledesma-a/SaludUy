@@ -27,6 +27,12 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.awt.event.ActionEvent;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+
 @SuppressWarnings("serial")
 public class RegistrarPaciente extends JInternalFrame {
 	private IControladorUsuario controlUsr;
@@ -43,7 +49,7 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldFechaIngreso;
     private JTextField textFieldFoto;
    
-    private static final String CARPETA_FOTOS = "img";
+    private static final String CARPETA_FOTOS = "src/img";
     private static final String fotoDefault = "defaultPaciente.jpg";
     private File archivoFoto;
 
@@ -128,10 +134,21 @@ public class RegistrarPaciente extends JInternalFrame {
             return;
         }
         
+        String nombreFoto = fotoDefault;
+        if (archivoFoto != null) {
+            try {
+                nombreFoto = copiarFoto(nickname);
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "Error al subir la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+        
         //Validar y crear paciente
         try {
+        	
         	controlUsr.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, ci , 
-        			fechaIngreso, antecedentes,contrasena, "hola" );
+        			fechaIngreso, antecedentes,contrasena, nombreFoto);
             JOptionPane.showMessageDialog(this, "El Usuario se ha creado con éxito", "Alta Usuario", JOptionPane.INFORMATION_MESSAGE);
             limpiarFormulario();
             setVisible(false);
@@ -178,6 +195,19 @@ public class RegistrarPaciente extends JInternalFrame {
     	        archivoFoto = chooser.getSelectedFile();
     	        textFieldFoto.setText(archivoFoto.getName());
     	    }
+    	}
+    	
+    	private String copiarFoto(String nickname) throws IOException {
+    	    String nombreOriginal = archivoFoto.getName();
+    	    int punto = nombreOriginal.lastIndexOf('.');
+    	    String extension = (punto >= 0) ? nombreOriginal.substring(punto) : "";
+
+    	    Path carpeta = Paths.get(CARPETA_FOTOS);
+    	    Files.createDirectories(carpeta);
+
+    	    String nombreFinal = nickname + extension;
+    	    Files.copy(archivoFoto.toPath(), carpeta.resolve(nombreFinal), StandardCopyOption.REPLACE_EXISTING);
+    	    return nombreFinal;
     	}
 
     

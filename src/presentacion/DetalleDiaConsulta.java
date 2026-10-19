@@ -9,9 +9,14 @@ import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import javax.swing.SwingConstants;
+import javax.swing.border.TitledBorder;
+
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -33,6 +38,7 @@ public class DetalleDiaConsulta extends JInternalFrame {
 	private JLabel lblHoraInicio;
 	private JLabel lblCosto;
 	private JLabel lblConsulta;
+	private JLabel lblImagen;
 	private JButton btnCerrar;
 	private JButton btnConsultarConsulta;
 	private JPanel panelContenido;
@@ -47,7 +53,7 @@ public class DetalleDiaConsulta extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Detalle del Día de Consulta");
-		setBounds(500, 100, 450, 390);
+		setBounds(500, 100, 620, 390);
 		
 		panelContenido = new JPanel(); 
 		panelContenido.setLayout(null);
@@ -116,6 +122,13 @@ public class DetalleDiaConsulta extends JInternalFrame {
 		btnConsultarConsulta.setBounds(20, 280, 110, 25);
 		panelContenido.add(btnConsultarConsulta);
 		
+		//IMAGEN
+		lblImagen = new JLabel();
+		lblImagen.setBounds(420, 25, 180, 190);
+		lblImagen.setHorizontalAlignment(SwingConstants.CENTER);
+		lblImagen.setBorder(BorderFactory.createTitledBorder("Día de Consulta"));
+		panelContenido.add(lblImagen);
+		
 		//CERRAR
 		btnCerrar = new JButton("Cerrar");
 		btnCerrar.setBounds(280, 280, 110, 25);
@@ -160,6 +173,8 @@ public class DetalleDiaConsulta extends JInternalFrame {
 			comboConsultas.addItem(c);
 		}
 		comboConsultas.setSelectedIndex(-1);
+		lblImagen.setIcon(Imagenes.cargar(dia.getImagen(), "defaultDiaConsulta.jpg", 160, 160));
+		lblImagen.repaint();
 		
 	}
 }

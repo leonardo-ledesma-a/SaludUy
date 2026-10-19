@@ -39,7 +39,7 @@ import java.awt.event.ActionEvent;
 public class RegistrarMedico extends JInternalFrame{
 	
 	private File archivoFoto;
-	private static final String CARPETA_FOTOS = "img";
+	private static final String CARPETA_FOTOS = "src/img";
 	private static final String fotoDefault = "defaultMedico.jpg";
 	
 	private IControladorUsuario controlUsr;
@@ -93,18 +93,7 @@ public class RegistrarMedico extends JInternalFrame{
         Mes mesLicencia = (Mes)this.comboBoxMesLicencia.getSelectedItem();
         String sitioWeb = this.textFieldWeb.getText();
         List<String> especialidades = getEspecialidadesSeleccionadas();
-        String nombreFoto = fotoDefault;
         
-        if (archivoFoto != null) {
-        try {
-        nombreFoto = copiarFoto (nickname);}
-        catch (IOException e) {
-        	JOptionPane.showMessageDialog(null,"Error al subir la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
-			return;
-        }
-        }
-        
-
         //Verificar y guardar porcentajeAdicional
         try {
         porAdicional = Float.parseFloat(this.textFieldPorcentajeAdicional.getText());
@@ -129,6 +118,16 @@ public class RegistrarMedico extends JInternalFrame{
             return;
         }
         
+        String nombreFoto = fotoDefault;
+        
+        if (archivoFoto != null) {
+	        try {
+	        nombreFoto = copiarFoto (nickname);}
+	        catch (IOException e) {
+	        	JOptionPane.showMessageDialog(null,"Error al subir la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
+				return;
+	        }
+        }
 
         //Verificar y crear el Medico
         try {

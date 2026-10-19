@@ -17,6 +17,7 @@ import javax.swing.JScrollPane;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -41,6 +42,7 @@ public class DetalleConsulta extends JInternalFrame {
 	private JLabel lblCosto;
 	private JLabel lblEstado;
 	private JLabel lblReservas;
+	private JLabel lblImagen;
 	private JButton btnCerrar;
 	private JPanel panelContenido;
 	private JList<DTReserva> listaReservas;
@@ -54,7 +56,7 @@ public class DetalleConsulta extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Detalle de la Consulta");
-		setBounds(560, 100, 450, 450);
+		setBounds(560, 100, 660, 450);
 
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
@@ -151,14 +153,19 @@ public class DetalleConsulta extends JInternalFrame {
                     return lineas;
                 }
             });
-        listaReservas.setBounds(170, 303, 250, 100);
-        panelContenido.add(listaReservas);
         modeloLReservas = new DefaultListModel<>();
         listaReservas.setModel(modeloLReservas);
         
         JScrollPane scrollReservas = new JScrollPane(listaReservas);
         scrollReservas.setBounds(170, 303, 250, 100);
         panelContenido.add(scrollReservas);
+        
+        //IMAGEN
+        lblImagen = new JLabel();
+        lblImagen.setBounds(440, 25, 180, 190);
+        lblImagen.setHorizontalAlignment(SwingConstants.CENTER);
+        lblImagen.setBorder(BorderFactory.createTitledBorder("Consulta"));
+        panelContenido.add(lblImagen);
         
         listaReservas.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -208,5 +215,7 @@ public class DetalleConsulta extends JInternalFrame {
 		if (detalle.getReservas() != null) {
 			modeloLReservas.addAll(detalle.getReservas());
 		}
+		lblImagen.setIcon(Imagenes.cargar(detalle.getImagen(), "defaultConsulta.jpg", 150, 150));
+		lblImagen.repaint();
 	}
 }

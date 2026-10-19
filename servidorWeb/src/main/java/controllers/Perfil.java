@@ -22,6 +22,7 @@ import datatypes.DTUsuario;
 import datatypes.EstadoConsulta;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
+import datatypes.DTBeneficioAnual;
 import datatypes.DTConsulta;
 import datatypes.DTMedico;
 import logica.IControladorEspecialidad;
@@ -81,13 +82,13 @@ public class Perfil extends HttpServlet {
 
 			 /* soy paciente */ 
 			 if (DTUsuarioLogueado instanceof DTPaciente){
-				List<DTReserva> reservas = ((DTPaciente) DTUsuarioLogueado).getReservas();
-				request.setAttribute("reservas", reservas);
+				List<DTBeneficioAnual> beneficiosAnuales = icu.listarBeneficioAnuales(nickUsuarioSolicitado);
+				request.setAttribute("beneficiosAnuales", beneficiosAnuales);
 
 			 }
 				/* soy médico */ 
 			 else if (DTUsuarioLogueado instanceof DTMedico) {
-				 consultas = ((DTMedico) DTUsuarioLogueado).getConsultas();
+				 	consultas = ((DTMedico) DTUsuarioLogueado).getConsultas();
 					request.setAttribute("consultas", consultas);
 					List<String> listEsp = ((DTMedico) DTUsuarioLogueado).getEspecialidades();
 					List<String> listaEspGlobal = new ArrayList<>(Arrays.asList(ice.getNombreEspecialidades()));

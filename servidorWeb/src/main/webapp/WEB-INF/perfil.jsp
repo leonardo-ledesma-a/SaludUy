@@ -4,7 +4,7 @@
 <%@ page import="datatypes.DTPaciente" %>
 <%@ page import="datatypes.DTMedico" %>
 <%@ page import="datatypes.DTConsulta" %>
-<%@ page import="datatypes.DTReserva" %>
+<%@ page import="datatypes.DTBeneficioAnual" %>
 <%@ page import="datatypes.EstadoConsulta" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%-- Llamo al servlet Perfil --%>
@@ -13,7 +13,7 @@ boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMi
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
 List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
-List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas");
+List<DTBeneficioAnual> beneficiosAnuales = (List<DTBeneficioAnual>) request.getAttribute("beneficiosAnuales");
 DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 String ctx = request.getContextPath();
 DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
@@ -299,37 +299,33 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
     <% } %>
 	<% } %>
 	
-    <!-- Reservas del paciente (solo paciente viendo su propio perfil) -->
+    <!-- Beneficios anuales del paciente (solo paciente viendo su propio perfil) -->
     <% if (usuario instanceof DTPaciente && perfilDeSiMismo) { %>
     <div class="card mt-3" id="carta-5">
-      <h2 class="card-header text-center">Mis Reservas</h2>
-      <% if (reservas != null && !reservas.isEmpty()) { %>
+      <h2 class="card-header text-center">Mis Beneficios Anuales</h2>
+      <% if (beneficiosAnuales != null && !beneficiosAnuales.isEmpty()) { %>
         <div class="table-responsive">
           <table class="table table-striped table-hover align-middle mb-0">
             <thead class="table-light">
               <tr>
-                <th>Consulta</th>
-                <th>Fecha de Reserva</th>
-                <th>Número de Paciente</th>
-                <th>Costo</th>
-                <th></th>
+                <th>Año del beneficio</th>
+                <th>Cantidad de órdenes de consulta</th>
+                <th>Cantidad de tickets de medicamento</th>
               </tr>
             </thead>
             <tbody>
-            <% for (DTReserva r : reservas) { %>
+            <% for (DTBeneficioAnual ba : beneficiosAnuales) { %>
               <tr>
-                <td><%= r.getNombreConsulta() %></td>
-                <td><%= r.getFecha().format(formato) %></td>
-                <td><%= r.getNroPaciente() %></td>
-                <td>$<%= String.format("%.2f", r.getCosto()) %></td>
-                <td><a href="<%= ctx %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>"><i class="bi bi-eye"></i></a></td>
+                <td><%= ba.getAnio() %></td>
+                <td><%= ba.getCantidadOrdenes() %></td>
+                <td><%= ba.getCantidadTickets() %></td>
               </tr>
             <% } %>
             </tbody>
           </table>
         </div>
       <% } else { %>
-        <div class="list-group-item text-secondary text-center mt-2 mb-2">No hay reservas</div>
+        <div class="list-group-item text-secondary text-center mt-2 mb-2">No hay beneficios anuales</div>
       <% } %>
     </div>
     <% } %>

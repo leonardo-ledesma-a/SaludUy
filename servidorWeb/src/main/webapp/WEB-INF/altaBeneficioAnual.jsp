@@ -77,6 +77,34 @@
  					   	    </div>
             			</form>
             		</div>
+            		
+            		<% if (Boolean.TRUE.equals(request.getAttribute("confirmarEdicion"))) { %>
+						<div class="modal fade" id="modalConfirmar" tabindex="-1" data-bs-backdrop="static">
+						    <div class="modal-dialog modal-dialog-centered">
+						        <div class="modal-content">
+						            <div class="modal-header">
+						                <h5 class="modal-title">Beneficio anual existente</h5>
+						            </div>
+						            <div class="modal-body">
+						                El paciente ya tiene un beneficio anual para el año <%= valor(request, "anio") %>.
+						                ¿Desea modificarlo con los datos ingresados?
+						            </div>
+						            <div class="modal-footer d-flex justify-content-center gap-2">
+						                <form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post">
+						                    <input type="hidden" name="nicknamePaciente" value="<%= valor(request, "nicknamePaciente") %>">
+						                    <input type="hidden" name="anio" value="<%= valor(request, "anio") %>">
+						                    <input type="hidden" name="cantOrdenes" value="<%= valor(request, "cantOrdenes") %>">
+						                    <input type="hidden" name="cantTickets" value="<%= valor(request, "cantTickets") %>">
+						                    <input type="hidden" name="confirmado" value="true">
+						                    <button type="submit" class="btn btn-default">Confirmar</button>
+						                </form>
+						                <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+						            </div>
+						        </div>
+						    </div>
+						</div>
+					<% } %>
+
             	</div>
             </div>
 		</div>
@@ -84,5 +112,11 @@
 	<!-- JAVASCRIPT -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 	<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
+	<script>
+    	window.addEventListener("load", function () {
+        	new bootstrap.Modal(document.getElementById("modalConfirmar")).show();
+    	});
+	</script>
+	
 </body>
 </html>

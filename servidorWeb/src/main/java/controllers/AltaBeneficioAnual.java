@@ -51,6 +51,7 @@ public class AltaBeneficioAnual extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession sesion = request.getSession(false);
 		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+		String confirmado = request.getParameter("confirmado");
 		if (!"medico".equals(rol)) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
@@ -60,13 +61,20 @@ public class AltaBeneficioAnual extends HttpServlet {
 		int cantOrdenes = Integer.parseInt(request.getParameter("cantOrdenes"));
 		int cantTickets = Integer.parseInt(request.getParameter("cantTickets"));
 		
+		if ("true".equals(confirmado)) {
+		    icu.editarBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
+		    sesion.setAttribute("mensaje", "Beneficio anual modificado con éxito");
+		    response.sendRedirect(request.getContextPath() + "/inicio");
+		    return;
+		}
+		
 		try {
 			icu.altaBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
 			sesion.setAttribute("mensaje", "Alta de beneficio anual realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		}
 		catch (BeneficioAnualRepetidoException e){
-			request.setAttribute("error", e.getMessage());
+			request.setAttribute("confirmarEdicion", true);
 			List<DTPaciente> pacientes = (List<DTPaciente>) icu.listarPacientes();
 			request.setAttribute("pacientes", pacientes);
 			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);

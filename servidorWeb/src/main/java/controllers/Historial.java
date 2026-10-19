@@ -18,10 +18,11 @@ import java.util.Set;
 /**
  * Servlet Filter implementation class Historial
  */
-@WebFilter("/*")
+@WebFilter(urlPatterns = {"/consultarClinica", "/consultarConsulta", "/consultarDiaConsulta", "/consultarReserva",
+							"/listarClinicas", "/listarConsultas", "/listarDiasConsulta", "/listarEspecialidades", "/listarUsuarios",
+							"/perfil", "/inicio" })
 public class Historial extends HttpFilter implements Filter {
 	
-	private static final Set<String> exclusiones = Set.of("/iniciarSesion", "/registrarUsuario", "/css/base.css", "/js/validaciones.js");
        
     /**
      * @see HttpFilter#HttpFilter()
@@ -51,8 +52,6 @@ public class Historial extends HttpFilter implements Filter {
 		String direccion = (req.getQueryString() == null) ?  
 				req.getRequestURI() : req.getRequestURI() + "?" + req.getQueryString();
 			
-			if (!exclusiones.contains(req.getServletPath())){
-				
 				if (historial == null ) { historial = new ArrayList<String>();}
 				
 				if(historial.contains(direccion)){
@@ -61,10 +60,9 @@ public class Historial extends HttpFilter implements Filter {
 				}else{
 					historial.add(direccion);
 					sesion.setAttribute("historial", historial);}
-			}
 		}
 		
-		//System.out.println(historial);
+		System.out.println(historial);
 		String pagAnterior = null;
 		if (historial != null) {
 			if (historial.size() >= 2) { 

@@ -52,8 +52,16 @@
 				<!-- Columna central con el detalle del día de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<div class="card-header text-center position-relative">
-							<h1><%= dia.getNombre() %></h1>
+						<div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr;">
+   							<div>
+        						<a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary p-2">
+            					<i class="bi bi-arrow-left"></i> Volver
+        						</a>
+    						</div>
+
+						<h1><%= dia.getNombre() %></h1>
+							<div></div>
+							
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol)) { %>
 								<a href="<%= request.getContextPath() %>/altaReserva?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</a>
@@ -93,10 +101,7 @@
 							</dl>
 							
 							<!-- Botón de volver -->
-							<div class="d-grid mt-3">
-						   <!-- <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
-								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
-							</div>
+
 						</div>
 					</article>
 				</main>

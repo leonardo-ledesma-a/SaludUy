@@ -40,10 +40,11 @@
 	        <div class="card-body p-4">
 	        
 				<a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
-        		<i class="fa-solid fa-arrow-left"></i> Volver 
+        		<i class="bi bi-arrow-left"></i> Volver 
 			    </a>
 			    
 	          <h1 class="h3 text-center mb-4">Consultar Clínicas</h1>
+
 	          <% if (clinicas != null && !clinicas.isEmpty()) { %>
 				<div class="list-group list-group-flush w-auto mx-auto">
 					<% for (DTClinica c : clinicas) { %>

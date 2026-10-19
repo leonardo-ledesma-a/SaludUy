@@ -58,6 +58,7 @@
 				<!-- Columna central con el listado de Consultas-->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
+						
 						<h2 class="card-header text-center">Consultas de <%= especialidadFiltro %></h2>
 						<% if (consultas != null && !consultas.isEmpty()) { %>
 							<div class="list-group list-group-flush border-bottom-0">
@@ -81,13 +82,7 @@
 						<% } else { %>
 							<div class="list-group-item text-secondary text-center mt-2 mb-2">No hay consultas de <%= especialidadFiltro %></div>
 						<% } %>
-						<div class="card-body">
-							<!-- Botón de volver -->
-							<div class="d-grid gap-2">
-								<a href="<%= request.getContextPath() %>/inicio" class="btn btn-default"> Volver </a>
-								<a href="<%= request.getContextPath() %>/"></a>
-							</div>
-						</div>
+
 					</article>
 					
 				</main>

@@ -126,10 +126,10 @@ function validarPerfil() {
     ok = false;
   }
 
-  // Fecha de ingreso (solo médicos): posterior al nacimiento
+  // Fecha de ingreso (solo pacientes): posterior al nacimiento
   const ing = document.getElementById("fechaIngreso");
-  if (ing && ing.value && nac && nac.value && ing.value <= nac.value) {
-    mostrarAlerta("fechaIngreso", "La fecha de ingreso debe ser posterior a la de nacimiento.");
+  if (ing && ing.value && nac && nac.value && ing.value < nac.value) {
+    mostrarAlerta("fechaIngreso", "La fecha de ingreso no puede ser anterior a la de nacimiento.");
     ok = false;
   }
 

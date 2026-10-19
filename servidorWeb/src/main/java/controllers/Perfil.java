@@ -272,26 +272,50 @@ public class Perfil extends HttpServlet {
 	    }
 	}
 	
+	private static boolean cedulaValida(String ci) {
+	    if (ci == null) return false;
+	    String d = ci.trim();
+	    if (!d.matches("\\d{7,8}")) return false;
+	    if (d.charAt(0) == '0') return false;
+
+	    d = String.format("%8s", d).replace(' ', '0');
+
+	    int[] pesos = {2, 9, 8, 7, 6, 3, 4};
+	    int suma = 0;
+	    for (int i = 0; i < 7; i++) {
+	        suma += pesos[i] * (d.charAt(i) - '0');
+	    }
+	    int verificador = (10 - suma % 10) % 10;
+	    return verificador == (d.charAt(7) - '0');
+	}
+	
 	/** Devuelve el mensaje de error, o null si todo está bien. */
 	private String validarPaciente(HttpServletRequest request) {
 	    String ci = request.getParameter("ci");
-	    if (ci == null || !ci.trim().matches("\\d{7,8}"))
+	    if (ci == null || !ci.trim().matches("\\d{7,8}")) {
 	        return "La cédula debe tener 7 u 8 dígitos, sin puntos ni guiones.";
-
+	    }
+	    
+	    if(!cedulaValida(ci)) {
+	    	return "La cédula ingresada no es válida.";
+	    }
+	    
 	    LocalDate nac = parsearFecha(request.getParameter("fechaNacimiento"));
-	    if (nac == null)
+	    if (nac == null) {
 	        return "Ingrese una fecha de nacimiento válida.";
-
+	    }
+	    
 	    LocalDate ing = parsearFecha(request.getParameter("fechaIngreso"));
-	    if (ing == null)
+	    if (ing == null) {
 	        return "Ingrese una fecha de ingreso válida.";
-
+	    }
+	    
 	    if (nac.isAfter(LocalDate.now()))
 	        return "La fecha de nacimiento no puede ser futura.";
 	    if (ing.isAfter(LocalDate.now()))
 	        return "La fecha de ingreso no puede ser futura.";
-	    if (!ing.isAfter(nac))
-	        return "La fecha de ingreso debe ser posterior a la de nacimiento.";
+	    if (ing.isBefore(nac))
+	        return "La fecha de ingreso no puede ser anterior a la de nacimiento.";
 
 	    return null;
 	}

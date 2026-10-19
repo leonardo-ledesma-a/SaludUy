@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.net.URLEncoder;
 
 import excepciones.ContrasenaConfirmarException;
 import excepciones.UsuarioContrasenaInvalidaException;
@@ -44,30 +45,45 @@ public class ModificarContrasena extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		HttpSession session = request.getSession(false);
+		if (session == null || session.getAttribute("nickname") == null) {
+	        response.sendRedirect(request.getContextPath() + "/iniciarSesion");
+	        return;
+	    }
 		String nickname = (String) session.getAttribute("nickname");
 		String contrasenaActual = (String) request.getParameter("actual");
 		String contrasenaNueva = (String) request.getParameter("nueva");
 		String contrasenaNuevaConfirmar = (String) request.getParameter("confirmar");
-		try {
-		String verificar = ICU.verificarCredenciales(nickname, contrasenaActual);
-		if (verificar != null) {
-		if (!contrasenaNueva.equals(contrasenaNuevaConfirmar)) {
-			session.setAttribute("errorGlobal", "Las contraseñas no coincide.");
+		
+		String destino = request.getContextPath() + "/modificarContrasena";
+		
+		if (contrasenaNueva == null || contrasenaNueva.isBlank()) {
+			session.setAttribute("errorGlobal", "Ingrese la nueva contraseña.");
+			response.sendRedirect(destino);
+			return;
 		}
-		else{
+		if (!contrasenaNueva.equals(contrasenaNuevaConfirmar)) {
+			session.setAttribute("errorGlobal", "Las contraseñas no coinciden.");
+			response.sendRedirect(destino);
+			return;
+		}
+		
+		try {
+			if (ICU.verificarCredenciales(nickname, contrasenaActual) == null) {
+				session.setAttribute("errorGlobal", "La contraseña actual no es la correcta.");
+				response.sendRedirect(destino);
+				return;
+			}
 			ICU.modificarContrasena(nickname, contrasenaNueva, contrasenaNuevaConfirmar);	
 			session.setAttribute("mensaje", "Contraseña modificada con éxito");
-		}
-		}
+			response.sendRedirect(request.getContextPath() + "/perfil?nick=" + URLEncoder.encode(nickname, "UTF-8"));
 		}
 		catch (UsuarioContrasenaInvalidaException e){
 			session.setAttribute("errorGlobal", "La contraseña ingresada es inválida.");
-			request.getRequestDispatcher("/WEB-INF/modificarContrasena.jsp").forward(request, response);
+			response.sendRedirect(destino);
 		}
 		catch (ContrasenaConfirmarException e) {
 			session.setAttribute("errorGlobal", "Las contrasenas no coinciden.");
-			request.getRequestDispatcher("/WEB-INF/modificarContrasena.jsp").forward(request, response);
+			response.sendRedirect(destino);
 		}
-		doGet(request, response);
 	}
-	}
+}

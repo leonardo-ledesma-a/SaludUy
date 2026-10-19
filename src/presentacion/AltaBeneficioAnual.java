@@ -165,9 +165,7 @@ public class AltaBeneficioAnual extends JInternalFrame {
 						setVisible(false);
 					}
 				} catch (BeneficioAnualAnioPosteriorException exe) {
-					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año no puede ser mayor a " + anio + ".", "Alta Beneficio Anual", JOptionPane.WARNING_MESSAGE);
-					limpiarCampos();
-					setVisible(false);
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año no puede ser mayor a " + anio, "Alta Beneficio Anual", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});

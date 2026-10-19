@@ -14,14 +14,11 @@ List<String> especialidades = (List<String>) request.getAttribute("especialidade
 List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
 List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
 List<DTBeneficioAnual> beneficiosAnuales = (List<DTBeneficioAnual>) request.getAttribute("beneficiosAnuales");
-DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 String ctx = request.getContextPath();
 DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
 
 boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
-String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultIconMedico.png";
-String rolTexto = (usuario instanceof DTMedico) ? "Médico"
-        : (usuario instanceof DTPaciente) ? "Paciente" : "";
+String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultMedico.jpg";
 %>
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -67,7 +64,7 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
                   <div class="middle">
                     <label for="imagen" class="btn-default btn btn-sm mb-0">Cambiar foto</label>
                     <input type="file" name="foto" id="imagen" form="formPerfil"
-                           accept=".png, .jpg, .jpeg" class="d-none" onchange="this.form.submit()" >
+                           accept=".png, .jpg, .jpeg" class="d-none" onchange="this.form.requestSubmit()" >
                   </div>
                 <% } %>
               </div>
@@ -135,7 +132,7 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
                 <hr class="my-0">
 
                 <div class="row py-3 fs-6">
-                  <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
+                  <div class="col-sm-4"><p class="mb-0 fw-bold">Porcentaje adicional (%)</p></div>
                   <div class="col-sm-8"><input type="text" name="costoAdicional" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= String.format("%.2f", med.getCostoAdicional()) %>" readonly></div>
                 </div>
 
@@ -147,12 +144,13 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
 
                 <div class="row py-3 fs-6">
                   <div class="col-sm-4">
-                    <p class="mb-0 fw-bold">Cédula identidad</p>
+                    <p class="mb-0 fw-bold">Cédula de identidad</p>
                   </div>
                   <div class="col-sm-8">
-                    <input type="text" name="ci"
+                    <input type="text" name="ci" id="ci"
                            class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getCi() %>" readonly>
+                  	<div class="invalid-feedback"></div>
                   </div>
                 </div>
                 <hr class="my-0">
@@ -162,9 +160,10 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
                     <p class="mb-0 fw-bold">Fecha nacimiento</p>
                   </div>
                   <div class="col-sm-8">
-                    <input type="date" name="fechaNacimiento"
+                    <input type="date" name="fechaNacimiento" id="fechaNacimiento"
                            class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getFechaNacimiento() %>" readonly>
+                  	<div class="invalid-feedback"></div>
                   </div>
                 </div>
                 <hr class="my-0">
@@ -174,9 +173,10 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
                     <p class="mb-0 fw-bold">Fecha ingreso</p>
                   </div>
                   <div class="col-sm-8">
-                    <input type="date" name="fechaIngreso"
+                    <input type="date" name="fechaIngreso" id="fechaIngreso"
                            class="form-control-plaintext text-muted mb-0 campoEdit"
                            value="<%= paciente.getFechaIngreso() %>" readonly>
+                  	<div class="invalid-feedback"></div>
                   </div>
                 </div>
                 <hr class="my-0">
@@ -241,12 +241,16 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
               <div class="col-sm-9"><p class="mb-0"><%= especialidad %></p></div>
               <div class="col-sm-3 text-end">
                 <% if (perfilDeSiMismo) { %>
-                  <button type="submit" form="formPerfil" name="espElegida"
-                          value="<%= especialidad %>" class="btn btn-delete">
-                    <span class="mdi mdi-delete mdi-24px"></span>
-                    <span class="mdi mdi-delete-empty mdi-24px"></span>
-                    <span>Borrar</span>
-                  </button>
+                   <form action="<%= ctx %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>"
+          				method="post" class="d-inline">
+          				<input type="hidden" name="accion" value="borrarEspecialidad">
+          				<input type="hidden" name="espElegida" value="<%= especialidad %>">
+	                  	<button type="submit" class="btn btn-delete">
+	                    <span class="mdi mdi-delete mdi-24px"></span>
+	                    <span class="mdi mdi-delete-empty mdi-24px"></span>
+	                    <span>Borrar</span>
+	                  </button>
+                  </form>
                 <% } %>
               </div>
             </div>
@@ -263,11 +267,12 @@ String rolTexto = (usuario instanceof DTMedico) ? "Médico"
               </button>
               <div class="dropdown-menu">
                 <% for (String esp : especialidadesQueNoTiene) { %>
-                  <button type="submit" form="formPerfil" name="espAgregar"
-                          value="<%= esp %>" class="dropdown-item">
-                    <%= esp %>
-                  </button>
-                <% } %>
+                	<form action="<%= ctx %>/perfil?nick=<%= java.net.URLEncoder.encode(usuario.getNickname(), "UTF-8") %>" method="post">
+                		<input type="hidden" name="accion" value="agregarEspecialidad">
+                		<input type="hidden" name="espAgregar" value="<%= esp %>">
+                		<button type="submit" class="dropdown-item"><%= esp %></button>
+                	</form>
+	             <% } %>
               </div>
             </div>
           <% } %>

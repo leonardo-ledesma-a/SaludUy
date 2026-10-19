@@ -20,11 +20,10 @@ import logica.Fabrica;
 import logica.IControladorUsuario;
 import datatypes.DTUsuario;
 import datatypes.EstadoConsulta;
-import datatypes.DTPaciente;
-import datatypes.DTReserva;
 import datatypes.DTBeneficioAnual;
 import datatypes.DTConsulta;
 import datatypes.DTMedico;
+import datatypes.DTPaciente;
 import logica.IControladorEspecialidad;
 import excepciones.EspecialidadEnUsoException;
 import datatypes.Mes;
@@ -58,7 +57,7 @@ public class Perfil extends HttpServlet {
 		String nickUsuarioSolicitado = request.getParameter("nick");
 		String nickUsuarioSesion = (session != null) ? (String) session.getAttribute("nickname") : null;
 		String rolUsuarioSolicitado = (String) request.getAttribute("rol");
-		String rolUsuarioLogueado = (String) request.getAttribute("rol");
+		String rolUsuarioLogueado = (String) session.getAttribute("rol");
 		DTUsuario DTUsuarioLogueado = (nickUsuarioSesion != null) ? icu.seleccionarUsuario(nickUsuarioSesion) : null;
 		DTUsuario DTUsuarioSolicitado = icu.seleccionarUsuario(nickUsuarioSolicitado);
 		boolean tienenMismoNick;
@@ -137,10 +136,56 @@ public class Perfil extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		HttpSession session = request.getSession(false);
+		if (session == null || session.getAttribute("nickname") == null) {
+		    response.sendRedirect(request.getContextPath() + "/iniciarSesion");
+		    return;
+		}
+		
+		//Esto es para separar el form completo de cuando se agrega o elimina una especialidad
 		String nick = (String) session.getAttribute("nickname");
+		String accion = request.getParameter("accion");
+		if ("borrarEspecialidad".equals(accion) || "agregarEspecialidad".equals(accion)) {
+		    DTUsuario u = icu.seleccionarUsuario(nick);
+		    if (u instanceof DTMedico med) {
+		        List<String> esps = med.getEspecialidades();
+		        String aBorrar  = request.getParameter("espElegida");
+		        String aAgregar = request.getParameter("espAgregar");
+		        if (aBorrar  != null) esps.remove(aBorrar);
+		        if (aAgregar != null && !esps.contains(aAgregar)) esps.add(aAgregar);
+		        try {
+		            icu.editarMedico(nick, med.getNombre(), med.getApellido(), med.getNroRegistro(),
+		                    med.getLicencia(), med.getCostoAdicional(), med.getSitioWeb(),
+		                    esps, med.getFoto());
+		            session.setAttribute("mensaje", "Especialidades actualizadas con éxito.");
+		        } catch (EspecialidadEnUsoException e) {
+		            session.setAttribute("errorGlobal",
+		                "La especialidad no se puede eliminar porque está actualmente en uso.");
+		        }
+		    }
+		    response.sendRedirect(request.getContextPath() + "/perfil?nick="
+		            + java.net.URLEncoder.encode(nick, "UTF-8"));
+		    return;
+		}
 		String nombre = (String) request.getParameter("nombre");
 		String apellido = (String) request.getParameter("apellido");
 		DTUsuario usuario = icu.seleccionarUsuario(nick);
+		
+		if (nombre == null || nombre.isBlank() || apellido == null || apellido.isBlank()) {
+		    session.setAttribute("errorGlobal", "El nombre y el apellido no pueden estar vacíos.");
+		    response.sendRedirect(request.getContextPath() + "/perfil?nick="
+		            + java.net.URLEncoder.encode(nick, "UTF-8"));
+		    return;
+		}
+
+		if (usuario instanceof DTPaciente) {
+		    String error = validarPaciente(request);
+		    if (error != null) {
+		        session.setAttribute("errorGlobal", error);
+		        response.sendRedirect(request.getContextPath() + "/perfil?nick="
+		                + java.net.URLEncoder.encode(nick, "UTF-8"));
+		        return;
+		    }
+		}
 		
 		Part part = request.getPart("foto");
 		String nombreOriginal = (part != null) ? part.getSubmittedFileName() : null;
@@ -161,52 +206,52 @@ public class Perfil extends HttpServlet {
 		
 		if (usuario instanceof DTMedico ) {
 					try {
-						String especialidadABorrar = (String) request.getParameter("espElegida");
-						String especialidadAgregar = (String) request.getParameter("espAgregar");
 						List<String> especialidades = ((DTMedico) usuario).getEspecialidades(); 
-						if (especialidadABorrar != null) {
-						especialidades.remove(especialidadABorrar);	
-						}
-						if (especialidadAgregar != null) {
-						especialidades.add(especialidadAgregar);
-						}
 						String registro = (String) request.getParameter("nroRegistro");
-						String stringLicenciaMod = request.getParameter("mesLicencia");
-						String stringLicenciaGuardada = (String) session.getAttribute("mesLicencia");
-						if (stringLicenciaMod == null) {
-							throw new NullPointerException();
+						String stringLicencia = request.getParameter("mesLicencia");
+						if (stringLicencia == null || stringLicencia.isBlank()) {
+						    stringLicencia = (String) session.getAttribute("mesLicencia");
 						}
-						String stringLicencia = (stringLicenciaMod != null && !stringLicenciaMod.isBlank())
-						        ? stringLicenciaMod
-						        : stringLicenciaGuardada;
-
+						if (stringLicencia == null) {
+						    session.setAttribute("errorGlobal", "Por favor, ingrese un mes.");
+						    response.sendRedirect(request.getContextPath() + "/perfil?nick="
+						            + java.net.URLEncoder.encode(nick, "UTF-8"));
+						    return;
+						}
 						Mes mesLicencia = Mes.valueOf(stringLicencia);
 						    
-
-						float costoAdicional = Float.parseFloat((request.getParameter("costoAdicional")).replace(',', '.'));
+						String costoStr = request.getParameter("costoAdicional");
+						if (costoStr == null || costoStr.isBlank()) {
+						    session.setAttribute("errorGlobal", "Por favor, ingrese un porcentaje adicional.");
+						    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
+						    return;
+						}
+						float costoAdicional = Float.parseFloat(costoStr.replace(',', '.'));
 						String web = request.getParameter("sitioWeb");
 							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades, foto);
 							session.setAttribute("foto", foto);
-						    response.sendRedirect(request.getContextPath() + "/perfil?nick="
-						            + java.net.URLEncoder.encode(nick, "UTF-8"));
-						session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
+							session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
+						    response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
 						}
 					catch (EspecialidadEnUsoException e) {
 						request.setAttribute("error", e.getMessage());
 						request.setAttribute("mensaje", e.getMessage());
 						 session.setAttribute("errorGlobal", "La especialidad no se puede eliminar porque está actualmente en uso.");
 						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
+						 return;
 					
+					}
+					catch (NumberFormatException e) {
+						session.setAttribute("errorGlobal", "Por favor, ingrese un porcentaje válido.");
+						response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
+						return;
 					}
 					catch (IllegalArgumentException e) {
 						session.setAttribute("errorGlobal", "Por favor, ingrese un mes válido.");
 						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
+						 return;
 					}
-					catch (NullPointerException e) {
-						 session.setAttribute("errorGlobal", "Por favor, ingrese un mes.");
-						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
-					}
-					}
+				}
 		else if (usuario instanceof DTPaciente) {
 			LocalDate fechaNacimiento = LocalDate.parse(request.getParameter("fechaNacimiento"));
 			LocalDate fechaIngreso = LocalDate.parse(request.getParameter("fechaIngreso"));
@@ -217,5 +262,37 @@ public class Perfil extends HttpServlet {
 		    session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
 		    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 		}
-}
 	}
+	
+	private static LocalDate parsearFecha(String s) {
+	    try {
+	        return (s == null || s.isBlank()) ? null : LocalDate.parse(s);
+	    } catch (java.time.format.DateTimeParseException e) {
+	        return null;
+	    }
+	}
+	
+	/** Devuelve el mensaje de error, o null si todo está bien. */
+	private String validarPaciente(HttpServletRequest request) {
+	    String ci = request.getParameter("ci");
+	    if (ci == null || !ci.trim().matches("\\d{7,8}"))
+	        return "La cédula debe tener 7 u 8 dígitos, sin puntos ni guiones.";
+
+	    LocalDate nac = parsearFecha(request.getParameter("fechaNacimiento"));
+	    if (nac == null)
+	        return "Ingrese una fecha de nacimiento válida.";
+
+	    LocalDate ing = parsearFecha(request.getParameter("fechaIngreso"));
+	    if (ing == null)
+	        return "Ingrese una fecha de ingreso válida.";
+
+	    if (nac.isAfter(LocalDate.now()))
+	        return "La fecha de nacimiento no puede ser futura.";
+	    if (ing.isAfter(LocalDate.now()))
+	        return "La fecha de ingreso no puede ser futura.";
+	    if (!ing.isAfter(nac))
+	        return "La fecha de ingreso debe ser posterior a la de nacimiento.";
+
+	    return null;
+	}
+}

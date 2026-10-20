@@ -1,6 +1,9 @@
 package logica;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,10 +74,10 @@ class CargaDatosTest {
 	    IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 	    ICE.crearEspecialidad("Cardiología", 20);
 
-	    RuntimeException e = assertThrows(RuntimeException.class, () -> CargaDatos.cargar());
+	    RuntimeException exception = assertThrows(RuntimeException.class, () -> CargaDatos.cargar());
 
-	    assertTrue(e.getMessage().startsWith("No se pudieron cargar los datos de prueba"));
-	    assertTrue(e.getCause() instanceof EspecialidadRepetidaException);
+	    assertTrue(exception.getMessage().startsWith("No se pudieron cargar los datos de prueba"));
+	    assertTrue(exception.getCause() instanceof EspecialidadRepetidaException);
 
 	    assertFalse(CargaDatos.estanCargados());
 	}

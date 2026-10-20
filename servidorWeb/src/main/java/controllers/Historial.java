@@ -61,7 +61,6 @@ public class Historial extends HttpFilter implements Filter {
 					sesion.setAttribute("historial", historial);}
 		}
 		
-		System.out.println(historial);
 		String pagAnterior = "/servidorWeb/inicio";
 		if (historial != null) {
 			if (historial.size() >= 2) { 

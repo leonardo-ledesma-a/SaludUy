@@ -8,3 +8,6 @@ target/
 bin/
 /build/
 
+.ruleset
+.pmd
+.checkstyle

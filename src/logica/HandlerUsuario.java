@@ -49,25 +49,25 @@ public int existeNicknameCorreo(String nickname, String correo) {	//0 = ok, 1 = 
     return 3;
 }
 
-public void agregarPaciente(Paciente p) {
-    users.put(p.getNickname(), p);
+public void agregarPaciente(Paciente pac) {
+    users.put(pac.getNickname(), pac);
 }
 
-public void agregarMedico(Medico m) {
-    users.put(m.getNickname(), m);
+public void agregarMedico(Medico med) {
+    users.put(med.getNickname(), med);
 }
 
 public List<DTPaciente> listarPacientes() {
 
     List<DTPaciente> pacientes = new ArrayList<>();
 
-    for (Usuario u : users.values()) {
+    for (Usuario usr : users.values()) {
 
-        if (u instanceof Paciente) {
+        if (usr instanceof Paciente) {
 
-            Paciente p = (Paciente) u;
+            Paciente pac = (Paciente) usr;
 
-            DTPaciente dtp = (DTPaciente) p.obtenerDTUsuario();
+            DTPaciente dtp = (DTPaciente) pac.obtenerDTUsuario();
 
             pacientes.add(dtp);
         }
@@ -80,13 +80,13 @@ public List<DTMedico> listarMedicos(){
 
     List<DTMedico> medicos = new ArrayList<>();
 
-    for (Usuario u : users.values()) {
+    for (Usuario usr : users.values()) {
 
-        if (u instanceof Medico) {
+        if (usr instanceof Medico) {
 
-            Medico m = (Medico) u;
+            Medico med = (Medico) usr;
 
-            DTMedico dtp = (DTMedico) m.obtenerDTUsuario();
+            DTMedico dtp = (DTMedico) med.obtenerDTUsuario();
 
             medicos.add(dtp);
         }
@@ -97,8 +97,8 @@ public List<DTMedico> listarMedicos(){
 
 public List<DTUsuario> listarUsuarios(){
 	List<DTUsuario> usuarios = new ArrayList<>();
-	for (Usuario u : users.values()) {
-		usuarios.add(u.obtenerDTUsuario());
+	for (Usuario usr : users.values()) {
+		usuarios.add(usr.obtenerDTUsuario());
 	}
 	return usuarios;
 }
@@ -109,15 +109,15 @@ public Usuario obtenerUsuario(String nickname) {
 
 
 public Usuario obtenerPaciente(String nickname) {
-	Usuario p = users.get(nickname);
-	return p;
+	Usuario pac = users.get(nickname);
+	return pac;
 	
 }
 
 
 public Usuario obtenerMedico(String nickname) {
-	Usuario m = users.get(nickname);
-	return m;
+	Usuario med = users.get(nickname);
+	return med;
 }
 
 public void limpiarInstancia() {

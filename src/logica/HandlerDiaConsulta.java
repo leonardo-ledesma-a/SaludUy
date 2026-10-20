@@ -33,9 +33,9 @@ public class HandlerDiaConsulta {
 	    return false;
 	}
 	
-	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 
-		for (DiaConsulta d : diasConsulta.values()) 
-			if (d.existeConsulta(r, nomConsulta)) {
+	public boolean agregarReservaConsulta(Reserva res, String nomConsulta){ 
+		for (DiaConsulta dcon : diasConsulta.values()) 
+			if (dcon.existeConsulta(res, nomConsulta)) {
 				return true;
 			}
 		return false;
@@ -43,8 +43,8 @@ public class HandlerDiaConsulta {
 	
 	public List<DTDiaConsulta> getDTDiasConsulta(){
 		List<DTDiaConsulta> dias= new ArrayList<>();
-		for (DiaConsulta d : diasConsulta.values()) {
-			DTDiaConsulta dtc= d.getDTDiaConsulta();
+		for (DiaConsulta dcon : diasConsulta.values()) {
+			DTDiaConsulta dtc= dcon.getDTDiaConsulta();
 			dias.add(dtc);
 			
 		}
@@ -53,8 +53,8 @@ public class HandlerDiaConsulta {
 	
 	public List<DTConsulta> getDTTodasConsultasAceptadas() {
 		List<DTConsulta> resultado = new ArrayList<>();
-		for (DiaConsulta d : diasConsulta.values()) {
-			resultado.addAll(d.getDTConsultasAceptadas());
+		for (DiaConsulta dcon : diasConsulta.values()) {
+			resultado.addAll(dcon.getDTConsultasAceptadas());
 		}
 		return resultado;
 	}
@@ -88,8 +88,8 @@ public class HandlerDiaConsulta {
 		return diasConsulta.get(nombreDia); //a traves de la clave el mapa devuelve el diaConsutla correspondiente
 	}
 	
-	public void add(DiaConsulta dc) {
-		diasConsulta.put(dc.getNombre(), dc);
+	public void add(DiaConsulta dcons) {
+		diasConsulta.put(dcons.getNombre(), dcons);
 	}
 	public int getNroActualConsulta(String nombreConsulta) {
 		for (DiaConsulta d : diasConsulta.values()){

@@ -14,11 +14,11 @@ public class CargaDatos {
 	    if (cargados) {
 	        return;
 	    }
-	    Fabrica f = Fabrica.getInstance();
-	    IControladorEspecialidad ICE = f.getIControladorEspecialidad();
-	    IControladorClinica ICC = f.getIControladorClinica();
-	    IControladorUsuario ICU = f.getIControladorUsuario();
-	    IControladorDiaConsulta ICD = f.getIControladorDiaConsulta();
+	    Fabrica fab = Fabrica.getInstance();
+	    IControladorEspecialidad ICE = fab.getIControladorEspecialidad();
+	    IControladorClinica ICC = fab.getIControladorClinica();
+	    IControladorUsuario ICU = fab.getIControladorUsuario();
+	    IControladorDiaConsulta ICD = fab.getIControladorDiaConsulta();
 
 	    try {
 	        //ESPECIALIDADES

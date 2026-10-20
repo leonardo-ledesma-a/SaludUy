@@ -93,8 +93,8 @@ public class Clinica {
 		for (DiaConsulta d : diasconsulta.values()) {
 			dias.add(d.getDTDiaConsultaDetallado());
 		}
-		DTClinica DT = new DTClinica(this.nombre, this.descripcion, this.direccion, this.sitioWeb, this.costoTicket, this.costoConsulta, dias, this.foto);
-		return DT;
+		DTClinica DTC = new DTClinica(this.nombre, this.descripcion, this.direccion, this.sitioWeb, this.costoTicket, this.costoConsulta, dias, this.foto);
+		return DTC;
 		
 	}
 	/* public boolean altaDiaConsulta(String nombreDC, String nombreClinica, 

@@ -9,7 +9,6 @@ import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
-import datatypes.DTBeneficioAnual;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
@@ -18,11 +17,11 @@ import excepciones.ContrasenaConfirmarException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.BeneficioAnualAnioPosteriorException;
 
-@SuppressWarnings("unused")
+
 public interface IControladorUsuario {
 	
 	void altaPaciente(String nickname, String nombre, String apellido, String correo,
-					 LocalDate fechaNacimiento, String ci, LocalDate fechaIngreso, String antecedentes,
+					 LocalDate fechaNacimiento, String cedula, LocalDate fechaIngreso, String antecedentes,
 					 String contrasena, String foto) throws UsuarioRepetidoException;
 	
 	
@@ -43,7 +42,7 @@ public interface IControladorUsuario {
 	DTUsuario seleccionarUsuario(String nickname);
 	
 	void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento, 
-            LocalDate fechaIngreso, String ci, String antecedentes, String imagen);	
+            LocalDate fechaIngreso, String cedula, String antecedentes, String imagen);	
 	
 	void editarMedico(String nickname, String nombre, String apellido, String registro,
 				      Mes licencia, float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException;

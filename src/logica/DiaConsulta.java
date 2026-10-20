@@ -131,9 +131,9 @@ public String getNombreClinica() {
 
 
 public boolean existeConsulta(Reserva reserva, String nombreConsulta) {
-	Consulta c = consultas.get(nombreConsulta);
-	if (c != null) {
-		c.agregarReserva(reserva);
+	Consulta cons = consultas.get(nombreConsulta);
+	if (cons != null) {
+		cons.agregarReserva(reserva);
 		return true;
 	}
 	return false;
@@ -147,10 +147,10 @@ public boolean existeConsultaNombre(String nombreConsulta) {
 	consultas.put(c.getNombre(), c);
 }*/
 
-public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico m, String imagen) {
-	Consulta c = new Consulta(nombre, fecha, numSala, nroDisp, costo, m, this, imagen);
-	consultas.put(nombre, c);
-	return c;
+public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico med, String imagen) {
+	Consulta cons = new Consulta(nombre, fecha, numSala, nroDisp, costo, med, this, imagen);
+	consultas.put(nombre, cons);
+	return cons;
 }
 
 /* public boolean existeMedicoEspecialidad(String nick) {
@@ -173,8 +173,8 @@ public Consulta crearConsulta(String nombre, LocalDate fecha, int numSala, int n
 
 public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 	List<DTConsulta> resultado = new ArrayList<>();
-	for (Consulta c : consultas.values()) {
-		resultado.add(c.getDTConsulta());
+	for (Consulta cons : consultas.values()) {
+		resultado.add(cons.getDTConsulta());
 	}
 	
 	return new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, clinica.getNombre(), especialidad.getNombre(), imagen);
@@ -182,18 +182,18 @@ public DTDiaConsultaDetallado getDTDiaConsultaDetallado() {
 
 public DTDiaConsultaDetallado getDTDiaConsultaDetalladoConsultasAceptadas() {
 	List<DTConsulta> resultado = new ArrayList<>();
-	for (Consulta c : consultas.values()) {
-		if (c.getEstadoActual() == EstadoConsulta.Aceptada) {
-			resultado.add(c.getDTConsulta());
+	for (Consulta cons : consultas.values()) {
+		if (cons.getEstadoActual() == EstadoConsulta.Aceptada) {
+			resultado.add(cons.getDTConsulta());
 		}
 	}
 	return new DTDiaConsultaDetallado(nombre, descripcion, dia, horaInicio, costo, resultado, clinica.getNombre(), especialidad.getNombre(), imagen);
 }
 
 public DTConsulta seleccionarConsulta(String nombreConsulta) {
-	Consulta c = consultas.get(nombreConsulta);
-	if (c != null) {
-		return c.getDTConsulta();
+	Consulta cons = consultas.get(nombreConsulta);
+	if (cons != null) {
+		return cons.getDTConsulta();
 	}
 	return null;
 }
@@ -204,12 +204,12 @@ public boolean hayCuposConsulta(String nombreConsulta) {
 }
 
 void aceptarConsulta(String nombreConsulta) {
-	Consulta c = consultas.get(nombreConsulta);
-	c.setEstadoActual(EstadoConsulta.Aceptada);
+	Consulta cons = consultas.get(nombreConsulta);
+	cons.setEstadoActual(EstadoConsulta.Aceptada);
 		
 }
 void rechazarConsulta(String nombreConsulta) {
-	Consulta c = consultas.get(nombreConsulta);
-	c.setEstadoActual(EstadoConsulta.Rechazada);
+	Consulta cons = consultas.get(nombreConsulta);
+	cons.setEstadoActual(EstadoConsulta.Rechazada);
 }
 }

@@ -4,13 +4,11 @@ public class BeneficioAnual {
 	private final int anio;
 	private int cantidadOrdenes;
 	private int cantidadTickets;
-	private final Paciente paciente;
 	
-	public BeneficioAnual(int anio, int cantOrdenes, int cantTickets, Paciente paciente) {
+	public BeneficioAnual(int anio, int cantOrdenes, int cantTickets) {
 		this.anio = anio;
 		this.cantidadOrdenes = cantOrdenes;
 		this.cantidadTickets = cantTickets;
-		this.paciente = paciente;
 	}
 	
 	public int getAnio() { return anio; }

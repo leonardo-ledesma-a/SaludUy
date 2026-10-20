@@ -51,8 +51,8 @@ public class Especialidad {
 		return diasConsulta;
 	}
 	
-	public void add(DiaConsulta dc) {
-		diasConsulta.put(dc.getNombre(), dc);
+	public void add(DiaConsulta dcon) {
+		diasConsulta.put(dcon.getNombre(), dcon);
 	}
 
 /*	public boolean existsMedico(String nick) {

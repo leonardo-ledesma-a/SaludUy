@@ -117,11 +117,11 @@ public EstadoConsulta getEstadoActual() {
 		this.imagen = imagen;
 	}*/
 	
-	public void agregarReserva(Reserva r) {
-		reservas.put(r.getNroPaciente(), r);
+	public void agregarReserva(Reserva res) {
+		reservas.put(res.getNroPaciente(), res);
 		nroActual++;
 		nroDisp--;
-		r.setConsulta(this);
+		res.setConsulta(this);
 	}
 	
 	public void agregarConjuntoConsultas() {

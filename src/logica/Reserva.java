@@ -77,8 +77,8 @@ public class Reserva {
 	};*/
 
 	public DTReserva getDTReserva() {
-		DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre());
-		return DT;
+		DTReserva DTR = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre());
+		return DTR;
 	};
 
 	// public String getNickPaciente() {

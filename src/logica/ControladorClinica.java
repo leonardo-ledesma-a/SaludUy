@@ -9,14 +9,14 @@ public class ControladorClinica implements IControladorClinica{
 
 	@Override
 	public List<String> listarNombreClinicas(){
-		HandlerClinica hc = HandlerClinica.getInstance();
-		return hc.listarNombreClinicas();
+		HandlerClinica hcli = HandlerClinica.getInstance();
+		return hcli.listarNombreClinicas();
 	};
 
 	@Override
 	public DTClinica seleccionarClinica(String nombreClinica) {
-		HandlerClinica hc = HandlerClinica.getInstance();
-		Clinica clinica = hc.getClinica(nombreClinica);
+		HandlerClinica hcli = HandlerClinica.getInstance();
+		Clinica clinica = hcli.getClinica(nombreClinica);
 		if (clinica != null) {
 			return clinica.getDTClinica();
 		}
@@ -25,8 +25,8 @@ public class ControladorClinica implements IControladorClinica{
 	
 	@Override
 	public void altaClinica(String nombreClinica, String descripcion, String direccion, float costoTicketMedicamento, float costoOrdenConsulta, String sitioWeb, String foto) throws ClinicaRepetidaException {
-		HandlerClinica hc = HandlerClinica.getInstance();
-	    if (hc.exists(nombreClinica)) {
+		HandlerClinica hcli = HandlerClinica.getInstance();
+	    if (hcli.exists(nombreClinica)) {
 	        throw new ClinicaRepetidaException();
 	    }
 	    Clinica clinica;
@@ -35,12 +35,12 @@ public class ControladorClinica implements IControladorClinica{
 	    } else {
 	        clinica = new Clinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb, foto);
 	    }
-	    hc.add(clinica);
+	    hcli.add(clinica);
 	}
 	    
 	@Override
 	public List<DTClinica> listarClinicas() {
-		HandlerClinica hc = HandlerClinica.getInstance();
-		return hc.listarDTClincas();
+		HandlerClinica hcli = HandlerClinica.getInstance();
+		return hcli.listarDTClincas();
 	}
 }

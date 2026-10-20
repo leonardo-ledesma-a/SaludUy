@@ -86,22 +86,22 @@ public class Medico extends Usuario {
 		this.especialidades = especialidades;
 	} 
 	
-	public boolean tieneEspecialidad(Especialidad e) {
+	public boolean tieneEspecialidad(Especialidad especialidad) {
 		for (Especialidad esp : especialidades) { //recorro la lista 
-			if (esp==e) {
+			if (esp==especialidad) {
 				return true;
 			}
 		}
 		return false;
 	}
 	
-	public void agregarConsulta(Consulta c) {
-		consultas.add(c);
+	public void agregarConsulta(Consulta cons) {
+		consultas.add(cons);
 	}
 	
-	public boolean tieneConsultaConEspecialidad(Especialidad e) {
+	public boolean tieneConsultaConEspecialidad(Especialidad esp) {
 	    for (Consulta c : consultas) {
-	        if (c.getDiaConsulta().getEspecialidad() == e) {
+	        if (c.getDiaConsulta().getEspecialidad() == esp) {
 	            return true;
 	        }
 	    }

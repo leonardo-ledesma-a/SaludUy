@@ -361,7 +361,6 @@ class ControladorUsuarioTest {
 		@Test
 		void EditarContraseniaMedicoMalTest() throws Exception {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
-			HandlerUsuario hu = HandlerUsuario.getInstance();
 			ICE.crearEspecialidad("Cardiología", 20);
 	 
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();

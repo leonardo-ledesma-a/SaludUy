@@ -11,7 +11,6 @@ import jakarta.servlet.http.Part;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalDate;
 
 import excepciones.DiaConsultaRepetidoException;
 import logica.IControladorDiaConsulta;

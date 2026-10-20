@@ -7,18 +7,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
-import java.time.LocalDate;
-
 import logica.Fabrica;
 import logica.IControladorUsuario;
-import logica.IControladorDiaConsulta;
-import datatypes.DTDiaConsulta;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
 import datatypes.DTUsuario;
-import datatypes.Mes;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTConsulta;
@@ -33,14 +27,12 @@ import datatypes.DTReserva;
 public class ConsultarUsuario extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorUsuario icu;
-	private IControladorDiaConsulta icd;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarUsuario() {
     	icu=Fabrica.getInstance().getIControladorUsuario();
-    	icd=Fabrica.getInstance().getIControladorDiaConsulta();
     }
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)

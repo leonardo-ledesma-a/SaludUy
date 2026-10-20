@@ -13,7 +13,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Set;
 
 /**
  * Servlet Filter implementation class Historial
@@ -22,7 +21,7 @@ import java.util.Set;
 							"/listarClinicas", "/listarConsultas", "/listarDiasConsulta", "/listarEspecialidades", "/listarUsuarios",
 							"/perfil", "/inicio" })
 public class Historial extends HttpFilter implements Filter {
-	
+	private static final long serialVersionUID = 1L;
        
     /**
      * @see HttpFilter#HttpFilter()

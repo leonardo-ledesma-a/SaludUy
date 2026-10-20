@@ -22,7 +22,6 @@ private LocalTime horaInicio;
 private float costo;
 private String imagen;
 
-@SuppressWarnings("unused")
 private Clinica clinica;
 private Especialidad especialidad;
 private Map<String, Consulta> consultas;

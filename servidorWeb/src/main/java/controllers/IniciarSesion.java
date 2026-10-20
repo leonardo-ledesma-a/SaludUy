@@ -15,7 +15,7 @@ import datatypes.DTUsuario;
 
 @WebServlet("/iniciarSesion")
 public class IniciarSesion extends HttpServlet {
-	
+	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
 	
 	

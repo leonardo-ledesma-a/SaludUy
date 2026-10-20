@@ -11,12 +11,10 @@ import logica.Fabrica;
 import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
 import datatypes.DTPaciente;
-import datatypes.DTConsulta;
 import datatypes.DTMedico;
 
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.Comparator;
 
 
 @WebServlet("/inicio")

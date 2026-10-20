@@ -1,10 +1,21 @@
 package logica;
-import datatypes.DiaSemana;
-import datatypes.Mes;
-
-import java.util.Arrays;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
+
+import datatypes.DiaSemana;
+import datatypes.Mes;
+import excepciones.BeneficioAnualAnioPosteriorException;
+import excepciones.BeneficioAnualRepetidoException;
+import excepciones.ClinicaRepetidaException;
+import excepciones.ConsultaRepetidaException;
+import excepciones.DiaConsultaRepetidoException;
+import excepciones.EspecialidadRepetidaException;
+import excepciones.FechaNoCoincideException;
+import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioRepetidoException;
 
 public class CargaDatos {
 	private static boolean cargados = false;
@@ -141,7 +152,10 @@ public class CargaDatos {
 	        ICU.altaReserva("daniel.quintana22", "Pediatría 131026 7", LocalDate.of(2026, 10, 7), 1097.25f, 0);
 	        ICU.altaReserva("daniel.quintana22", "Medicina General 141026 8", LocalDate.of(2026, 10, 11), 1380f, 0);
 	        ICU.altaReserva("emilia.ramos23", "Medicina General 141026 8", LocalDate.of(2026, 10, 10), 1380f, 0);
-	    } catch (Exception e) {
+	    } catch (BeneficioAnualAnioPosteriorException | BeneficioAnualRepetidoException | ClinicaRepetidaException
+	    		| ConsultaRepetidaException | DiaConsultaRepetidoException | EspecialidadRepetidaException 
+	    		| FechaNoCoincideException | MedicoNoTieneEspecialidadException | PacienteYaTieneReservaException 
+	    		| SinCuposDisponiblesException | UsuarioRepetidoException  e) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    cargados = true;

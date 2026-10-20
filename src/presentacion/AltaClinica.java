@@ -168,8 +168,8 @@ public class AltaClinica extends JInternalFrame {
         		String costoOrdenTexto = textFieldCostoOrdenConsulta.getText(); //aca lo mismo
         		String Web= textFieldSitioWeb.getText();
         		//verifico que no falte lo necesario
-        		if(nombre.isEmpty()||descripcion.isEmpty()||direccion.isEmpty()||costoTicketTexto.isEmpty()||costoOrdenTexto.isEmpty()) {
-        			JOptionPane.showMessageDialog(AltaClinica.this,"Debe completar todos los campos obligatorios","Error",JOptionPane.ERROR_MESSAGE);
+        		if (nombre.isEmpty() || descripcion.isEmpty() || direccion.isEmpty() || costoTicketTexto.isEmpty() || costoOrdenTexto.isEmpty()) {
+        			JOptionPane.showMessageDialog(AltaClinica.this, "Debe completar todos los campos obligatorios", "Error", JOptionPane.ERROR_MESSAGE);
         			return;        			
         		}
         		else { 
@@ -177,8 +177,8 @@ public class AltaClinica extends JInternalFrame {
         				//convierto a float
             			float costoTicket= Float.parseFloat(costoTicketTexto.replace(",", "."));
             			float costoOrden= Float.parseFloat(costoOrdenTexto.replace(",", "."));
-                		if(costoTicket<0 || costoOrden<0) {
-                			JOptionPane.showMessageDialog(AltaClinica.this, "Debe Ingresar costos mayores o iguales a cero","Error" ,JOptionPane.ERROR_MESSAGE);
+                		if (costoTicket < 0 || costoOrden < 0) {
+                			JOptionPane.showMessageDialog(AltaClinica.this, "Debe Ingresar costos mayores o iguales a cero", "Error", JOptionPane.ERROR_MESSAGE);
                 			return;
                 		}
                 		String nombreArchivo = IMAGEN_DEFAULT;
@@ -186,21 +186,18 @@ public class AltaClinica extends JInternalFrame {
                 		    nombreArchivo = copiarImagen(nombre);
                 		}
         	        	ICC.altaClinica(nombre, descripcion, direccion, costoTicket, costoOrden, Web, nombreArchivo);
-        	        	JOptionPane.showMessageDialog(AltaClinica.this,"La Clinica fue registrada con exito",
-        	        		    "AltaClinica",JOptionPane.INFORMATION_MESSAGE);
+        	        	JOptionPane.showMessageDialog(AltaClinica.this, "La Clinica fue registrada con exito",
+        	        		    "AltaClinica", JOptionPane.INFORMATION_MESSAGE);
         	        	limpiarCampos();
         	        	setVisible(false);
         	        	
-        			}catch(ClinicaRepetidaException  ex){
+        			} catch (ClinicaRepetidaException  ex) {
         	        	JOptionPane.showMessageDialog(AltaClinica.this, "Ya existe una Clinica con ese nombre",
-        	        			"Error",JOptionPane.ERROR_MESSAGE);
-        	        	
-        	        }
-        			catch(NumberFormatException nf) {
+        	        			"Error", JOptionPane.ERROR_MESSAGE); 
+        	        } catch (NumberFormatException nf) {
         				JOptionPane.showMessageDialog(AltaClinica.this, "El formato del costo no es válido",
-        	        			"Error",JOptionPane.ERROR_MESSAGE);
-        			}
-        			catch (IOException ex) {
+        	        			"Error", JOptionPane.ERROR_MESSAGE);
+        			} catch (IOException ex) {
         			    JOptionPane.showMessageDialog(AltaClinica.this, "Error al copiar la imagen.",
         			            "Error", JOptionPane.ERROR_MESSAGE);
         			}

@@ -8,7 +8,7 @@ package datatypes;
 	private final String correo;
 	private final String foto;
 	
-	DTUsuario(String nickname, String nombre, String apellido, String correo, String foto){
+	protected DTUsuario(String nickname, String nombre, String apellido, String correo, String foto){
 		this.nickname = nickname;
 		this.nombre = nombre;
 		this.apellido = apellido;
@@ -18,13 +18,13 @@ package datatypes;
 	
 	//getters
 	
-	 public String getNickname() {return this.nickname;}
+	 public String getNickname() {return this.nickname; }
 	 
-	 public String getNombre() {return this.nombre;}
+	 public String getNombre() {return this.nombre; }
 	 
-	 public String getApellido() {return this.apellido;}
+	 public String getApellido() {return this.apellido; }
 	 
-	 public String getCorreo() {return this.correo;}
+	 public String getCorreo() {return this.correo; }
 	 
 	 public String getFoto() {return this.foto; }
 	 

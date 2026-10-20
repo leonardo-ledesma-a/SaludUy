@@ -37,6 +37,6 @@ public class DTReserva{
 	
 	@Override
 	public String toString() {
-		return (nicknamePaciente + " " + nombreConsulta + " " +  fecha.format(formato));
+		return nicknamePaciente + " " + nombreConsulta + " " +  fecha.format(formato);
 	}
 }

@@ -7,7 +7,4 @@ target/
 .settings/
 bin/
 /build/
-.pmd
-.checkstyle
-.ruleset
 

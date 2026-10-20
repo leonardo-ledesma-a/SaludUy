@@ -11,7 +11,7 @@ public class DTDiaConsulta {
 	private final String imagen;
 	private final String clinica;
 	
-	public DTDiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio,float costo, String clinica, String imagen) {
+	public DTDiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, String clinica, String imagen) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.dia = dia;

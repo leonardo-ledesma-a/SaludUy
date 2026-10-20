@@ -12,7 +12,7 @@ public class DTMedico extends DTUsuario {
 	private final List<DTConsulta> consultas;
 	private final List<String> especialidades;
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, String foto){
+	public DTMedico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, String foto) {
 		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -22,7 +22,7 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String foto){
+	public DTMedico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String foto) {
 		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -32,7 +32,7 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<DTConsulta> consultas, List<String> especialidades, String foto){
+	public DTMedico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<DTConsulta> consultas, List<String> especialidades, String foto) {
 		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -42,13 +42,13 @@ public class DTMedico extends DTUsuario {
 		this.especialidades = especialidades;
 	}
 
-	public String getNroRegistro() {return this.nroRegistro;}
+	public String getNroRegistro() {return this.nroRegistro; }
 	
-	public Mes getLicencia() {return this.licencia;}
+	public Mes getLicencia() {return this.licencia; }
 	
-	public float getCostoAdicional() {return this.costoAdicional;}
+	public float getCostoAdicional() {return this.costoAdicional; }
 	
-	public String getSitioWeb() {return this.sitioWeb;}
+	public String getSitioWeb() {return this.sitioWeb; }
 
 	public List<DTConsulta> getConsultas() {
 		return consultas;

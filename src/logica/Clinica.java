@@ -18,7 +18,7 @@ public class Clinica {
 	private String foto;
 
 	public Clinica(String nombre, String descripcion,
-			String direccion, float costoTicket, float costoConsulta,String sitioWeb, String foto){
+			String direccion, float costoTicket, float costoConsulta, String sitioWeb,  String foto){
 		    this.nombre = nombre;
 		    this.descripcion = descripcion;
 		    this.direccion = direccion;

@@ -10,7 +10,7 @@ import excepciones.EspecialidadRepetidaException;
 public class ControladorEspecialidad implements IControladorEspecialidad {
 
 	@Override
-	public String [] getNombreEspecialidades () {
+	public String [] getNombreEspecialidades(){
 	HandlerEspecialidades he = HandlerEspecialidades.getInstance();
 	return he.listarNombreEspecialidades();	
 	}
@@ -18,7 +18,8 @@ public class ControladorEspecialidad implements IControladorEspecialidad {
 	@Override
 	public void crearEspecialidad(String nombre, float costo) throws EspecialidadRepetidaException{
 	HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-	if ( he.exists(nombre) ){ throw new EspecialidadRepetidaException();}
+	if ( he.exists(nombre) ){ throw new EspecialidadRepetidaException();
+	}
 	Especialidad especialidad = new Especialidad(nombre, costo);
 	he.add(especialidad);
 	}

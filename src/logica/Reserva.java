@@ -86,7 +86,7 @@ public class Reserva {
 	//} 
 	
 	public String getNombreConsulta() {
-		return (consulta.getNombre());
+		return consulta.getNombre();
 	}
 
 };

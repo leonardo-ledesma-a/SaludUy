@@ -21,20 +21,20 @@ import excepciones.BeneficioAnualAnioPosteriorException;
 @SuppressWarnings("unused")
 public interface IControladorUsuario {
 	
-	void altaPaciente(String nickname,String nombre,String apellido,String correo,
-					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes,
-					 String contrasena,String foto) throws UsuarioRepetidoException;
+	void altaPaciente(String nickname, String nombre, String apellido, String correo,
+					 LocalDate fechaNacimiento, String ci, LocalDate fechaIngreso, String antecedentes,
+					 String contrasena, String foto) throws UsuarioRepetidoException;
 	
 	
-	void altaMedico(String nickname,String nombre,String apellido,String correo,
-				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades,
-				   String contrasena,String foto) throws UsuarioRepetidoException;
+	void altaMedico(String nickname, String nombre, String apellido, String correo,
+				   String registro, Mes licencia, float costoAdicional, String web, List<String> especialidades,
+				   String contrasena, String foto) throws UsuarioRepetidoException;
 	
 	List<DTPaciente> listarPacientes(); 
 	
 	List<DTMedico> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
+	boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha, float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
 	
 	List<DTReserva> listarReservas(String nickname);
 	
@@ -45,8 +45,8 @@ public interface IControladorUsuario {
 	void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento, 
             LocalDate fechaIngreso, String ci, String antecedentes, String imagen);	
 	
-	void editarMedico(String nickname,String nombre,String apellido,String registro,
-				      Mes licencia,float costoAdicional,String web,List<String> especialidades, String imagen) throws EspecialidadEnUsoException;
+	void editarMedico(String nickname, String nombre, String apellido, String registro,
+				      Mes licencia, float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException;
 	
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException;
 	

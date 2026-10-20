@@ -19,7 +19,7 @@ public class Medico extends Usuario {
 	
 	//constructor
 	
-	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades,String contrasena, String foto){
+	Medico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades, String contrasena, String foto){
 		super(nickname, nombre, apellido, correo, contrasena, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -36,13 +36,14 @@ public class Medico extends Usuario {
 	
 	/*public Mes getLicencia() {return this.licencia;}*/
 	
-	public float getCostoAdicional() {return this.costoAdicional;}
+	public float getCostoAdicional() {return this.costoAdicional;
+	}
 	
 	/*public String getSitioWeb() {return this.sitioWeb;}*/
 	
 	public List<String> getEspecialidades() {
 		List<String> listaEs = new ArrayList<>();
-		for(Especialidad es : especialidades) {
+		for (Especialidad es : especialidades) {
 			listaEs.add(es.getNombre());
 		}
 		return listaEs;
@@ -52,13 +53,17 @@ public class Medico extends Usuario {
 	
 	//setters
 	
-	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
+	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;
+	 }
 	
-	public void setLicencia(Mes licencia) {this.licencia = licencia;}
+	public void setLicencia(Mes licencia) {this.licencia = licencia; 
+	}
 	
-	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;}
+	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;
+	}
 	
-	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;} 
+	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;
+	} 
 	
 	
 	@Override
@@ -82,8 +87,8 @@ public class Medico extends Usuario {
 	} 
 	
 	public boolean tieneEspecialidad(Especialidad e) {
-		for(Especialidad esp : especialidades) { //recorro la lista 
-			if(esp==e) {
+		for (Especialidad esp : especialidades) { //recorro la lista 
+			if (esp==e) {
 				return true;
 			}
 		}

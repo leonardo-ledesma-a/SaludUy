@@ -52,7 +52,7 @@ public Clinica getClinica(String nombreClinica) {
 }
 
 public void add(Clinica clinica) {
-	clinicas.put(clinica.getNombre(),clinica);
+	clinicas.put(clinica.getNombre(), clinica);
 }
 
 public void limpiarInstancia() {

@@ -20,7 +20,7 @@ public class HandlerEspecialidades{
 	}
 	
 	public void add(Especialidad esp) {
-		especialidades.put(esp.getNombre(),esp);
+		especialidades.put(esp.getNombre(), esp);
 	}
 	
 	public Especialidad find(String nombre) {

@@ -19,7 +19,7 @@ public class Consulta {
 	private int nroActual;
 	private float costo;
 	private Medico medico;
-	private Map<Integer,Reserva> reservas; //usar Integer en el map
+	private Map<Integer, Reserva> reservas; //usar Integer en el map
 	private DiaConsulta diaConsulta;
 	private EstadoConsulta estadoActual;
 	private String imagen;
@@ -63,7 +63,7 @@ public EstadoConsulta getEstadoActual() {
 	
 	public List<DTReserva> getDTReservas(){
 		List<DTReserva> reservs= new ArrayList<>();
-		for(Reserva r : reservas.values()) {
+		for (Reserva r : reservas.values()) {
 			DTReserva dtr= r.getDTReserva();
 			reservs.add(dtr);
 			
@@ -77,7 +77,7 @@ public EstadoConsulta getEstadoActual() {
 		String nicknameMedico = medico.getNickname();
 		String apellidoMedico = medico.getApellido();
 		String nombreClinica = diaConsulta.getNombreClinica();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen);
+		DTConsulta res= new DTConsulta(nombre, fecha, numSala, nroDisp, costo,  nroActual, reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen);
 		return res;
 	}
 	
@@ -129,7 +129,7 @@ public EstadoConsulta getEstadoActual() {
 	}
 	
 	public boolean hayCupos() {
-		return (nroDisp > 0);
+		return nroDisp > 0;
 	}
 	
 	public int getNroActual() {

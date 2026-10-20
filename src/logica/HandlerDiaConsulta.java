@@ -7,16 +7,15 @@ import java.util.ArrayList;
 
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
-import datatypes.DTDiaConsultaDetallado;
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;
-	private Map<String,DiaConsulta> diasConsulta;
+	private Map<String, DiaConsulta> diasConsulta;
 	private HandlerDiaConsulta() {
 		diasConsulta=new HashMap<>();
 	}
 	public static HandlerDiaConsulta getInstance() {
-		if(instance==null) {
+		if (instance==null) {
 			instance= new HandlerDiaConsulta();
 		}
 		return instance;
@@ -35,8 +34,8 @@ public class HandlerDiaConsulta {
 	}
 	
 	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 
-		for(DiaConsulta d : diasConsulta.values()) 
-			if(d.existeConsulta(r, nomConsulta)) {
+		for (DiaConsulta d : diasConsulta.values()) 
+			if (d.existeConsulta(r, nomConsulta)) {
 				return true;
 			}
 		return false;
@@ -44,7 +43,7 @@ public class HandlerDiaConsulta {
 	
 	public List<DTDiaConsulta> getDTDiasConsulta(){
 		List<DTDiaConsulta> dias= new ArrayList<>();
-		for(DiaConsulta d : diasConsulta.values()) {
+		for (DiaConsulta d : diasConsulta.values()) {
 			DTDiaConsulta dtc= d.getDTDiaConsulta();
 			dias.add(dtc);
 			
@@ -93,7 +92,7 @@ public class HandlerDiaConsulta {
 		diasConsulta.put(dc.getNombre(), dc);
 	}
 	public int getNroActualConsulta(String nombreConsulta) {
-		for(DiaConsulta d : diasConsulta.values()){
+		for (DiaConsulta d : diasConsulta.values()){
 			Consulta encontrado = d.getConsulta(nombreConsulta);
 			if ( encontrado != null ) {
 				return encontrado.getNroActual();

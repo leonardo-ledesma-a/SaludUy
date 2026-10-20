@@ -17,7 +17,7 @@ public class Paciente extends Usuario{
 	private String ci;
 	private String antecedentes;
 	
-	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
+	private Map<Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
 	
 	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, String contrasena, String foto) {
@@ -43,7 +43,7 @@ public class Paciente extends Usuario{
 	
 	public DTBeneficioAnual getDTBeneficioAnual(int anio) {
 		BeneficioAnual ba = beneficiosPorAnio.get(anio);
-		DTBeneficioAnual dtba = new DTBeneficioAnual(anio, ba.getCantidadOrdenes(),ba.getCantidadTickets(), getNickname());
+		DTBeneficioAnual dtba = new DTBeneficioAnual(anio, ba.getCantidadOrdenes(), ba.getCantidadTickets(), getNickname());
 		return dtba;
 	}
 	
@@ -71,7 +71,7 @@ public class Paciente extends Usuario{
 				throw new PacienteYaTieneReservaException();
 			}
 		}
-		boolean usaBeneficio = (anioBeneficio != 0);
+		boolean usaBeneficio = anioBeneficio != 0;
 		if (usaBeneficio) {
 			beneficiosPorAnio.get(anioBeneficio).usarReserva();
 		}

@@ -1,5 +1,4 @@
 package logica;
-
 import datatypes.DiaSemana;
 import datatypes.Mes;
 
@@ -11,7 +10,6 @@ public class CargaDatos {
 	private static boolean cargados = false;
 	private CargaDatos() {
 	}
-	
 	public static void cargar() {
 	    if (cargados) {
 	        return;
@@ -129,22 +127,21 @@ public class CargaDatos {
 	        ICD.rechazarConsulta("Ginecología 171026 15", "Ginecología - Sábado");
 
 	        //RESERVAS
-	        ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f,0);
-	        ICU.altaReserva("mar.fernandez", "Cardiología 240826", LocalDate.of(2026, 7, 27), 1324.8f,0);
-	        ICU.altaReserva("s.lopez", "Pediatría 080926", LocalDate.of(2026, 8, 27), 1097.25f,0);
-	        ICU.altaReserva("lgomez", "Pediatría 080926", LocalDate.of(2026, 8, 28), 1097.25f,0);
-	        ICU.altaReserva("mar.fernandez", "Medicina General 090926", LocalDate.of(2026, 8, 29), 1056f,0);
-	        ICU.altaReserva("lgomez", "Cardiología 121026 6", LocalDate.of(2026, 10, 9), 0f,2025);   //usa el beneficio anual BA01
-	        ICU.altaReserva("mar.fernandez", "Cardiología 121026 6", LocalDate.of(2026, 10, 8), 1324.8f,0);
-	        ICU.altaReserva("s.lopez", "Cardiología 121026 6", LocalDate.of(2026, 10, 7), 1656f,0);
-	        ICU.altaReserva("andrés.núñez19", "Pediatría 131026 7", LocalDate.of(2026, 10, 10), 877.8f,0);
-	        ICU.altaReserva("beatriz.ortiz20", "Pediatría 131026 7", LocalDate.of(2026, 10, 9), 877.8f,0);
-	        ICU.altaReserva("camila.pereira21", "Pediatría 131026 7", LocalDate.of(2026, 10, 8), 877.8f,0);
-	        ICU.altaReserva("daniel.quintana22", "Pediatría 131026 7", LocalDate.of(2026, 10, 7), 1097.25f,0);
-	        ICU.altaReserva("daniel.quintana22", "Medicina General 141026 8", LocalDate.of(2026, 10, 11), 1380f,0);
-	        ICU.altaReserva("emilia.ramos23", "Medicina General 141026 8", LocalDate.of(2026, 10, 10), 1380f,0);
-	    }
-	    catch (Exception e) {
+	        ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1), 1656f, 0);
+	        ICU.altaReserva("mar.fernandez", "Cardiología 240826", LocalDate.of(2026, 7, 27), 1324.8f, 0);
+	        ICU.altaReserva("s.lopez", "Pediatría 080926", LocalDate.of(2026, 8, 27), 1097.25f, 0);
+	        ICU.altaReserva("lgomez", "Pediatría 080926", LocalDate.of(2026, 8, 28), 1097.25f, 0);
+	        ICU.altaReserva("mar.fernandez", "Medicina General 090926", LocalDate.of(2026, 8, 29), 1056f, 0);
+	        ICU.altaReserva("lgomez", "Cardiología 121026 6", LocalDate.of(2026, 10, 9), 0f, 2025);   //usa el beneficio anual BA01
+	        ICU.altaReserva("mar.fernandez", "Cardiología 121026 6", LocalDate.of(2026, 10, 8), 1324.8f, 0);
+	        ICU.altaReserva("s.lopez", "Cardiología 121026 6", LocalDate.of(2026, 10, 7), 1656f, 0);
+	        ICU.altaReserva("andrés.núñez19", "Pediatría 131026 7", LocalDate.of(2026, 10, 10), 877.8f, 0);
+	        ICU.altaReserva("beatriz.ortiz20", "Pediatría 131026 7", LocalDate.of(2026, 10, 9), 877.8f, 0);
+	        ICU.altaReserva("camila.pereira21", "Pediatría 131026 7", LocalDate.of(2026, 10, 8), 877.8f, 0);
+	        ICU.altaReserva("daniel.quintana22", "Pediatría 131026 7", LocalDate.of(2026, 10, 7), 1097.25f, 0);
+	        ICU.altaReserva("daniel.quintana22", "Medicina General 141026 8", LocalDate.of(2026, 10, 11), 1380f, 0);
+	        ICU.altaReserva("emilia.ramos23", "Medicina General 141026 8", LocalDate.of(2026, 10, 10), 1380f, 0);
+	    } catch (Exception e) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    cargados = true;

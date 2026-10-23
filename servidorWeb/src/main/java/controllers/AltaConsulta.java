@@ -83,6 +83,15 @@ public class AltaConsulta extends HttpServlet {
 
 	    String nombre = request.getParameter("nombreConsulta").trim();
 	    LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
+	    LocalDate fechaHoy =LocalDate.now();
+	    if (fecha.isBefore(fechaHoy)) {
+	    	request.setAttribute("error", "La fecha no puede ser anterior a la actual");
+	        List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
+	        lista.sort(Comparator.comparing(DTDiaConsulta::getDia));
+	        request.setAttribute("diasConsulta", lista);
+	        request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+	    	
+	    };
 	    int nroSala = Integer.parseInt(request.getParameter("numSala"));
 	    int nroDisp = Integer.parseInt(request.getParameter("nroDisp"));
 	    String nomDiaConsulta = request.getParameter("nomDiaConsulta");

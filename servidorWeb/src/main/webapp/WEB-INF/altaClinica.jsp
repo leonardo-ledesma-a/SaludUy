@@ -38,7 +38,7 @@
       						<div class="alert alert-danger"><%= error %></div>
 						<% } %>
  					   	<!-- Mandamos al post -->
- 					   	<form action="<%= request.getContextPath() %>/AltaClinica"
+ 					   	<form action="<%= request.getContextPath() %>/altaClinica"
  					   		method="post" enctype="multipart/form-data">
  					   	<div class="mb-3">
             				<label for="nombreClinica" class="form-label">Nombre de la Clinica</label>

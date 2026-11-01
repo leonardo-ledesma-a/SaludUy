@@ -9,6 +9,7 @@ import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
+import datatypes.DTConsulta;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
@@ -62,4 +63,9 @@ public interface IControladorUsuario {
 	
 	void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException;
 
+	List<DTConsulta> listarConsultasAsistidas(String nickname);
+	
+	DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta);
+	
+	void valorarConsulta(String nickname,String nombreConsulta, int calificacion);
 }

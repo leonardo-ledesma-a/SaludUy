@@ -2,6 +2,7 @@ package logica;
 
 import datatypes.DTReserva;
 import java.time.LocalDate;
+import datatypes.DTConsulta;
 
 public class Reserva {
 	private LocalDate fecha;
@@ -10,6 +11,8 @@ public class Reserva {
 	private boolean usaBeneficio;
 	private Paciente paciente;
 	private Consulta consulta;
+	private DetalleConsulta detalle;
+	private float calificacion;
 
 /*	public LocalDate getFecha() {
 		return this.fecha;
@@ -68,6 +71,7 @@ public class Reserva {
 		this.costo = costo;
 		this.usaBeneficio = usaBeneficio; // agrego
 		this.paciente = paciente;
+		calificacion = 0;
 	};
 
 /*	Reserva(Reserva obj) {
@@ -87,6 +91,33 @@ public class Reserva {
 	
 	public String getNombreConsulta() {
 		return consulta.getNombre();
+	}
+	
+	public boolean buscarConsulta(String nombreConsulta) {
+		return nombreConsulta == consulta.getNombre();
+	}
+	
+	public DTConsulta seleccionarConsulta() {
+		return consulta.getDTConsulta();
+	}
+	
+	public DTConsulta getConsultaAsistida() {
+		if (detalle.getAsistencia()) {
+			return seleccionarConsulta();
+		}
+		return null;
+	}
+	
+	public boolean yaCalificado() {
+		if (calificacion != 0) {
+			return true;
+		}
+		return false;
+	}
+	
+	public void valorarConsulta(float calificacion) {
+		this.calificacion = calificacion;
+		consulta.valorarConsulta(calificacion);	
 	}
 
 };

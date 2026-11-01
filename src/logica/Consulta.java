@@ -23,6 +23,8 @@ public class Consulta {
 	private DiaConsulta diaConsulta;
 	private EstadoConsulta estadoActual;
 	private String imagen;
+	private float calificacion;
+	private int votos;
 	
 	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta, String imagen) {
 		this.nroActual = 1;
@@ -36,6 +38,8 @@ public class Consulta {
 		this.diaConsulta = diaConsulta;
 		estadoActual = EstadoConsulta.Ingresada;
 		this.imagen = imagen;
+		calificacion = 0;
+		votos = 0;
 		
 	}
 	
@@ -77,7 +81,7 @@ public EstadoConsulta getEstadoActual() {
 		String nicknameMedico = medico.getNickname();
 		String apellidoMedico = medico.getApellido();
 		String nombreClinica = diaConsulta.getNombreClinica();
-		DTConsulta res= new DTConsulta(nombre, fecha, numSala, nroDisp, costo,  nroActual, reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen);
+		DTConsulta res= new DTConsulta(nombre, fecha, numSala, nroDisp, costo,  nroActual, reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen, calificacion);
 		return res;
 	}
 	
@@ -138,6 +142,16 @@ public EstadoConsulta getEstadoActual() {
 	
 	public void setEstadoActual(EstadoConsulta estado) {
 		this.estadoActual = estado;
+	}
+	
+	public void valorarConsulta(float nuevaCal) {
+		if (votos == 0) {
+			calificacion = nuevaCal;
+			votos++;
+		} else {
+		calificacion = ((calificacion * votos) + nuevaCal)/(votos + 1);
+		votos++;
+		}
 	}
 
 /* public boolean yaReservado(String nicknamePaciente) {

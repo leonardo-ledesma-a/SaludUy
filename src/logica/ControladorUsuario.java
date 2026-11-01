@@ -9,6 +9,7 @@ import java.util.List;
 import datatypes.DTBeneficioAnual;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
+import datatypes.DTConsulta;
 
 import excepciones.EspecialidadEnUsoException;
 
@@ -270,4 +271,22 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 		usuario.setContrasena(nueva);
 	}
 }
+
+	public List<DTConsulta> listarConsultasAsistidas(String nickname){
+		HandlerUsuario husr = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
+		return paciente.listarConsultasAsistidas();
+	}
+	
+	public DTConsulta seleccionarConsultaAsistida(String nickname,String nombreConsulta){
+		HandlerUsuario husr = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
+		return paciente.seleccionarConsultaAsistida(nombreConsulta);
+	}
+	
+	public void valorarConsulta(String nickname,String nombreConsulta,int calificacion){
+		HandlerUsuario husr = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
+		paciente.valorarConsulta(nombreConsulta,calificacion);
+	}
 }

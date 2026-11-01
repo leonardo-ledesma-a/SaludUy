@@ -7,6 +7,7 @@ import datatypes.DTUsuario;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTBeneficioAnual;
+import datatypes.DTConsulta;
 import java.util.ArrayList;
 import java.util.List;
 import excepciones.PacienteYaTieneReservaException;
@@ -159,6 +160,43 @@ public class Paciente extends Usuario{
 	//public void setBeneficiosPorAnio(Map<Integer,BeneficioAnual> beneficios) {
 		//this.beneficiosPorAnio = beneficios;
 	//}
+	
+	public List<DTConsulta> listarConsultasAsistidas(){
+		List<DTConsulta> lista = new ArrayList<>();
+		DTConsulta consulta = null;
+		for(Reserva r: reservas) {
+			consulta = r.getConsultaAsistida();
+			if (consulta != null) {
+				lista.add(consulta);
+			}
+			
+		}
+		return lista;
+	}
+	
+	public DTConsulta seleccionarConsultaAsistida(String nombreConsulta) {
+		Boolean encontre = false;
+		DTConsulta consulta = null;
+		for(Reserva r: reservas) {
+			encontre = r.buscarConsulta(nombreConsulta);
+			if (encontre) {
+				consulta = r.seleccionarConsulta();
+				break;
+			}
+		}
+		return consulta;
+	}
+	
+	public void valorarConsulta(String nombreConsulta,float calificacion) {
+		Boolean encontre = false;
+		for(Reserva r: reservas) {
+			encontre = r.buscarConsulta(nombreConsulta);
+			if (encontre) {
+				r.valorarConsulta(calificacion);
+				break;
+			}
+		}
+	}
 	
 	
 }

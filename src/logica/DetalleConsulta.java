@@ -1,6 +1,7 @@
 package logica;
 
 import datatypes.DTMedicamento;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -10,6 +11,7 @@ public class DetalleConsulta {
 	private String diagnostico;
 	private List<DTMedicamento> medicamentos;
 	private Reserva reserva;
+	private List<SolicitudMedicamento> solicitudes;
 	
 	public DetalleConsulta(boolean asistencia,String motivo,String diagnostico,List<DTMedicamento> medicamentos,Reserva reserva) {
 		this.asistencia = asistencia;
@@ -17,6 +19,7 @@ public class DetalleConsulta {
 		this.diagnostico = diagnostico;
 		this.medicamentos = medicamentos;
 		this.reserva = reserva;
+		this.solicitudes= new ArrayList<>();
 	}
 	
 	public boolean getAsistencia() {
@@ -37,6 +40,9 @@ public class DetalleConsulta {
 	
 	public Reserva getReserva() {
 		return reserva;
+	}
+	public void agregarSolicitud(SolicitudMedicamento solicitud) {
+	    solicitudes.add(solicitud);
 	}
 	
 }

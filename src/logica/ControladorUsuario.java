@@ -343,9 +343,9 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 						
 					}
 				}
-
-				SolicitudMedicamento solicitud = new SolicitudMedicamento(r.getDetalleConsulta(), medicamento, fechaEntrega, direccion, costo, anioBeneficio);
-			    paciente.agregarSolicitud(solicitud);
+			    DetalleConsulta dc = r.getDetalleConsulta();
+				SolicitudMedicamento solicitud = new SolicitudMedicamento(dc, medicamento, fechaEntrega, direccion, costo, anioBeneficio);
+				dc.agregarSolicitud(solicitud);
 			    break;
 				}
 		}	

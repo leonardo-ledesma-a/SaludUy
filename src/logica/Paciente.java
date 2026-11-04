@@ -21,7 +21,6 @@ public class Paciente extends Usuario{
 	
 	private Map<Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
-	private List<SolicitudMedicamento> solicitudes;
 	
 	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String cedula, String antecedentes, String contrasena, String foto) {
 		super(nickname, nombre, apellido, correo, contrasena, foto);
@@ -31,7 +30,6 @@ public class Paciente extends Usuario{
 		this.antecedentes = antecedentes;
 		this.reservas = new ArrayList<>();
 		this.beneficiosPorAnio = new HashMap<>();
-		this.solicitudes= new ArrayList<>();
 	}
 	
 
@@ -215,9 +213,7 @@ public class Paciente extends Usuario{
 		return reservas;
 	}
 	
-	public void agregarSolicitud(SolicitudMedicamento solicitud) {
-		this.solicitudes.add(solicitud);
-	}
+
 	public List<DTBeneficioAnual> listarBeneficiosAnualConTicketsDisponibles() { //para medicamentos
 	    List<DTBeneficioAnual> resultado = new ArrayList<>();
 

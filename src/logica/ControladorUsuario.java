@@ -21,6 +21,8 @@ import excepciones.SinTicketsDisponiblesException;
 import excepciones.ReservaNoDetalladaException;
 import excepciones.YaExisteDetalleConsultaException;
 import excepciones.NoExisteDetalleConsultaException;
+import excepciones.MedicamentoVencidoException;
+import excepciones.ElPacienteNoAsistioException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -332,6 +334,27 @@ public class ControladorUsuario implements IControladorUsuario{
 		}
 		return null;
 	}
+	
+	public void recetarMedicamento(DTReserva reserva,String nombre,String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
+		HandlerUsuario husr = HandlerUsuario.getInstance();
+		Paciente pac = (Paciente) husr.obtenerPaciente(reserva.getNicknamePaciente());
+		for(Reserva r : pac.getReservas()) {
+			if(r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
+				if(r.getDetalleConsulta()!=null) {
+					if(!r.getDetalleConsulta().getAsistencia()) {
+						throw new ElPacienteNoAsistioException();
+					}
+					DTMedicamento medicamento = new DTMedicamento(nombre,posologia, reserva.getNombreConsulta());
+		            r.getDetalleConsulta().agregarMedicamento(medicamento);
+		            break;
+				}
+				else {
+					throw new NoExisteDetalleConsultaException();
+				}
+			}
+		}
+	}
+	
 	public List<DTConsulta> listarConsultasAsistidas(String nickname){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
@@ -361,7 +384,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	public void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega,
-			String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException{			
+			String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException, MedicamentoVencidoException {			
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
 		HandlerClinica hdci= HandlerClinica.getInstance();
@@ -372,6 +395,9 @@ public class ControladorUsuario implements IControladorUsuario{
 			if (r.getNombreConsulta().equals(nombreConsulta)) {
 			    if (r.getDetalleConsulta() == null) {
 			        throw new ReservaNoDetalladaException();
+			    }
+			    if (LocalDate.now().isAfter(medicamento.getFecha().plusDays(30))) { //si mas de 30 dias no se puede 
+			    	throw new MedicamentoVencidoException();
 			    }
 			    float costo=0;
 			    if (anioBeneficio != 0) {
@@ -407,27 +433,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		}	
 		return;
 	}
-		
-		
-		
-	
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	}
+}
 	
 	
 	

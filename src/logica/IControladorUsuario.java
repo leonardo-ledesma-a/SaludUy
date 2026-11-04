@@ -7,6 +7,8 @@ import excepciones.SinBeneficioAnualException;
 import excepciones.ReservaNoDetalladaException;
 import excepciones.YaExisteDetalleConsultaException;
 import excepciones.NoExisteDetalleConsultaException;
+import excepciones.MedicamentoVencidoException;
+import excepciones.ElPacienteNoAsistioException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
@@ -87,9 +89,11 @@ public interface IControladorUsuario {
 	
 	DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException;
 	
+	void recetarMedicamento(DTReserva reserva,String nombre,String posologia)throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
+	
 	List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente);
 	
 	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
 	
-	void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException;
+	void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException,MedicamentoVencidoException;
 }

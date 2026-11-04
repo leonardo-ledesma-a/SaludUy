@@ -16,6 +16,6 @@ public class SolicitudMedicamento {
 		this.fecha=fechaEntrega;
 		this.direccion=direccion;
 		this.costo=costo;
-		this.anioBeneficio=anioBeneficio;
+		this.anioBeneficio=anioBeneficio;	
 	}
 }

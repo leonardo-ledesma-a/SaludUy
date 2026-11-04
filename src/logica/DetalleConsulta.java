@@ -18,7 +18,11 @@ public class DetalleConsulta {
 		this.asistencia = asistencia;
 		this.motivo = motivo;
 		this.diagnostico = diagnostico;
-		this.medicamentos = medicamentos;
+		if (medicamentos == null) {
+		    this.medicamentos = new ArrayList<>();
+		} else {
+		    this.medicamentos = medicamentos;
+		}
 		this.reserva = reserva;
 		this.solicitudes= new ArrayList<>();
 	}
@@ -51,6 +55,9 @@ public class DetalleConsulta {
 	}
 	public List<SolicitudMedicamento> getSolicitudes(){
 		return this.solicitudes;
+	}
+	public void agregarMedicamento(DTMedicamento medicamento) {
+	    this.medicamentos.add(medicamento);
 	}
 	
 	

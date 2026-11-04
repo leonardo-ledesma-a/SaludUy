@@ -17,6 +17,7 @@ import excepciones.EspecialidadEnUsoException;
 import excepciones.SinBeneficioAnualException;
 import excepciones.SinTicketsDisponiblesException;
 import excepciones.ReservaNoDetalladaException;
+import excepciones.YaExisteDetalleConsultaException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -266,16 +267,53 @@ public class ControladorUsuario implements IControladorUsuario{
  	}
 
  
-public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
-	HandlerUsuario husr = HandlerUsuario.getInstance();
-	Usuario usuario = husr.obtenerUsuario(nick);
-	if (usuario == null || !nueva.equals(confirmar)) 
-		throw new ContrasenaConfirmarException();
-	else {
-		usuario.setContrasena(nueva);
+ 	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
+ 		HandlerUsuario husr = HandlerUsuario.getInstance();
+ 		Usuario usuario = husr.obtenerUsuario(nick);
+		if (usuario == null || !nueva.equals(confirmar)) 
+			throw new ContrasenaConfirmarException();
+		else {
+			usuario.setContrasena(nueva);
+		}
+ 	}
+ 	public List<DTConsulta> listarConsultasMedico(String nicknameMedico){
+ 		HandlerUsuario husr = HandlerUsuario.getInstance();
+ 		Medico medico = (Medico) husr.obtenerMedico(nicknameMedico);
+ 		return medico.obtenerConsultas();
+ 	}
+ 	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
+ 		HandlerUsuario husr = HandlerUsuario.getInstance();
+ 		Paciente paciente = (Paciente) husr.obtenerPaciente(nicknamePaciente);
+ 		for(DTReserva dr : paciente.obtenerReservas()) {
+ 			if(dr.getNombreConsulta().equals(nombreConsulta)) {
+ 				return dr;
+ 			}
+ 		}
+ 		return null;
+ 	}
+	public void altaDetalleConsulta(DTReserva reserva ,boolean asistencia, String motivo,
+		String diagnostico, List<DTMedicamento> medicamentos) throws YaExisteDetalleConsultaException{
+		HandlerUsuario husr = HandlerUsuario.getInstance();
+		Paciente pac = (Paciente) husr.obtenerPaciente(reserva.getNicknamePaciente());
+		for(Reserva r : pac.getReservas()) {
+			if(r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
+				if(r.getDetalleConsulta()!=null) {
+					throw new YaExisteDetalleConsultaException();
+				}
+				if (!asistencia) {
+				    motivo = null;
+				    diagnostico = null;
+				    medicamentos = new ArrayList<>();
+				}
+				DetalleConsulta detalle= new DetalleConsulta( asistencia,motivo,
+						diagnostico,medicamentos,r);
+				r.setDetalle(detalle);
+				break;
+			}
+		}
+		
+		
 	}
-}
-
 	public List<DTConsulta> listarConsultasAsistidas(String nickname){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);

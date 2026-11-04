@@ -64,6 +64,9 @@ public class Reserva {
 	public void setConsulta(Consulta consulta) {
 		this.consulta = consulta;
 	}
+	public void setDetalle(DetalleConsulta detalle) {
+		this.detalle= detalle;
+	}
 
 	/*public Reserva() {
 	};*/

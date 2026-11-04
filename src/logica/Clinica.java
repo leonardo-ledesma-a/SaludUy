@@ -86,6 +86,9 @@ public class Clinica {
 	public float getcostoTicket() {
 		return costoTicket;
 	}; 
+	public float getcostoConsulta() {
+		return costoConsulta;
+	};
 	
 	public DTClinica getDTClinica() {
 		List<DTDiaConsultaDetallado> dias = new ArrayList<>();

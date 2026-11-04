@@ -131,5 +131,8 @@ public class Reserva {
 		}
 		
 	}
+	public DetalleConsulta getDetalleConsulta() {
+		return this.detalle;
+	}
 
 };

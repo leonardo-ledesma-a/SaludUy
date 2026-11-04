@@ -14,7 +14,7 @@ public class DetalleConsulta {
 	private Reserva reserva;
 	private List<SolicitudMedicamento> solicitudes;
 	
-	public DetalleConsulta(boolean asistencia,String motivo,String diagnostico,List<DTMedicamento> medicamentos,Reserva reserva) {
+	public DetalleConsulta(boolean asistencia, String motivo, String diagnostico, List<DTMedicamento> medicamentos, Reserva reserva) {
 		this.asistencia = asistencia;
 		this.motivo = motivo;
 		this.diagnostico = diagnostico;
@@ -28,7 +28,7 @@ public class DetalleConsulta {
 	}
 	
 	public DTDetalleConsulta getDTDetalleConsulta() {
-	    return new DTDetalleConsulta(this.asistencia,this.motivo,this.diagnostico,this.medicamentos);
+	    return new DTDetalleConsulta(this.asistencia, this.motivo, this.diagnostico, this.medicamentos);
 	}
 	
 	public boolean getAsistencia() {

@@ -3,6 +3,7 @@ package logica;
 import datatypes.DTMedicamento;
 import java.util.ArrayList;
 import java.util.List;
+import datatypes.DTDetalleConsulta;
 
 
 public class DetalleConsulta {
@@ -22,8 +23,15 @@ public class DetalleConsulta {
 		this.solicitudes= new ArrayList<>();
 	}
 	
+	public DTDetalleConsulta getDTDetalleConsulta() {
+	    return new DTDetalleConsulta(this.asistencia,this.motivo,this.diagnostico,this.medicamentos);
+	}
+	
 	public boolean getAsistencia() {
 		return asistencia;
+	}
+	public void agregarSolicitud(SolicitudMedicamento solicitud) {
+		this.solicitudes.add(solicitud);
 	}
 	
 	public String getMotivo() {
@@ -41,8 +49,9 @@ public class DetalleConsulta {
 	public Reserva getReserva() {
 		return reserva;
 	}
-	public void agregarSolicitud(SolicitudMedicamento solicitud) {
-	    solicitudes.add(solicitud);
+	public List<SolicitudMedicamento> getSolicitudes(){
+		return this.solicitudes;
 	}
+	
 	
 }

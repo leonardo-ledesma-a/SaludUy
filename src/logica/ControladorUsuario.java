@@ -10,14 +10,17 @@ import datatypes.DTBeneficioAnual;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTConsulta;
+import datatypes.DTDetalleConsulta;
 import datatypes.DTMedicamento;
 import datatypes.DTDiaConsulta;
+import datatypes.DTDetalleConsulta;
 
 import excepciones.EspecialidadEnUsoException;
 import excepciones.SinBeneficioAnualException;
 import excepciones.SinTicketsDisponiblesException;
 import excepciones.ReservaNoDetalladaException;
 import excepciones.YaExisteDetalleConsultaException;
+import excepciones.NoExisteDetalleConsultaException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -311,8 +314,23 @@ public class ControladorUsuario implements IControladorUsuario{
 				break;
 			}
 		}
-		
-		
+	}
+	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
+		HandlerUsuario husr= HandlerUsuario.getInstance();
+		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
+		for(Reserva r: paciente.getReservas()) {
+			if(r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
+				DetalleConsulta detalle= r.getDetalleConsulta();
+				if(detalle!=null) {
+					return detalle.getDTDetalleConsulta();
+				}
+				else {
+					throw new NoExisteDetalleConsultaException();
+				
+				}
+			}
+		}
+		return null;
 	}
 	public List<DTConsulta> listarConsultasAsistidas(String nickname){
 		HandlerUsuario husr = HandlerUsuario.getInstance();

@@ -59,9 +59,6 @@ public class Clinica {
 	public String getsitioWeb() {
 		return sitioWeb;
 	};
-	public float getcostoTicket() {
-		return costoTicket;
-	}; */
 	public float getcostoConsulta() {
 		return costoConsulta;
 	};
@@ -86,7 +83,9 @@ public class Clinica {
 	public void add(DiaConsulta dia) {
 		this.diasconsulta.put(dia.getNombre(), dia);
 	}
-	
+	public float getcostoTicket() {
+		return costoTicket;
+	}; 
 	
 	public DTClinica getDTClinica() {
 		List<DTDiaConsultaDetallado> dias = new ArrayList<>();

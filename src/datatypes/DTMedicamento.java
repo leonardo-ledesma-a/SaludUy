@@ -6,11 +6,13 @@ public class DTMedicamento {
 	private final String nombre; 
 	private final String posologia;
 	private final LocalDate fecha;
+	private String nombreConsulta;
 	
-	public DTMedicamento(String nombre, String posologia) {
+	public DTMedicamento(String nombre, String posologia, String nombreConsulta) {
 		this.nombre=nombre;
 		this.posologia=posologia;
 		this.fecha=LocalDate.now();
+		this.nombreConsulta=nombreConsulta;
 	}
 	public String getNombre() {
 		return this.nombre;
@@ -20,5 +22,8 @@ public class DTMedicamento {
 	}
 	public LocalDate getFecha() {
 		return this.fecha;
+	}
+	public String getNombreConsulta() {
+		return nombreConsulta;
 	}
 }

@@ -3,6 +3,9 @@ package logica;
 import datatypes.DTReserva;
 import java.time.LocalDate;
 import datatypes.DTConsulta;
+import datatypes.DTMedicamento;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Reserva {
 	private LocalDate fecha;
@@ -118,6 +121,15 @@ public class Reserva {
 	public void valorarConsulta(float calificacion) {
 		this.calificacion = calificacion;
 		consulta.valorarConsulta(calificacion);	
+	}
+	public List<DTMedicamento> obtenerMedicamentosReserva() {
+		if(detalle==null) {
+			return new ArrayList<>(); //si no tiene devuelvo arreglo vacio
+		}
+		else {
+			return detalle.getMedicamentos();
+		}
+		
 	}
 
 };

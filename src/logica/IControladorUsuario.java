@@ -2,6 +2,8 @@ package logica;
 
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.UsuarioRepetidoException;
+import excepciones.SinTicketsDisponiblesException;
+import excepciones.SinBeneficioAnualException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
@@ -10,8 +12,12 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DTConsulta;
+import datatypes.DTMedicamento;
+import datatypes.DTBeneficioAnual;
+
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.SinTicketsDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
@@ -49,7 +55,7 @@ public interface IControladorUsuario {
 				      Mes licencia, float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException;
 	
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException;
-	
+
 	void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets);
 	
 	
@@ -68,4 +74,10 @@ public interface IControladorUsuario {
 	DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta);
 	
 	void valorarConsulta(String nickname,String nombreConsulta, int calificacion);
+	
+	List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente);
+	
+	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
+	
+	void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws SinBeneficioAnualException, SinTicketsDisponiblesException;
 }

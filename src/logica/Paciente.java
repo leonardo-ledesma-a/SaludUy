@@ -8,6 +8,7 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTBeneficioAnual;
 import datatypes.DTConsulta;
+import datatypes.DTMedicamento;
 import java.util.ArrayList;
 import java.util.List;
 import excepciones.PacienteYaTieneReservaException;
@@ -20,6 +21,7 @@ public class Paciente extends Usuario{
 	
 	private Map<Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
+	private List<SolicitudMedicamento> solicitudes;
 	
 	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String cedula, String antecedentes, String contrasena, String foto) {
 		super(nickname, nombre, apellido, correo, contrasena, foto);
@@ -29,6 +31,7 @@ public class Paciente extends Usuario{
 		this.antecedentes = antecedentes;
 		this.reservas = new ArrayList<>();
 		this.beneficiosPorAnio = new HashMap<>();
+		this.solicitudes= new ArrayList<>();
 	}
 	
 
@@ -198,5 +201,36 @@ public class Paciente extends Usuario{
 		}
 	}
 	
+	public List<DTMedicamento> listarMedicamentos(){
+		List<DTMedicamento> medicamentos= new ArrayList<>();
+		for(Reserva r : reservas) {
+			List<DTMedicamento> medicamentoReserva=r.obtenerMedicamentosReserva();
+			for(DTMedicamento medicamento : medicamentoReserva) {
+				medicamentos.add(medicamento);
+			}	
+		}
+		return medicamentos;
+	}
+	public List<Reserva> getReservas() {
+		return reservas;
+	}
+	
+	public void agregarSolicitud(SolicitudMedicamento solicitud) {
+		this.solicitudes.add(solicitud);
+	}
+	public List<DTBeneficioAnual> listarBeneficiosAnualConTicketsDisponibles() { //para medicamentos
+	    List<DTBeneficioAnual> resultado = new ArrayList<>();
+
+	    for (BeneficioAnual b : beneficiosPorAnio.values()) {
+	        if (b.getCantidadTickets() > 0) {
+	            resultado.add(getDTBeneficioAnual(b.getAnio()));
+	        }
+	    }
+
+	    return resultado;
+	}
+	public BeneficioAnual obtenerBeneficioAnual(int anio) {
+	    return beneficiosPorAnio.get(anio);
+	}
 	
 }

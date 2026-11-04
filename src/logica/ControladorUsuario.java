@@ -10,9 +10,12 @@ import datatypes.DTBeneficioAnual;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTConsulta;
+import datatypes.DTMedicamento;
+import datatypes.DTDiaConsulta;
 
 import excepciones.EspecialidadEnUsoException;
-
+import excepciones.SinBeneficioAnualException;
+import excepciones.SinTicketsDisponiblesException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -276,7 +279,7 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		return paciente.listarConsultasAsistidas();
-	}
+		}
 	
 	public DTConsulta seleccionarConsultaAsistida(String nickname,String nombreConsulta){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
@@ -289,4 +292,85 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		paciente.valorarConsulta(nombreConsulta,calificacion);
 	}
-}
+	public List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente){
+		HandlerUsuario husr= HandlerUsuario.getInstance();
+		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
+		return paciente.listarMedicamentos();
+	}
+	
+	public List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente) { //para q elija si usar ben anual para el medicamento
+	    Paciente paciente = (Paciente) HandlerUsuario.getInstance().obtenerPaciente(nicknamePaciente);
+	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
+	}
+	
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega,
+			String direccion, int anioBeneficio) throws SinBeneficioAnualException , SinTicketsDisponiblesException{			
+		HandlerUsuario husr= HandlerUsuario.getInstance();
+		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
+		HandlerClinica hdci= HandlerClinica.getInstance();
+		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
+		String nombreConsulta= medicamento.getNombreConsulta();
+
+		for(Reserva r: paciente.getReservas()) {
+			if (r.getNombreConsulta().equals(nombreConsulta)) {
+			    float costo=0;
+			    if (anioBeneficio != 0) {
+			    	BeneficioAnual beneficio = paciente.obtenerBeneficioAnual(anioBeneficio);
+			        if (beneficio == null) {
+			            throw new SinBeneficioAnualException();
+			        }
+			        if (beneficio.getCantidadTickets() <= 0) {
+			            throw new SinTicketsDisponiblesException();
+			        }
+			        int cantOrdenes= beneficio.getCantidadOrdenes();
+			        int cantTickets= beneficio.getCantidadTickets();
+			        cantTickets--;
+			        paciente.editarBeneficioAnual(anioBeneficio, cantOrdenes, cantTickets);
+			    }
+				else {
+					for(DTDiaConsulta dc : hdc.getDTDiasConsulta()) {
+						DiaConsulta dcc = hdc.getDiaConsulta(dc.getNombre());
+						if(dcc.existeConsultaNombre(nombreConsulta)) {
+							String nombreClinica= dcc.getNombreClinica();
+							Clinica c = hdci.getClinica(nombreClinica);
+							costo=c.getcostoTicket();
+							break;
+						}
+						
+					}
+				}
+				SolicitudMedicamento solicitud = new SolicitudMedicamento(r, medicamento, fechaEntrega, direccion, costo, anioBeneficio);
+			    paciente.agregarSolicitud(solicitud);
+			    break;
+
+				}
+		}	
+		return;
+	}
+		
+		
+		
+	
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	}
+	
+	
+	
+	
+	
+	

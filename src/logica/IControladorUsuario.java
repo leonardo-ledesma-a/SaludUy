@@ -4,6 +4,7 @@ import excepciones.PacienteYaTieneReservaException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.SinTicketsDisponiblesException;
 import excepciones.SinBeneficioAnualException;
+import excepciones.ReservaNoDetalladaException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
@@ -79,5 +80,5 @@ public interface IControladorUsuario {
 	
 	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
 	
-	void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws SinBeneficioAnualException, SinTicketsDisponiblesException;
+	void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException;
 }

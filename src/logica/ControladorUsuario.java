@@ -16,6 +16,7 @@ import datatypes.DTDiaConsulta;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.SinBeneficioAnualException;
 import excepciones.SinTicketsDisponiblesException;
+import excepciones.ReservaNoDetalladaException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
@@ -304,7 +305,7 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 	}
 	
 	public void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega,
-			String direccion, int anioBeneficio) throws SinBeneficioAnualException , SinTicketsDisponiblesException{			
+			String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException{			
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
 		HandlerClinica hdci= HandlerClinica.getInstance();
@@ -313,6 +314,9 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 
 		for(Reserva r: paciente.getReservas()) {
 			if (r.getNombreConsulta().equals(nombreConsulta)) {
+			    if (r.getDetalleConsulta() == null) {
+			        throw new ReservaNoDetalladaException();
+			    }
 			    float costo=0;
 			    if (anioBeneficio != 0) {
 			    	BeneficioAnual beneficio = paciente.obtenerBeneficioAnual(anioBeneficio);
@@ -339,10 +343,10 @@ public void modificarContrasena(String nick, String nueva, String confirmar) thr
 						
 					}
 				}
+
 				SolicitudMedicamento solicitud = new SolicitudMedicamento(r.getDetalleConsulta(), medicamento, fechaEntrega, direccion, costo, anioBeneficio);
 			    paciente.agregarSolicitud(solicitud);
 			    break;
-
 				}
 		}	
 		return;

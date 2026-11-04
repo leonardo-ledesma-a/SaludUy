@@ -79,21 +79,21 @@ public interface IControladorUsuario {
 	
 	DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta);
 	
-	void valorarConsulta(String nickname,String nombreConsulta, int calificacion);
+	void valorarConsulta(String nickname, String nombreConsulta, int calificacion);
 	
 	List<DTConsulta> listarConsultasMedico(String nicknameMedico);
 	
 	DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta);
 	
-	void altaDetalleConsulta(DTReserva reserva,boolean asistencia, String motivo, String diagnostico, List<DTMedicamento> medicamentos) throws YaExisteDetalleConsultaException;
+	void altaDetalleConsulta(DTReserva reserva, boolean asistencia, String motivo, String diagnostico, List<DTMedicamento> medicamentos) throws YaExisteDetalleConsultaException;
 	
 	DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException;
 	
-	void recetarMedicamento(DTReserva reserva,String nombre,String posologia)throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
+	void recetarMedicamento(DTReserva reserva, String nombre, String posologia)throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
 	
 	List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente);
 	
 	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
 	
-	void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException,MedicamentoVencidoException;
+	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException,MedicamentoVencidoException;
 }

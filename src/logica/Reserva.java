@@ -126,10 +126,9 @@ public class Reserva {
 		consulta.valorarConsulta(calificacion);	
 	}
 	public List<DTMedicamento> obtenerMedicamentosReserva() {
-		if(detalle==null) {
+		if (detalle==null) {
 			return new ArrayList<>(); //si no tiene devuelvo arreglo vacio
-		}
-		else {
+		} else {
 			return detalle.getMedicamentos();
 		}
 		

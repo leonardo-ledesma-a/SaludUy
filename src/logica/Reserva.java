@@ -136,5 +136,17 @@ public class Reserva {
 	public DetalleConsulta getDetalleConsulta() {
 		return this.detalle;
 	}
+	public String getNicknamePaciente() {
+		return paciente.getNickname();
+	}
 
+	public void ingresarDetalles(boolean asistio, String motivoConsulta, String diagnostico) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void recetarMedicamento(String nombreMedicamento, String posologia) {
+		// TODO Auto-generated method stub
+		
+	}
 };

@@ -433,6 +433,25 @@ public class ControladorUsuario implements IControladorUsuario{
 		}	
 		return;
 	}
+	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean quiereRecetar, boolean asistio, String motivoConsulta, String diagnostico, 
+			String nombreMedicamento, String posologia) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Medico m = (Medico) hu.obtenerMedico(nickMedico);
+		Consulta c = m.obtenerConsulta(nombreConsulta); /* a implementar */
+		Reserva r = c.getReservaConsultaPaciente(nicknamePaciente);
+		r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
+		if (quiereRecetar) {
+			r.recetarMedicamento(nombreMedicamento, posologia);
+		}
+	}
+
+
+	@Override
+	public void altaDetallesConsulta(String nickmedico, String nombreConsulta, boolean quiereRecetar, boolean asistio,
+			String motivoConsulta, String diagnostico) {
+		// TODO Auto-generated method stub
+		
+	}
 }
 	
 	

@@ -165,7 +165,7 @@ public class Paciente extends Usuario{
 	public List<DTConsulta> listarConsultasAsistidas(){
 		List<DTConsulta> lista = new ArrayList<>();
 		DTConsulta consulta = null;
-		for(Reserva r: reservas) {
+		for (Reserva r: reservas) {
 			consulta = r.getConsultaAsistida();
 			if (consulta != null) {
 				lista.add(consulta);
@@ -178,7 +178,7 @@ public class Paciente extends Usuario{
 	public DTConsulta seleccionarConsultaAsistida(String nombreConsulta) {
 		Boolean encontre = false;
 		DTConsulta consulta = null;
-		for(Reserva r: reservas) {
+		for (Reserva r: reservas) {
 			encontre = r.buscarConsulta(nombreConsulta);
 			if (encontre) {
 				consulta = r.seleccionarConsulta();
@@ -188,9 +188,9 @@ public class Paciente extends Usuario{
 		return consulta;
 	}
 	
-	public void valorarConsulta(String nombreConsulta,float calificacion) {
+	public void valorarConsulta(String nombreConsulta, float calificacion) {
 		Boolean encontre = false;
-		for(Reserva r: reservas) {
+		for (Reserva r: reservas) {
 			encontre = r.buscarConsulta(nombreConsulta);
 			if (encontre) {
 				r.valorarConsulta(calificacion);
@@ -201,9 +201,9 @@ public class Paciente extends Usuario{
 	
 	public List<DTMedicamento> listarMedicamentos(){
 		List<DTMedicamento> medicamentos= new ArrayList<>();
-		for(Reserva r : reservas) {
+		for (Reserva r : reservas) {
 			List<DTMedicamento> medicamentoReserva=r.obtenerMedicamentosReserva();
-			for(DTMedicamento medicamento : medicamentoReserva) {
+			for (DTMedicamento medicamento : medicamentoReserva) {
 				medicamentos.add(medicamento);
 			}	
 		}

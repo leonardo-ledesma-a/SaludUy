@@ -107,4 +107,12 @@ public class Medico extends Usuario {
 	    }
 	    return false;
 	}
+	public Consulta obtenerConsulta(String nombre) {
+		for (Consulta c : consultas) {
+			if (nombre == c.getNombre()) {
+				return c;
+			}
+		}
+		return null;
+	}
 }

@@ -97,5 +97,6 @@ public interface IControladorUsuario {
 	
 	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException;
 
-	void altaDetallesConsulta(String nickmedico, String nombreConsulta, boolean quiereRecetar, boolean asistio, String motivoConsulta, String diagnostico);
+	void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio,
+			String motivoConsulta, String diagnostico);
 }

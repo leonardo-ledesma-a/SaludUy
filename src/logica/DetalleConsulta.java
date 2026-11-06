@@ -14,15 +14,11 @@ public class DetalleConsulta {
 	private Reserva reserva;
 	private List<SolicitudMedicamento> solicitudes;
 	
-	public DetalleConsulta(boolean asistencia, String motivo, String diagnostico, List<DTMedicamento> medicamentos, Reserva reserva) {
+	public DetalleConsulta(boolean asistencia, String motivo, String diagnostico, Reserva reserva) {
 		this.asistencia = asistencia;
 		this.motivo = motivo;
 		this.diagnostico = diagnostico;
-		if (medicamentos == null) {
-		    this.medicamentos = new ArrayList<>();
-		} else {
-		    this.medicamentos = medicamentos;
-		}
+		medicamentos = null;
 		this.reserva = reserva;
 		this.solicitudes= new ArrayList<>();
 	}

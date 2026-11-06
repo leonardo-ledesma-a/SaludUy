@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import java.util.Map;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -152,8 +153,16 @@ public EstadoConsulta getEstadoActual() {
 		calificacion = ((calificacion * votos) + nuevaCal)/(votos + 1);
 		votos++;
 		}
+		
 	}
 
+	public Reserva getReservaConsultaPaciente(String nicknamePaciente) {
+		for (Reserva r: reservas.values()){
+			if (r.getNicknamePaciente() == nicknamePaciente) 
+				return r;
+		}
+		return null;
+	}
 /* public boolean yaReservado(String nicknamePaciente) {
 		for (Reserva r : reservas.values()) {
 			if (nicknamePaciente.equals(r.getNickPaciente())) {

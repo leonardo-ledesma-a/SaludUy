@@ -289,44 +289,23 @@ public class ControladorUsuario implements IControladorUsuario{
  	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Paciente paciente = (Paciente) husr.obtenerPaciente(nicknamePaciente);
- 		for(DTReserva dr : paciente.obtenerReservas()) {
- 			if(dr.getNombreConsulta().equals(nombreConsulta)) {
+ 		for (DTReserva dr : paciente.obtenerReservas()) {
+ 			if (dr.getNombreConsulta().equals(nombreConsulta)) {
  				return dr;
  			}
  		}
  		return null;
  	}
-	public void altaDetalleConsulta(DTReserva reserva ,boolean asistencia, String motivo,
-		String diagnostico, List<DTMedicamento> medicamentos) throws YaExisteDetalleConsultaException{
-		HandlerUsuario husr = HandlerUsuario.getInstance();
-		Paciente pac = (Paciente) husr.obtenerPaciente(reserva.getNicknamePaciente());
-		for(Reserva r : pac.getReservas()) {
-			if(r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
-				if(r.getDetalleConsulta()!=null) {
-					throw new YaExisteDetalleConsultaException();
-				}
-				if (!asistencia) {
-				    motivo = null;
-				    diagnostico = null;
-				    medicamentos = new ArrayList<>();
-				}
-				DetalleConsulta detalle= new DetalleConsulta( asistencia,motivo,
-						diagnostico,medicamentos,r);
-				r.setDetalle(detalle);
-				break;
-			}
-		}
-	}
 	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
-		for(Reserva r: paciente.getReservas()) {
-			if(r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
+		for (Reserva r: paciente.getReservas()) {
+			if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
 				DetalleConsulta detalle= r.getDetalleConsulta();
-				if(detalle!=null) {
+				if (detalle!=null) {
 					return detalle.getDTDetalleConsulta();
-				}
-				else {
+				
+				}else {
 					throw new NoExisteDetalleConsultaException();
 				
 				}
@@ -335,20 +314,19 @@ public class ControladorUsuario implements IControladorUsuario{
 		return null;
 	}
 	
-	public void recetarMedicamento(DTReserva reserva,String nombre,String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
+	public void recetarMedicamento(DTReserva reserva, String nombre, String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(reserva.getNicknamePaciente());
-		for(Reserva r : pac.getReservas()) {
-			if(r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
-				if(r.getDetalleConsulta()!=null) {
-					if(!r.getDetalleConsulta().getAsistencia()) {
+		for (Reserva r : pac.getReservas()) {
+			if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
+				if (r.getDetalleConsulta()!=null) {
+					if (!r.getDetalleConsulta().getAsistencia()) {
 						throw new ElPacienteNoAsistioException();
 					}
-					DTMedicamento medicamento = new DTMedicamento(nombre,posologia, reserva.getNombreConsulta());
+					DTMedicamento medicamento = new DTMedicamento(nombre, posologia, reserva.getNombreConsulta());
 		            r.getDetalleConsulta().agregarMedicamento(medicamento);
-		            break;
-				}
-				else {
+		            break;        
+				}else {
 					throw new NoExisteDetalleConsultaException();
 				}
 			}
@@ -361,16 +339,16 @@ public class ControladorUsuario implements IControladorUsuario{
 		return paciente.listarConsultasAsistidas();
 		}
 	
-	public DTConsulta seleccionarConsultaAsistida(String nickname,String nombreConsulta){
+	public DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		return paciente.seleccionarConsultaAsistida(nombreConsulta);
 	}
 	
-	public void valorarConsulta(String nickname,String nombreConsulta,int calificacion){
+	public void valorarConsulta(String nickname, String nombreConsulta, int calificacion){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
-		paciente.valorarConsulta(nombreConsulta,calificacion);
+		paciente.valorarConsulta(nombreConsulta, calificacion);
 	}
 	public List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente){
 		HandlerUsuario husr= HandlerUsuario.getInstance();
@@ -383,7 +361,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
 	}
 	
-	public void solicitarMedicamentoADomicilio(String nicknamePaciente,DTMedicamento medicamento, LocalDate fechaEntrega,
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega,
 			String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException, MedicamentoVencidoException {			
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
@@ -391,7 +369,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
 		String nombreConsulta= medicamento.getNombreConsulta();
 
-		for(Reserva r: paciente.getReservas()) {
+		for (Reserva r: paciente.getReservas()) {
 			if (r.getNombreConsulta().equals(nombreConsulta)) {
 			    if (r.getDetalleConsulta() == null) {
 			        throw new ReservaNoDetalladaException();
@@ -412,11 +390,11 @@ public class ControladorUsuario implements IControladorUsuario{
 			        int cantTickets= beneficio.getCantidadTickets();
 			        cantTickets--;
 			        paciente.editarBeneficioAnual(anioBeneficio, cantOrdenes, cantTickets);
-			    }
-				else {
-					for(DTDiaConsulta dc : hdc.getDTDiasConsulta()) {
+			    
+			    }else {
+					for (DTDiaConsulta dc : hdc.getDTDiasConsulta()) {
 						DiaConsulta dcc = hdc.getDiaConsulta(dc.getNombre());
-						if(dcc.existeConsultaNombre(nombreConsulta)) {
+						if (dcc.existeConsultaNombre(nombreConsulta)) {
 							String nombreClinica= dcc.getNombreClinica();
 							Clinica c = hdci.getClinica(nombreClinica);
 							costo=c.getcostoTicket();
@@ -433,7 +411,20 @@ public class ControladorUsuario implements IControladorUsuario{
 		}	
 		return;
 	}
-}
+	@Override
+	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Medico m = (Medico) hu.obtenerMedico(nickMedico);
+		Consulta c = m.obtenerConsulta(nombreConsulta); /* a implementar */
+		Reserva r = c.getReservaConsultaPaciente(nicknamePaciente);
+		if (r.getDetalleConsulta()!=null) {
+			throw new YaExisteDetalleConsultaException();
+		}
+		else {
+		r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
+		}
+		}
+	}
 	
 	
 	

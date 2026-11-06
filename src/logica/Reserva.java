@@ -78,6 +78,7 @@ public class Reserva {
 		this.usaBeneficio = usaBeneficio; // agrego
 		this.paciente = paciente;
 		calificacion = 0;
+		detalle = null;
 	};
 
 /*	Reserva(Reserva obj) {
@@ -108,7 +109,7 @@ public class Reserva {
 	}
 	
 	public DTConsulta getConsultaAsistida() {
-		if (detalle.getAsistencia()) {
+		if (detalle != null && detalle.getAsistencia()) {
 			return seleccionarConsulta();
 		}
 		return null;

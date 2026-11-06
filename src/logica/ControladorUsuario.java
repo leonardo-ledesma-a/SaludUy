@@ -296,27 +296,6 @@ public class ControladorUsuario implements IControladorUsuario{
  		}
  		return null;
  	}
-	public void altaDetalleConsulta(DTReserva reserva , boolean asistencia, String motivo,
-		String diagnostico, List<DTMedicamento> medicamentos) throws YaExisteDetalleConsultaException{
-		HandlerUsuario husr = HandlerUsuario.getInstance();
-		Paciente pac = (Paciente) husr.obtenerPaciente(reserva.getNicknamePaciente());
-		for (Reserva r : pac.getReservas()) {
-			if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
-				if (r.getDetalleConsulta()!=null) {
-					throw new YaExisteDetalleConsultaException();
-				}
-				if (!asistencia) {
-				    motivo = null;
-				    diagnostico = null;
-				    medicamentos = new ArrayList<>();
-				}
-				DetalleConsulta detalle= new DetalleConsulta( asistencia, motivo,
-						diagnostico, medicamentos, r);
-				r.setDetalle(detalle);
-				break;
-			}
-		}
-	}
 	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
@@ -433,14 +412,19 @@ public class ControladorUsuario implements IControladorUsuario{
 		return;
 	}
 	@Override
-	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) {
+	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico m = (Medico) hu.obtenerMedico(nickMedico);
 		Consulta c = m.obtenerConsulta(nombreConsulta); /* a implementar */
 		Reserva r = c.getReservaConsultaPaciente(nicknamePaciente);
+		if (r.getDetalleConsulta()!=null) {
+			throw new YaExisteDetalleConsultaException();
+		}
+		else {
 		r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
+		}
+		}
 	}
-}
 	
 	
 	

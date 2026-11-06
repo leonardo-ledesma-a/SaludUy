@@ -85,8 +85,6 @@ public interface IControladorUsuario {
 	
 	DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta);
 	
-	void altaDetalleConsulta(DTReserva reserva, boolean asistencia, String motivo, String diagnostico, List<DTMedicamento> medicamentos) throws YaExisteDetalleConsultaException;
-	
 	DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException;
 	
 	void recetarMedicamento(DTReserva reserva, String nombre, String posologia)throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
@@ -98,5 +96,5 @@ public interface IControladorUsuario {
 	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException;
 
 	void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio,
-			String motivoConsulta, String diagnostico);
+			String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException;
 }

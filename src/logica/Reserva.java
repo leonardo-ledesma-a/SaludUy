@@ -143,7 +143,7 @@ public class Reserva {
 	public void ingresarDetalles(boolean asistio, String motivoConsulta, String diagnostico) {
 		// TODO Auto-generated method stub
 		if (detalle == null) {
-			detalle = new DetalleConsulta(asistio, motivoConsulta, diagnostico, null, this);
+			detalle = new DetalleConsulta(asistio, motivoConsulta, diagnostico, this);
 		}
 	}
 };

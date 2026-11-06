@@ -10,7 +10,7 @@ public class DetalleConsulta {
 	private boolean asistencia;
 	private String motivo;
 	private String diagnostico;
-	private List<DTMedicamento> medicamentos;
+	private List<Medicamento> medicamentos;
 	private Reserva reserva;
 	private List<SolicitudMedicamento> solicitudes;
 	
@@ -42,18 +42,18 @@ public class DetalleConsulta {
 		return diagnostico;
 	}
 	
-	public List<DTMedicamento> getMedicamentos() {
-		return medicamentos;
-	}
-	
 	public Reserva getReserva() {
 		return reserva;
 	}
 	public List<SolicitudMedicamento> getSolicitudes(){
 		return this.solicitudes;
 	}
-	public void agregarMedicamento(DTMedicamento medicamento) {
-	    this.medicamentos.add(medicamento);
+	
+	public void recetarMedicamento(String nomMedicamento, String posologia) {
+		float costo = reserva.getCostoTicket();
+		Medicamento medicamento = new Medicamento(nomMedicamento, posologia, costo, this);
+		this.medicamentos.add(medicamento);
+		
 	}
 	
 	

@@ -212,4 +212,8 @@ void rechazarConsulta(String nombreConsulta) {
 	Consulta cons = consultas.get(nombreConsulta);
 	cons.setEstadoActual(EstadoConsulta.Rechazada);
 }
+
+public float getCostoTicket() {
+	return clinica.getcostoTicket();
+}
 }

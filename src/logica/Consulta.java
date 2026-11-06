@@ -171,4 +171,8 @@ public EstadoConsulta getEstadoActual() {
 		}
 		return false;
 	} */
+
+	public float getCostoTicket() {
+		return diaConsulta.getCostoTicket();
+	}
 }

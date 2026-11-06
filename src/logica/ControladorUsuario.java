@@ -424,10 +424,23 @@ public class ControladorUsuario implements IControladorUsuario{
 		r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
 		}
 		}
+	
+	
+	@Override
+	public void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento, String posologia)
+									throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
+	
+	HandlerUsuario hu = HandlerUsuario.getInstance();
+	Medico medico = (Medico) hu.obtenerMedico(nickMedico);
+	Consulta consulta = medico.obtenerConsulta(nombreConsulta);
+	Reserva reserva= consulta.getReservaConsultaPaciente(nickPaciente);
+	DetalleConsulta detalle = reserva.getDetalleConsulta();
+	if (detalle == null) {throw NoExisteDetalleConsultaException};
+	
+	detalle.recetarMedicamento(nombreMedicamento, posologia);
+
 	}
 	
-	
-	
-	
+}
 	
 	

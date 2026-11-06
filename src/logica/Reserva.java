@@ -147,4 +147,8 @@ public class Reserva {
 			detalle = new DetalleConsulta(asistio, motivoConsulta, diagnostico, this);
 		}
 	}
+
+	public float getCostoTicket() {
+		return consulta.getCostoTicket();
+	}
 };

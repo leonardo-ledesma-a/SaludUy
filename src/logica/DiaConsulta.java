@@ -21,7 +21,6 @@ private DiaSemana dia;
 private LocalTime horaInicio;	
 private float costo;
 private String imagen;
-
 private Clinica clinica;
 private Especialidad especialidad;
 private Map<String, Consulta> consultas;

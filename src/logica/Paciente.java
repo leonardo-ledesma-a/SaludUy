@@ -18,7 +18,6 @@ public class Paciente extends Usuario{
 	private LocalDate fechaIngreso;
 	private String cedulaUsr;
 	private String antecedentes;
-	
 	private Map<Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
 	

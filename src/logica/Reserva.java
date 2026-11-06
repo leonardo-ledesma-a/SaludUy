@@ -126,14 +126,7 @@ public class Reserva {
 		this.calificacion = calificacion;
 		consulta.valorarConsulta(calificacion);	
 	}
-	public List<DTMedicamento> obtenerMedicamentosReserva() {
-		if (detalle==null) {
-			return new ArrayList<>(); //si no tiene devuelvo arreglo vacio
-		} else {
-			return detalle.getMedicamentos();
-		}
-		
-	}
+
 	public DetalleConsulta getDetalleConsulta() {
 		return this.detalle;
 	}
@@ -151,4 +144,5 @@ public class Reserva {
 	public float getCostoTicket() {
 		return consulta.getCostoTicket();
 	}
+	
 };

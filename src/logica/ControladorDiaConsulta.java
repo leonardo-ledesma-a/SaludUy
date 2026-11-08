@@ -13,6 +13,7 @@ import datatypes.DiaSemana;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
+import datatypes.DTReserva;
 
 public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	
@@ -171,6 +172,13 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		DiaConsulta dcons= hdc.getDiaConsulta(nombreDia);
 		dcons.rechazarConsulta(nombreConsulta);
+	}
+	
+	@Override
+	public List<DTReserva> listarReservasConsulta(String nombreConsulta) {
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		return hdc.listarReservasConsulta(nombreConsulta);
+		
 	}
 
 	}

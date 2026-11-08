@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
+import datatypes.DTReserva;
 import datatypes.DTConsulta;
 //import datatypes.DTConsultaMedico;
 
@@ -39,4 +40,6 @@ public interface IControladorDiaConsulta {
 	DTConsulta seleccionarConsulta(String nombreConsulta);
 	void aceptarConsulta(String nombreConsulta, String nombreDia);
 	void rechazarConsulta(String nombreConsulta, String nombreDia);
+	
+	List<DTReserva> listarReservasConsulta(String nombreConsulta);
 }

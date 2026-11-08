@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
+import datatypes.DTReserva;
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;
@@ -57,6 +58,16 @@ public class HandlerDiaConsulta {
 			resultado.addAll(dcon.getDTConsultasAceptadas());
 		}
 		return resultado;
+	}
+	
+	public List<DTReserva> listarReservasConsulta(String nombreConsulta) {
+		for (DiaConsulta d : diasConsulta.values()) {
+			Consulta consulta = d.getConsulta(nombreConsulta);
+			if (consulta != null) {
+				return consulta.getDTReservas();
+			}
+		}
+		return new ArrayList<>();
 	}
 	
 	public boolean existeNombreConsulta(String nom) {

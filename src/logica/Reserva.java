@@ -130,12 +130,12 @@ public class Reserva {
 	public DetalleConsulta getDetalleConsulta() {
 		return this.detalle;
 	}
+	
 	public String getNicknamePaciente() {
 		return paciente.getNickname();
 	}
 
 	public void ingresarDetalles(boolean asistio, String motivoConsulta, String diagnostico) {
-		// TODO Auto-generated method stub
 		if (detalle == null) {
 			detalle = new DetalleConsulta(asistio, motivoConsulta, diagnostico, this);
 		}

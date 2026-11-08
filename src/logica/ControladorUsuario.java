@@ -301,13 +301,11 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
 		for (Reserva r: paciente.getReservas()) {
 			if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
-				DetalleConsulta detalle= r.getDetalleConsulta();
-				if (detalle!=null) {
-					return detalle.getDTDetalleConsulta();
-				
-				}else {
+				DetalleConsulta detalle = r.getDetalleConsulta();
+				if (detalle != null) {
+					return detalle.getDTDetalleConsulta();				
+				} else {
 					throw new NoExisteDetalleConsultaException();
-				
 				}
 			}
 		}
@@ -415,15 +413,15 @@ public class ControladorUsuario implements IControladorUsuario{
 	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico m = (Medico) hu.obtenerMedico(nickMedico);
-		Consulta c = m.obtenerConsulta(nombreConsulta); /* a implementar */
+		Consulta c = m.obtenerConsulta(nombreConsulta);
 		Reserva r = c.getReservaConsultaPaciente(nicknamePaciente);
-		if (r.getDetalleConsulta()!=null) {
+		if (r.getDetalleConsulta() != null) {
 			throw new YaExisteDetalleConsultaException();
 		}
 		else {
-		r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
+			r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
 		}
-		}
+	}
 	
 	
 	@Override
@@ -435,7 +433,9 @@ public class ControladorUsuario implements IControladorUsuario{
 	Consulta consulta = medico.obtenerConsulta(nombreConsulta);
 	Reserva reserva= consulta.getReservaConsultaPaciente(nickPaciente);
 	DetalleConsulta detalle = reserva.getDetalleConsulta();
-	if (detalle == null) {throw NoExisteDetalleConsultaException};
+	if (detalle == null) {
+		throw new NoExisteDetalleConsultaException();
+	}
 	
 	detalle.recetarMedicamento(nombreMedicamento, posologia);
 

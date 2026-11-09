@@ -32,14 +32,13 @@ public class Medico extends Usuario {
 
 	//getters
 	
-	/*public String getNroRegistro() {return this.nroRegistro;}*/
+	public String getNroRegistro() {return this.nroRegistro;}
 	
-	/*public Mes getLicencia() {return this.licencia;}*/
+	public Mes getLicencia() {return this.licencia;}
 	
-	public float getCostoAdicional() {return this.costoAdicional;
-	}
+	public float getCostoAdicional() {return this.costoAdicional;}
 	
-	/*public String getSitioWeb() {return this.sitioWeb;}*/
+	public String getSitioWeb() {return this.sitioWeb;}
 	
 	public List<String> getEspecialidades() {
 		List<String> listaEs = new ArrayList<>();

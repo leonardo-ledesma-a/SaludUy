@@ -93,7 +93,7 @@ public EstadoConsulta getEstadoActual() {
 	public DiaConsulta getDiaConsulta() {
 		return diaConsulta;
 	}
-/*	public LocalDate getFecha() {
+	public LocalDate getFecha() {
 		return fecha;
 	}
 	public int getNumSala() {
@@ -114,7 +114,7 @@ public EstadoConsulta getEstadoActual() {
 			reservs.add(r);
 		}
 		return reservs;
-	}*/
+	}
 	/*public String getImagen() {
 		return this.imagen;
 	}
@@ -175,4 +175,10 @@ public EstadoConsulta getEstadoActual() {
 	public float getCostoTicket() {
 		return diaConsulta.getCostoTicket();
 	}
+	//En la tabla de CONSULTAS_ARCHIVADAS debemos guardar la cantidad original
+	//de números de la consulta, no solamente los disponibles.
+	public int getCantidadNumeros() { 
+	    return nroDisp + reservas.size();
+	}
+	
 }

@@ -18,7 +18,7 @@ public class DetalleConsulta {
 		this.asistencia = asistencia;
 		this.motivo = motivo;
 		this.diagnostico = diagnostico;
-		medicamentos = null;
+		medicamentos = new ArrayList<>();
 		this.reserva = reserva;
 		this.solicitudes= new ArrayList<>();
 	}

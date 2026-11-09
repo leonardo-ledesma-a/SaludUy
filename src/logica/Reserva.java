@@ -17,15 +17,15 @@ public class Reserva {
 	private DetalleConsulta detalle;
 	private float calificacion;
 
-/*	public LocalDate getFecha() {
+	public LocalDate getFecha() {
 		return this.fecha;
-	};*/
+	}
 
 	public int getNroPaciente() {
 		return this.nroPaciente;
 	}
 
-/*	public float getCosto() {
+	public float getCosto() {
 		return this.costo;
 	}
 
@@ -36,10 +36,10 @@ public class Reserva {
 	public Paciente getPaciente() {
 		return paciente;
 	}
-	
+
 	public Consulta getConsulta() {
 		return consulta;
-	}
+	} 
 
 	public void setFecha(LocalDate fecha) {
 		this.fecha = fecha;
@@ -59,7 +59,7 @@ public class Reserva {
 	
 	public void setPaciente(Paciente paciente) {
 		this.paciente = paciente;
-	}*/
+	}
 	
 	public void setConsulta(Consulta consulta) {
 		this.consulta = consulta;

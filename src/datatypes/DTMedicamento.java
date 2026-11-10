@@ -25,4 +25,7 @@ public class DTMedicamento {
 	public LocalDate getFecha() {
 		return this.fecha;
 	}
+	public int getId() {
+		return this.id;
+	}
 }

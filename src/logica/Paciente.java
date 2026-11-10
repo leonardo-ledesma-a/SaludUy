@@ -228,6 +228,9 @@ public class Paciente extends Usuario{
 	public BeneficioAnual obtenerBeneficioAnual(int anio) {
 	    return beneficiosPorAnio.get(anio);
 	}
+	public void eliminarReserva(String nombreConsulta) { //eliminamos de memoria las reservas sobre la consulta
+	    reservas.removeIf(r -> r.getNombreConsulta().equals(nombreConsulta));
+	}
 	
 	public void solicitarMedicamento(String direccion,LocalDate fecha, int id, int anioBeneficio) {
 		boolean solicitado = false;

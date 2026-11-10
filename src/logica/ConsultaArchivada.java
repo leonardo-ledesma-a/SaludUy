@@ -61,5 +61,37 @@ public class ConsultaArchivada {
 	    this.fecha_archivo = LocalDate.now(); //fecha cuando archivamos la consulta
 	    this.medico = medico;
 	}
-	
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public LocalDate getFechaConsulta() {
+		return fecha_consulta;
+	}
+
+	public LocalDate getFechaArchivo() {
+		return fecha_archivo;
+	}
+
+	public int getNumeroSala() {
+		return numero_sala;
+	}
+
+	public int getCantidadNumeros() {
+		return cantidad_numeros;
+	}
+
+	public float getCosto() {
+		return costo;
+	}
+
+	public String getNombreDiaConsulta() {
+		return nombre_Dia_consulta;
+	}
+
+	public MedicoArchivado getMedico() {
+		return medico;
+	}
+
 }

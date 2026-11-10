@@ -12,7 +12,7 @@ public class ReservaArchivadaID implements Serializable {
     private Long idPaciente;
     private Long idConsulta;
 
-    protected ReservaArchivadaID() { //constuctor vacio req por JPA
+    public ReservaArchivadaID() { //constuctor vacio req por JPA
     }
 
     public ReservaArchivadaID(Long idPaciente, Long idConsulta) { //la pk sera la COMB de ambos id

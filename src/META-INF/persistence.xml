@@ -17,23 +17,17 @@
 		<class>logica.EspecialidadesConverter</class>
 
         <properties>
-            <property name="jakarta.persistence.jdbc.driver"
-                      value="org.hsqldb.jdbc.JDBCDriver"/>
+            <property name="jakarta.persistence.jdbc.driver" value="org.hsqldb.jdbc.JDBCDriver"/>
 
-            <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:hsqldb:file:./saluduydb;shutdown=true"/>
+			<property name="jakarta.persistence.jdbc.url" value="jdbc:hsqldb:file:./saluduydb;shutdown=true"/>
 
-            <property name="jakarta.persistence.jdbc.user"
-                      value="SA"/>
+			<property name="jakarta.persistence.jdbc.user" value="SA"/>
 
-            <property name="jakarta.persistence.jdbc.password"
-                      value=""/>
+			<property name="jakarta.persistence.jdbc.password" value=""/>
 
-            <property name="eclipselink.ddl-generation"
-          			  value="none"/>
-
-            <property name="eclipselink.ddl-generation.output-mode"
-                      value="database"/>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
         </properties>
 
     </persistence-unit>

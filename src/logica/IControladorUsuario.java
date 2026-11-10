@@ -18,9 +18,12 @@ import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DTConsulta;
 import datatypes.DTMedicamento;
+import datatypes.DTConsultaArchivada;
 import datatypes.DTBeneficioAnual;
+import datatypes.DTReservaArchivada;
+import datatypes.DTReservaArchivada;
 import datatypes.DTDetalleConsulta;
-
+import excepciones.LaConsultaNoPuedeArchivarseException;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.SinTicketsDisponiblesException;
@@ -89,7 +92,7 @@ public interface IControladorUsuario {
 	
 	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
 	
-	void solicitarMedicamento(String nicknamePaciente, String direccion, LocalDate fechaEntrega, int id, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException;
+	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException;
 
 	void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio,
 			String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException;
@@ -98,10 +101,14 @@ public interface IControladorUsuario {
 	void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento,
 			String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
 
-
-
-	List<DTMedicamento> listarMedicamentos(String nickname);
 	
-	void archivarMedico(String nickMedico, String nombreConsulta);
-
+	public List<DTConsultaArchivada>  listarConsultasArchivadasMedico(String nickname);
+	
+	public List<DTConsultaArchivada> listarConsultasArchivadasPaciente(String nickname);
+	
+	void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException;
+	
+	List<DTReservaArchivada> listarReservasArchivadasConsultaMedico(String nickMedico, String nombreConsulta);
+	
+	public DTReservaArchivada obtenerReservaArchivadaPaciente(String nickPaciente, String nombreConsulta);
 }

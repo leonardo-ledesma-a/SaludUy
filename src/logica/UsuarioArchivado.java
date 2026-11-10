@@ -45,4 +45,7 @@ public class UsuarioArchivado {
 			this.nombre = nombre;
 			this.apellido = apellido;
 	}
+	public String getNickname() {
+	    return nickname;
+	}
 }

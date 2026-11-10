@@ -15,6 +15,10 @@ import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTReserva;
 import datatypes.DTMedico;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import excepciones.LaConsultaNoPuedeArchivarseException;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -105,9 +109,36 @@ public class ConsultarConsulta extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
+	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+	    String accion = request.getParameter("accion");
+	    // Otras solicitudes mantienen el comportamiento anterior
+	    if (!"archivar".equals(accion)) {
+	        doGet(request, response);
+	        return;
+	    }
+	    HttpSession session = request.getSession(false);
+	    // Debe haber un médico autenticado
+	    if (session == null|| !"medico".equals(session.getAttribute("rol"))|| session.getAttribute("nickname") == null) {
+	        response.sendError(HttpServletResponse.SC_FORBIDDEN,"Solo un médico VERIFICADO puede archivar consultas.");
+	        return;
+	    }
+	    String nickMedico = (String) session.getAttribute("nickname");
+	    String nombreConsulta = request.getParameter("nombreConsulta");
+	    if (nombreConsulta == null || nombreConsulta.isBlank()) {
+	        response.sendError(HttpServletResponse.SC_BAD_REQUEST,"Debe indicar una consulta.");
+	        return;
+	    }
+	    String nombreCodificado =URLEncoder.encode(nombreConsulta, StandardCharsets.UTF_8);
+	    try {
+	        // La lógica valida propietario, estado y fecha de la consulta
+	        icu.archivarConsulta(nickMedico, nombreConsulta);
+	        session.setAttribute("mensaje","Consulta archivada correctamente.");
+	        response.sendRedirect(request.getContextPath()+ "/perfil?nick="+ URLEncoder.encode(nickMedico, StandardCharsets.UTF_8));
+	    } catch (LaConsultaNoPuedeArchivarseException e) {
+	        session.setAttribute("errorGlobal","La consulta no puede archivarse. Debe estar aceptada "+ "y tener una fecha anterior a hoy.");
+	        response.sendRedirect(request.getContextPath()+ "/consultarConsulta?nombreConsulta=" + nombreCodificado);
+	    }
 	}
 
 }

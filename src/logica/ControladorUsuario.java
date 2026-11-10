@@ -14,6 +14,7 @@ import datatypes.DTDetalleConsulta;
 import datatypes.DTMedicamento;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDetalleConsulta;
+import datatypes.DTReservaArchivada;
 
 import excepciones.EspecialidadEnUsoException;
 import excepciones.SinBeneficioAnualException;
@@ -24,6 +25,7 @@ import excepciones.NoExisteDetalleConsultaException;
 import excepciones.MedicamentoVencidoException;
 import excepciones.ElPacienteNoAsistioException;
 
+import datatypes.DTConsultaArchivada;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.EstadoConsulta;
@@ -36,6 +38,7 @@ import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
 import excepciones.BeneficioAnualAnioPosteriorException;
+import excepciones.LaConsultaNoPuedeArchivarseException;
 
 @SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{
@@ -342,9 +345,10 @@ public class ControladorUsuario implements IControladorUsuario{
 	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
 	}
 	
-	public void solicitarMedicamento(String nicknamePaciente, String direccion, LocalDate fechaEntrega, int id, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException, MedicamentoVencidoException {			
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException {			
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
+		int  id=medicamento.getId();
 		paciente.solicitarMedicamento(direccion,fechaEntrega,id,anioBeneficio);
 	}
 	
@@ -379,13 +383,117 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	}
 	
-	public void archivarConsulta(String nickMedico, String nombreConsulta) {
+
+	public void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
 		Consulta c = medico.obtenerConsulta(nombreConsulta);
-		c.setEstadoActual(EstadoConsulta.valueOf("Archivada"));
-		c.desasociarDiaConsulta();
+		// Verificamos que la consulta pueda archivarse
+		if (c == null ||c.getEstadoActual() != EstadoConsulta.Aceptada ||!c.getFecha().isBefore(LocalDate.now())) {
+			throw new LaConsultaNoPuedeArchivarseException();
+		}
+		// Primero guardamos la consulta en HSQLDB
+		PersistenciaArchivados persistencia =new PersistenciaArchivados();
+		persistencia.guardarConsulta(c);
+		// si se guardo correct => actualizamos su estado
+    	//c.setEstadoActual(EstadoConsulta.valueOf("Archivada")); ya que las consutas no estan mas en memoria
+    	c.getDiaConsulta().eliminarConsulta(c.getNombre());
+    	medico.eliminarConsulta(c.getNombre());
+    	for (Reserva r : c.getReservas()) {
+    	    r.getPaciente().eliminarReserva(c.getNombre());
+    	}
+    	c.desasociarDiaConsulta();
 	}
+	//consultar los historiales mediante JPA, sin depender de las colecciones en memoria.
+
+	@Override
+	public List<DTConsultaArchivada> listarConsultasArchivadasMedico(String nickname) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		List<ConsultaArchivada> consultas =persistencia.obtenerConsultasArchivadasMedico(nickname);
+		List<DTConsultaArchivada> resultado = new ArrayList<>();
+		for (ConsultaArchivada c : consultas) {
+			DTConsultaArchivada dt = new DTConsultaArchivada(
+            c.getNombre(),
+            c.getFechaConsulta(),
+            c.getFechaArchivo(),
+            c.getNumeroSala(),
+            c.getCantidadNumeros(),
+            c.getCosto(),
+            c.getNombreDiaConsulta(),
+            c.getMedico().getNickname()
+			);
+			resultado.add(dt);
+		}
+		return resultado;
+	}
+	@Override
+	public List<DTConsultaArchivada> listarConsultasArchivadasPaciente(String nickname) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		List<ConsultaArchivada> consultas =
+        persistencia.obtenerConsultasArchivadasPaciente(nickname);
+		List<DTConsultaArchivada> resultado = new ArrayList<>();
+		for (ConsultaArchivada c : consultas) {
+			DTConsultaArchivada dt = new DTConsultaArchivada(
+					c.getNombre(),
+					c.getFechaConsulta(),
+					c.getFechaArchivo(),
+					c.getNumeroSala(),
+					c.getCantidadNumeros(),
+					c.getCosto(),
+					c.getNombreDiaConsulta(),
+					c.getMedico().getNickname()
+					);
+			resultado.add(dt);
+		}
+		return resultado;
+	}
+
+	public List<DTReservaArchivada> listarReservasArchivadasConsultaMedico(String nickMedico, String nombreConsulta) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		// Comprobamos que la consulta archivada pertenezca al médico.
+		boolean esPropietario = persistencia.obtenerConsultasArchivadasMedico(nickMedico).stream().anyMatch(c -> c.getNombre().equals(nombreConsulta));
+		if (!esPropietario) {
+			throw new SecurityException("El médico no tiene acceso a esta consulta archivada.");
+		}
+		List<DTReservaArchivada> resultado = new ArrayList<>();
+		for (ReservaArchivada r :persistencia.obtenerReservasArchivadasConsulta(nombreConsulta)) {
+			DTReservaArchivada dt = new DTReservaArchivada(
+					r.getPaciente().getNickname(),
+					nombreConsulta,
+					r.isUsaBeneficio(),
+					r.getNumero(),
+					r.getFechaReserva(),
+					r.getCosto(),
+					r.isAsiste(),
+					r.getMotivo(),
+					r.getDiagnostico()
+					);
+			resultado.add(dt);
+		}
+		return resultado;
+	}
+
+	@Override
+	public DTReservaArchivada obtenerReservaArchivadaPaciente(String nickPaciente, String nombreConsulta) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		ReservaArchivada r = persistencia.obtenerReservaArchivadaPaciente(nickPaciente, nombreConsulta);
+		if (r == null) {
+			return null;
+		}
+		return new DTReservaArchivada(
+				r.getPaciente().getNickname(),
+				r.getConsulta().getNombre(),
+				r.isUsaBeneficio(),
+				r.getNumero(),
+				r.getFechaReserva(),
+				r.getCosto(),
+				r.isAsiste(),
+				r.getMotivo(),
+				r.getDiagnostico()
+				);
+	}
+
+
 }
-	
+
 	

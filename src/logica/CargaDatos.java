@@ -16,6 +16,7 @@ import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioRepetidoException;
+import java.util.ArrayList;
 
 public class CargaDatos {
 	private static boolean cargados = false;
@@ -158,6 +159,8 @@ public class CargaDatos {
 	    		| SinCuposDisponiblesException | UsuarioRepetidoException  e) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
+	    // Eliminamos de memoria las consultas ya archivadas en HSQLDB.
+	    sacarConsultasYaArchivadas();
 	    cargados = true;
 	}
 	
@@ -170,4 +173,31 @@ public class CargaDatos {
 	public static void reiniciar() {
 		cargados = false;
 	}
+
+	private static void sacarConsultasYaArchivadas() {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		for (ConsultaArchivada archivada :persistencia.obtenerTodasLasConsultasArchivadas()) {
+			Medico medico = (Medico)hu.obtenerMedico(archivada.getMedico().getNickname());
+			if (medico == null) {
+				continue; //paso a a siguiente consulta archivada
+			}
+			Consulta consulta = medico.obtenerConsulta(archivada.getNombre());
+			// Si ya no está en memoria, termino
+			if (consulta == null) {
+				continue; //paso a a siguiente consulta archivada
+			}
+			// Sacamo las reservas de las colecciones de los pacientes
+			for (Reserva reserva : new ArrayList<>(consulta.getReservas())) {
+				reserva.getPaciente().eliminarReserva(consulta.getNombre());
+			}
+			// Quitamos la consulta de sus colecciones activas.
+			if (consulta.getDiaConsulta() != null) {
+				consulta.getDiaConsulta().eliminarConsulta(consulta.getNombre());
+			}
+			medico.eliminarConsulta(consulta.getNombre());
+			consulta.desasociarDiaConsulta();
+		}
+	}
+
 }

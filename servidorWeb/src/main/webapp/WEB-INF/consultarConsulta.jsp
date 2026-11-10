@@ -6,6 +6,8 @@
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="java.util.List" %>
 <%@ page import="datatypes.DTBeneficioAnual" %>
+<%@ page import="datatypes.EstadoConsulta" %>
+<%@ page import="java.time.LocalDate" %>
 
 <!doctype html>
 <html lang="es-UY">
@@ -107,6 +109,22 @@
 								<dd class="col-sm-8">$<%= String.format("%.2f", consulta.getCosto()) %></dd>
 							</dl>
 							
+							<% if (esElMedico && consulta.getEstadoActual() == EstadoConsulta.Aceptada&& consulta.getFecha() != null&& consulta.getFecha().isBefore(LocalDate.now())) { %>
+								<form id="formArchivarConsulta"
+      								action="<%= request.getContextPath() %>/consultarConsulta"
+      								method="post"
+      								class="text-center mt-4">
+    								<input type="hidden" name="accion" value="archivar">
+    								<input type="hidden" name="nombreConsulta"
+           							value="<%= consulta.getNombre() %>">
+    								<button type="button" class="btn btn-warning"
+            							data-bs-toggle="modal"
+            							data-bs-target="#modalArchivarConsulta">
+        								<i class="bi bi-archive"></i>
+        								Archivar consulta
+    								</button>
+								</form>
+								<% } %>
 							<!-- Botón de volver -->
 
 						</div>
@@ -248,6 +266,49 @@
   			</div>
 		</div>
 		<% } %>
+		
+		<% if (esElMedico&& consulta.getEstadoActual() == EstadoConsulta.Aceptada&& consulta.getFecha() != null&& consulta.getFecha().isBefore(LocalDate.now())) { %>
+			<div class="modal fade" id="modalArchivarConsulta"
+     			tabindex="-1" aria-hidden="true">
+    			<div class="modal-dialog modal-dialog-centered">
+        		<div class="modal-content">
+
+            	<div class="modal-header">
+                	<h5 class="modal-title">
+                    	<i class="bi bi-archive me-2"></i>
+                    	¿Archivar consulta?
+                	</h5>
+                	<button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            	</div>
+
+            	<div class="modal-body">
+                	¿Estás seguro de que querés archivar esta consulta?
+
+                	<p class="text-muted mt-2 mb-0">
+                    	La consulta dejará de aparecer entre las
+                    	activas y se conservará en el historial.
+                	</p>
+            	</div>
+
+            	<div class="modal-footer">
+                	<button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    	Cancelar
+                	</button>
+
+                	<button type="submit"
+                        form="formArchivarConsulta"
+                        class="btn btn-warning">
+                    	Sí, archivar
+                	</button>
+            	</div>
+
+        	</div>
+    		</div>
+	</div>
+	<% } %>
+		
 		<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 		<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>

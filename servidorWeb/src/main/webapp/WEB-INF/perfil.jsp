@@ -7,6 +7,14 @@
 <%@ page import="datatypes.DTBeneficioAnual" %>
 <%@ page import="datatypes.EstadoConsulta" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="datatypes.DTConsultaArchivada" %>
+
+<%!
+private String escaparHtml(String texto) {
+    if (texto == null) return "";
+    return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
+	}
+%>
 <%-- Llamo al servlet Perfil --%>
 <%
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
@@ -14,6 +22,7 @@ List<String> especialidades = (List<String>) request.getAttribute("especialidade
 List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
 List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
 List<DTBeneficioAnual> beneficiosAnuales = (List<DTBeneficioAnual>) request.getAttribute("beneficiosAnuales");
+List<DTConsultaArchivada> consultasArchivadas =(List<DTConsultaArchivada>) request.getAttribute("consultasArchivadas");
 String ctx = request.getContextPath();
 DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
 
@@ -193,26 +202,23 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
               <% } %>
 
-<% if (perfilDeSiMismo) { %>
-  <div class="mt-auto pt-3 w-100 d-flex justify-content-between align-items-center">
-
-    <!-- Modificar contraseña: abajo a la izquierda -->
-    <a href="<%= ctx %>/modificarContrasena"
-       class="btn btn-outline-secondary"
-       id="btn-modificar-contrasenia"
-       style="width: fit-content;">
-      <i class="fa-solid fa-key"></i> Modificar contraseña
-    </a>
-
-    <!-- Los tres botones en la misma línea -->
-    <div class="d-flex align-items-center gap-2">
-      <button type="button" class="btn btn-danger" id="btn-cancelar">Cancelar</button>
-      <button type="submit" class="btn btn-success" id="btn-confirmar">Confirmar</button>
-      <button type="button" class="btn btn-editar" id="btn-editar">Editar perfil</button>
-    </div>
-
-  </div>
-<% } %>
+			<% if (perfilDeSiMismo) { %>
+  				<div class="mt-auto pt-3 w-100 d-flex justify-content-between align-items-center">
+    				<!-- Modificar contraseña: abajo a la izquierda -->
+    				<a href="<%= ctx %>/modificarContrasena"
+      				 class="btn btn-outline-secondary"
+       				id="btn-modificar-contrasenia"
+       				style="width: fit-content;">
+      				<i class="fa-solid fa-key"></i> Modificar contraseña
+    				</a>
+    				<!-- Los tres botones en la misma línea -->
+    				<div class="d-flex align-items-center gap-2">
+      					<button type="button" class="btn btn-danger" id="btn-cancelar">Cancelar</button>
+      					<button type="submit" class="btn btn-success" id="btn-confirmar">Confirmar</button>
+      					<button type="button" class="btn btn-editar" id="btn-editar">Editar perfil</button>
+    				</div>
+  			</div>
+		<% } %>
 
             </div>
           </div>
@@ -334,9 +340,62 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     </div>
     <% } %>
 
-    <% if (perfilDeSiMismo) { %>
-      <script src="<%= ctx %>/js/modificarDatosUsuario.js"></script>
+	<% if (perfilDeSiMismo) { %>
+
+	<div class="card mt-3">
+
+    	<h2 class="card-header text-center">
+        Mis consultas archivadas
+    	</h2>
+
+    	<% if (consultasArchivadas != null&& !consultasArchivadas.isEmpty()) { %>
+        	<div class="table-responsive">
+            	<table class="table table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Consulta</th>
+                        <th>Fecha de consulta</th>
+                        <th>Fecha de archivo</th>
+                        <th>Médico</th>
+                      	<th>Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                	<% for (DTConsultaArchivada c : consultasArchivadas) { %>
+                    	<tr>
+                        	<td><%= escaparHtml(c.getNombre()) %></td>
+                        	<td><%= c.getFechaConsulta() %></td>
+                        	<td><%= c.getFechaArchivo() %></td>
+                        	<td><%= escaparHtml(c.getNicknameMedico()) %></td>
+							<td>
+    							<% if (usuario instanceof DTMedico) { %>
+        							<a href="<%= ctx %>/consultarConsultaArchivada?nombreConsulta=<%= java.net.URLEncoder.encode(c.getNombre(), "UTF-8") %>"
+           								class="text-decoration-none"
+           								title="Ver consulta archivada">
+            							<i class="bi bi-eye"></i>
+        							</a>
+    							<% } 
+    							else if (usuario instanceof DTPaciente) { %>
+        							<a href="<%= ctx %>/consultarReservaArchivada?nombreConsulta=<%= java.net.URLEncoder.encode(c.getNombre(), "UTF-8") %>"
+           								class="text-decoration-none"
+           								title="Ver mi reserva archivada">
+            							<i class="bi bi-eye"></i>
+        							</a>
+   	 							<% } %>
+							</td>
+                    	</tr>
+                	<% } %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <div class="text-secondary text-center p-3">
+            No hay consultas archivadas.
+        </div>
     <% } %>
+</div>
+
+<% } %>
 
 
   </div>

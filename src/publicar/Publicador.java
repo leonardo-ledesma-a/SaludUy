@@ -1,0 +1,268 @@
+package publicar;
+
+import jakarta.xml.ws.Endpoint;
+import jakarta.jws.WebService;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
+import jakarta.jws.soap.SOAPBinding;
+import logica.Fabrica;
+import logica.IControladorClinica;
+import logica.IControladorDiaConsulta;
+import logica.IControladorEspecialidad;
+import logica.IControladorUsuario;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import datatypes.DTBeneficioAnual;
+import datatypes.DTClinica;
+import datatypes.DTConsulta;
+import datatypes.DTDiaConsulta;
+import datatypes.DTDiaConsultaDetallado;
+import datatypes.DTPaciente;
+import datatypes.DTUsuario;
+import datatypes.DiaSemana;
+import datatypes.Mes;
+import excepciones.ClinicaRepetidaException;
+import excepciones.ConsultaRepetidaException;
+import excepciones.ContrasenaConfirmarException;
+import excepciones.DiaConsultaRepetidoException;
+import excepciones.EspecialidadEnUsoException;
+import excepciones.EspecialidadRepetidaException;
+import excepciones.FechaNoCoincideException;
+import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioContrasenaInvalidaException;
+import excepciones.UsuarioRepetidoException;
+
+
+@WebService
+@SOAPBinding(style = SOAPBinding.Style.RPC, parameterStyle = SOAPBinding.ParameterStyle.WRAPPED)
+public class Publicador {
+	private IControladorUsuario icu;
+	private IControladorDiaConsulta icdc;
+	private IControladorClinica icc;
+	private IControladorEspecialidad ice;
+	
+	private Endpoint endpoint = null;
+	
+	//Constructor que inicializa los controladores
+	public Publicador() {
+		Fabrica fabrica = Fabrica.getInstance();
+		icu = fabrica.getIControladorUsuario();
+		icdc = fabrica.getIControladorDiaConsulta();
+		icc = fabrica.getIControladorClinica();
+		ice = fabrica.getIControladorEspecialidad();
+	}
+	
+	//Operaciones para publicar
+	
+	//Método para publicar la URL que va a reponder (no hay que hardcodearlo)
+	@WebMethod(exclude = true)
+	public void publicar() {
+		endpoint = Endpoint.publish("http://localhost:9128/publicador", this);
+	}
+	
+	
+	//CONTROLADOR USUARIO
+	
+	
+	@WebMethod
+	public DTUsuario seleccionarUsuario(String nickname) {
+		return icu.seleccionarUsuario(nickname);
+	}
+	
+	@WebMethod
+	public DTPaciente[] listarPacientes() {
+		return icu.listarPacientes().toArray(new DTPaciente[0]);
+	}
+	
+	@WebMethod
+	public void editarBeneficioAnual(
+			@WebParam(name = "nicknamePaciente") String nicknamePaciente,
+			@WebParam(name = "anio") int anio,
+			@WebParam(name = "cantOrdenes") int cantOrdenes,
+			@WebParam(name = "cantTickets") int cantTickets) {
+		icu.editarBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
+	}
+	
+	@WebMethod
+	public DTBeneficioAnual[] listarBeneficioAnualesConOrdenesDisponibles(String nickname) {
+		return icu.listarBeneficioAnuales(nickname).toArray(new DTBeneficioAnual[0]);
+	}
+	
+	@WebMethod
+	public boolean altaReserva( 
+			@WebParam (name = "nicknamePaciente") String nicknamePaciente, 
+			@WebParam (name = "nombreConsulta") String nombreConsulta, 
+			@WebParam (name = "fecha") LocalDate fecha,
+			@WebParam (name = "costoReserva") float costoReserva, 
+			@WebParam (name = "anioBeneficio") int anioBeneficio) 
+					throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
+		return icu.altaReserva(nicknamePaciente, nombreConsulta, fecha, costoReserva, anioBeneficio);
+	}
+	
+	
+	@WebMethod
+	public void editarPaciente(
+			@WebParam (name = "nickname") String nickname, 
+			@WebParam (name = "nombre") String nombre, 
+			@WebParam (name = "apellido") String apellido, 
+			@WebParam (name = "fechaNacimiento") LocalDate fechaNacimiento, 
+			@WebParam (name = "fechaIngreso") LocalDate fechaIngreso, 
+			@WebParam (name = "cedula") String cedula, 
+			@WebParam (name = "antecedentes") String antecedentes, 
+			@WebParam (name = "imagen") String imagen) {
+		icu.editarPaciente(nickname, nombre, apellido, fechaNacimiento, fechaIngreso, cedula, antecedentes, imagen);
+	}
+	
+	@WebMethod
+	public void altaPaciente(
+			@WebParam (name = "nickname") String nickname, 
+			@WebParam (name = "nombre") String nombre, 
+			@WebParam (name = "apellido") String apellido, 
+			@WebParam (name = "correo") String correo, 
+			@WebParam (name = "fechaNacimiento") LocalDate fechaNacimiento, 
+			@WebParam (name = "cedula") String cedula, 
+			@WebParam (name = "fechaIngreso") LocalDate fechaIngreso, 
+			@WebParam (name = "antecedentes") String antecedentes, 
+			@WebParam (name = "contrasena") String contrasena, 
+			@WebParam (name = "foto") String foto) 
+					throws UsuarioRepetidoException  {
+		icu.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, cedula, fechaIngreso, antecedentes, contrasena, foto);
+	}
+	
+	@WebMethod
+	public void altaMedico(
+			@WebParam (name = "nickname") String nickname, 
+			@WebParam (name = "nombre") String nombre, 
+			@WebParam (name = "apellido") String apellido, 
+			@WebParam (name = "correo") String correo,
+			@WebParam (name = "registro") String registro, 
+			@WebParam (name = "licencia") Mes licencia, 
+			@WebParam (name = "costoAdicional") float costoAdicional, 
+			@WebParam (name = "web") String web, 
+			@WebParam (name = "especialidades") String[] especialidades, 
+			@WebParam (name = "contrasena") String contrasena, 
+			@WebParam (name = "foto") String foto) 
+					throws UsuarioRepetidoException {
+		List<String> esp = (especialidades == null) ? new ArrayList<>() : new ArrayList<>(Arrays.asList(especialidades));
+		icu.altaMedico(nickname, nombre, apellido, correo, registro, licencia, costoAdicional, web, esp, contrasena, foto);
+	}
+
+	
+	//------------------------------------------------------------------------------------------------------//
+	
+	
+	//CONTROLADOR DIA CONSULTA
+	
+	@WebMethod
+	public DTDiaConsulta[] listarDiasConsultas() {
+		return icdc.listarDiasConsultas().toArray(new DTDiaConsulta[0]);
+	}
+	
+	@WebMethod
+	public void altaConsulta(
+			@WebParam (name = "nombre") String nombre, 
+			@WebParam (name = "fecha") LocalDate fecha, 
+			@WebParam (name = "numSala") int numSala, 
+			@WebParam (name = "nroDisp") int nroDisp, 
+			@WebParam (name = "nickMedico") String nickMedico, 
+			@WebParam (name = "nomDiaConsulta") String nomDiaConsulta, 
+			@WebParam (name = "imagen") String imagen) 
+					throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
+		icdc.altaConsulta(nombre, fecha, numSala, nroDisp, nickMedico, nomDiaConsulta, imagen);
+	}
+	
+	@WebMethod
+	public void altaDiaConsulta(
+			@WebParam (name = "nombreDC") String nombreDC, 
+			@WebParam (name = "descripcion") String descripcion, 
+			@WebParam (name = "dia") DiaSemana dia, 
+			@WebParam (name = "horaInicio") LocalTime horaInicio, 
+			@WebParam (name = "clinica") String clinica, 
+			@WebParam (name = "especialidad") String especialidad, 
+			@WebParam (name = "imagen") String imagen) 
+					throws DiaConsultaRepetidoException {
+		icdc.altaDiaConsulta(nombreDC, descripcion, dia, horaInicio, clinica, especialidad, imagen);
+	}
+	
+	@WebMethod
+	public DTConsulta[] listarConsultasDiaConsultaAceptadasConCupo(String nombreDiaConsulta){
+		return icdc.listarConsultasDiaConsultaAceptadasConCupo(nombreDiaConsulta).toArray(new DTConsulta[0]);
+	}
+	
+	@WebMethod
+	public DTConsulta seleccionarConsulta(String nombreConsulta) {
+		return icdc.seleccionarConsulta(nombreConsulta);
+	}
+	
+	@WebMethod
+	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia) {
+		return icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
+	}
+	
+	@WebMethod
+	public DTConsulta[] listarTodasConsultasAceptada() {
+		return icdc.listarTodasConsultasAceptada().toArray(new DTConsulta[0]);
+	}
+	
+	@WebMethod
+	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(String nombreDia) {
+		return icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
+	}
+	
+	
+	//------------------------------------------------------------------------------------------------------//
+	
+	
+	//CONTROLADOR CLINICA
+	
+	@WebMethod
+	public void altaClinica(String nombreClinica, String descripcion, String direccion, float costoTicketMedicamento, float costoOrdenConsulta, String sitioWeb, String foto) throws ClinicaRepetidaException {
+		icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb, foto);
+	}
+	
+	@WebMethod
+	public String[] listarNombreClinicas(){
+		return icc.listarNombreClinicas().toArray(new String[0]);
+	}
+	
+	@WebMethod
+	public DTClinica[] listarClinicas() {
+		return icc.listarClinicas().toArray(new DTClinica[0]);
+	}
+	
+	@WebMethod
+	public DTClinica seleccionarClinica(String nombreClinica) {
+		return icc.seleccionarClinica(nombreClinica);
+	}
+	
+	
+	//------------------------------------------------------------------------------------------------------//
+	
+	
+	//CONTROLADOR ESPECIALIDAD
+	
+	@WebMethod
+	public String[] getNombreEspecialidades() {
+		return ice.getNombreEspecialidades();
+	}
+	
+	@WebMethod
+	public void crearEspecialidad(String nombre, float costo) throws EspecialidadRepetidaException {
+		ice.crearEspecialidad(nombre, costo);
+	}
+	
+	@WebMethod
+	public DTConsulta[] listarConsultasPorEspecialidad(String nombreEspecialidad) {
+		return ice.listarConsultasPorEspecialidad(nombreEspecialidad).toArray(new DTConsulta[0]);
+	}
+	
+	
+	//------------------------------------------------------------------------------------------------------//
+}

@@ -7,6 +7,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import logica.Fabrica;
 import logica.IControladorUsuario;
+import publicar.Publicador;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
 import logica.IControladorClinica;
@@ -77,6 +78,10 @@ public class Principal {
     
     
     public Principal() {
+    	
+    	//Para publicar los web services
+    	Publicador publicador = new Publicador();
+    	publicador.publicar();
 
         Fabrica f = Fabrica.getInstance();
     	ICU = f.getIControladorUsuario();

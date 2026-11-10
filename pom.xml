@@ -31,6 +31,12 @@
       <artifactId>eclipselink</artifactId>
       <version>4.0.8</version>
     </dependency>
+    <!-- Metro para los web services -->
+	<dependency>
+		<groupId>com.sun.xml.ws</groupId>
+		<artifactId>jaxws-rt</artifactId>
+		<version>4.0.5</version>
+	</dependency>
   </dependencies>
 
   <build>

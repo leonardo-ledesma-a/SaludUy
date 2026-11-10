@@ -181,4 +181,8 @@ public EstadoConsulta getEstadoActual() {
 	    return nroDisp + reservas.size();
 	}
 	
+	public void desasociarDiaConsulta() {
+		diaConsulta = null;
+	}
+	
 }

@@ -26,6 +26,7 @@ import excepciones.ElPacienteNoAsistioException;
 
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
+import datatypes.EstadoConsulta;
 import datatypes.DTBeneficioAnual;
 import datatypes.Mes;
 import excepciones.PacienteYaTieneReservaException;
@@ -422,6 +423,13 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	}
 	
+	public void archivarMedicamento(String nickMedico, String nombreConsulta) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
+		Consulta c = medico.obtenerConsulta(nombreConsulta);
+		c.setEstadoActual(EstadoConsulta.valueOf("Archivada"));
+		c.desasociarDiaConsulta();
+	}
 }
 	
 	

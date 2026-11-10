@@ -334,7 +334,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		paciente.valorarConsulta(nombreConsulta, calificacion);
 	}
-	public List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente){
+	public List<DTMedicamento> listarMedicamentos(String nicknamePaciente){
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
 		return paciente.getDTMedicamentos();

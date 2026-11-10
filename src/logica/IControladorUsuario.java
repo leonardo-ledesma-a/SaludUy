@@ -90,8 +90,6 @@ public interface IControladorUsuario {
 	
 	DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException;
 	
-	List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente);
-	
 	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
 	
 	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException;

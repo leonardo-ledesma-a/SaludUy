@@ -24,7 +24,11 @@ public class DetalleConsulta {
 	}
 	
 	public DTDetalleConsulta getDTDetalleConsulta() {
-	    return new DTDetalleConsulta(this.asistencia, this.motivo, this.diagnostico, this.medicamentos);
+		List<DTMedicamento> listaDtm = new ArrayList<>();
+		for (Medicamento medicamento: this.medicamentos) {
+			listaDtm.add(medicamento.getDTMedicamento());
+		}
+	    return new DTDetalleConsulta(this.asistencia, this.motivo, this.diagnostico, listaDtm);
 	}
 	
 	public boolean getAsistencia() {

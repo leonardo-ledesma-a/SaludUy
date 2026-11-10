@@ -175,7 +175,6 @@ public class CargaDatos {
 	}
 
 	private static void sacarConsultasYaArchivadas() {
-		System.out.println(">>> ENTRE A QUITAR CONSULTAS ARCHIVADAS");
 		PersistenciaArchivados persistencia = new PersistenciaArchivados();
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		for (ConsultaArchivada archivada :persistencia.obtenerTodasLasConsultasArchivadas()) {

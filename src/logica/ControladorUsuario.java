@@ -333,7 +333,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	public List<DTMedicamento> listarMedicamentosPaciente(String nicknamePaciente){
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
-		return paciente.listarMedicamentos();
+		return paciente.getDTMedicamentos();
 	}
 	
 	public List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente) { //para q elija si usar ben anual para el medicamento
@@ -404,7 +404,6 @@ public class ControladorUsuario implements IControladorUsuario{
 			r.ingresarDetalles(asistio, motivoConsulta, diagnostico);
 		}
 	}
-	
 	
 	@Override
 	public void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento, String posologia)

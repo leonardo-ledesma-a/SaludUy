@@ -99,4 +99,7 @@ public interface IControladorUsuario {
 
 	void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento,
 			String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
+
+
+	List<DTMedicamento> listarMedicamentos(String nickname);
 }

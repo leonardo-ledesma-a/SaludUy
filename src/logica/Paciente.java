@@ -198,16 +198,17 @@ public class Paciente extends Usuario{
 		}
 	}
 	
-	public List<DTMedicamento> listarMedicamentos(){
+	public List<DTMedicamento> getDTMedicamentos(){
 		List<DTMedicamento> medicamentos= new ArrayList<>();
 		for (Reserva r : reservas) {
-			List<DTMedicamento> medicamentoReserva=r.obtenerMedicamentosReserva();
+			List<DTMedicamento> medicamentoReserva=r.getDTMedicamentos();
 			for (DTMedicamento medicamento : medicamentoReserva) {
 				medicamentos.add(medicamento);
 			}	
 		}
 		return medicamentos;
 	}
+	
 	public List<Reserva> getReservas() {
 		return reservas;
 	}

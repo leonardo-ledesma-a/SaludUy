@@ -49,6 +49,20 @@ public class DetalleConsulta {
 		return this.solicitudes;
 	}
 	
+	public List<Medicamento> getMedicamentos(){
+		return medicamentos;
+	}
+	
+	public List<DTMedicamento> getDTMedicamentos(){
+		List<DTMedicamento> listaDTMedicamentos = new ArrayList<>();
+		for (Medicamento medicamento : this.medicamentos ) {
+			DTMedicamento dtm = medicamento.getDTMedicamento();
+			listaDTMedicamentos.add(dtm);
+		}
+		
+		return listaDTMedicamentos;
+	}
+	
 	public void recetarMedicamento(String nomMedicamento, String posologia) {
 		float costo = reserva.getCostoTicket();
 		Medicamento medicamento = new Medicamento(nomMedicamento, posologia, costo, this);

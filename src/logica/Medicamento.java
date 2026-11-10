@@ -2,6 +2,8 @@ package logica;
 
 import java.time.LocalDate;
 
+import datatypes.DTMedicamento;
+
 public class Medicamento {
 
 	private static int proximaId = 0; //valor incremental para la id
@@ -22,4 +24,16 @@ public class Medicamento {
 		this.detalleConsulta = detalleConsulta;
 	}
 	
+	DTMedicamento getDTMedicamento () {
+	DTMedicamento dtm = new DTMedicamento(this.nombre, this.posologia, this.fecha, this.costo, this.id);
+	return dtm;
+	}
+	
+	int getId() {
+		return this.id;
+	}
+	
+	DetalleConsulta getDetalleConsulta() {
+		return this.detalleConsulta;
+	}
 }

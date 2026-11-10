@@ -68,9 +68,6 @@ public class Reserva {
 		this.detalle= detalle;
 	}
 
-	/*public Reserva() {
-	};*/
-
 	public Reserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio, Paciente paciente) {
 		this.fecha = fecha;
 		this.nroPaciente = nroPaciente;
@@ -80,12 +77,6 @@ public class Reserva {
 		calificacion = 0;
 		detalle = null;
 	};
-
-/*	Reserva(Reserva obj) {
-		this.fecha = obj.fecha;
-		this.nroPaciente = obj.nroPaciente;
-		this.costo = obj.costo;
-	};*/
 
 	public DTReserva getDTReserva() {
 		DTReserva DTR = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre());
@@ -139,6 +130,14 @@ public class Reserva {
 		if (detalle == null) {
 			detalle = new DetalleConsulta(asistio, motivoConsulta, diagnostico, this);
 		}
+	}
+	
+	public List<DTMedicamento> getDTMedicamentos(){
+		List<DTMedicamento> listaDTMedicamentos = null;
+		if (this.detalle != null) {
+		listaDTMedicamentos = this.detalle.getDTMedicamentos();
+		}
+		return listaDTMedicamentos;
 	}
 
 	public float getCostoTicket() {

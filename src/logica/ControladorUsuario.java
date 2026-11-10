@@ -14,6 +14,7 @@ import datatypes.DTDetalleConsulta;
 import datatypes.DTMedicamento;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDetalleConsulta;
+import datatypes.DTReservaArchivada;
 
 import excepciones.EspecialidadEnUsoException;
 import excepciones.SinBeneficioAnualException;
@@ -344,56 +345,13 @@ public class ControladorUsuario implements IControladorUsuario{
 	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
 	}
 	
-	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega,
-			String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException, MedicamentoVencidoException {			
-		HandlerUsuario husr= HandlerUsuario.getInstance();
-		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
-		HandlerClinica hdci= HandlerClinica.getInstance();
-		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
-		String nombreConsulta= medicamento.getNombreConsulta();
-
-		for (Reserva r: paciente.getReservas()) {
-			if (r.getNombreConsulta().equals(nombreConsulta)) {
-			    if (r.getDetalleConsulta() == null) {
-			        throw new ReservaNoDetalladaException();
-			    }
-			    if (LocalDate.now().isAfter(medicamento.getFecha().plusDays(30))) { //si mas de 30 dias no se puede 
-			    	throw new MedicamentoVencidoException();
-			    }
-			    float costo=0;
-			    if (anioBeneficio != 0) {
-			    	BeneficioAnual beneficio = paciente.obtenerBeneficioAnual(anioBeneficio);
-			        if (beneficio == null) {
-			            throw new SinBeneficioAnualException();
-			        }
-			        if (beneficio.getCantidadTickets() <= 0) {
-			            throw new SinTicketsDisponiblesException();
-			        }
-			        int cantOrdenes= beneficio.getCantidadOrdenes();
-			        int cantTickets= beneficio.getCantidadTickets();
-			        cantTickets--;
-			        paciente.editarBeneficioAnual(anioBeneficio, cantOrdenes, cantTickets);
-			    
-			    }else {
-					for (DTDiaConsulta dc : hdc.getDTDiasConsulta()) {
-						DiaConsulta dcc = hdc.getDiaConsulta(dc.getNombre());
-						if (dcc.existeConsultaNombre(nombreConsulta)) {
-							String nombreClinica= dcc.getNombreClinica();
-							Clinica c = hdci.getClinica(nombreClinica);
-							costo=c.getcostoTicket();
-							break;
-						}
-						
-					}
-				}
-			    DetalleConsulta dc = r.getDetalleConsulta();
-				SolicitudMedicamento solicitud = new SolicitudMedicamento(dc, medicamento, fechaEntrega, direccion, costo, anioBeneficio);
-				dc.agregarSolicitud(solicitud);
-			    break;
-				}
-		}	
-		return;
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException {			
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
+		int  id=medicamento.getId();
+		paciente.solicitarMedicamento(direccion,fechaEntrega,id,anioBeneficio);
 	}
+	
 	@Override
 	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
@@ -468,9 +426,6 @@ public class ControladorUsuario implements IControladorUsuario{
 		}
 		return resultado;
 	}
-
-
-
 	@Override
 	public List<DTConsultaArchivada> listarConsultasArchivadasPaciente(String nickname) {
 		PersistenciaArchivados persistencia = new PersistenciaArchivados();
@@ -492,6 +447,52 @@ public class ControladorUsuario implements IControladorUsuario{
 		}
 		return resultado;
 	}
+
+	public List<DTReservaArchivada> listarReservasArchivadasConsultaMedico(String nickMedico, String nombreConsulta) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		// Comprobamos que la consulta archivada pertenezca al médico.
+		boolean esPropietario = persistencia.obtenerConsultasArchivadasMedico(nickMedico).stream().anyMatch(c -> c.getNombre().equals(nombreConsulta));
+		if (!esPropietario) {
+			throw new SecurityException("El médico no tiene acceso a esta consulta archivada.");
+		}
+		List<DTReservaArchivada> resultado = new ArrayList<>();
+		for (ReservaArchivada r :persistencia.obtenerReservasArchivadasConsulta(nombreConsulta)) {
+			DTReservaArchivada dt = new DTReservaArchivada(
+					r.getPaciente().getNickname(),
+					nombreConsulta,
+					r.isUsaBeneficio(),
+					r.getNumero(),
+					r.getFechaReserva(),
+					r.getCosto(),
+					r.isAsiste(),
+					r.getMotivo(),
+					r.getDiagnostico()
+					);
+			resultado.add(dt);
+		}
+		return resultado;
+	}
+
+	@Override
+	public DTReservaArchivada obtenerReservaArchivadaPaciente(String nickPaciente, String nombreConsulta) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		ReservaArchivada r = persistencia.obtenerReservaArchivadaPaciente(nickPaciente, nombreConsulta);
+		if (r == null) {
+			return null;
+		}
+		return new DTReservaArchivada(
+				r.getPaciente().getNickname(),
+				r.getConsulta().getNombre(),
+				r.isUsaBeneficio(),
+				r.getNumero(),
+				r.getFechaReserva(),
+				r.getCosto(),
+				r.isAsiste(),
+				r.getMotivo(),
+				r.getDiagnostico()
+				);
+	}
+
 
 }
 

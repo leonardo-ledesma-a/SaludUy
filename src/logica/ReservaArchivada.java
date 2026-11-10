@@ -78,6 +78,42 @@ public class ReservaArchivada {
 		this.motivo = motivo;
 		this.diagnostico = diagnostico;
 	}
+
+	public PacienteArchivado getPaciente() {
+	    return paciente;
+	}
+
+	public ConsultaArchivada getConsulta() {
+	    return consulta;
+	}
+
+	public boolean isUsaBeneficio() {
+	    return usaBeneficio;
+	}
+
+	public int getNumero() {
+	    return numero;
+	}
+
+	public LocalDate getFechaReserva() {
+	    return fecha_reserva;
+	}
+
+	public float getCosto() {
+	    return costo;
+	}
+
+	public boolean isAsiste() {
+	    return asiste;
+	}
+
+	public String getMotivo() {
+	    return motivo;
+	}
+
+	public String getDiagnostico() {
+	    return diagnostico;
+	}
 	
 	
 }

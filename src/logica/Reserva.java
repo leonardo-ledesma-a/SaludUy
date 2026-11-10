@@ -144,4 +144,13 @@ public class Reserva {
 		return consulta.getCostoTicket();
 	}
 	
+	public boolean solicitarMedicamento(String direccion, LocalDate fecha, int id, int anio) {
+		boolean solicitud = false;
+		if (detalle != null) {
+			solicitud = detalle.solicitarMedicamento(direccion,fecha,id,anio);
+			return solicitud;
+		}
+		return solicitud;
+	}
+	
 };

@@ -24,6 +24,8 @@ import datatypes.DTBeneficioAnual;
 import datatypes.DTConsulta;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
+import datatypes.DTConsultaArchivada;
+
 import logica.IControladorEspecialidad;
 import excepciones.EspecialidadEnUsoException;
 import datatypes.Mes;
@@ -68,6 +70,15 @@ public class Perfil extends HttpServlet {
 		if (DTUsuarioSolicitado == null) {
 		    response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
 		    return;
+		}
+		// Recuperamos el historial archivado únicamente para el perfil propio
+		if (tienenMismoNick) {
+		    List<DTConsultaArchivada> consultasArchivadas = new ArrayList<>();
+		    if (DTUsuarioSolicitado instanceof DTMedico) {consultasArchivadas =icu.listarConsultasArchivadasMedico(nickUsuarioSolicitado);
+		    } 
+		    else if (DTUsuarioSolicitado instanceof DTPaciente) {consultasArchivadas =icu.listarConsultasArchivadasPaciente(nickUsuarioSolicitado);
+		    }
+		    request.setAttribute("consultasArchivadas", consultasArchivadas);
 		}
 
 		List<DTConsulta> consultas = null;

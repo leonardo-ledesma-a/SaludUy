@@ -312,25 +312,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		return null;
 	}
 	
-	public void recetarMedicamento(DTReserva reserva, String nombre, String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
-		HandlerUsuario husr = HandlerUsuario.getInstance();
-		Paciente pac = (Paciente) husr.obtenerPaciente(reserva.getNicknamePaciente());
-		for (Reserva r : pac.getReservas()) {
-			if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
-				if (r.getDetalleConsulta()!=null) {
-					if (!r.getDetalleConsulta().getAsistencia()) {
-						throw new ElPacienteNoAsistioException();
-					}
-					DTMedicamento medicamento = new DTMedicamento(nombre, posologia, reserva.getNombreConsulta());
-		            r.getDetalleConsulta().agregarMedicamento(medicamento);
-		            break;        
-				}else {
-					throw new NoExisteDetalleConsultaException();
-				}
-			}
-		}
-	}
-	
+
 	public List<DTConsulta> listarConsultasAsistidas(String nickname){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
@@ -433,9 +415,15 @@ public class ControladorUsuario implements IControladorUsuario{
 	Consulta consulta = medico.obtenerConsulta(nombreConsulta);
 	Reserva reserva= consulta.getReservaConsultaPaciente(nickPaciente);
 	DetalleConsulta detalle = reserva.getDetalleConsulta();
+<<<<<<< Updated upstream
 	if (detalle == null) {
 		throw new NoExisteDetalleConsultaException();
 	}
+=======
+	
+	if (detalle == null) {throw new NoExisteDetalleConsultaException();}
+	if (!detalle.getAsistencia()) {throw new ElPacienteNoAsistioException();}
+>>>>>>> Stashed changes
 	
 	detalle.recetarMedicamento(nombreMedicamento, posologia);
 

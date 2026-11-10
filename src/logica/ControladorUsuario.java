@@ -415,15 +415,9 @@ public class ControladorUsuario implements IControladorUsuario{
 	Consulta consulta = medico.obtenerConsulta(nombreConsulta);
 	Reserva reserva= consulta.getReservaConsultaPaciente(nickPaciente);
 	DetalleConsulta detalle = reserva.getDetalleConsulta();
-<<<<<<< Updated upstream
-	if (detalle == null) {
-		throw new NoExisteDetalleConsultaException();
-	}
-=======
 	
 	if (detalle == null) {throw new NoExisteDetalleConsultaException();}
 	if (!detalle.getAsistencia()) {throw new ElPacienteNoAsistioException();}
->>>>>>> Stashed changes
 	
 	detalle.recetarMedicamento(nombreMedicamento, posologia);
 

@@ -100,8 +100,14 @@ public interface IControladorUsuario {
 	void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento,
 			String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;
 
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
 	List<DTMedicamento> listarMedicamentos(String nickname);
 	
 	void archivarMedico(String nickMedico, String nombreConsulta);
+=======
+>>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
 }

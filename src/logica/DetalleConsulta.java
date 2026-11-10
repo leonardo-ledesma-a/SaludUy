@@ -4,6 +4,7 @@ import datatypes.DTMedicamento;
 import java.util.ArrayList;
 import java.util.List;
 import datatypes.DTDetalleConsulta;
+import java.time.LocalDate;
 
 
 public class DetalleConsulta {
@@ -12,7 +13,6 @@ public class DetalleConsulta {
 	private String diagnostico;
 	private List<Medicamento> medicamentos;
 	private Reserva reserva;
-	private List<SolicitudMedicamento> solicitudes;
 	
 	public DetalleConsulta(boolean asistencia, String motivo, String diagnostico, Reserva reserva) {
 		this.asistencia = asistencia;
@@ -20,7 +20,6 @@ public class DetalleConsulta {
 		this.diagnostico = diagnostico;
 		medicamentos = new ArrayList<>();
 		this.reserva = reserva;
-		this.solicitudes= new ArrayList<>();
 	}
 	
 	public DTDetalleConsulta getDTDetalleConsulta() {
@@ -34,9 +33,6 @@ public class DetalleConsulta {
 	public boolean getAsistencia() {
 		return asistencia;
 	}
-	public void agregarSolicitud(SolicitudMedicamento solicitud) {
-		this.solicitudes.add(solicitud);
-	}
 	
 	public String getMotivo() {
 		return motivo;
@@ -49,10 +45,7 @@ public class DetalleConsulta {
 	public Reserva getReserva() {
 		return reserva;
 	}
-	public List<SolicitudMedicamento> getSolicitudes(){
-		return this.solicitudes;
-	}
-	
+
 	public List<Medicamento> getMedicamentos(){
 		return medicamentos;
 	}
@@ -72,6 +65,18 @@ public class DetalleConsulta {
 		Medicamento medicamento = new Medicamento(nomMedicamento, posologia, costo, this);
 		this.medicamentos.add(medicamento);
 		
+	}
+	
+	public boolean solicitarMedicamento(String direccion, LocalDate fecha, int id, int anio) {
+		boolean solicitud = false;
+		for (Medicamento m: medicamentos) {
+			solicitud = (m.getId() == id);
+			if (solicitud) {
+				m.crearSolicitud(direccion,fecha,anio);
+				return solicitud;
+			}	
+		}
+		return solicitud;
 	}
 	
 	

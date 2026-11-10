@@ -342,56 +342,12 @@ public class ControladorUsuario implements IControladorUsuario{
 	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
 	}
 	
-	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega,
-			String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException, MedicamentoVencidoException {			
-		HandlerUsuario husr= HandlerUsuario.getInstance();
-		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
-		HandlerClinica hdci= HandlerClinica.getInstance();
-		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
-		String nombreConsulta= medicamento.getNombreConsulta();
-
-		for (Reserva r: paciente.getReservas()) {
-			if (r.getNombreConsulta().equals(nombreConsulta)) {
-			    if (r.getDetalleConsulta() == null) {
-			        throw new ReservaNoDetalladaException();
-			    }
-			    if (LocalDate.now().isAfter(medicamento.getFecha().plusDays(30))) { //si mas de 30 dias no se puede 
-			    	throw new MedicamentoVencidoException();
-			    }
-			    float costo=0;
-			    if (anioBeneficio != 0) {
-			    	BeneficioAnual beneficio = paciente.obtenerBeneficioAnual(anioBeneficio);
-			        if (beneficio == null) {
-			            throw new SinBeneficioAnualException();
-			        }
-			        if (beneficio.getCantidadTickets() <= 0) {
-			            throw new SinTicketsDisponiblesException();
-			        }
-			        int cantOrdenes= beneficio.getCantidadOrdenes();
-			        int cantTickets= beneficio.getCantidadTickets();
-			        cantTickets--;
-			        paciente.editarBeneficioAnual(anioBeneficio, cantOrdenes, cantTickets);
-			    
-			    }else {
-					for (DTDiaConsulta dc : hdc.getDTDiasConsulta()) {
-						DiaConsulta dcc = hdc.getDiaConsulta(dc.getNombre());
-						if (dcc.existeConsultaNombre(nombreConsulta)) {
-							String nombreClinica= dcc.getNombreClinica();
-							Clinica c = hdci.getClinica(nombreClinica);
-							costo=c.getcostoTicket();
-							break;
-						}
-						
-					}
-				}
-			    DetalleConsulta dc = r.getDetalleConsulta();
-				SolicitudMedicamento solicitud = new SolicitudMedicamento(dc, medicamento, fechaEntrega, direccion, costo, anioBeneficio);
-				dc.agregarSolicitud(solicitud);
-			    break;
-				}
-		}	
-		return;
+	public void solicitarMedicamento(String nicknamePaciente, String direccion, LocalDate fechaEntrega, int id, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException , SinTicketsDisponiblesException, MedicamentoVencidoException {			
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
+		paciente.solicitarMedicamento(direccion,fechaEntrega,id,anioBeneficio);
 	}
+	
 	@Override
 	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();

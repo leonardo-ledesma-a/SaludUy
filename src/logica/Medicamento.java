@@ -13,6 +13,7 @@ public class Medicamento {
 	private LocalDate fecha;
 	private int id;
 	private DetalleConsulta detalleConsulta;
+	private SolicitudMedicamento solicitud;
 		
 	Medicamento(String nombre, String posologia, float costo, DetalleConsulta detalleConsulta){
 		this.nombre = nombre;
@@ -22,6 +23,7 @@ public class Medicamento {
 		this.id = proximaId;
 		proximaId++;
 		this.detalleConsulta = detalleConsulta;
+		solicitud = null;
 	}
 	
 	DTMedicamento getDTMedicamento () {
@@ -36,4 +38,11 @@ public class Medicamento {
 	DetalleConsulta getDetalleConsulta() {
 		return this.detalleConsulta;
 	}
+	
+	
+	public void crearSolicitud(String direccion,LocalDate fecha,int anio) {
+		solicitud = new SolicitudMedicamento(direccion,fecha,anio,costo,this);
+		
+	}
+	
 }

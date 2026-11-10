@@ -229,4 +229,20 @@ public class Paciente extends Usuario{
 	    return beneficiosPorAnio.get(anio);
 	}
 	
+	public void solicitarMedicamento(String direccion,LocalDate fecha, int id, int anioBeneficio) {
+		boolean solicitado = false;
+		for(Reserva r: reservas) {
+			solicitado = r.solicitarMedicamento(direccion,fecha,id,anioBeneficio);
+			if (solicitado) {
+				if(anioBeneficio != 0) {
+					beneficiosPorAnio.get(anioBeneficio).usarMedicamento();
+				}
+				break;
+			}
+		}
+	}
+	
+	
+	
+	
 }

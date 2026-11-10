@@ -423,7 +423,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	}
 	
-	public void archivarMedicamento(String nickMedico, String nombreConsulta) {
+	public void archivarConsulta(String nickMedico, String nombreConsulta) {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
 		Consulta c = medico.obtenerConsulta(nombreConsulta);

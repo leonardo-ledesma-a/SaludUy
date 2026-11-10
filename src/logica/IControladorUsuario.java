@@ -103,5 +103,5 @@ public interface IControladorUsuario {
 
 	List<DTMedicamento> listarMedicamentos(String nickname);
 	
-	void archivarConsulta(String nickMedico, String nombreConsulta);
+	void archivarMedico(String nickMedico, String nombreConsulta);
 }

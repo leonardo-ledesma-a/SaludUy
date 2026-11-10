@@ -108,10 +108,19 @@ public class Medico extends Usuario {
 	}
 	public Consulta obtenerConsulta(String nombre) {
 		for (Consulta c : consultas) {
-			if (nombre == c.getNombre()) {
+			if (nombre.equals(c.getNombre())) {
 				return c;
 			}
 		}
 		return null;
+	}
+	public void eliminarConsulta(String nombreConsulta) { //igual q en dia consulta debe quedar registrado en la base, no en memoria
+	    for(Consulta c :this.consultas) {
+	    	if(c.getNombre().equals(nombreConsulta)) {
+	    		consultas.remove(c);
+	    		break;
+	    	}
+	    }
+		
 	}
 }

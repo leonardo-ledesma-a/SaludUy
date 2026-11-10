@@ -31,8 +31,8 @@ public class PacienteArchivado extends UsuarioArchivado{
 	@Column(nullable=false)
 	private String numero_documento;
 	
-	@Column
-    private String antecedentes;
+	@Column(name = "ANTECEDENTES", length = 4000)
+	private String antecedentes;
 
     protected PacienteArchivado() {
     }

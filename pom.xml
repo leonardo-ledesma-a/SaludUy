@@ -4,6 +4,13 @@
   <artifactId>tpgr44</artifactId>
   <version>0.0.1-SNAPSHOT</version>
 	<dependencies>
+		<!-- JUnit 5 para pruebas -->
+		<dependency>
+    	<groupId>org.junit.jupiter</groupId>
+    	<artifactId>junit-jupiter</artifactId>
+    	<version>5.11.4</version>
+    	<scope>test</scope>
+		</dependency>
     	<dependency>
         	<groupId>org.hsqldb</groupId>
         	<artifactId>hsqldb</artifactId>

@@ -9,6 +9,7 @@ import excepciones.YaExisteDetalleConsultaException;
 import excepciones.NoExisteDetalleConsultaException;
 import excepciones.MedicamentoVencidoException;
 import excepciones.ElPacienteNoAsistioException;
+import excepciones.LaConsultaNoPuedeArchivarseException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
@@ -17,9 +18,11 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DTConsulta;
+import datatypes.DTConsultaArchivada;
 import datatypes.DTMedicamento;
 import datatypes.DTBeneficioAnual;
 import datatypes.DTDetalleConsulta;
+import datatypes.DTConsultaArchivada;
 
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
@@ -103,5 +106,9 @@ public interface IControladorUsuario {
 
 	List<DTMedicamento> listarMedicamentos(String nickname);
 	
-	void archivarMedico(String nickMedico, String nombreConsulta);
+	public List<DTConsultaArchivada>  listarConsultasArchivadasMedico(String nickname);
+	
+	public List<DTConsultaArchivada> listarConsultasArchivadasPaciente(String nickname);
+	
+	void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException;
 }

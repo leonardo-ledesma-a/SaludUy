@@ -215,4 +215,7 @@ void rechazarConsulta(String nombreConsulta) {
 public float getCostoTicket() {
 	return clinica.getcostoTicket();
 }
+public void eliminarConsulta(String nombreConsulta) { //para borrar la consulta de memoria y q quede en la base
+    consultas.remove(nombreConsulta);
+}
 }

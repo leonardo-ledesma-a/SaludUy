@@ -24,6 +24,7 @@ import excepciones.NoExisteDetalleConsultaException;
 import excepciones.MedicamentoVencidoException;
 import excepciones.ElPacienteNoAsistioException;
 
+import datatypes.DTConsultaArchivada;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.EstadoConsulta;
@@ -36,6 +37,7 @@ import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
 import excepciones.BeneficioAnualAnioPosteriorException;
+import excepciones.LaConsultaNoPuedeArchivarseException;
 
 @SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{
@@ -423,13 +425,74 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	}
 	
-	public void archivarConsulta(String nickMedico, String nombreConsulta) {
+
+	public void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
 		Consulta c = medico.obtenerConsulta(nombreConsulta);
-		c.setEstadoActual(EstadoConsulta.valueOf("Archivada"));
-		c.desasociarDiaConsulta();
+		// Verificamos que la consulta pueda archivarse
+		if (c == null ||c.getEstadoActual() != EstadoConsulta.Aceptada ||!c.getFecha().isBefore(LocalDate.now())) {
+			throw new LaConsultaNoPuedeArchivarseException();
+		}
+		// Primero guardamos la consulta en HSQLDB
+		PersistenciaArchivados persistencia =new PersistenciaArchivados();
+		persistencia.guardarConsulta(c);
+		// si se guardo correct => actualizamos su estado
+    	//c.setEstadoActual(EstadoConsulta.valueOf("Archivada")); ya que las consutas no estan mas en memoria
+    	c.getDiaConsulta().eliminarConsulta(c.getNombre());
+    	medico.eliminarConsulta(c.getNombre());
+    	for (Reserva r : c.getReservas()) {
+    	    r.getPaciente().eliminarReserva(c.getNombre());
+    	}
+    	c.desasociarDiaConsulta();
 	}
+	//consultar los historiales mediante JPA, sin depender de las colecciones en memoria.
+
+	@Override
+	public List<DTConsultaArchivada> listarConsultasArchivadasMedico(String nickname) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		List<ConsultaArchivada> consultas =persistencia.obtenerConsultasArchivadasMedico(nickname);
+		List<DTConsultaArchivada> resultado = new ArrayList<>();
+		for (ConsultaArchivada c : consultas) {
+			DTConsultaArchivada dt = new DTConsultaArchivada(
+            c.getNombre(),
+            c.getFechaConsulta(),
+            c.getFechaArchivo(),
+            c.getNumeroSala(),
+            c.getCantidadNumeros(),
+            c.getCosto(),
+            c.getNombreDiaConsulta(),
+            c.getMedico().getNickname()
+			);
+			resultado.add(dt);
+		}
+		return resultado;
+	}
+
+
+
+	@Override
+	public List<DTConsultaArchivada> listarConsultasArchivadasPaciente(String nickname) {
+		PersistenciaArchivados persistencia = new PersistenciaArchivados();
+		List<ConsultaArchivada> consultas =
+        persistencia.obtenerConsultasArchivadasPaciente(nickname);
+		List<DTConsultaArchivada> resultado = new ArrayList<>();
+		for (ConsultaArchivada c : consultas) {
+			DTConsultaArchivada dt = new DTConsultaArchivada(
+					c.getNombre(),
+					c.getFechaConsulta(),
+					c.getFechaArchivo(),
+					c.getNumeroSala(),
+					c.getCantidadNumeros(),
+					c.getCosto(),
+					c.getNombreDiaConsulta(),
+					c.getMedico().getNickname()
+					);
+			resultado.add(dt);
+		}
+		return resultado;
+	}
+
 }
-	
+
 	

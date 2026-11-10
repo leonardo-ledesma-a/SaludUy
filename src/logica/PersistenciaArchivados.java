@@ -34,7 +34,9 @@ public class PersistenciaArchivados {
     		ConsultaArchivada consultaArch = new ConsultaArchivada(consulta.getNombre(),consulta.getNumSala(),consulta.getCantidadNumeros(),consulta.getFecha(),consulta.getCosto(),consulta.getDiaConsulta().getNombre(),medicoArch);
     		em.persist(consultaArch);
     		// 3. Recorremos las reservas de la consulta
+    		System.out.println("Reservas a guardar: " + consulta.getReservas().size());
     		for (Reserva reserva : consulta.getReservas()) {
+    			System.out.println("Guardando reserva de: " + reserva.getPaciente().getNickname());
     			Paciente paciente = reserva.getPaciente();
     			// Buscamos si el paciente ya está archivado
     			List<PacienteArchivado> pacientes = em.createQuery("SELECT p FROM PacienteArchivado p WHERE p.nickname = :nick",PacienteArchivado.class).setParameter("nick", paciente.getNickname()).getResultList();PacienteArchivado pacienteArch;
@@ -66,6 +68,28 @@ public class PersistenciaArchivados {
         // Cerramos el gestor de persistencia
         em.close();
     }
-}
+    	
+    }
+    public List<ConsultaArchivada> obtenerConsultasArchivadasMedico(String nickname) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            return em.createQuery("SELECT c FROM ConsultaArchivada c " +"WHERE c.medico.nickname = :nick",ConsultaArchivada.class).setParameter("nick", nickname).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+    public static void cerrar() {
+        if (emf.isOpen()) {
+            emf.close();
+        }
+    }
+    public List<ConsultaArchivada> obtenerConsultasArchivadasPaciente(String nickname) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            return em.createQuery("SELECT DISTINCT r.consulta FROM ReservaArchivada r " +"WHERE r.paciente.nickname = :nick",ConsultaArchivada.class).setParameter("nick", nickname).getResultList();
+        } finally {
+            em.close();
+        }
+    }
 }
 

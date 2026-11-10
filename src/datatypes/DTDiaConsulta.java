@@ -3,13 +3,15 @@ package datatypes;
 import java.time.LocalTime;
 
 public class DTDiaConsulta {
-	private final String nombre;
-	private final String descripcion;
-	private final DiaSemana dia;
-	private final LocalTime horaInicio;
-	private final float costo;
-	private final String imagen;
-	private final String clinica;
+	private String nombre;
+	private String descripcion;
+	private DiaSemana dia;
+	private LocalTime horaInicio;
+	private float costo;
+	private String imagen;
+	private String clinica;
+	
+	public DTDiaConsulta() {}
 	
 	public DTDiaConsulta(String nombre, String descripcion, DiaSemana dia, LocalTime horaInicio, float costo, String clinica, String imagen) {
 		this.nombre = nombre;
@@ -44,5 +46,33 @@ public class DTDiaConsulta {
 	@Override
 	public String toString() {
 		return this.nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public void setDia(DiaSemana dia) {
+		this.dia = dia;
+	}
+
+	public void setHoraInicio(LocalTime horaInicio) {
+		this.horaInicio = horaInicio;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setImagen(String imagen) {
+		this.imagen = imagen;
+	}
+
+	public void setClinica(String clinica) {
+		this.clinica = clinica;
 	}
 }

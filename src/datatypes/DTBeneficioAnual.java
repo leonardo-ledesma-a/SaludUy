@@ -1,10 +1,12 @@
 package datatypes;
 
 public class DTBeneficioAnual {
-	private final int anio;
-	private final int cantidadOrdenes;
-	private final int cantidadTickets;
-	private final String nicknamePaciente;
+	private int anio;
+	private int cantidadOrdenes;
+	private int cantidadTickets;
+	private String nicknamePaciente;
+	
+	public DTBeneficioAnual() {}
 	
 	public DTBeneficioAnual(int anio, int cantOrdenes, int cantTickets, String nickPaciente) {
 		this.anio = anio;
@@ -27,5 +29,21 @@ public class DTBeneficioAnual {
 
 	public String getNicknamePaciente() {
 		return nicknamePaciente;
+	}
+	
+	public void setAnio(int anio) {
+		this.anio = anio;
+	}
+
+	public void setCantidadOrdenes(int cantidadOrdenes) {
+		this.cantidadOrdenes = cantidadOrdenes;
+	}
+
+	public void setCantidadTickets(int cantidadTickets) {
+		this.cantidadTickets = cantidadTickets;
+	}
+
+	public void setNicknamePaciente(String nicknamePaciente) {
+		this.nicknamePaciente = nicknamePaciente;
 	}
 }

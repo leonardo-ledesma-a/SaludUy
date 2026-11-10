@@ -3,11 +3,13 @@ import java.time.LocalDate;
 
 
 public class DTMedicamento {
-	private final String nombre; 
-	private final String posologia;
-	private final LocalDate fecha;
-	private final float costo;
-	private final int id;
+	private String nombre; 
+	private String posologia;
+	private LocalDate fecha;
+	private float costo;
+	private int id;
+	
+	public DTMedicamento() {}
 	
 	public DTMedicamento(String nombre, String posologia, LocalDate fecha, float costo, int id) {
 		this.nombre=nombre;
@@ -27,5 +29,28 @@ public class DTMedicamento {
 	}
 	public int getId() {
 		return this.id;
+	}
+	public float getCosto() {
+		return costo;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setPosologia(String posologia) {
+		this.posologia = posologia;
+	}
+
+	public void setFecha(LocalDate fecha) {
+		this.fecha = fecha;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setId(int id) {
+		this.id = id;
 	}
 }

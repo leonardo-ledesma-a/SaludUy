@@ -3,15 +3,15 @@ package datatypes;
 import java.time.LocalDate;
 
 public class DTReservaArchivada {
-    private final String nicknamePaciente;
-    private final String nombreConsulta;
-    private final boolean usaBeneficio;
-    private final int numero;
-    private final LocalDate fechaReserva;
-    private final float costo;
-    private final boolean asiste;
-    private final String motivo;
-    private final String diagnostico;
+    private String nicknamePaciente;
+    private String nombreConsulta;
+    private boolean usaBeneficio;
+    private int numero;
+    private LocalDate fechaReserva;
+    private float costo;
+    private boolean asiste;
+    private String motivo;
+    private String diagnostico;
     public DTReservaArchivada(String nicknamePaciente,String nombreConsulta,boolean usaBeneficio,int numero,
             LocalDate fechaReserva,float costo,boolean asiste,String motivo,String diagnostico) {
         this.nicknamePaciente = nicknamePaciente;
@@ -60,4 +60,40 @@ public class DTReservaArchivada {
     public String getDiagnostico() {
         return diagnostico;
     }
+
+	public void setNicknamePaciente(String nicknamePaciente) {
+		this.nicknamePaciente = nicknamePaciente;
+	}
+
+	public void setNombreConsulta(String nombreConsulta) {
+		this.nombreConsulta = nombreConsulta;
+	}
+
+	public void setUsaBeneficio(boolean usaBeneficio) {
+		this.usaBeneficio = usaBeneficio;
+	}
+
+	public void setNumero(int numero) {
+		this.numero = numero;
+	}
+
+	public void setFechaReserva(LocalDate fechaReserva) {
+		this.fechaReserva = fechaReserva;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setAsiste(boolean asiste) {
+		this.asiste = asiste;
+	}
+
+	public void setMotivo(String motivo) {
+		this.motivo = motivo;
+	}
+
+	public void setDiagnostico(String diagnostico) {
+		this.diagnostico = diagnostico;
+	}
 }

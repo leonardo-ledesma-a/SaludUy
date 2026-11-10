@@ -5,21 +5,23 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class DTConsulta {
-	private final String nombre;
-	private final LocalDate fecha;
-	private final int numSala;
-	private final int nroDisp;
-	private final float costo;
-	private final int nroActual;
-	private final List<DTReserva> reservas;
-	private final String nombreMedico;
-	private final String apellidoMedico;
-	private final String nicknameMedico;
-	private final EstadoConsulta estadoActual;
-	private final String nombreDia;
-	private final String nombreClinica;
-	private final String imagen;
-	private final float calificacion;
+	private String nombre;
+	private LocalDate fecha;
+	private int numSala;
+	private int nroDisp;
+	private float costo;
+	private int nroActual;
+	private List<DTReserva> reservas;
+	private String nombreMedico;
+	private String apellidoMedico;
+	private String nicknameMedico;
+	private EstadoConsulta estadoActual;
+	private String nombreDia;
+	private String nombreClinica;
+	private String imagen;
+	private float calificacion;
+	
+	public DTConsulta() {}
 	
 	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen, float calificacion) {
 		this.nombre=nombre;
@@ -39,14 +41,6 @@ public class DTConsulta {
 		this.calificacion = calificacion;
 	}
 	
-	/*public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
-		this.nombre=nombre;
-		this.fecha=fecha;
-		this.numSala=numSala;
-		this.nroDisp=nroDisp;
-		this.costo=costo;
-		this.nroActual = 0;
-	}*/
 	public int getNroActual() {
 		return nroActual;
 	}
@@ -96,5 +90,65 @@ public class DTConsulta {
 	@Override
 	public String toString() {
 		return this.nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setFecha(LocalDate fecha) {
+		this.fecha = fecha;
+	}
+
+	public void setNumSala(int numSala) {
+		this.numSala = numSala;
+	}
+
+	public void setNroDisp(int nroDisp) {
+		this.nroDisp = nroDisp;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setNroActual(int nroActual) {
+		this.nroActual = nroActual;
+	}
+
+	public void setReservas(List<DTReserva> reservas) {
+		this.reservas = reservas;
+	}
+
+	public void setNombreMedico(String nombreMedico) {
+		this.nombreMedico = nombreMedico;
+	}
+
+	public void setApellidoMedico(String apellidoMedico) {
+		this.apellidoMedico = apellidoMedico;
+	}
+
+	public void setNicknameMedico(String nicknameMedico) {
+		this.nicknameMedico = nicknameMedico;
+	}
+
+	public void setEstadoActual(EstadoConsulta estadoActual) {
+		this.estadoActual = estadoActual;
+	}
+
+	public void setNombreDia(String nombreDia) {
+		this.nombreDia = nombreDia;
+	}
+
+	public void setNombreClinica(String nombreClinica) {
+		this.nombreClinica = nombreClinica;
+	}
+
+	public void setImagen(String imagen) {
+		this.imagen = imagen;
+	}
+
+	public void setCalificacion(float calificacion) {
+		this.calificacion = calificacion;
 	}
 }

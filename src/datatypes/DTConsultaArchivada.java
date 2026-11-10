@@ -5,14 +5,16 @@ import java.time.LocalDate;
 
 public class DTConsultaArchivada { 
 
-    private final String nombre;
-    private final LocalDate fechaConsulta;
-    private final LocalDate fechaArchivo;
-    private final int numeroSala;
-    private final int cantidadNumeros;
-    private final float costo;
-    private final String nombreDiaConsulta;
-    private final String nicknameMedico;
+    private String nombre;
+    private LocalDate fechaConsulta;
+    private LocalDate fechaArchivo;
+    private int numeroSala;
+    private int cantidadNumeros;
+    private float costo;
+    private String nombreDiaConsulta;
+    private String nicknameMedico;
+    
+    public DTConsultaArchivada() {}
 
     public DTConsultaArchivada(String nombre,LocalDate fechaConsulta,LocalDate fechaArchivo,
     		int numeroSala,int cantidadNumeros,float costo,String nombreDiaConsulta,String nicknameMedico) {
@@ -62,5 +64,37 @@ public class DTConsultaArchivada {
     public String toString() {
         return nombre;
     }
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setFechaConsulta(LocalDate fechaConsulta) {
+		this.fechaConsulta = fechaConsulta;
+	}
+
+	public void setFechaArchivo(LocalDate fechaArchivo) {
+		this.fechaArchivo = fechaArchivo;
+	}
+
+	public void setNumeroSala(int numeroSala) {
+		this.numeroSala = numeroSala;
+	}
+
+	public void setCantidadNumeros(int cantidadNumeros) {
+		this.cantidadNumeros = cantidadNumeros;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setNombreDiaConsulta(String nombreDiaConsulta) {
+		this.nombreDiaConsulta = nombreDiaConsulta;
+	}
+
+	public void setNicknameMedico(String nicknameMedico) {
+		this.nicknameMedico = nicknameMedico;
+	}
 }
 

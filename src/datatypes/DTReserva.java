@@ -5,13 +5,14 @@ import java.time.format.DateTimeFormatter;
 
 public class DTReserva{
 		
-	private final LocalDate fecha;
-	private static final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-	private final int nroPaciente;
-	private final float costo;
-	private final boolean usaBeneficio;
-	private final String nicknamePaciente;
-	private final String nombreConsulta;
+	private LocalDate fecha;
+	private int nroPaciente;
+	private float costo;
+	private boolean usaBeneficio;
+	private String nicknamePaciente;
+	private String nombreConsulta;
+	
+	public DTReserva() {}
 		
 	public DTReserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio, String nicknamePaciente, String nombreConsulta) {
 	 	  this.fecha = fecha;
@@ -37,6 +38,32 @@ public class DTReserva{
 	
 	@Override
 	public String toString() {
-		return nicknamePaciente + " " + nombreConsulta + " " +  fecha.format(formato);
+		return nicknamePaciente + " " + nombreConsulta + " " +  fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 	}
+
+
+	public void setFecha(LocalDate fecha) {
+		this.fecha = fecha;
+	}
+
+	public void setNroPaciente(int nroPaciente) {
+		this.nroPaciente = nroPaciente;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setUsaBeneficio(boolean usaBeneficio) {
+		this.usaBeneficio = usaBeneficio;
+	}
+
+	public void setNicknamePaciente(String nicknamePaciente) {
+		this.nicknamePaciente = nicknamePaciente;
+	}
+
+	public void setNombreConsulta(String nombreConsulta) {
+		this.nombreConsulta = nombreConsulta;
+	}
+	
 }

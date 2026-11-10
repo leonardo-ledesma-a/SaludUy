@@ -2,21 +2,21 @@ package datatypes;
 
 	public abstract class DTUsuario {
 	
-	private final String nickname;
-	private final String nombre;
-	private final String apellido;
-	private final String correo;
-	private final String foto;
+	private String nickname;
+	private String nombre;
+	private String apellido;
+	private String correo;
+	private String foto;
 	
-	protected DTUsuario(String nickname, String nombre, String apellido, String correo, String foto){
+	public DTUsuario() {}
+	
+	public DTUsuario(String nickname, String nombre, String apellido, String correo, String foto){
 		this.nickname = nickname;
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.correo = correo;
 		this.foto = foto;
 	}
-	
-	//getters
 	
 	 public String getNickname() {return this.nickname; }
 	 
@@ -31,6 +31,26 @@ package datatypes;
 	 @Override
 	 public String toString() {
 		 return this.nickname;
+	 }
+
+	 public void setNickname(String nickname) {
+		 this.nickname = nickname;
+	 }
+
+	 public void setNombre(String nombre) {
+		 this.nombre = nombre;
+	 }
+
+	 public void setApellido(String apellido) {
+		 this.apellido = apellido;
+	 }
+
+	 public void setCorreo(String correo) {
+		 this.correo = correo;
+	 }
+
+	 public void setFoto(String foto) {
+		 this.foto = foto;
 	 }
 
 	

@@ -1,16 +1,14 @@
 package datatypes;
 
-import datatypes.DTMedicamento;
-import java.util.ArrayList;
 import java.util.List;
-import logica.Reserva;
-import logica.SolicitudMedicamento;
 
 public class DTDetalleConsulta {
-	private final boolean asistencia;
-	private final String motivo;
-	private final String diagnostico;
-	private final List<DTMedicamento> medicamentos;
+	private boolean asistencia;
+	private String motivo;
+	private String diagnostico;
+	private List<DTMedicamento> medicamentos;
+	
+	public DTDetalleConsulta() {}
 	
     public DTDetalleConsulta(boolean asistencia, String motivo,
             String diagnostico, List<DTMedicamento> medicamentos) {
@@ -20,17 +18,33 @@ public class DTDetalleConsulta {
         this.medicamentos = medicamentos;
     }
     
-    public boolean getAsistencia() {
+    public boolean isAsistencia() {
     	return this.asistencia;
     }
     public String getMotivo() {
     	return this.motivo;
     }
-    public String diagnostico() {
+    public String getDiagnostico() {
     	return this.diagnostico;
     }
     public List<DTMedicamento> getMedicamentos(){
     	return this.medicamentos;
     }
+
+	public void setAsistencia(boolean asistencia) {
+		this.asistencia = asistencia;
+	}
+
+	public void setMotivo(String motivo) {
+		this.motivo = motivo;
+	}
+
+	public void setDiagnostico(String diagnostico) {
+		this.diagnostico = diagnostico;
+	}
+
+	public void setMedicamentos(List<DTMedicamento> medicamentos) {
+		this.medicamentos = medicamentos;
+	}
 
 }

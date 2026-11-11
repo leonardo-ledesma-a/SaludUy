@@ -3,6 +3,8 @@ package datatypes;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 public class DTPaciente extends DTUsuario{
 	
 	private LocalDate fechaNacimiento;
@@ -32,10 +34,10 @@ public class DTPaciente extends DTUsuario{
 	}
 	
 	
-	//AÑADIR CONSTRUCTOR CON RESERVAS
-	
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFechaIngreso() { return fechaIngreso; }
 	
 	public String getCi() { return cedula; }

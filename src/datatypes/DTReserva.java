@@ -3,6 +3,8 @@ package datatypes;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 public class DTReserva{
 		
 	private LocalDate fecha;
@@ -24,6 +26,7 @@ public class DTReserva{
 	 }
 	 	  
 	
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFecha() { return fecha; }
 		
 	public int getNroPaciente() { return nroPaciente; }

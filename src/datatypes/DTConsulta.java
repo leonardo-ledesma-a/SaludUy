@@ -4,6 +4,8 @@ package datatypes;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 public class DTConsulta {
 	private String nombre;
 	private LocalDate fecha;
@@ -48,6 +50,7 @@ public class DTConsulta {
 	public String getNombre() {
 		return nombre;
 	}
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFecha() {
 		return fecha;
 	}

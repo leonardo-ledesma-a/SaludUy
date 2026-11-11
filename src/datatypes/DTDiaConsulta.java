@@ -2,6 +2,8 @@ package datatypes;
 
 import java.time.LocalTime;
 
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 public class DTDiaConsulta {
 	private String nombre;
 	private String descripcion;
@@ -31,6 +33,7 @@ public class DTDiaConsulta {
 	public DiaSemana getDia() {
 		return this.dia;
 	}
+	@XmlJavaTypeAdapter(LocalTimeAdapter.class)
 	public LocalTime getHoraInicio() {
 		return this.horaInicio;
 	}

@@ -72,7 +72,7 @@ public class Publicador {
 	
 	
 	@WebMethod
-	public DTUsuario seleccionarUsuario(String nickname) {
+	public DTUsuario seleccionarUsuario(@WebParam (name = "nickname") String nickname) {
 		return icu.seleccionarUsuario(nickname);
 	}
 	
@@ -91,7 +91,7 @@ public class Publicador {
 	}
 	
 	@WebMethod
-	public DTBeneficioAnual[] listarBeneficioAnualesConOrdenesDisponibles(String nickname) {
+	public DTBeneficioAnual[] listarBeneficioAnualesConOrdenesDisponibles(@WebParam (name = "nickname") String nickname) {
 		return icu.listarBeneficioAnuales(nickname).toArray(new DTBeneficioAnual[0]);
 	}
 	
@@ -99,11 +99,11 @@ public class Publicador {
 	public boolean altaReserva( 
 			@WebParam (name = "nicknamePaciente") String nicknamePaciente, 
 			@WebParam (name = "nombreConsulta") String nombreConsulta, 
-			@WebParam (name = "fecha") LocalDate fecha,
+			@WebParam (name = "fecha") String fecha,
 			@WebParam (name = "costoReserva") float costoReserva, 
 			@WebParam (name = "anioBeneficio") int anioBeneficio) 
 					throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
-		return icu.altaReserva(nicknamePaciente, nombreConsulta, fecha, costoReserva, anioBeneficio);
+		return icu.altaReserva(nicknamePaciente, nombreConsulta, LocalDate.parse(fecha), costoReserva, anioBeneficio);
 	}
 	
 	
@@ -112,12 +112,12 @@ public class Publicador {
 			@WebParam (name = "nickname") String nickname, 
 			@WebParam (name = "nombre") String nombre, 
 			@WebParam (name = "apellido") String apellido, 
-			@WebParam (name = "fechaNacimiento") LocalDate fechaNacimiento, 
-			@WebParam (name = "fechaIngreso") LocalDate fechaIngreso, 
+			@WebParam (name = "fechaNacimiento") String fechaNacimiento, 
+			@WebParam (name = "fechaIngreso") String fechaIngreso, 
 			@WebParam (name = "cedula") String cedula, 
 			@WebParam (name = "antecedentes") String antecedentes, 
 			@WebParam (name = "imagen") String imagen) {
-		icu.editarPaciente(nickname, nombre, apellido, fechaNacimiento, fechaIngreso, cedula, antecedentes, imagen);
+		icu.editarPaciente(nickname, nombre, apellido, LocalDate.parse(fechaNacimiento), LocalDate.parse(fechaIngreso), cedula, antecedentes, imagen);
 	}
 	
 	@WebMethod
@@ -126,14 +126,14 @@ public class Publicador {
 			@WebParam (name = "nombre") String nombre, 
 			@WebParam (name = "apellido") String apellido, 
 			@WebParam (name = "correo") String correo, 
-			@WebParam (name = "fechaNacimiento") LocalDate fechaNacimiento, 
+			@WebParam (name = "fechaNacimiento") String fechaNacimiento, 
 			@WebParam (name = "cedula") String cedula, 
-			@WebParam (name = "fechaIngreso") LocalDate fechaIngreso, 
+			@WebParam (name = "fechaIngreso") String fechaIngreso, 
 			@WebParam (name = "antecedentes") String antecedentes, 
 			@WebParam (name = "contrasena") String contrasena, 
 			@WebParam (name = "foto") String foto) 
 					throws UsuarioRepetidoException  {
-		icu.altaPaciente(nickname, nombre, apellido, correo, fechaNacimiento, cedula, fechaIngreso, antecedentes, contrasena, foto);
+		icu.altaPaciente(nickname, nombre, apellido, correo, LocalDate.parse(fechaNacimiento), cedula, LocalDate.parse(fechaIngreso), antecedentes, contrasena, foto);
 	}
 	
 	@WebMethod
@@ -146,7 +146,7 @@ public class Publicador {
 			@WebParam (name = "licencia") Mes licencia, 
 			@WebParam (name = "costoAdicional") float costoAdicional, 
 			@WebParam (name = "web") String web, 
-			@WebParam (name = "especialidades") String[] especialidades, 
+			@WebParam (name = "especialidades") String[] especialidades,
 			@WebParam (name = "contrasena") String contrasena, 
 			@WebParam (name = "foto") String foto) 
 					throws UsuarioRepetidoException {
@@ -168,14 +168,14 @@ public class Publicador {
 	@WebMethod
 	public void altaConsulta(
 			@WebParam (name = "nombre") String nombre, 
-			@WebParam (name = "fecha") LocalDate fecha, 
+			@WebParam (name = "fecha") String fecha, 
 			@WebParam (name = "numSala") int numSala, 
 			@WebParam (name = "nroDisp") int nroDisp, 
 			@WebParam (name = "nickMedico") String nickMedico, 
 			@WebParam (name = "nomDiaConsulta") String nomDiaConsulta, 
 			@WebParam (name = "imagen") String imagen) 
 					throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
-		icdc.altaConsulta(nombre, fecha, numSala, nroDisp, nickMedico, nomDiaConsulta, imagen);
+		icdc.altaConsulta(nombre, LocalDate.parse(fecha), numSala, nroDisp, nickMedico, nomDiaConsulta, imagen);
 	}
 	
 	@WebMethod
@@ -183,26 +183,26 @@ public class Publicador {
 			@WebParam (name = "nombreDC") String nombreDC, 
 			@WebParam (name = "descripcion") String descripcion, 
 			@WebParam (name = "dia") DiaSemana dia, 
-			@WebParam (name = "horaInicio") LocalTime horaInicio, 
+			@WebParam (name = "horaInicio") String horaInicio, 
 			@WebParam (name = "clinica") String clinica, 
 			@WebParam (name = "especialidad") String especialidad, 
 			@WebParam (name = "imagen") String imagen) 
 					throws DiaConsultaRepetidoException {
-		icdc.altaDiaConsulta(nombreDC, descripcion, dia, horaInicio, clinica, especialidad, imagen);
+		icdc.altaDiaConsulta(nombreDC, descripcion, dia, LocalTime.parse(horaInicio), clinica, especialidad, imagen);
 	}
 	
 	@WebMethod
-	public DTConsulta[] listarConsultasDiaConsultaAceptadasConCupo(String nombreDiaConsulta){
+	public DTConsulta[] listarConsultasDiaConsultaAceptadasConCupo(@WebParam (name = "nombreDiaConsulta") String nombreDiaConsulta){
 		return icdc.listarConsultasDiaConsultaAceptadasConCupo(nombreDiaConsulta).toArray(new DTConsulta[0]);
 	}
 	
 	@WebMethod
-	public DTConsulta seleccionarConsulta(String nombreConsulta) {
+	public DTConsulta seleccionarConsulta(@WebParam (name = "nombreConsulta") String nombreConsulta) {
 		return icdc.seleccionarConsulta(nombreConsulta);
 	}
 	
 	@WebMethod
-	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(String nombreDia) {
+	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoNombre(@WebParam (name = "nombreDia") String nombreDia) {
 		return icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
 	}
 	
@@ -212,7 +212,7 @@ public class Publicador {
 	}
 	
 	@WebMethod
-	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(String nombreDia) {
+	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(@WebParam (name = "nombreDia") String nombreDia) {
 		return icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 	}
 	
@@ -223,7 +223,15 @@ public class Publicador {
 	//CONTROLADOR CLINICA
 	
 	@WebMethod
-	public void altaClinica(String nombreClinica, String descripcion, String direccion, float costoTicketMedicamento, float costoOrdenConsulta, String sitioWeb, String foto) throws ClinicaRepetidaException {
+	public void altaClinica(
+			@WebParam (name = "nombreClinica") String nombreClinica, 
+			@WebParam (name = "descripcion") String descripcion, 
+			@WebParam (name = "direccion") String direccion, 
+			@WebParam (name = "costoTicketMedicamento") float costoTicketMedicamento, 
+			@WebParam (name = "costoOrdenConsulta") float costoOrdenConsulta, 
+			@WebParam (name = "sitioWeb") String sitioWeb, 
+			@WebParam (name = "foto") String foto) 
+					throws ClinicaRepetidaException {
 		icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb, foto);
 	}
 	
@@ -238,7 +246,7 @@ public class Publicador {
 	}
 	
 	@WebMethod
-	public DTClinica seleccionarClinica(String nombreClinica) {
+	public DTClinica seleccionarClinica(@WebParam (name = "nombreClinica") String nombreClinica) {
 		return icc.seleccionarClinica(nombreClinica);
 	}
 	
@@ -254,12 +262,15 @@ public class Publicador {
 	}
 	
 	@WebMethod
-	public void crearEspecialidad(String nombre, float costo) throws EspecialidadRepetidaException {
+	public void crearEspecialidad(
+			@WebParam (name = "nombre") String nombre, 
+			@WebParam (name = "costo") float costo) 
+					throws EspecialidadRepetidaException {
 		ice.crearEspecialidad(nombre, costo);
-	}
+	} 
 	
 	@WebMethod
-	public DTConsulta[] listarConsultasPorEspecialidad(String nombreEspecialidad) {
+	public DTConsulta[] listarConsultasPorEspecialidad(@WebParam (name = "nombreEspecialidad") String nombreEspecialidad) {
 		return ice.listarConsultasPorEspecialidad(nombreEspecialidad).toArray(new DTConsulta[0]);
 	}
 	

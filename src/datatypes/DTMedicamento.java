@@ -1,6 +1,8 @@
 package datatypes;
 import java.time.LocalDate;
 
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
 
 public class DTMedicamento {
 	private String nombre; 
@@ -24,6 +26,7 @@ public class DTMedicamento {
 	public String getPosologia() {
 		return this.posologia;
 	}
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFecha() {
 		return this.fecha;
 	}

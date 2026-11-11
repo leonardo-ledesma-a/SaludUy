@@ -11,11 +11,16 @@ import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
 
 import datatypes.DTBeneficioAnual;
 import datatypes.DTClinica;
@@ -64,7 +69,33 @@ public class Publicador {
 	//Método para publicar la URL que va a reponder (no hay que hardcodearlo)
 	@WebMethod(exclude = true)
 	public void publicar() {
-		endpoint = Endpoint.publish("http://localhost:9128/publicador", this);
+		String url = cargarUrl();
+	    endpoint = Endpoint.publish(url, this);
+	    System.out.println("Web Service publicado en: " + url);
+	}
+	
+	@WebMethod(exclude = true)
+	public void detener() {
+	    if (endpoint != null) endpoint.stop();
+	}
+	
+	@WebMethod(exclude = true)
+	private String cargarUrl() {
+	    String ruta = System.getProperty("user.home")
+	                + "/.saludUy/servidor.properties";
+	    Properties props = new Properties();
+	    try (InputStream in = new FileInputStream(ruta)) {
+	        props.load(in);
+	    } catch (IOException e) {
+	        throw new RuntimeException(
+	            "No se pudo leer el archivo de configuración: " + ruta, e);
+	    }
+	    String url = props.getProperty("publicador.url");
+	    if (url == null || url.isBlank()) {
+	        throw new RuntimeException(
+	            "Falta la propiedad 'publicador.url' en " + ruta);
+	    }
+	    return url.trim();
 	}
 	
 	
@@ -152,6 +183,14 @@ public class Publicador {
 					throws UsuarioRepetidoException {
 		List<String> esp = (especialidades == null) ? new ArrayList<>() : new ArrayList<>(Arrays.asList(especialidades));
 		icu.altaMedico(nickname, nombre, apellido, correo, registro, licencia, costoAdicional, web, esp, contrasena, foto);
+	}
+	
+	@WebMethod
+	public String verificarCredenciales(
+			@WebParam (name = "nickname") String nickname, 
+			@WebParam (name = "contrasena") String contrasena) 
+					throws UsuarioContrasenaInvalidaException {
+		return icu.verificarCredenciales(nickname, contrasena);
 	}
 
 	

@@ -4,10 +4,15 @@ import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTPaciente extends DTUsuario{
 	
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	private LocalDate fechaNacimiento;
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	private LocalDate fechaIngreso;
 	private String cedula;
 	private String antecedentes;
@@ -34,10 +39,8 @@ public class DTPaciente extends DTUsuario{
 	}
 	
 	
-	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFechaNacimiento() { return fechaNacimiento; }
 	
-	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFechaIngreso() { return fechaIngreso; }
 	
 	public String getCi() { return cedula; }

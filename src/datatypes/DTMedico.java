@@ -2,7 +2,10 @@ package datatypes;
 
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTMedico extends DTUsuario {
 
 	private String nroRegistro;

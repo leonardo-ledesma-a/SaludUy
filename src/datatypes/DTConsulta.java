@@ -5,9 +5,13 @@ import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTConsulta {
 	private String nombre;
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	private LocalDate fecha;
 	private int numSala;
 	private int nroDisp;
@@ -50,7 +54,6 @@ public class DTConsulta {
 	public String getNombre() {
 		return nombre;
 	}
-	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFecha() {
 		return fecha;
 	}

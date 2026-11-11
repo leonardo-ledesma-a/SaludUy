@@ -4,7 +4,10 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTDiaConsultaDetallado extends DTDiaConsulta{
 	private List<DTConsulta> consultas;
 	private String especialidad;

@@ -3,11 +3,15 @@ package datatypes;
 import java.time.LocalTime;
 
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTDiaConsulta {
 	private String nombre;
 	private String descripcion;
 	private DiaSemana dia;
+	@XmlJavaTypeAdapter(LocalTimeAdapter.class)
 	private LocalTime horaInicio;
 	private float costo;
 	private String imagen;
@@ -33,7 +37,6 @@ public class DTDiaConsulta {
 	public DiaSemana getDia() {
 		return this.dia;
 	}
-	@XmlJavaTypeAdapter(LocalTimeAdapter.class)
 	public LocalTime getHoraInicio() {
 		return this.horaInicio;
 	}

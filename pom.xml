@@ -28,7 +28,7 @@
     </dependency>
     <dependency>
       <groupId>org.eclipse.persistence</groupId>
-      <artifactId>eclipselink</artifactId>
+      <artifactId>org.eclipse.persistence.jpa</artifactId>
       <version>4.0.8</version>
     </dependency>
     <!-- Metro para los web services -->

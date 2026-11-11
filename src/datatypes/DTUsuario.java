@@ -1,6 +1,12 @@
 package datatypes;
 
-	public abstract class DTUsuario {
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlSeeAlso;
+
+@XmlSeeAlso({DTPaciente.class, DTMedico.class})
+@XmlAccessorType(XmlAccessType.FIELD)
+public abstract class DTUsuario {
 	
 	private String nickname;
 	private String nombre;
@@ -51,7 +57,5 @@ package datatypes;
 
 	 public void setFoto(String foto) {
 		 this.foto = foto;
-	 }
-
-	
+	 }	
 }

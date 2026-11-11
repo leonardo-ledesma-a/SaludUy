@@ -3,6 +3,10 @@ package datatypes;
 import java.util.List;
 import java.util.ArrayList;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTClinica{
 	private String nombre; 
 	private String descripcion;

@@ -111,4 +111,7 @@ public interface IControladorUsuario {
 	List<DTReservaArchivada> listarReservasArchivadasConsultaMedico(String nickMedico, String nombreConsulta);
 	
 	public DTReservaArchivada obtenerReservaArchivadaPaciente(String nickPaciente, String nombreConsulta);
+
+
+	void verificarCredencialesSoloPaciente(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
 }

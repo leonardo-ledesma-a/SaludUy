@@ -25,9 +25,6 @@
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
         			<form class="d-flex w-100" style="max-width: 600px;" role="search">
           			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
-          				<button type="submit" class="btn btn-default" aria-label="Buscar">
-            				<i class="bi bi-search"></i>
-         	 			</button>
         			</form>
       			</div>
       			<div class="dropdown text-end">
@@ -58,9 +55,6 @@
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
         			<form class="d-flex w-100" style="max-width: 600px;" role="search">
           			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
-          				<button type="submit" class="btn btn-default" aria-label="Buscar">
-            				<i class="bi bi-search"></i>
-         	 			</button>
         			</form>
       			</div>
       			<div class="dropdown text-end me-2">

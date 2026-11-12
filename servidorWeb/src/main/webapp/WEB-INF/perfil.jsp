@@ -408,5 +408,6 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     crossorigin="anonymous"></script>
     
   <script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
+  <script src="<%= request.getContextPath() %>/js/modificarDatosUsuario.js"></script>
 </body>
 </html>

@@ -5,18 +5,17 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-
 import jakarta.servlet.http.HttpSession;
 
-import datatypes.DTConsulta;
-import datatypes.DTDiaConsulta;
-import datatypes.DTBeneficioAnual;
-import excepciones.PacienteYaTieneReservaException;
-import excepciones.SinCuposDisponiblesException;
-import logica.Fabrica;
-import logica.IControladorDiaConsulta;
-import logica.IControladorUsuario;
+import servicios.DtBeneficioAnual;
+import servicios.DtConsulta;
+import servicios.DtDiaConsulta;
+import servicios.PacienteYaTieneReservaException_Exception;
+import servicios.SinCuposDisponiblesException_Exception;
+
+import java.io.IOException;
+
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Comparator;
@@ -40,6 +39,7 @@ public class AltaReserva extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession sesion = request.getSession(false);
+		servicios.Publicador port = config.ClienteWS.getPort();
 		String nickPaciente = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
 		
 		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
@@ -48,13 +48,11 @@ public class AltaReserva extends HttpServlet {
 			return;
 		}
 		
-		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
-		List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
+		List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+		lista.sort(Comparator.comparing(DtDiaConsulta::getDia)); //Los ordeno en orden semanal
 		request.setAttribute("diasDeConsulta", lista);
-		lista.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
 		
-		IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
-		List<DTBeneficioAnual> beneficios = icu.listarBeneficioAnualesConOrdenesDisponibles(nickPaciente);
+		List<DtBeneficioAnual> beneficios = port.listarBeneficioAnualesConOrdenesDisponibles(nickPaciente).getItem();
 		request.setAttribute("beneficios", beneficios);
 		
 		//ME FIJO SI SE SELECCIONA EL BENEFICIO
@@ -67,7 +65,7 @@ public class AltaReserva extends HttpServlet {
 		String dia = request.getParameter("nombreDia");
 		if (dia != null && !dia.isEmpty()) {
 			request.setAttribute("diaElegido", dia);
-			request.setAttribute("consultas", icdc.listarConsultasDiaConsultaAceptadasConCupo(dia));
+			request.setAttribute("consultas", port.listarConsultasDiaConsultaAceptadasConCupo(dia).getItem());
 		}
 		
 		//ME FIJO SI SE SELECCIONA CONSULTA
@@ -83,33 +81,30 @@ public class AltaReserva extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
-		IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
-		IControladorDiaConsulta icdc = Fabrica.getInstance().getIControladorDiaConsulta();
+		servicios.Publicador port = config.ClienteWS.getPort();
 		HttpSession sesion = request.getSession(false);
 		String nomConsulta = request.getParameter("consulta");
-		DTConsulta consulta = icdc.seleccionarConsulta(nomConsulta);
-		LocalDate fecha = consulta.getFecha();
+		DtConsulta consulta = port.seleccionarConsulta(nomConsulta);
+		LocalDate fecha = LocalDate.parse(consulta.getFecha());
 		float costo = consulta.getCosto();
 		String nickname = (String) sesion.getAttribute("nickname");
 		String beneficioParam = request.getParameter("beneficio");
-		int anio = (beneficioParam == null || beneficioParam.isBlank())
-		        ? 0
-		        : Integer.parseInt(beneficioParam);
+		int anio = (beneficioParam == null || beneficioParam.isBlank()) ? 0 : Integer.parseInt(beneficioParam);
 		try {
-			icu.altaReserva(nickname, nomConsulta, fecha, costo,anio);
+			port.altaReserva(nickname, nomConsulta, fecha.toString(), costo, anio);
 			sesion.setAttribute("mensaje", "Reserva realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 
-		catch (PacienteYaTieneReservaException | SinCuposDisponiblesException e){
+		catch (PacienteYaTieneReservaException_Exception | SinCuposDisponiblesException_Exception e){
 			//CARGO LOS CAMPOS DE NUEVO
 			request.setAttribute("error", e.getMessage());
-			request.setAttribute("diasDeConsulta", icdc.listarDiasConsultas());
+			request.setAttribute("diasDeConsulta", port.listarDiasConsultas().getItem());
 			String dia = request.getParameter("dia");
 			request.setAttribute("diaElegido", dia);
 			request.setAttribute("consultaElegida", nomConsulta);
-			request.setAttribute("consultas", icdc.listarConsultasDiaConsultaAceptadasConCupo(dia));
+			request.setAttribute("consultas", port.listarConsultasDiaConsultaAceptadasConCupo(nomConsulta).getItem());
 			request.setAttribute("beneficioElegido", beneficioParam);
-			request.setAttribute("beneficios", icu.listarBeneficioAnualesConOrdenesDisponibles(nickname));
+			request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem());
 			request.getRequestDispatcher("WEB-INF/altaReserva.jsp").forward(request, response);
 		}
 		

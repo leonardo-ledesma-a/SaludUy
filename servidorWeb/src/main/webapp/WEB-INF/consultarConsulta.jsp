@@ -78,11 +78,7 @@
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
 								<!-- ESTO ES PARA LA VENTANA QUE APARECE ARRIBA -->
-    							<button type="button"
-            					class="btn btn-default"
-            					data-bs-toggle="modal" data-bs-target="#modalBeneficios">
-       							 Reservar
-						    	</button>
+    							<button type="button" class="btn btn-default" data-bs-toggle="modal" data-bs-target="#modalBeneficios">Reservar</button>
 							<% } %>
 							</div>
 						</div>

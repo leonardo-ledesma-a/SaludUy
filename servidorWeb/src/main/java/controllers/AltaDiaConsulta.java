@@ -9,17 +9,16 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
+import servicios.DiaConsultaRepetidoException_Exception;
+import servicios.DiaSemana;
+
 import java.io.File;
 import java.io.IOException;
 
-import excepciones.DiaConsultaRepetidoException;
-import logica.IControladorDiaConsulta;
-import logica.Fabrica;
-import datatypes.DiaSemana;
-import java.time.LocalTime;
-import logica.IControladorClinica;
 import java.util.List;
-import logica.IControladorEspecialidad;
+import java.time.LocalTime;
+
+
 /**
  * Servlet implementation class altaDiaConsulta
  */
@@ -42,11 +41,10 @@ public class AltaDiaConsulta extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		Fabrica fab = Fabrica.getInstance();
-		IControladorClinica icc = fab.getIControladorClinica();
-		List<String> listaClinicas = icc.listarNombreClinicas();
-		IControladorEspecialidad ice = fab.getIControladorEspecialidad();
-		String[] listaEspecialidad = ice.getNombreEspecialidades();
+		servicios.Publicador port = config.ClienteWS.getPort();
+		List<String> listaClinicas = port.listarNombreClinicas().getItem();
+		//IControladorEspecialidad ice = fab.getIControladorEspecialidad();
+		String[] listaEspecialidad = port.getNombreEspecialidades().getItem().toArray(new String[0]);
 		request.setAttribute("clinicas", listaClinicas);
 		request.setAttribute("especialidades", listaEspecialidad);
 		request.getRequestDispatcher("WEB-INF/altaDiaConsulta.jsp").forward(request, response);
@@ -57,11 +55,12 @@ public class AltaDiaConsulta extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		servicios.Publicador port = config.ClienteWS.getPort();
 		String nombre = request.getParameter("nombre").trim();
 		String desc = request.getParameter("descripcion");
 		String hora = request.getParameter("horaInicio");
 		LocalTime horaIni = LocalTime.parse(hora);
-		DiaSemana dia = DiaSemana.valueOf(request.getParameter("diaSemana"));
+		DiaSemana dia = DiaSemana.fromValue(request.getParameter("diaSemana"));
 		String c = request.getParameter("clinica");
 		String esp = request.getParameter("especialidad");
 		
@@ -84,21 +83,16 @@ public class AltaDiaConsulta extends HttpServlet {
 		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
 		    
 		}
-		
-		Fabrica fab = Fabrica.getInstance();
-		IControladorDiaConsulta icdc = fab.getIControladorDiaConsulta();
-		IControladorClinica icc = fab.getIControladorClinica();
-		IControladorEspecialidad ice = fab.getIControladorEspecialidad();
 		try {
 			HttpSession sesion = request.getSession(false);
-			icdc.altaDiaConsulta(nombre, desc, dia, horaIni, c, esp, nombreArchivo);
+			port.altaDiaConsulta(nombre, desc, dia, horaIni.toString(), c, esp, nombreArchivo);
 			sesion.setAttribute("mensaje", "Alta de día de consulta realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		}
-		catch (DiaConsultaRepetidoException e) {
+		catch (DiaConsultaRepetidoException_Exception e) {
 			request.setAttribute("error", e.getMessage());
-			request.setAttribute("clinicas", icc.listarNombreClinicas());
-			request.setAttribute("especialidades", ice.getNombreEspecialidades());
+			request.setAttribute("clinicas", port.listarNombreClinicas().getItem());
+			request.setAttribute("especialidades", port.getNombreEspecialidades().getItem().toArray(new String[0]));
 			request.getRequestDispatcher("/WEB-INF/altaDiaConsulta.jsp").forward(request, response);
 		}
 	}

@@ -87,7 +87,7 @@ public class ConsultarConsulta extends HttpServlet {
 		//Se fija si el usuario es paciente, agrego los beneficios y si tiene una reserva en la consulta, se cargan en atributos
 		if ("paciente".equals(rol)) {
 			String nickname = (String) session.getAttribute("nickname");
-			request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname));
+			request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem());
 			for (DtReserva r : dc.getReservas()) {
 				if (r.getNicknamePaciente().equals(nickname)) {
 					request.setAttribute("miReserva", r);

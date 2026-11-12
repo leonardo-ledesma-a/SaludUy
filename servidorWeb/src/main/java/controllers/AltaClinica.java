@@ -9,19 +9,13 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.http.Part;
 
+import servicios.ClinicaRepetidaException_Exception;
+import servicios.DtMedico;
 
 import java.io.IOException;
 import java.util.List;
 import java.io.File;
 
-import logica.IControladorClinica;
-import logica.IControladorUsuario;
-
-import logica.Fabrica;
-import datatypes.DTMedico;
-
-
-import excepciones.ClinicaRepetidaException;
 
 /**
  * Servlet implementation class AltaClinica
@@ -30,14 +24,12 @@ import excepciones.ClinicaRepetidaException;
 @MultipartConfig
 public class AltaClinica extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorClinica icc;
 	
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AltaClinica() {
-        icc = Fabrica.getInstance().getIControladorClinica();
     }
 
 	/**
@@ -46,13 +38,13 @@ public class AltaClinica extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//usamos el doGet para obtener la sesion iniciada y ver si es de un medico
 		HttpSession sesion = request.getSession(false);
+		servicios.Publicador port = config.ClienteWS.getPort();
 		if (sesion == null) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
 		String nickname = (String) sesion.getAttribute("nickname");
-		IControladorUsuario icu= Fabrica.getInstance().getIControladorUsuario();
-		boolean esMedico= icu.seleccionarUsuario(nickname) instanceof DTMedico;
+		boolean esMedico = port.seleccionarUsuario(nickname) instanceof DtMedico;
 		if(!esMedico) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
@@ -66,13 +58,13 @@ public class AltaClinica extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//volvemos a chequear sesion
 		HttpSession sesion = request.getSession(false);
+		servicios.Publicador port = config.ClienteWS.getPort();
 		if (sesion == null) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
 		String nickname = (String) sesion.getAttribute("nickname");
-		IControladorUsuario icu= Fabrica.getInstance().getIControladorUsuario();
-		boolean esMedico= icu.seleccionarUsuario(nickname) instanceof DTMedico;
+		boolean esMedico = port.seleccionarUsuario(nickname) instanceof DtMedico;
 		if(!esMedico) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
@@ -106,12 +98,12 @@ public class AltaClinica extends HttpServlet {
 		    
 		}
 		try {
-			icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb,nombreArchivo);
+			port.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb, nombreArchivo);
 			sesion.setAttribute("mensaje", "Alta de clínica realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
-		catch (ClinicaRepetidaException e) {
+		catch (ClinicaRepetidaException_Exception e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
 		}

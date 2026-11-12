@@ -6,12 +6,12 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import logica.Fabrica;
-import logica.IControladorEspecialidad;
+
+import servicios.EspecialidadRepetidaException_Exception;
+
 
 import java.io.IOException;
 
-import excepciones.EspecialidadRepetidaException;
 
 /**
  * Servlet implementation class AltaEspecialidad
@@ -49,6 +49,7 @@ public class AltaEspecialidad extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession sesion = request.getSession(false);
 		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+		servicios.Publicador port = config.ClienteWS.getPort();
 		
 		if (!"medico".equals(rol)) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
@@ -57,15 +58,14 @@ public class AltaEspecialidad extends HttpServlet {
 		
 		String nombreEspecialidad = request.getParameter("nombreEspecialidad").trim();
 		float costo = Float.parseFloat(request.getParameter("porcentajeAdicional"));
-		IControladorEspecialidad ice = Fabrica.getInstance().getIControladorEspecialidad();
 		
 		try {
-			ice.crearEspecialidad(nombreEspecialidad, costo);
+			port.crearEspecialidad(nombreEspecialidad, costo);
 			sesion.setAttribute("mensaje", "Alta de especialidad realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
-		catch (EspecialidadRepetidaException e) {
+		catch (EspecialidadRepetidaException_Exception e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("/WEB-INF/altaEspecialidad.jsp").forward(request, response);
 		}

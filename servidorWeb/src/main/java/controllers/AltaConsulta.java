@@ -7,24 +7,21 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import jakarta.servlet.http.Part;
 
+import servicios.ConsultaRepetidaException_Exception;
+import servicios.DtDiaConsulta;
+import servicios.FechaNoCoincideException_Exception;
+import servicios.MedicoNoTieneEspecialidadException_Exception;
 
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 
-
-import excepciones.ConsultaRepetidaException;
-import excepciones.FechaNoCoincideException;
-import excepciones.MedicoNoTieneEspecialidadException;
-import logica.IControladorDiaConsulta;
-import logica.Fabrica;
-import datatypes.DTDiaConsulta;
-
 import java.util.Comparator;
 import java.util.List;
+
+
 /**
  * Servlet implementation class AltaConsulta
  */
@@ -32,14 +29,12 @@ import java.util.List;
 @WebServlet("/altaConsulta")
 public class AltaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorDiaConsulta icdc;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AltaConsulta() {
         super();
-        icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         // TODO Auto-generated constructor stub
     }
 
@@ -52,6 +47,7 @@ public class AltaConsulta extends HttpServlet {
 
 		HttpSession sesion = request.getSession(false);
 		String nickMedico = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
+		servicios.Publicador port = config.ClienteWS.getPort();
 		
 		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
 		if (nickMedico == null || !"medico".equals(rol)) {
@@ -59,8 +55,8 @@ public class AltaConsulta extends HttpServlet {
 			return;
 		}
 		
-		List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
-		lista.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
+		List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+		lista.sort(Comparator.comparing(DtDiaConsulta::getDia)); //Los ordeno en orden semanal
 		String nombreDiaURL = request.getParameter("nombreDia");
 		request.setAttribute("diasConsulta", lista);
 		request.setAttribute("nomDiaConsulta", nombreDiaURL);
@@ -75,6 +71,7 @@ public class AltaConsulta extends HttpServlet {
 	    HttpSession sesion = request.getSession(false);
 	    String nickMedico = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
 	    String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+	    servicios.Publicador port = config.ClienteWS.getPort();
 
 	    if (nickMedico == null || !"medico".equals(rol)) {
 	        response.sendRedirect(request.getContextPath() + "/inicio");
@@ -86,8 +83,8 @@ public class AltaConsulta extends HttpServlet {
 	    LocalDate fechaHoy =LocalDate.now();
 	    if (fecha.isBefore(fechaHoy)) {
 	    	request.setAttribute("error", "La fecha no puede ser anterior a la actual");
-	        List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
-	        lista.sort(Comparator.comparing(DTDiaConsulta::getDia));
+	        List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+	        lista.sort(Comparator.comparing(DtDiaConsulta::getDia));
 	        request.setAttribute("diasConsulta", lista);
 	        request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
 	    	
@@ -117,14 +114,14 @@ public class AltaConsulta extends HttpServlet {
 		}
 
 	    try {
-	        icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, nombreArchivo);
+	    	port.altaConsulta(nombre, fecha.toString(), nroSala, nroDisp, nickMedico, nomDiaConsulta, nombreArchivo);
 	        sesion.setAttribute("mensaje", "Alta de consulta realizada con éxito");
 	        response.sendRedirect(request.getContextPath() + "/inicio");
 	    }
-	    catch (FechaNoCoincideException | MedicoNoTieneEspecialidadException | ConsultaRepetidaException e) {
+	    catch (FechaNoCoincideException_Exception | MedicoNoTieneEspecialidadException_Exception | ConsultaRepetidaException_Exception e) {
 	        request.setAttribute("error", e.getMessage());
-	        List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
-	        lista.sort(Comparator.comparing(DTDiaConsulta::getDia));
+	        List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+	        lista.sort(Comparator.comparing(DtDiaConsulta::getDia));
 	        request.setAttribute("diasConsulta", lista);
 	        request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
 	    }

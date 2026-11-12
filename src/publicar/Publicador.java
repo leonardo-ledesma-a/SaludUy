@@ -24,6 +24,7 @@ import java.util.List;
 
 
 import datatypes.DTBeneficioAnual;
+import datatypes.DTCertificado;
 import datatypes.DTClinica;
 import datatypes.DTConsulta;
 import datatypes.DTConsultaArchivada;
@@ -34,6 +35,7 @@ import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DiaSemana;
+import datatypes.DTMedicamento;
 import datatypes.Mes;
 import excepciones.BeneficioAnualAnioPosteriorException;
 import excepciones.BeneficioAnualRepetidoException;
@@ -41,6 +43,7 @@ import excepciones.ClinicaRepetidaException;
 import excepciones.ConsultaRepetidaException;
 import excepciones.ContrasenaConfirmarException;
 import excepciones.DiaConsultaRepetidoException;
+import excepciones.ElPacienteNoAsistioException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.EspecialidadRepetidaException;
 import excepciones.FechaNoCoincideException;
@@ -270,7 +273,50 @@ public class Publicador {
 	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
 		return icu.consultarDetalleConsulta(reserva);
 	}
-
+	
+	@WebMethod
+	public DTMedicamento[] listarMedicamentos(
+		@WebParam (name = "nickPaciente") String nickname) {
+		return icu.listarMedicamentos(nickname).toArray(new DTMedicamento[0]);
+	}
+	
+	@WebMethod
+	public void recetarMedicamento(
+			@WebParam ( name = "nickMedico") String nickMedico, 
+			@WebParam ( name = "nickPaciente") String nickPaciente, 
+			@WebParam ( name = "nombreConsulta")String nombreConsulta, 
+			@WebParam ( name = "nombreMedicamento")String nombreMedicamento,
+			@WebParam ( name = "posologia")String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
+		icu.recetarMedicamento(nickMedico, nickPaciente, nombreConsulta, nombreMedicamento, posologia);	
+	}
+	
+	@WebMethod
+	public DTCertificado getDatosCertificado(
+			@WebParam ( name = "nickPaciente")String nickPaciente, 
+			@WebParam ( name = "nombreConsulta")String nombreConsulta) {
+		return icu.getDatosCertificado(nickPaciente, nombreConsulta);
+	}
+	
+	@WebMethod
+	public DTConsulta[] listarConsultasAsistidas(
+			@WebParam ( name = "nickPaciente") String nickname) {
+		return icu.listarConsultasAsistidas(nickname).toArray(new DTConsulta[0]);
+	}
+	
+	@WebMethod
+	public DTConsulta seleccionarConsultaAsistida(
+			@WebParam ( name = "nickPaciente") String nickname, 
+			@WebParam ( name = "nombreConsulta") String nombreConsulta) {
+		return icu.seleccionarConsultaAsistida(nickname, nombreConsulta);
+	}
+	
+	@WebMethod
+	void valorarConsulta(
+			@WebParam ( name = "nickPaciente") String nickname, 
+			@WebParam ( name = "nombreConsulta") String nombreConsulta, 
+			@WebParam ( name = "calificacion") int calificacion) {
+		icu.valorarConsulta(nickname, nombreConsulta, calificacion);		
+	}
 	
 	//------------------------------------------------------------------------------------------------------//
 	

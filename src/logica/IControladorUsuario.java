@@ -97,7 +97,8 @@ public interface IControladorUsuario {
 
 	void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio,
 			String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException;
-
+	
+	List<DTMedicamento> listarMedicamentos(String nicknamePaciente);
 
 	void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento,
 			String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException;

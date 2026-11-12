@@ -247,6 +247,17 @@ public class Publicador {
 	public DTUsuario[] listarUsuarios() {
 		return icu.listarUsuarios().toArray(new DTUsuario[0]);
 	}
+	
+	
+	@WebMethod
+	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
+		return icu.seleccionarReserva(nicknamePaciente, nombreConsulta);
+	}
+	
+	@WebMethod
+	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
+		return icu.consultarDetalleConsulta(reserva);
+	}
 
 	
 	//------------------------------------------------------------------------------------------------------//
@@ -309,16 +320,7 @@ public class Publicador {
 	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(@WebParam (name = "nombreDia") String nombreDia) {
 		return icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 	}
-	
-	@WebMethod
-	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
-		return icu.seleccionarReserva(nicknamePaciente, nombreConsulta);
-	}
-	
-	@WebMethod
-	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
-		return icu.consultarDetalleConsulta(reserva);
-	}
+
 	
 	
 	//------------------------------------------------------------------------------------------------------//

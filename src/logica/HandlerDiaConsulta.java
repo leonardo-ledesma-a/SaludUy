@@ -99,6 +99,11 @@ public class HandlerDiaConsulta {
 		return diasConsulta.get(nombreDia); //a traves de la clave el mapa devuelve el diaConsutla correspondiente
 	}
 	
+	public DTDiaConsulta getDTDiaConsulta(String nombreDia) {
+		DiaConsulta dc = diasConsulta.get(nombreDia);
+		return dc.getDTDiaConsulta();
+	}
+	
 	public void add(DiaConsulta dcons) {
 		diasConsulta.put(dcons.getNombre(), dcons);
 	}

@@ -93,6 +93,12 @@
 								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
 							</div>
 							
+	<div class="d-grid mt-3">
+		<a class="btn btn-primary"
+		   href="<%= request.getContextPath() %>/CertificadoAsistencia?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&fecha=<%= consulta.getFecha() %>">
+			<i class="bi bi-file-earmark-pdf"></i> Descargar certificado de asistencia
+		</a>
+	</div>
 						</div>
 					</article>
 				</main>

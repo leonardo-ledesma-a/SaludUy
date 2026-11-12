@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTPaciente" %>
+<%@ page import="servicios.DtPaciente" %>
 
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -23,7 +23,7 @@
 			return (v == null) ? "" : v;
 		}
 	%>
-	<% List<DTPaciente> pacientes = (List<DTPaciente>) request.getAttribute("pacientes"); %>
+	<% List<DtPaciente> pacientes = (List<DtPaciente>) request.getAttribute("pacientes"); %>
 	<% String pacienteSeleccionado = valor(request, "nicknamePaciente"); %>
 	
   	<div class="container py-5 position-relative">
@@ -48,7 +48,7 @@
             					<% } else { %>
 	            					<select id="nicknamePaciente" name="nicknamePaciente" class="form-select" required>
 		            					<option value="">Seleccione un paciente</option>
-			            				<% for (DTPaciente p : pacientes) { %>
+			            				<% for (DtPaciente p : pacientes) { %>
 			            					<option value="<%= p.getNickname() %>" <%= p.getNickname().equals(pacienteSeleccionado) ? "selected" : "" %>><%= p.getNickname() %></option>
 			            				<% } %>
 		            				</select>
@@ -114,6 +114,7 @@
 	<!-- JAVASCRIPT -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 	<script src="<%= request.getContextPath() %>/js/validaciones.js"></script>
+	<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
 	<script>
     	window.addEventListener("load", function () {
         	new bootstrap.Modal(document.getElementById("modalConfirmar")).show();

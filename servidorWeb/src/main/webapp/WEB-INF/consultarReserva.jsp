@@ -1,8 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="datatypes.DTReserva" %>
+<%@ page import="servicios.DtReserva" %>
+<%@ page import="servicios.DtDetalleConsulta" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
-<%@ page import="datatypes.DTConsulta" %>
 <%@ page import="java.net.URLEncoder" %>
+<%@ page import="java.time.LocalDate" %>
 
 <!doctype html>
 <html lang="es-UY">
@@ -10,12 +12,16 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<% DTReserva reserva = (DTReserva) request.getAttribute("reserva");%>
-	<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
+	<% boolean asistio = (boolean) request.getAttribute("asistio"); %>
+	<% boolean tieneDetalle = (boolean) request.getAttribute("tieneDetalle"); %>
+	<% DtDetalleConsulta detalle = (DtDetalleConsulta) request.getAttribute("detalle");%>
+	<% DtReserva reserva = (DtReserva) request.getAttribute("reserva");%>
+	<% DtConsulta consulta = (DtConsulta) request.getAttribute("consulta"); %>
 	<% String nombreDia = consulta.getNombreDia(); %>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
+	<% String nombreConsulta = consulta.getNombre(); %>
 
-	<title><%= reserva.getFecha().format(formato) %> | SaludUy</title>
+	<title><%= LocalDate.parse(reserva.getFecha()).format(formato) %> | SaludUy</title>
 	<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -64,7 +70,15 @@
 			<!-- Columna central con el detalle de la reserva de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<h1 class="card-header text-center">Reserva de <%= reserva.getNombreConsulta() %></h1>
+						<div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr;">
+							<div>
+        						<a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary p-2">
+            					<i class="bi bi-arrow-left"></i> Volver
+        						</a>
+    						</div>
+							<h1>Reserva de <%= reserva.getNombreConsulta() %></h1>
+						</div>
+						
 						<div class="card-body">
 							<dl class="row mb-0">
 								<dt class="col-sm-4">Paciente:</dt>
@@ -74,7 +88,7 @@
 								<dd class="col-sm-8"><%= reserva.getNombreConsulta() %></dd>
 								
 								<dt class="col-sm-4">Fecha:</dt>
-								<dd class="col-sm-8"><%= reserva.getFecha().format(formato) %></dd>
+								<dd class="col-sm-8"><%= LocalDate.parse(reserva.getFecha()).format(formato) %></dd>
 								
 								<dt class="col-sm-4">Número de Paciente:</dt>
 								<dd class="col-sm-8"><%= reserva.getNroPaciente() %></dd>
@@ -83,16 +97,17 @@
 								<dd class="col-sm-8">$<%= String.format("%.2f", reserva.getCosto()) %></dd>
 								
 								<dt class="col-sm-4">Usa Beneficio:</dt>
-								<% String usaBeneficio = (reserva.getUsaBeneficio()) ? "Si" : "No"; %>
+								<% String usaBeneficio = (reserva.isUsaBeneficio()) ? "Si" : "No"; %>
 								<dd class="col-sm-8"><%= usaBeneficio %></dd>
 							</dl>
 							
-							<!-- Botón de volver -->
-							<div class="d-grid mt-3">
-						   <!-- <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
-								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
+							<%if ("paciente".equals(rol) && asistio){ %>
+							<!-- Botón de certificado y detalle-->
+							<div class="card-footer d-flex gap-3 mt-3">
+							    <a class="btn btn-default" href="<">Ver Detalle</a>
+							    <a class="btn btn-primary" href="<%= request.getContextPath() %>/certificadoAsistencia?nombreConsulta=<%=URLEncoder.encode(nombreConsulta, "UTF-8") %>"><i class="bi bi-file-earmark-pdf"></i> Descargar certificado</a>
 							</div>
-							
+							<%} %>
 						</div>
 					</article>
 				</main>

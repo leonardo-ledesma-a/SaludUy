@@ -7,6 +7,7 @@ import java.util.List;
 
 
 import datatypes.DTBeneficioAnual;
+import datatypes.DTCertificado;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTConsulta;
@@ -500,7 +501,25 @@ public class ControladorUsuario implements IControladorUsuario{
 				r.getDiagnostico()
 				);
 	}
-
+	
+	@Override
+	public DTCertificado getDatosCertificado(String nickPaciente, String nombreConsulta) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) hu.obtenerPaciente(nickPaciente);
+		
+		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+		DTConsulta dtconsulta = hdc.seleccionarConsulta(nombreConsulta);
+		
+		DTDiaConsulta dtdiaconsulta = hdc.getDTDiaConsulta(dtconsulta.getNombreDia());
+		
+		String nombrePaciente = paciente.getNombre() + " " + paciente.getApellido();
+		String fecha = dtconsulta.getFecha().toString();
+		String hora = dtdiaconsulta.getHoraInicio().toString();
+		String clinica = dtdiaconsulta.getClinica();
+		DTCertificado datos = new DTCertificado(nombrePaciente, fecha, hora, clinica);
+		
+		return datos;
+	}
 
 }
 

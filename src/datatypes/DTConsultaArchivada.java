@@ -3,10 +3,17 @@ package datatypes;
 
 import java.time.LocalDate;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTConsultaArchivada { 
 
     private String nombre;
+    @XmlJavaTypeAdapter(LocalDateAdapter.class)
     private LocalDate fechaConsulta;
+    @XmlJavaTypeAdapter(LocalDateAdapter.class)
     private LocalDate fechaArchivo;
     private int numeroSala;
     private int cantidadNumeros;

@@ -1,8 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="java.net.URLEncoder" %>
+<%@ page import="java.time.LocalDate" %>
 
 <!doctype html>
 <html lang="es-UY">
@@ -10,7 +11,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<% String especialidadFiltro = (String) request.getAttribute("especialidadFiltro"); %>
-		<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
+		<% List<DtConsulta> consultas = (List<DtConsulta>) request.getAttribute("consultas"); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 		
 		<title>Consultas de <%= especialidadFiltro %> | SaludUy</title>
@@ -62,7 +63,7 @@
 						<h2 class="card-header text-center">Consultas de <%= especialidadFiltro %></h2>
 						<% if (consultas != null && !consultas.isEmpty()) { %>
 							<div class="list-group list-group-flush border-bottom-0">
-								<% for (DTConsulta c : consultas){ %>
+								<% for (DtConsulta c : consultas){ %>
 									<a href ="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
 										<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
 											<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
@@ -74,7 +75,7 @@
 										<div>
 											<h3 class="h6 mb-1 fw-semibold"><%= c.getNombre() %></h3>
 											<p class="mb-1 text-secondary"><%= c.getNombreMedico() %> <%= c.getApellidoMedico() %></p>
-											<p class="mb-0 text-secondary small"><%= c.getFecha().format(formato) %></p>
+											<p class="mb-0 text-secondary small"><%= LocalDate.parse(c.getFecha()).format(formato) %></p>
 										</div>
 									</a>
 								<% } %>

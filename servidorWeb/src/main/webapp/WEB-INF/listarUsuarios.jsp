@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.DTUsuario" %>
-<%@ page import="datatypes.DTMedico" %>
+<%@ page import="servicios.DtUsuario" %>
+<%@ page import="servicios.DtMedico" %>
 <%@ page import="java.util.List"%>
 <%@ page import="java.net.URLEncoder" %>
 
@@ -30,7 +30,7 @@
 	<jsp:include page="header.jsp"/>
 </head>
 <body>
-<% List <DTUsuario> usuarios=(List<DTUsuario>) request.getAttribute("usuarios"); %>
+<% List<DtUsuario> usuarios = (List<DtUsuario>) request.getAttribute("usuarios"); %>
 <div class="container py-5 position-relative">
   <div class="row justify-content-center">
     <div class="col-lg-8">
@@ -52,8 +52,8 @@
         </div>
 
     <div class="list-group list-group-flush w-auto mx-auto">
-        <% for (DTUsuario u : usuarios) { %>
-            <% String tipo = (u instanceof DTMedico) ? "Médico" : "Paciente"; %>
+        <% for (DtUsuario u : usuarios) { %>
+            <% String tipo = (u instanceof DtMedico) ? "Médico" : "Paciente"; %>
             <a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(u.getNickname(), "UTF-8") %>"
                class="list-group-item list-group-item-action d-flex align-items-center gap-3">
                 <img src="<%= request.getContextPath() %>/img/<%= u.getFoto() %>" class="avatar">

@@ -12,6 +12,7 @@ import excepciones.ElPacienteNoAsistioException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
+import datatypes.DTCertificado;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
@@ -114,4 +115,7 @@ public interface IControladorUsuario {
 
 
 	void verificarCredencialesSoloPaciente(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
+
+
+	DTCertificado getDatosCertificado(String nickPaciente, String nombreConsulta);
 }

@@ -3,6 +3,7 @@ package logica;
 import java.time.LocalTime;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import excepciones.ConsultaRepetidaException;
@@ -29,7 +30,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		if (dcons != null) {
 		return dcons.getDTConsultas();
 		}
-		return null;
+		return new ArrayList<>();
 	}
 	
 	@Override
@@ -66,8 +67,8 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		DiaConsulta dcons = dtc.getDiaConsulta(nombreDiaConsulta);
 		if (dcons != null) {
 		return dcons.getDTConsultasIngresadas();
-	}
-	return null;
+		}
+		return new ArrayList<>();
 	}
 	
 	@Override
@@ -76,8 +77,8 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		DiaConsulta dcons = dtc.getDiaConsulta(nombreDiaConsulta);
 		if (dcons != null) {
 		return dcons.getDTConsultasAceptadas();
-	}
-	return null;
+		}
+		return new ArrayList<>();
 	}
 	
 	@Override
@@ -86,8 +87,8 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		DiaConsulta dcons = dtc.getDiaConsulta(nombreDiaConsulta);
 		if (dcons != null) {
 		return dcons.getDTConsultasAceptadasConCupo();
-	}
-	return null;
+		}
+		return new ArrayList<>();
 	}
 	
 	/*@Override
@@ -178,8 +179,6 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	public List<DTReserva> listarReservasConsulta(String nombreConsulta) {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		return hdc.listarReservasConsulta(nombreConsulta);
-		
 	}
 
-	}
-
+}

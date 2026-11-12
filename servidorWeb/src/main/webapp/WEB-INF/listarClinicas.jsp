@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTClinica" %>
+<%@ page import="servicios.DtClinica" %>
 <%@ page import="java.net.URLEncoder" %>
 
 
@@ -32,7 +32,7 @@
 	<jsp:include page="header.jsp"/>
 </head>
 <body>
-	<% List<DTClinica> clinicas = (List<DTClinica>) request.getAttribute("clinicas"); %>
+	<% List<DtClinica> clinicas = (List<DtClinica>) request.getAttribute("clinicas"); %>
 	<div class="container py-5 position-relative">
 	  <div class="row justify-content-center">
 	    <div class="col-lg-8">
@@ -47,7 +47,7 @@
 
 	          <% if (clinicas != null && !clinicas.isEmpty()) { %>
 				<div class="list-group list-group-flush w-auto mx-auto">
-					<% for (DTClinica c : clinicas) { %>
+					<% for (DtClinica c : clinicas) { %>
 				        <a href="<%= request.getContextPath() %>/consultarClinica?nombreClinica=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
 				            <img src="<%= request.getContextPath() %>/img/<%= c.getFoto() %>" class="avatar">
 				            <span><%= c.getNombre() %></span>

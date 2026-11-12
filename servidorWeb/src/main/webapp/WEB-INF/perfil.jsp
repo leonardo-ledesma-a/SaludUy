@@ -1,13 +1,14 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.DTUsuario"%>
 <%@ page import="java.util.List"%>
-<%@ page import="datatypes.DTPaciente" %>
-<%@ page import="datatypes.DTMedico" %>
-<%@ page import="datatypes.DTConsulta" %>
-<%@ page import="datatypes.DTBeneficioAnual" %>
-<%@ page import="datatypes.EstadoConsulta" %>
+<%@ page import="servicios.DtUsuario"%>
+<%@ page import="servicios.DtPaciente" %>
+<%@ page import="servicios.DtMedico" %>
+<%@ page import="servicios.DtConsulta" %>
+<%@ page import="servicios.DtBeneficioAnual" %>
+<%@ page import="servicios.EstadoConsulta" %>
+<%@ page import="servicios.DtConsultaArchivada" %>
+<%@ page import="servicios.Mes" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
-<%@ page import="datatypes.DTConsultaArchivada" %>
 
 <%!
 private String escaparHtml(String texto) {
@@ -20,11 +21,11 @@ private String escaparHtml(String texto) {
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
-List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas");
-List<DTBeneficioAnual> beneficiosAnuales = (List<DTBeneficioAnual>) request.getAttribute("beneficiosAnuales");
-List<DTConsultaArchivada> consultasArchivadas =(List<DTConsultaArchivada>) request.getAttribute("consultasArchivadas");
+List<DtConsulta> consultas = (List<DtConsulta>) request.getAttribute("consultas");
+List<DtBeneficioAnual> beneficiosAnuales = (List<DtBeneficioAnual>) request.getAttribute("beneficiosAnuales");
+List<DtConsultaArchivada> consultasArchivadas =(List<DtConsultaArchivada>) request.getAttribute("consultasArchivadas");
 String ctx = request.getContextPath();
-DTUsuario usuario = (DTUsuario) request.getAttribute("usuario");
+DtUsuario usuario = (DtUsuario) request.getAttribute("usuario");
 
 boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
 String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultMedico.jpg";
@@ -78,9 +79,9 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
               </div>
 
               <h5 class="fs-3 mt-2"><%= usuario.getNickname() %></h5>
-              <% if (usuario instanceof DTMedico) { %>
+              <% if (usuario instanceof DtMedico) { %>
                 <h6 class="text-muted mt-0 fs-5">Médico</h6>
-              <% } else if (usuario instanceof DTPaciente) { %>
+              <% } else if (usuario instanceof DtPaciente) { %>
                 <h6 class="text-muted mt-0 fs-5">Paciente</h6>
               <% } %>
             </div>
@@ -116,8 +117,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
           <div class="card h-100">
             <div class="card-body d-flex flex-column">
 
-              <% if (usuario instanceof DTMedico) {
-                   DTMedico med = (DTMedico) usuario; %>
+              <% if (usuario instanceof DtMedico) {
+                   DtMedico med = (DtMedico) usuario; %>
                 <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
                 <hr class="mt-0">
 
@@ -135,7 +136,14 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
                 <div class="row py-3 fs-6">
                   <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
-                  <div class="col-sm-8"><input type="text" name="mesLicencia" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getLicencia() %>" readonly></div>
+                  <!-- <div class="col-sm-8"><input type="text" name="mesLicencia" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getLicencia().value() %>" readonly></div>-->
+                  <div class="col-sm-8">
+	                  <select name="mesLicencia" id="mesLicencia" class="form-select selectEdit" disabled>
+	                  	<% for (Mes m : Mes.values()) { %>
+	                  		<option value="<%= m.value() %>" <%= m == med.getLicencia() ? "selected" : "" %>><%= m.value() %></option>
+	                  	<% } %>
+	                  </select>
+	            	</div>
                 </div>
                 <hr class="my-0">
 
@@ -144,8 +152,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                   <div class="col-sm-8"><input type="text" name="costoAdicional" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= String.format("%.2f", med.getCostoAdicional()) %>" readonly></div>
                 </div>
 
-              <% } else if (usuario instanceof DTPaciente) { %>
-                <% DTPaciente paciente = (DTPaciente) usuario; %>
+              <% } else if (usuario instanceof DtPaciente) { %>
+                <% DtPaciente paciente = (DtPaciente) usuario; %>
 
                 <h5 class="fw-bold fs-4 mb-3">Información del paciente</h5>
                 <hr class="mt-0">
@@ -157,7 +165,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                   <div class="col-sm-8">
                     <input type="text" name="ci" id="ci"
                            class="form-control-plaintext text-muted mb-0 campoEdit"
-                           value="<%= paciente.getCi() %>" readonly>
+                           value="<%= paciente.getCedula() %>" readonly>
                   	<div class="invalid-feedback"></div>
                   </div>
                 </div>
@@ -228,7 +236,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     </div>
     <!-- Fin row -->
 
- <% if (usuario instanceof DTMedico) { %>
+ <% if (usuario instanceof DtMedico) { %>
 
       <!-- Especialidades del médico (debajo de las dos cards) -->
       <div class="card mt-3" id="carta-3">
@@ -292,7 +300,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 			   				<div class="table-responsive">
 			   					<table class="table table-striped table-hover align-middle mb-0">
 									<tbody>
-									<% for (DTConsulta consulta : consultas) { %>
+									<% for (DtConsulta consulta : consultas) { %>
 										<tr>
 											<td><%= consulta.getNombre() %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= consulta.getNombre() %>" class="ms-1 text-decoration-none" title="Ver detalle de la consulta"><i class="bi bi-eye"></i></a></td>
@@ -310,7 +318,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 	<% } %>
 	
     <!-- Beneficios anuales del paciente (solo paciente viendo su propio perfil) -->
-    <% if (usuario instanceof DTPaciente && perfilDeSiMismo) { %>
+    <% if (usuario instanceof DtPaciente && perfilDeSiMismo) { %>
     <div class="card mt-3" id="carta-5">
       <h2 class="card-header text-center">Mis Beneficios Anuales</h2>
       <% if (beneficiosAnuales != null && !beneficiosAnuales.isEmpty()) { %>
@@ -324,7 +332,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
               </tr>
             </thead>
             <tbody>
-            <% for (DTBeneficioAnual ba : beneficiosAnuales) { %>
+            <% for (DtBeneficioAnual ba : beneficiosAnuales) { %>
               <tr>
                 <td><%= ba.getAnio() %></td>
                 <td><%= ba.getCantidadOrdenes() %></td>
@@ -361,21 +369,21 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                     </tr>
                 </thead>
                 <tbody>
-                	<% for (DTConsultaArchivada c : consultasArchivadas) { %>
+                	<% for (DtConsultaArchivada c : consultasArchivadas) { %>
                     	<tr>
                         	<td><%= escaparHtml(c.getNombre()) %></td>
                         	<td><%= c.getFechaConsulta() %></td>
                         	<td><%= c.getFechaArchivo() %></td>
                         	<td><%= escaparHtml(c.getNicknameMedico()) %></td>
 							<td>
-    							<% if (usuario instanceof DTMedico) { %>
+    							<% if (usuario instanceof DtMedico) { %>
         							<a href="<%= ctx %>/consultarConsultaArchivada?nombreConsulta=<%= java.net.URLEncoder.encode(c.getNombre(), "UTF-8") %>"
            								class="text-decoration-none"
            								title="Ver consulta archivada">
             							<i class="bi bi-eye"></i>
         							</a>
     							<% } 
-    							else if (usuario instanceof DTPaciente) { %>
+    							else if (usuario instanceof DtPaciente) { %>
         							<a href="<%= ctx %>/consultarReservaArchivada?nombreConsulta=<%= java.net.URLEncoder.encode(c.getNombre(), "UTF-8") %>"
            								class="text-decoration-none"
            								title="Ver mi reserva archivada">

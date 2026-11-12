@@ -1,12 +1,12 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="datatypes.DTConsulta" %>
-<%@ page import="datatypes.DTReserva" %>
-<%@ page import="datatypes.DTMedico" %>
+<%@ page import="servicios.DtConsulta" %>
+<%@ page import="servicios.DtReserva" %>
+<%@ page import="servicios.DtMedico" %>
+<%@ page import="servicios.DtBeneficioAnual" %>
+<%@ page import="servicios.EstadoConsulta" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTBeneficioAnual" %>
-<%@ page import="datatypes.EstadoConsulta" %>
 <%@ page import="java.time.LocalDate" %>
 
 <!doctype html>
@@ -17,7 +17,7 @@
 		
 		<% String nombreDia = (String) request.getAttribute("nombreDia"); %>
 		<% String imagenDia = (String) request.getAttribute("imagenDia"); %>
-		<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
+		<% DtConsulta consulta = (DtConsulta) request.getAttribute("consulta"); %>
 		<% String rol = (String) session.getAttribute("rol"); %>
 		<% String nickname = (String) session.getAttribute("nickname"); %>
 		<% boolean esElMedico = nickname != null && "medico".equals(rol) &&  nickname.equals(consulta.getNicknameMedico()); %>
@@ -78,11 +78,7 @@
 							<!-- Botón de reservar -->
 							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
 								<!-- ESTO ES PARA LA VENTANA QUE APARECE ARRIBA -->
-    							<button type="button"
-            					class="btn btn-default"
-            					data-bs-toggle="modal" data-bs-target="#modalBeneficios">
-       							 Reservar
-						    	</button>
+    							<button type="button" class="btn btn-default" data-bs-toggle="modal" data-bs-target="#modalBeneficios">Reservar</button>
 							<% } %>
 							</div>
 						</div>
@@ -97,7 +93,7 @@
 						<div class="card-body">
 							<dl class="row mb-0">
 								<dt class="col-sm-4">Fecha:</dt>
-								<dd class="col-sm-8"><%= consulta.getFecha().format(formato) %></dd>
+								<dd class="col-sm-8"><%= LocalDate.parse(consulta.getFecha()).format(formato) %></dd>
 								
 								<dt class="col-sm-4">Número de Sala:</dt>
 								<dd class="col-sm-8"><%= consulta.getNumSala() %></dd>
@@ -109,7 +105,7 @@
 								<dd class="col-sm-8">$<%= String.format("%.2f", consulta.getCosto()) %></dd>
 							</dl>
 							
-							<% if (esElMedico && consulta.getEstadoActual() == EstadoConsulta.Aceptada&& consulta.getFecha() != null&& consulta.getFecha().isBefore(LocalDate.now())) { %>
+							<% if (esElMedico && consulta.getEstadoActual() != null && "Aceptada".equals(consulta.getEstadoActual().value()) && consulta.getFecha() != null&& LocalDate.parse(consulta.getFecha()).isBefore(LocalDate.now())) { %>
 								<form id="formArchivarConsulta"
       								action="<%= request.getContextPath() %>/consultarConsulta"
       								method="post"
@@ -146,10 +142,10 @@
 										</tr>
 									</thead>
 									<tbody>
-									<% for (DTReserva r : consulta.getReservas()) { %>
+									<% for (DtReserva r : consulta.getReservas()) { %>
 										<tr>
 											<td><%= r.getNicknamePaciente() %></td>
-											<td><%= r.getFecha().format(formato) %></td>
+											<td><%= LocalDate.parse(r.getFecha()).format(formato) %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
@@ -161,7 +157,7 @@
 							<% } %>
 							
 					<% } else if (rol.equals("paciente")) { %>
-							<% DTReserva miReserva = (DTReserva) request.getAttribute("miReserva"); %>
+							<% DtReserva miReserva = (DtReserva) request.getAttribute("miReserva"); %>
 							<% if (miReserva == null) { %>
 								<!-- No se muestra nada porque el paciente no tiene reserva en esa consulta -->
 							<% } else { %>
@@ -178,7 +174,7 @@
 										</thead>
 										<tbody>
 											<tr>
-												<td><%= miReserva.getFecha().format(formato) %></td>
+												<td><%= LocalDate.parse(miReserva.getFecha()).format(formato) %></td>
 												<td><%= miReserva.getNroPaciente() %></td>
 												<td>$<%= String.format("%.2f", miReserva.getCosto()) %></td>
 												<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
@@ -214,7 +210,7 @@
 					<!-- Médico asociado -->
 					<div class="card">
 				   		<h2 class="card-header text-center">Médico</h2>
-				   		<% DTMedico medico = (DTMedico) request.getAttribute("medicoConsulta"); %>
+				   		<% DtMedico medico = (DtMedico) request.getAttribute("medicoConsulta"); %>
 				   		<div class="list-group list-group-flush">
 					   		<a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(medico.getNickname(), "UTF-8") %>" class="list-group-item list-group-item-action text-center p-3">
 					   		<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded-circle overflow-hidden" style="width:200px; height:200px;">
@@ -234,7 +230,7 @@
 		
 		<!-- ESTA MAGIA DE ACA ES PARA LA LEGENDARIA VENTANA DE RESERVAR CON EL BOTON -->
 		<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
-		<% List<DTBeneficioAnual> beneficios = (List<DTBeneficioAnual>) request.getAttribute("beneficios"); %>
+		<% List<DtBeneficioAnual> beneficios = (List<DtBeneficioAnual>) request.getAttribute("beneficios"); %>
 		<div class="modal fade" id="modalBeneficios" tabindex="-1" aria-labelledby="modalBeneficiosLabel" aria-hidden="true">
  			<div class="modal-dialog modal-dialog-centered">
     			<div class="modal-content">
@@ -252,7 +248,7 @@
             					<button type="submit" name="beneficio" value="" class="list-group-item list-group-item-action">
               					No usar beneficio
             					</button>
-            				<% if (beneficios != null) { for (DTBeneficioAnual ben : beneficios) { %>
+            				<% if (beneficios != null) { for (DtBeneficioAnual ben : beneficios) { %>
               					<button type="submit" name="beneficio" value="<%= ben.getAnio() %>"
                       			class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                 				Beneficio <%= ben.getAnio() %>
@@ -267,7 +263,7 @@
 		</div>
 		<% } %>
 		
-		<% if (esElMedico&& consulta.getEstadoActual() == EstadoConsulta.Aceptada&& consulta.getFecha() != null&& consulta.getFecha().isBefore(LocalDate.now())) { %>
+		<% if (esElMedico&& consulta.getEstadoActual() != null && "Aceptada".equals(consulta.getEstadoActual().value()) && consulta.getFecha() != null&& LocalDate.parse(consulta.getFecha()).isBefore(LocalDate.now())) { %>
 			<div class="modal fade" id="modalArchivarConsulta"
      			tabindex="-1" aria-hidden="true">
     			<div class="modal-dialog modal-dialog-centered">

@@ -6,27 +6,29 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import servicios.ContrasenaConfirmarException_Exception;
+import servicios.UsuarioContrasenaInvalidaException_Exception;
 
 import java.io.IOException;
 import java.net.URLEncoder;
 
-import excepciones.ContrasenaConfirmarException;
+/*import excepciones.ContrasenaConfirmarException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import logica.IControladorUsuario;
-import logica.Fabrica;
+import logica.Fabrica;*/
 /**
  * Servlet implementation class ModificarContrasena
  */
 @WebServlet("/modificarContrasena")
 public class ModificarContrasena extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-    private IControladorUsuario ICU;
+    //private IControladorUsuario ICU;
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ModificarContrasena() {
         super();
-    	ICU = Fabrica.getInstance().getIControladorUsuario();
+    	//ICU = Fabrica.getInstance().getIControladorUsuario();
         // TODO Auto-generated constructor stub
     }
 
@@ -44,6 +46,7 @@ public class ModificarContrasena extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		servicios.Publicador port = config.ClienteWS.getPort();
 		HttpSession session = request.getSession(false);
 		if (session == null || session.getAttribute("nickname") == null) {
 	        response.sendRedirect(request.getContextPath() + "/iniciarSesion");
@@ -68,20 +71,22 @@ public class ModificarContrasena extends HttpServlet {
 		}
 		
 		try {
-			if (ICU.verificarCredenciales(nickname, contrasenaActual) == null) {
+			if (port.verificarCredenciales(nickname, contrasenaActual) == null) {
+					//ICU.verificarCredenciales(nickname, contrasenaActual) == null) {
 				session.setAttribute("errorGlobal", "La contraseña actual no es la correcta.");
 				response.sendRedirect(destino);
 				return;
 			}
-			ICU.modificarContrasena(nickname, contrasenaNueva, contrasenaNuevaConfirmar);	
+			port.modificarContrasena(nickname, contrasenaNueva, contrasenaNuevaConfirmar);
+			//ICU.modificarContrasena(nickname, contrasenaNueva, contrasenaNuevaConfirmar);	
 			session.setAttribute("mensaje", "Contraseña modificada con éxito");
 			response.sendRedirect(request.getContextPath() + "/perfil?nick=" + URLEncoder.encode(nickname, "UTF-8"));
 		}
-		catch (UsuarioContrasenaInvalidaException e){
+		catch (UsuarioContrasenaInvalidaException_Exception e){
 			session.setAttribute("errorGlobal", "La contraseña ingresada es inválida.");
 			response.sendRedirect(destino);
 		}
-		catch (ContrasenaConfirmarException e) {
+		catch (ContrasenaConfirmarException_Exception e) {
 			session.setAttribute("errorGlobal", "Las contrasenas no coinciden.");
 			response.sendRedirect(destino);
 		}

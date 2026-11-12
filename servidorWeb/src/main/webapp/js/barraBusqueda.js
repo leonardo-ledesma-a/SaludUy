@@ -1,0 +1,8 @@
+/**
+ * 
+ */
+
+function cargarDatos(url, callback){
+	
+	
+}

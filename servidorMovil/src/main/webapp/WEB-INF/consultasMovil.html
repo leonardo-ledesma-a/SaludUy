@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SaludUY</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  	<link rel="stylesheet" href="../css/base.css">
+  	<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+	<!-- HEADER PACIENTE -->
+		<header class="p-2 bg-dark text-white sticky-top">
+  			<div class="container-fluid">
+   				 <div class="d-flex flex-wrap align-items-center">
+      				<!-- LOGO -->
+     		 		<a href="main.html" class="d-flex align-items-center text-white text-decoration-none">
+        				<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="me-3">
+      				</a>
+
+      				<!-- PERFIL -->
+      				<div class="dropdown ms-auto">
+       					<a href="#" class="d-block link-light text-decoration-none dropdown-toggle"
+           					id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+          				<img src="../img/defaultPaciente.jpg" alt="Perfil" width="50" height="50" class="rounded-circle">
+        				</a>
+        				<ul class="dropdown-menu dropdown-menu-end text-small" aria-labelledby="dropdownUser1">
+          					<li><a class="dropdown-item" href="cerrarSesion.html">Cerrar Sesión</a></li>
+        				</ul>
+      				</div>
+    			</div>
+  			</div>
+		</header>
+		
+		<div class="container py-3">
+ 
+    <!-- CONSULTA -->
+    <article class="card mb-3">
+      <div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr">
+        <div>
+          <a href="main.html" class="btn btn-secondary p-2"><i class="bi bi-arrow-left"></i> Volver</a>
+        </div>
+        <h1 class="h4 mb-0 text-center">Cardiología</h1>
+        <div></div>
+      </div>
+ 
+      <div class="card-body text-center">
+        <div class="d-flex align-items-center justify-content-center mx-auto mb-3 rounded overflow-hidden bg-light" style="width:200px; height:200px;">
+          <img src="../img/CO05.jpeg" alt="Cardiología" style="width:100%; height:100%; object-fit:cover;"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <i class="bi bi-clipboard2-pulse text-secondary" style="font-size:8rem; display:none;"></i>
+        </div>
+ 
+        <!-- CALIFICACIÓN -->
+        <div class="text-warning fs-3">
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-half"></i>
+        </div>
+        <div class="fw-semibold">4.5 / 5</div>
+        <div class="text-secondary mb-3">128 calificaciones</div>
+ 
+        <button type="button" class="btn btn-default">
+          <i class="bi bi-star"></i> Calificar consulta
+        </button>
+      </div>
+    </article>
+ 
+    <!-- MEDICAMENTOS -->
+    <section class="card">
+      <h2 class="card-header text-center h4">Medicamentos</h2>
+      <ul class="list-group list-group-flush">
+ 
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">Perifar Migra</div>
+            <small class="text-secondary">01/08/2026</small>
+          </div>
+          <button type="button" class="btn btn-default btn-sm">Retirar</button>
+        </li>
+ 
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">Perifar 400</div>
+            <small class="text-secondary">01/08/2026</small>
+          </div>
+          <button type="button" class="btn btn-default btn-sm">Retirar</button>
+        </li>
+ 
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">Salbutamol 100</div>
+            <small class="text-secondary">27/07/2026</small>
+          </div>
+          <button type="button" class="btn btn-default btn-sm">Retirar</button>
+        </li>
+ 
+      </ul>
+    </section>
+ 
+  </div>
+		
+		
+		
+		
+		
+		
+		
+		<!-- SCRIPT BOOTSTRAP -->
+		<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+</body>
+</html>

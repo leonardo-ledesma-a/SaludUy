@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.DTDiaConsultaDetallado" %>
-<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="servicios.DtDiaConsultaDetallado" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.net.URLEncoder" %>
 
 <!doctype html>
@@ -9,7 +9,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<% DTDiaConsultaDetallado dia = (DTDiaConsultaDetallado) request.getAttribute("diaConsulta"); %>
+		<% DtDiaConsultaDetallado dia = (DtDiaConsultaDetallado) request.getAttribute("diaConsulta"); %>
 		<title><%= dia.getNombre() %> | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 		
@@ -115,7 +115,7 @@
 						
 						<div class="list-group list-group-flush border-bottom-0">
 							<% if (dia.getConsultas() != null && !dia.getConsultas().isEmpty()) { %>
-								<% for (DTConsulta c : dia.getConsultas()) { %>
+								<% for (DtConsulta c : dia.getConsultas()) { %>
 									<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
 										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 											<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>

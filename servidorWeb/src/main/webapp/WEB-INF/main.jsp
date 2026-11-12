@@ -1,8 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.DTReserva" %>
-<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="servicios.DtReserva" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.time.LocalDate" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 
@@ -99,7 +100,7 @@
 			<% if ("medico".equals(rol)) { %>
 		   		
 		   		<!-- Consultas del médico -->
-			   	<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
+			   	<% List<DtConsulta> consultas = (List<DtConsulta>) request.getAttribute("consultas"); %>
 			   		<div class="card mt-5">
 		   				<h2 class="card-header text-center">Mis Consultas</h2>
 		   				<% if (consultas != null && !consultas.isEmpty()) { %>
@@ -116,13 +117,13 @@
 										</tr>
 									</thead>
 									<tbody>
-									<% for (DTConsulta c : consultas) { %>
+									<% for (DtConsulta c : consultas) { %>
 										<tr>
 											<td><img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="avatar"></td>
 											<td><%= c.getNombre() %></td>
-											<td><%= c.getFecha().format(formato) %></td>
+											<td><%= LocalDate.parse(c.getFecha()).format(formato) %></td>
 											<td><%= c.getNumSala() %></td>
-											<td><%= c.getEstadoActual() %></td>
+											<td><%= c.getEstadoActual().value() %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la consulta"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
@@ -138,7 +139,7 @@
 			<% } else if ("paciente".equals(rol)) { %>
 			
 		   		<!-- Reservas del paciente -->
-		   		<% List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas"); %>
+		   		<% List<DtReserva> reservas = (List<DtReserva>) request.getAttribute("reservas"); %>
 		   			<div class="card mt-5">
 		   				<h2 class="card-header text-center">Mis Reservas</h2>
 		   				<% if (reservas != null && !reservas.isEmpty()) {%>
@@ -154,10 +155,10 @@
 										</tr>
 									</thead>
 									<tbody>
-									<% for (DTReserva r : reservas) { %>
+									<% for (DtReserva r : reservas) { %>
 										<tr>
 											<td><%= r.getNombreConsulta() %></td>
-											<td><%= r.getFecha().format(formato) %></td>
+											<td><%= LocalDate.parse(r.getFecha()).format(formato) %></td>
 											<td><%= r.getNroPaciente() %></td>
 											<td>$<%= String.format("%.2f", r.getCosto()) %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>

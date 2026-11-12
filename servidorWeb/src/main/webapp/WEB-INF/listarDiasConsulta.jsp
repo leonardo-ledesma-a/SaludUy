@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTDiaConsulta" %>
-<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="servicios.DtDiaConsulta" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.net.URLEncoder" %>
 
 <!doctype html>
@@ -63,10 +63,10 @@
     						<div></div>
 						</div>
 						
-						<% List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
+						<% List<DtDiaConsulta> diasConsulta = (List<DtDiaConsulta>) request.getAttribute("diasConsulta"); %>
 						<div class="list-group list-group-flush border-bottom-0">
 							<% if (diasConsulta != null && !diasConsulta.isEmpty()) { %>
-								<% for (DTDiaConsulta d : diasConsulta){ %>
+								<% for (DtDiaConsulta d : diasConsulta){ %>
 									<a href ="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(d.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex gap-3 align-items-center">
 										<div class="d-flex align-items-center justify-content-center flex-shrink-0 text-secondary" style="width:100px; height:100px">
 											<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
@@ -100,9 +100,9 @@
 						<h2 class="card-header text-center">Consultas</h2>
 						
 						<div class="list-group list-group-flush">
-						<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("todasConsultas"); %>
+						<% List<DtConsulta> consultas = (List<DtConsulta>) request.getAttribute("todasConsultas"); %>
 							<% if (consultas != null && !consultas.isEmpty()) { %>
-								<% for (DTConsulta c : consultas) { %>
+								<% for (DtConsulta c : consultas) { %>
 									<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(c.getNombreDia(), "UTF-8") %>&nombreConsulta=<%= c.getNombre() %>" class="list-group-item list-group-item-action text-center">
 										<div class="d-flex align-items-center justify-content-center mx-auto mb-2" style="width:64px; height:64px;">
 											<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>

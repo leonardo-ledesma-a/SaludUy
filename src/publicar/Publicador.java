@@ -5,6 +5,7 @@ import jakarta.jws.WebService;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import jakarta.jws.soap.SOAPBinding;
+import logica.CargaDatos;
 import logica.Fabrica;
 import logica.IControladorClinica;
 import logica.IControladorDiaConsulta;
@@ -38,6 +39,7 @@ import excepciones.DiaConsultaRepetidoException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.EspecialidadRepetidaException;
 import excepciones.FechaNoCoincideException;
+import excepciones.LaConsultaNoPuedeArchivarseException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
@@ -192,6 +194,14 @@ public class Publicador {
 					throws UsuarioContrasenaInvalidaException {
 		return icu.verificarCredenciales(nickname, contrasena);
 	}
+	
+	@WebMethod
+	public void archivarConsulta(
+			@WebParam (name = "nickMedico") String nickMedico, 
+			@WebParam (name = "nombreConsulta") String nombreConsulta) 
+					throws LaConsultaNoPuedeArchivarseException {
+		icu.archivarConsulta(nickMedico, nombreConsulta);
+	}
 
 	
 	//------------------------------------------------------------------------------------------------------//
@@ -313,6 +323,26 @@ public class Publicador {
 		return ice.listarConsultasPorEspecialidad(nombreEspecialidad).toArray(new DTConsulta[0]);
 	}
 	
+	@WebMethod
+	public DTDiaConsultaDetallado[] listarDiasPorEspecialidad(String nombreEspecialidad) {
+		return ice.listarDiasPorEspecialidad(nombreEspecialidad).toArray(new DTDiaConsultaDetallado[0]);
+	}
+	
+	
+	//------------------------------------------------------------------------------------------------------//
+	
+	
+	//CARGA DATOS
+	
+	@WebMethod
+	public void cargar() {
+		CargaDatos.cargar();
+	}
+	
+	@WebMethod
+	public boolean estanCargados() {
+		return CargaDatos.estanCargados();
+	}
 	
 	//------------------------------------------------------------------------------------------------------//
 }

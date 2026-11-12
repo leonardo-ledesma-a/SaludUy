@@ -13,14 +13,6 @@ import servicios.DtMedico;
 import servicios.DtReserva;
 import servicios.LaConsultaNoPuedeArchivarseException_Exception;
 
-/*import logica.Fabrica;
-import logica.IControladorDiaConsulta;
-import logica.IControladorEspecialidad;
-import logica.IControladorUsuario;
-import datatypes.DTConsulta;
-import datatypes.DTDiaConsultaDetallado;
-import datatypes.DTReserva;
-import datatypes.DTMedico;*/
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -36,17 +28,11 @@ import java.io.IOException;
 @WebServlet("/consultarConsulta")
 public class ConsultarConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	//private IControladorDiaConsulta icdc;
-	//private IControladorUsuario icu;
-	//private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarConsulta() {
-        //icdc = Fabrica.getInstance().getIControladorDiaConsulta();
-        //icu = Fabrica.getInstance().getIControladorUsuario();
-    	//ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
@@ -62,11 +48,9 @@ public class ConsultarConsulta extends HttpServlet {
 		//Esto es cuando se selecciona una especialidad en la lista de especialidades y se muestran las consultas con dicha especialidad
 		if (especialidad != null && !especialidad.isBlank()) {
 			List<DtConsulta> consultas = port.listarConsultasPorEspecialidad(especialidad).getItem();
-					//ice.listarConsultasPorEspecialidad(especialidad);
 			request.setAttribute("consultas", consultas);
 			request.setAttribute("especialidadFiltro", especialidad);
 			String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]); 
-					//ice.getNombreEspecialidades();
 			Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 			request.setAttribute("especialidades", especialidades);
 			request.getRequestDispatcher("/WEB-INF/listarConsultas.jsp").forward(request, response);
@@ -79,7 +63,6 @@ public class ConsultarConsulta extends HttpServlet {
 		}
 		
 		DtConsulta dc = port.seleccionarConsulta(nombreConsulta);
-				//icdc.seleccionarConsulta(nombreConsulta);
 		if (dc == null) {
 			response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que muestre mensaje de error y no que redireccione
 			return;
@@ -90,17 +73,14 @@ public class ConsultarConsulta extends HttpServlet {
 		request.setAttribute("nombreDia", nombreDia);
 		
 		DtMedico medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
-				//icu.seleccionarUsuario(dc.getNicknameMedico());
 		request.setAttribute("medicoConsulta", medico);
 		
 		DtDiaConsultaDetallado dia = port.getDTDiaConsultaDetalladoAceptadas(nombreDia);
-				//icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
 		if (dia != null) {
 			request.setAttribute("imagenDia", dia.getImagen());
 		}
 		
 		String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]);
-				//ice.getNombreEspecialidades();
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("especialidades", especialidades);
 		
@@ -108,7 +88,6 @@ public class ConsultarConsulta extends HttpServlet {
 		if ("paciente".equals(rol)) {
 			String nickname = (String) session.getAttribute("nickname");
 			request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname));
-					//icu.listarBeneficioAnualesConOrdenesDisponibles(nickname));
 			for (DtReserva r : dc.getReservas()) {
 				if (r.getNicknamePaciente().equals(nickname)) {
 					request.setAttribute("miReserva", r);
@@ -147,7 +126,6 @@ public class ConsultarConsulta extends HttpServlet {
 	    try {
 	        // La lógica valida propietario, estado y fecha de la consulta
 	        port.archivarConsulta(nickMedico, nombreConsulta);
-	    	//icu.archivarConsulta(nickMedico, nombreConsulta);
 	        session.setAttribute("mensaje","Consulta archivada correctamente.");
 	        response.sendRedirect(request.getContextPath()+ "/perfil?nick="+ URLEncoder.encode(nickMedico, StandardCharsets.UTF_8));
 	    } catch (LaConsultaNoPuedeArchivarseException_Exception e) {

@@ -23,9 +23,6 @@ import java.util.List;
 @WebServlet("/consultarDiaConsulta")
 public class ConsultarDiaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	//private IControladorDiaConsulta icdc;
-	//private IControladorEspecialidad ice;
-	//private IControladorUsuario icu;
        
     /**
      * @see HttpServlet#HttpServlet()
@@ -78,7 +75,6 @@ public class ConsultarDiaConsulta extends HttpServlet {
 			String nickname = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
 			if (nickname != null) {
 				DtUsuario usuario = port.seleccionarUsuario(nickname);
-						//icu.seleccionarUsuario(nickname);
 				if (usuario instanceof DtMedico medico) {
 					puedoCrearConsulta = medico.getEspecialidades().contains(dtdc.getEspecialidad());
 				}

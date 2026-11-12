@@ -83,7 +83,7 @@
 								<dd class="col-sm-8"><%= dia.getDescripcion() %></dd>
 								
 								<dt class="col-sm-4">Día:</dt>
-								<dd class="col-sm-8"><%= dia.getDia() %></dd>
+								<dd class="col-sm-8"><%= dia.getDia().value() %></dd>
 								
 								<dt class="col-sm-4">Hora de inicio:</dt>
 								<dd class="col-sm-8"><%= dia.getHoraInicio() %></dd>

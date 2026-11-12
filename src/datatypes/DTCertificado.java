@@ -1,5 +1,9 @@
 package datatypes;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTCertificado {
 
 	private String nombrePaciente;
@@ -13,6 +17,8 @@ public class DTCertificado {
 		this.hora = hora;
 		this.clinica = clinica;
 	}
+	
+	public DTCertificado() {}
 
 	public String getNombrePaciente() {
 		return nombrePaciente;

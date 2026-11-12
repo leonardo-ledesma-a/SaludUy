@@ -9,26 +9,21 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
+import servicios.DtBeneficioAnual;
+import servicios.DtConsulta;
+import servicios.DtConsultaArchivada;
+import servicios.DtMedico;
+import servicios.DtPaciente;
+import servicios.DtUsuario;
+import servicios.EspecialidadEnUsoException_Exception;
+import servicios.Mes;
+
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-import logica.Fabrica;
-import logica.IControladorUsuario;
-import datatypes.DTUsuario;
-import datatypes.EstadoConsulta;
-import datatypes.DTBeneficioAnual;
-import datatypes.DTConsulta;
-import datatypes.DTMedico;
-import datatypes.DTPaciente;
-import datatypes.DTConsultaArchivada;
-
-import logica.IControladorEspecialidad;
-import excepciones.EspecialidadEnUsoException;
-import datatypes.Mes;
 /**
  * Servlet implementation class ModificarUsuario
  */
@@ -36,8 +31,6 @@ import datatypes.Mes;
 @WebServlet("/perfil")
 public class Perfil extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private	IControladorUsuario icu;
-	private IControladorEspecialidad ice;
 	
        
     /**
@@ -46,8 +39,6 @@ public class Perfil extends HttpServlet {
     public Perfil() {
         super();
         // TODO Auto-generated constructor stub
-        icu = Fabrica.getInstance().getIControladorUsuario();
-        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**.,
@@ -55,13 +46,14 @@ public class Perfil extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		 HttpSession session = request.getSession(false);
+		servicios.Publicador port = config.ClienteWS.getPort();
+		HttpSession session = request.getSession(false);
 		String nickUsuarioSolicitado = request.getParameter("nick");
 		String nickUsuarioSesion = (session != null) ? (String) session.getAttribute("nickname") : null;
 		String rolUsuarioSolicitado = (String) request.getAttribute("rol");
 		String rolUsuarioLogueado = (String) session.getAttribute("rol");
-		DTUsuario DTUsuarioLogueado = (nickUsuarioSesion != null) ? icu.seleccionarUsuario(nickUsuarioSesion) : null;
-		DTUsuario DTUsuarioSolicitado = icu.seleccionarUsuario(nickUsuarioSolicitado);
+		DtUsuario DTUsuarioLogueado = (nickUsuarioSesion != null) ? port.seleccionarUsuario(nickUsuarioSesion) : null;
+		DtUsuario DTUsuarioSolicitado = port.seleccionarUsuario(nickUsuarioSolicitado);
 		boolean tienenMismoNick;
 		if (nickUsuarioSolicitado != null)
 			tienenMismoNick = nickUsuarioSolicitado.equals(nickUsuarioSesion);
@@ -73,15 +65,15 @@ public class Perfil extends HttpServlet {
 		}
 		// Recuperamos el historial archivado únicamente para el perfil propio
 		if (tienenMismoNick) {
-		    List<DTConsultaArchivada> consultasArchivadas = new ArrayList<>();
-		    if (DTUsuarioSolicitado instanceof DTMedico) {consultasArchivadas =icu.listarConsultasArchivadasMedico(nickUsuarioSolicitado);
+		    List<DtConsultaArchivada> consultasArchivadas = new ArrayList<>();
+		    if (DTUsuarioSolicitado instanceof DtMedico) {consultasArchivadas = port.listarConsultasArchivadasMedico(nickUsuarioSolicitado).getItem();
 		    } 
-		    else if (DTUsuarioSolicitado instanceof DTPaciente) {consultasArchivadas =icu.listarConsultasArchivadasPaciente(nickUsuarioSolicitado);
+		    else if (DTUsuarioSolicitado instanceof DtPaciente) {consultasArchivadas = port.listarConsultasArchivadasPaciente(nickUsuarioSolicitado).getItem();
 		    }
 		    request.setAttribute("consultasArchivadas", consultasArchivadas);
 		}
 
-		List<DTConsulta> consultas = null;
+		List<DtConsulta> consultas = null;
 		
 		/* me estoy viendo mi propio perfil */
 		if (nickUsuarioSolicitado != null && tienenMismoNick) {
@@ -91,21 +83,21 @@ public class Perfil extends HttpServlet {
 			 request.setAttribute("foto", imagenlog);
 
 			 /* soy paciente */ 
-			 if (DTUsuarioLogueado instanceof DTPaciente){
-				List<DTBeneficioAnual> beneficiosAnuales = icu.listarBeneficioAnuales(nickUsuarioSolicitado);
+			 if (DTUsuarioLogueado instanceof DtPaciente){
+				List<DtBeneficioAnual> beneficiosAnuales = port.listarBeneficioAnuales(nickUsuarioSolicitado).getItem();
 				request.setAttribute("beneficiosAnuales", beneficiosAnuales);
 
 			 }
 				/* soy médico */ 
-			 else if (DTUsuarioLogueado instanceof DTMedico) {
-				 	consultas = ((DTMedico) DTUsuarioLogueado).getConsultas();
+			 else if (DTUsuarioLogueado instanceof DtMedico) {
+				 	consultas = ((DtMedico) DTUsuarioLogueado).getConsultas();
 					request.setAttribute("consultas", consultas);
-					List<String> listEsp = ((DTMedico) DTUsuarioLogueado).getEspecialidades();
-					List<String> listaEspGlobal = new ArrayList<>(Arrays.asList(ice.getNombreEspecialidades()));
+					List<String> listEsp = ((DtMedico) DTUsuarioLogueado).getEspecialidades();
+					List<String> listaEspGlobal = new ArrayList<>(port.getNombreEspecialidades().getItem());
 					request.setAttribute("especialidades", listEsp);
 					listaEspGlobal.removeAll(listEsp);
 					request.setAttribute("especialidadesQueNoTiene", listaEspGlobal);
-					session.setAttribute("mesLicencia", ((DTMedico) DTUsuarioLogueado).getLicencia().name());
+					session.setAttribute("mesLicencia", ((DtMedico) DTUsuarioLogueado).getLicencia().name());
 				}
 				request.setAttribute("rol", rolUsuarioLogueado);
 				
@@ -115,15 +107,15 @@ public class Perfil extends HttpServlet {
 	   /* controlo cuando no son la misma persona y seteo todos los atributos para el mismo */
 		else if (!tienenMismoNick) {	
 			
-			if (DTUsuarioSolicitado instanceof DTMedico) {
-				consultas = ((DTMedico) DTUsuarioSolicitado).getConsultas();
-				List<String> listaEsp = ((DTMedico) DTUsuarioSolicitado).getEspecialidades();
+			if (DTUsuarioSolicitado instanceof DtMedico) {
+				consultas = ((DtMedico) DTUsuarioSolicitado).getConsultas();
+				List<String> listaEsp = ((DtMedico) DTUsuarioSolicitado).getEspecialidades();
 				request.setAttribute("especialidades", listaEsp); 
-				List<DTConsulta> consultasAceptadas = new ArrayList<>();
+				List<DtConsulta> consultasAceptadas = new ArrayList<>();
 				
 				 if(consultas!=null) {
-			        	for(DTConsulta dc : consultas) {
-			        		if(dc.getEstadoActual()==EstadoConsulta.Aceptada) 
+			        	for(DtConsulta dc : consultas) {
+			        		if(dc.getEstadoActual() != null && "Aceptadad".equals(dc.getEstadoActual().value())) 
 								consultasAceptadas.add(dc);
 			        	}
 			}
@@ -146,6 +138,7 @@ public class Perfil extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		servicios.Publicador port = config.ClienteWS.getPort();
 		HttpSession session = request.getSession(false);
 		if (session == null || session.getAttribute("nickname") == null) {
 		    response.sendRedirect(request.getContextPath() + "/iniciarSesion");
@@ -156,19 +149,19 @@ public class Perfil extends HttpServlet {
 		String nick = (String) session.getAttribute("nickname");
 		String accion = request.getParameter("accion");
 		if ("borrarEspecialidad".equals(accion) || "agregarEspecialidad".equals(accion)) {
-		    DTUsuario u = icu.seleccionarUsuario(nick);
-		    if (u instanceof DTMedico med) {
+		    DtUsuario u = port.seleccionarUsuario(nick);
+		    if (u instanceof DtMedico med) {
 		        List<String> esps = med.getEspecialidades();
 		        String aBorrar  = request.getParameter("espElegida");
 		        String aAgregar = request.getParameter("espAgregar");
 		        if (aBorrar  != null) esps.remove(aBorrar);
 		        if (aAgregar != null && !esps.contains(aAgregar)) esps.add(aAgregar);
 		        try {
-		            icu.editarMedico(nick, med.getNombre(), med.getApellido(), med.getNroRegistro(),
-		                    med.getLicencia(), med.getCostoAdicional(), med.getSitioWeb(),
-		                    esps, med.getFoto());
+		        	servicios.StringArray arregloEsp = new servicios.StringArray();
+		        	arregloEsp.getItem().addAll(esps);
+		        	port.editarMedico(nick, med.getNombre(), med.getApellido(), med.getNroRegistro(), med.getLicencia(), med.getCostoAdicional(), med.getSitioWeb(), arregloEsp, med.getFoto());
 		            session.setAttribute("mensaje", "Especialidades actualizadas con éxito.");
-		        } catch (EspecialidadEnUsoException e) {
+		        } catch (EspecialidadEnUsoException_Exception e) {
 		            session.setAttribute("errorGlobal",
 		                "La especialidad no se puede eliminar porque está actualmente en uso.");
 		        }
@@ -179,7 +172,7 @@ public class Perfil extends HttpServlet {
 		}
 		String nombre = (String) request.getParameter("nombre");
 		String apellido = (String) request.getParameter("apellido");
-		DTUsuario usuario = icu.seleccionarUsuario(nick);
+		DtUsuario usuario = port.seleccionarUsuario(nick);
 		
 		if (nombre == null || nombre.isBlank() || apellido == null || apellido.isBlank()) {
 		    session.setAttribute("errorGlobal", "El nombre y el apellido no pueden estar vacíos.");
@@ -188,7 +181,7 @@ public class Perfil extends HttpServlet {
 		    return;
 		}
 
-		if (usuario instanceof DTPaciente) {
+		if (usuario instanceof DtPaciente) {
 		    String error = validarPaciente(request);
 		    if (error != null) {
 		        session.setAttribute("errorGlobal", error);
@@ -215,9 +208,9 @@ public class Perfil extends HttpServlet {
 		    }
 		}
 		
-		if (usuario instanceof DTMedico ) {
+		if (usuario instanceof DtMedico ) {
 					try {
-						List<String> especialidades = ((DTMedico) usuario).getEspecialidades(); 
+						List<String> especialidades = ((DtMedico) usuario).getEspecialidades(); 
 						String registro = (String) request.getParameter("nroRegistro");
 						String stringLicencia = request.getParameter("mesLicencia");
 						if (stringLicencia == null || stringLicencia.isBlank()) {
@@ -229,7 +222,7 @@ public class Perfil extends HttpServlet {
 						            + java.net.URLEncoder.encode(nick, "UTF-8"));
 						    return;
 						}
-						Mes mesLicencia = Mes.valueOf(stringLicencia);
+						Mes mesLicencia = Mes.fromValue(stringLicencia);
 						    
 						String costoStr = request.getParameter("costoAdicional");
 						if (costoStr == null || costoStr.isBlank()) {
@@ -237,14 +230,16 @@ public class Perfil extends HttpServlet {
 						    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
 						    return;
 						}
-						float costoAdicional = Float.parseFloat(costoStr.replace(',', '.'));
-						String web = request.getParameter("sitioWeb");
-							icu.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, especialidades, foto);
+							float costoAdicional = Float.parseFloat(costoStr.replace(',', '.'));
+							String web = request.getParameter("sitioWeb");
+							servicios.StringArray arregloEsp = new servicios.StringArray();
+				        	arregloEsp.getItem().addAll(especialidades);
+				        	port.editarMedico(nick, nombre, apellido, registro, mesLicencia, costoAdicional, web, arregloEsp, foto);
 							session.setAttribute("foto", foto);
 							session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
-						    response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
+							response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
 						}
-					catch (EspecialidadEnUsoException e) {
+					catch (EspecialidadEnUsoException_Exception e) {
 						request.setAttribute("error", e.getMessage());
 						request.setAttribute("mensaje", e.getMessage());
 						 session.setAttribute("errorGlobal", "La especialidad no se puede eliminar porque está actualmente en uso.");
@@ -263,12 +258,12 @@ public class Perfil extends HttpServlet {
 						 return;
 					}
 				}
-		else if (usuario instanceof DTPaciente) {
+		else if (usuario instanceof DtPaciente) {
 			LocalDate fechaNacimiento = LocalDate.parse(request.getParameter("fechaNacimiento"));
 			LocalDate fechaIngreso = LocalDate.parse(request.getParameter("fechaIngreso"));
 			String ci = request.getParameter("ci");
 			String antecedentes = request.getParameter("antecedentes");
-			icu.editarPaciente(nick, nombre, apellido, fechaNacimiento, fechaIngreso, ci, antecedentes, foto);
+			port.editarPaciente(nick, nombre, apellido, fechaNacimiento.toString(), fechaIngreso.toString(), ci, antecedentes, foto);
 			session.setAttribute("foto", foto);
 		    session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
 		    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));

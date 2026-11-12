@@ -1,12 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="datatypes.DTClinica"%>
-<%@ page import="datatypes.DTDiaConsultaDetallado" %>
+<%@ page import="servicios.DtClinica"%>
+<%@ page import="servicios.DtDiaConsultaDetallado" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.net.URLEncoder" %>
 <%-- Llamo al servlet consultarClinica pasando el nombre --%>
-<%
-DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
-%>
+<% DtClinica clinica = (DtClinica) request.getAttribute("infoClinica"); %>
 <!doctype html>
 <html lang="es-UY">
 <head>
@@ -129,9 +127,9 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 						<h2 class="card-header text-center">Días de Consulta</h2>
 						
 						<div class="list-group list-group-flush">
-						<% List<DTDiaConsultaDetallado> dias = (List<DTDiaConsultaDetallado>) request.getAttribute("diasConsulta"); %>
+						<% List<DtDiaConsultaDetallado> dias = (List<DtDiaConsultaDetallado>) request.getAttribute("diasConsulta"); %>
 							<% if (dias != null && !dias.isEmpty()) { %>
-								<% for (DTDiaConsultaDetallado dc : dias) { %>
+								<% for (DtDiaConsultaDetallado dc : dias) { %>
 									<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(dc.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
 										<div class="d-flex align-items-center justify-content-center mx-auto mb-2" style="width:64px; height:64px;">
 											<% if (dc.getImagen() == null || dc.getImagen().isBlank()) { %>

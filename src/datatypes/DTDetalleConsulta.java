@@ -2,6 +2,10 @@ package datatypes;
 
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTDetalleConsulta {
 	private boolean asistencia;
 	private String motivo;

@@ -1,9 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="datatypes.DTReserva" %>
-<%@ page import="datatypes.DTDetalleConsulta" %>
+<%@ page import="servicios.DtReserva" %>
+<%@ page import="servicios.DtDetalleConsulta" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
-<%@ page import="datatypes.DTConsulta" %>
 <%@ page import="java.net.URLEncoder" %>
+<%@ page import="java.time.LocalDate" %>
 
 <!doctype html>
 <html lang="es-UY">
@@ -13,14 +14,14 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<% boolean asistio = (boolean) request.getAttribute("asistio"); %>
 	<% boolean tieneDetalle = (boolean) request.getAttribute("tieneDetalle"); %>
-	<% DTDetalleConsulta detalle = (DTDetalleConsulta) request.getAttribute("detalle");%>
-	<% DTReserva reserva = (DTReserva) request.getAttribute("reserva");%>
-	<% DTConsulta consulta = (DTConsulta) request.getAttribute("consulta"); %>
+	<% DtDetalleConsulta detalle = (DtDetalleConsulta) request.getAttribute("detalle");%>
+	<% DtReserva reserva = (DtReserva) request.getAttribute("reserva");%>
+	<% DtConsulta consulta = (DtConsulta) request.getAttribute("consulta"); %>
 	<% String nombreDia = consulta.getNombreDia(); %>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 	<% String nombreConsulta = consulta.getNombre(); %>
 
-	<title><%= reserva.getFecha().format(formato) %> | SaludUy</title>
+	<title><%= LocalDate.parse(reserva.getFecha()).format(formato) %> | SaludUy</title>
 	<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -87,7 +88,7 @@
 								<dd class="col-sm-8"><%= reserva.getNombreConsulta() %></dd>
 								
 								<dt class="col-sm-4">Fecha:</dt>
-								<dd class="col-sm-8"><%= reserva.getFecha().format(formato) %></dd>
+								<dd class="col-sm-8"><%= LocalDate.parse(reserva.getFecha()).format(formato) %></dd>
 								
 								<dt class="col-sm-4">Número de Paciente:</dt>
 								<dd class="col-sm-8"><%= reserva.getNroPaciente() %></dd>
@@ -96,7 +97,7 @@
 								<dd class="col-sm-8">$<%= String.format("%.2f", reserva.getCosto()) %></dd>
 								
 								<dt class="col-sm-4">Usa Beneficio:</dt>
-								<% String usaBeneficio = (reserva.getUsaBeneficio()) ? "Si" : "No"; %>
+								<% String usaBeneficio = (reserva.isUsaBeneficio()) ? "Si" : "No"; %>
 								<dd class="col-sm-8"><%= usaBeneficio %></dd>
 							</dl>
 							

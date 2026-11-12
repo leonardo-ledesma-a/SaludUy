@@ -2,16 +2,23 @@ package datatypes;
 
 import java.time.LocalDate;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTReservaArchivada {
     private String nicknamePaciente;
     private String nombreConsulta;
     private boolean usaBeneficio;
     private int numero;
+    @XmlJavaTypeAdapter(LocalDateAdapter.class)
     private LocalDate fechaReserva;
     private float costo;
     private boolean asiste;
     private String motivo;
     private String diagnostico;
+    
     public DTReservaArchivada(String nicknamePaciente,String nombreConsulta,boolean usaBeneficio,int numero,
             LocalDate fechaReserva,float costo,boolean asiste,String motivo,String diagnostico) {
         this.nicknamePaciente = nicknamePaciente;
@@ -24,6 +31,8 @@ public class DTReservaArchivada {
         this.motivo = motivo;
         this.diagnostico = diagnostico;
     }
+    
+    public DTReservaArchivada() {}
     
     public String getNicknamePaciente() {
         return nicknamePaciente;

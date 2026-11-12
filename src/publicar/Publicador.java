@@ -26,9 +26,12 @@ import java.util.List;
 import datatypes.DTBeneficioAnual;
 import datatypes.DTClinica;
 import datatypes.DTConsulta;
+import datatypes.DTConsultaArchivada;
+import datatypes.DTDetalleConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTPaciente;
+import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DiaSemana;
 import datatypes.Mes;
@@ -41,6 +44,7 @@ import excepciones.EspecialidadRepetidaException;
 import excepciones.FechaNoCoincideException;
 import excepciones.LaConsultaNoPuedeArchivarseException;
 import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.NoExisteDetalleConsultaException;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
@@ -101,6 +105,7 @@ public class Publicador {
 	}
 	
 	
+	
 	//CONTROLADOR USUARIO
 	
 	
@@ -124,6 +129,11 @@ public class Publicador {
 	}
 	
 	@WebMethod
+	public DTBeneficioAnual[] listarBeneficioAnuales(String nickname) {
+		return icu.listarBeneficioAnuales(nickname).toArray(new DTBeneficioAnual[0]);
+	}
+	
+	@WebMethod
 	public DTBeneficioAnual[] listarBeneficioAnualesConOrdenesDisponibles(@WebParam (name = "nickname") String nickname) {
 		return icu.listarBeneficioAnuales(nickname).toArray(new DTBeneficioAnual[0]);
 	}
@@ -139,6 +149,21 @@ public class Publicador {
 		return icu.altaReserva(nicknamePaciente, nombreConsulta, LocalDate.parse(fecha), costoReserva, anioBeneficio);
 	}
 	
+	@WebMethod
+	public void editarMedico(
+			@WebParam (name = "nickname") String nickname, 
+			@WebParam (name = "nombre") String nombre, 
+			@WebParam (name = "apellido") String apellido, 
+			@WebParam (name = "registro") String registro, 
+			@WebParam (name = "licencia") Mes licencia, 
+			@WebParam (name = "costoAdicional") float costoAdicional, 
+			@WebParam (name = "web") String web, 
+			@WebParam (name = "especialidades") String[] especialidades, 
+			@WebParam (name = "imagen") String imagen) 
+					throws EspecialidadEnUsoException {
+		List<String> listaEspecialidades = (especialidades != null) ? new ArrayList<>(Arrays.asList(especialidades)) : new ArrayList<>();
+		icu.editarMedico(nickname, nombre, apellido, registro, licencia, costoAdicional, web, listaEspecialidades, imagen);
+	}
 	
 	@WebMethod
 	public void editarPaciente(
@@ -196,11 +221,31 @@ public class Publicador {
 	}
 	
 	@WebMethod
+	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
+		icu.modificarContrasena(nick, nueva, confirmar);
+	}
+	
+	@WebMethod
 	public void archivarConsulta(
 			@WebParam (name = "nickMedico") String nickMedico, 
 			@WebParam (name = "nombreConsulta") String nombreConsulta) 
 					throws LaConsultaNoPuedeArchivarseException {
 		icu.archivarConsulta(nickMedico, nombreConsulta);
+	}
+	
+	@WebMethod
+	public DTConsultaArchivada[] listarConsultasArchivadasMedico(String nickname) {
+		return icu.listarConsultasArchivadasMedico(nickname).toArray(new DTConsultaArchivada[0]);
+	}
+	
+	@WebMethod
+	public DTConsultaArchivada[]  listarConsultasArchivadasPaciente(String nickname) {
+		return icu.listarConsultasArchivadasPaciente(nickname).toArray(new DTConsultaArchivada[0]);
+	}
+	
+	@WebMethod
+	public DTUsuario[] listarUsuarios() {
+		return icu.listarUsuarios().toArray(new DTUsuario[0]);
 	}
 
 	
@@ -263,6 +308,16 @@ public class Publicador {
 	@WebMethod
 	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(@WebParam (name = "nombreDia") String nombreDia) {
 		return icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
+	}
+	
+	@WebMethod
+	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
+		return icu.seleccionarReserva(nicknamePaciente, nombreConsulta);
+	}
+	
+	@WebMethod
+	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
+		return icu.consultarDetalleConsulta(reserva);
 	}
 	
 	

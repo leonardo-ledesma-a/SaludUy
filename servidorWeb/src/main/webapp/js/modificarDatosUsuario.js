@@ -3,6 +3,7 @@ const btnEditar = document.getElementById("btn-editar");
 const btnCancelar = document.getElementById("btn-cancelar");
 const btnConfirmar = document.getElementById("btn-confirmar");
 const campos = document.querySelectorAll('.campoEdit');
+const selectLicencia = document.getElementById("mesLicencia");
 btnCancelar.style.display = "none";
 btnConfirmar.style.display = "none";
 
@@ -28,6 +29,11 @@ function editFunction() {
     c.readOnly = false;
     c.classList.add("editando");
   });
+  
+  if (selectLicencia) {
+	selectLicencia.disabled = false;
+	selectLicencia.classList.add("editando");
+  }
 }
 
 function bloquearCampos() {
@@ -36,6 +42,12 @@ function bloquearCampos() {
     c.classList.remove("editando");
 	
   });
+  
+  if (selectLicencia) {
+	selectLicencia.disabled = true;
+	selectLicencia.classList.remove("editando");
+  }
+  
   mostrarBotonesBorrar(false);
   btnCancelar.style.display = "none";
   btnConfirmar.style.display = "none";

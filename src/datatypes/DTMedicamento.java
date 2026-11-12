@@ -1,12 +1,15 @@
 package datatypes;
 import java.time.LocalDate;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 
-
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTMedicamento {
 	private String nombre; 
 	private String posologia;
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	private LocalDate fecha;
 	private float costo;
 	private int id;
@@ -26,7 +29,6 @@ public class DTMedicamento {
 	public String getPosologia() {
 		return this.posologia;
 	}
-	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	public LocalDate getFecha() {
 		return this.fecha;
 	}

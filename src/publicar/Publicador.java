@@ -35,6 +35,8 @@ import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DiaSemana;
 import datatypes.Mes;
+import excepciones.BeneficioAnualAnioPosteriorException;
+import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ClinicaRepetidaException;
 import excepciones.ConsultaRepetidaException;
 import excepciones.ContrasenaConfirmarException;
@@ -117,6 +119,16 @@ public class Publicador {
 	@WebMethod
 	public DTPaciente[] listarPacientes() {
 		return icu.listarPacientes().toArray(new DTPaciente[0]);
+	}
+	
+	@WebMethod
+	public void altaBeneficioAnual(
+			@WebParam (name = "nicknamePaciente") String nicknamePaciente,
+			@WebParam (name = "anio") int anio,
+			@WebParam (name = "cantOrdenes") int cantOrdenes,
+			@WebParam (name = "cantTickets") int cantTickets) 
+					throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException {
+		icu.altaBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
 	}
 	
 	@WebMethod

@@ -7,8 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import logica.Fabrica;
-import logica.IControladorUsuario;
+import servicios.DtCertificado;
 
 import java.io.IOException;
 
@@ -22,10 +21,12 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
-import datatypes.DTCertificado;
+/*import datatypes.DTCertificado;
 import datatypes.DTConsulta;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
+import logica.Fabrica;
+import logica.IControladorUsuario;*/
 
 import com.itextpdf.io.font.constants.StandardFonts;
 import com.itextpdf.kernel.font.PdfFont;
@@ -41,13 +42,13 @@ import com.itextpdf.layout.properties.TextAlignment;
  */
 @WebServlet("/certificadoAsistencia")
 public class CertificadoAsistencia extends HttpServlet {
-       
-	IControladorUsuario icu;
+	private static final long serialVersionUID = 1L;
+	//IControladorUsuario icu;
     /**
      * @see HttpServlet#HttpServlet()
      */
     public CertificadoAsistencia() {
-    	this.icu = Fabrica.getInstance().getIControladorUsuario();
+    	//this.icu = Fabrica.getInstance().getIControladorUsuario();
         
         // TODO Auto-generated constructor stub
     }
@@ -56,13 +57,15 @@ public class CertificadoAsistencia extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		servicios.Publicador port = config.ClienteWS.getPort();
 		response.setContentType("application/pdf");
 		response.setHeader("Content-Disposition", "attachment; filename=\"certificado-asistencia.pdf\"");
 		
 		HttpSession sesion = request.getSession(false);
 		String nickPaciente = (String) sesion.getAttribute("nickname");
 		String nombreConsulta = request.getParameter("nombreConsulta");
-		DTCertificado datos = icu.getDatosCertificado(nickPaciente, nombreConsulta);
+		DtCertificado datos = port.getDatosCertificado(nickPaciente, nombreConsulta);
+				//icu.getDatosCertificado(nickPaciente, nombreConsulta);
 		
 		try (PdfWriter writer = new PdfWriter(response.getOutputStream());
 			     PdfDocument pdf = new PdfDocument(writer);

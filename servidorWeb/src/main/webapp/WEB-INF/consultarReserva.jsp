@@ -104,7 +104,7 @@
 							<%if ("paciente".equals(rol) && asistio){ %>
 							<!-- Botón de certificado y detalle-->
 							<div class="card-footer d-flex gap-3 mt-3">
-							    <a class="btn btn-default" href="<">Ver Detalle</a>
+							    <a class="btn btn-default" href="">Ver Detalle</a>
 							    <a class="btn btn-primary" href="<%= request.getContextPath() %>/certificadoAsistencia?nombreConsulta=<%=URLEncoder.encode(nombreConsulta, "UTF-8") %>"><i class="bi bi-file-earmark-pdf"></i> Descargar certificado</a>
 							</div>
 							<%} %>

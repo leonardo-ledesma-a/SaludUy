@@ -81,7 +81,6 @@ public class ConsultarReserva extends HttpServlet {
 		boolean asistio = false;
 		try {
 			detalle = port.consultarDetalleConsulta(reserva);
-					//icu.consultarDetalleConsulta(reserva);
 			asistio = detalle.isAsistencia();
 			request.setAttribute("tieneDetalle", true);
 		} catch (NoExisteDetalleConsultaException_Exception e) {
@@ -90,7 +89,6 @@ public class ConsultarReserva extends HttpServlet {
 
 		
 		String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]);
-				//ice.getNombreEspecialidades();
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("asistio", asistio);
 		request.setAttribute("especialidades", especialidades);

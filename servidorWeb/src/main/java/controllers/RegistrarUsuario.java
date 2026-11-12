@@ -7,21 +7,23 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import logica.Fabrica;
-import logica.IControladorUsuario;
-import logica.IControladorEspecialidad;
+import jakarta.servlet.http.Part;
+import servicios.Mes;
+import servicios.UsuarioRepetidoException_Exception;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import datatypes.Mes;
-import jakarta.servlet.http.Part;
 import java.io.IOException;
 import java.time.LocalDate;
 
-import excepciones.UsuarioRepetidoException;
+/*import logica.Fabrica;
+import logica.IControladorUsuario;
+import logica.IControladorEspecialidad;
+import datatypes.Mes;
+import excepciones.UsuarioRepetidoException;*/
+
 
 /**
  * Servlet implementation class RegistrarPaciente
@@ -29,31 +31,33 @@ import excepciones.UsuarioRepetidoException;
 @WebServlet("/registrarUsuario")
 @MultipartConfig(maxFileSize = 5 * 1024 * 1024)
 public class RegistrarUsuario extends HttpServlet {
-	
+	private static final long serialVersionUID = 1L;
 	private static final String defaultImgMed = "defaultMedico.jpg";
 	private static final String defaultImgPac = "defaultPaciente.jpg";
-	private IControladorUsuario ICU;
-	private IControladorEspecialidad ICE;
-	private static final long serialVersionUID = 1L;
+	//private IControladorUsuario ICU;
+	//private IControladorEspecialidad ICE;
+	//private static final long serialVersionUID = 1L;
 
     /**
      * @see HttpServlet#HttpServlet()
      */
     public RegistrarUsuario() {
-    	Fabrica fabrica = Fabrica.getInstance();
-        ICU = fabrica.getIControladorUsuario();
-        ICE = fabrica.getIControladorEspecialidad();
+    	//Fabrica fabrica = Fabrica.getInstance();
+        //ICU = fabrica.getIControladorUsuario();
+        //ICE = fabrica.getIControladorEspecialidad();
     }
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		servicios.Publicador port = config.ClienteWS.getPort();
 		String rol = request.getParameter("rol");
 		if ("paciente".equals(rol)) {
 		request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);}
 		else if ("medico".equals(rol)){
-		request.setAttribute("listaEsp", ICE.getNombreEspecialidades());
+		request.setAttribute("listaEsp", port.getNombreEspecialidades().getItem().toArray(new String[0]));
+				//ICE.getNombreEspecialidades());
 		request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);}
 	}
 	
@@ -61,6 +65,7 @@ public class RegistrarUsuario extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		servicios.Publicador port = config.ClienteWS.getPort();
 		String rol = request.getParameter("rol");
 		String nickname = request.getParameter("nickname");
 		String nombre = request.getParameter("nombre");
@@ -72,7 +77,8 @@ public class RegistrarUsuario extends HttpServlet {
 		if (!contrasena.equals(confContrasena)) {
 			request.setAttribute("error", "La contraseña y la confirmación no coinciden.");
 			if ("medico".equals(rol)) {
-				request.setAttribute("listaEsp", ICE.getNombreEspecialidades());
+				request.setAttribute("listaEsp", port.getNombreEspecialidades().getItem().toArray(new String[0]));
+						//ICE.getNombreEspecialidades());
 				request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);
 			} else {
 				request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);
@@ -92,7 +98,8 @@ public class RegistrarUsuario extends HttpServlet {
 	                request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);
 	                }
 	                else {
-	                request.setAttribute("listaEsp", ICE.getNombreEspecialidades());
+	                request.setAttribute("listaEsp", port.getNombreEspecialidades().getItem().toArray(new String[0]));
+	                		//ICE.getNombreEspecialidades());
 	                request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);
 	                }
 	           return;     
@@ -107,47 +114,55 @@ public class RegistrarUsuario extends HttpServlet {
 	
 		if ("paciente".equals(rol)){
 			
-		LocalDate fechaNac = LocalDate.parse(request.getParameter("fechaNac"));
-		String ci = request.getParameter("ci");
-		String antecedentes = request.getParameter("antecedentes");
-		if (nombreArchivo == null){
-			nombreArchivo = defaultImgPac;
-		}
-		try {
-		//Doy de alta y redirijo hacia inicio
-		ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, nombreArchivo);
-		HttpSession sesion = request.getSession();
-		sesion.setAttribute("nickname", nickname);
-		sesion.setAttribute("rol", rol);
-		sesion.setAttribute("foto", nombreArchivo);
-		response.sendRedirect(request.getContextPath() + "/inicio");
-		} catch (UsuarioRepetidoException e){ 
-		request.setAttribute("error", e.getMessage());
-		request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);}
+			LocalDate fechaNac = LocalDate.parse(request.getParameter("fechaNac"));
+			String ci = request.getParameter("ci");
+			String antecedentes = request.getParameter("antecedentes");
+			if (nombreArchivo == null){
+				nombreArchivo = defaultImgPac;
+			}
+			try {
+				//Doy de alta y redirijo hacia inicio
+				port.altaPaciente(nickname, nombre, apellido, correo, fechaNac.toString(), ci, LocalDate.now().toString(), antecedentes, contrasena, nombreArchivo);
+				//ICU.altaPaciente(nickname, nombre, apellido, correo, fechaNac, ci, LocalDate.now(), antecedentes, contrasena, nombreArchivo);
+				HttpSession sesion = request.getSession();
+				sesion.setAttribute("nickname", nickname);
+				sesion.setAttribute("rol", rol);
+				sesion.setAttribute("foto", nombreArchivo);
+				response.sendRedirect(request.getContextPath() + "/inicio");
+			} catch (UsuarioRepetidoException_Exception e){ 
+				request.setAttribute("error", e.getMessage());
+				request.getRequestDispatcher("/WEB-INF/registrarPaciente.jsp").forward(request, response);
+				
+			}
 		}
 		
 		if ("medico".equals(rol)){
 		
-		String nroRegistro = request.getParameter("nroReg");
-		Mes licencia = Mes.values()[Integer.parseInt(request.getParameter("meses"))];
-		String pagWeb = request.getParameter("linkWeb");
-		String[] marcadas = request.getParameterValues("especialidades");
-		List<String> espSeleccionadas = (marcadas != null) ? Arrays.asList(marcadas) : new ArrayList<>();
-		float porAdic = Float.parseFloat(request.getParameter("costo"));
-		if (nombreArchivo == null){
-			nombreArchivo = defaultImgMed;
-		}
-		try {
-		ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccionadas, contrasena, nombreArchivo);
-		HttpSession sesion = request.getSession();
-		sesion.setAttribute("nickname", nickname);
-		sesion.setAttribute("rol", rol);
-		sesion.setAttribute("foto", nombreArchivo);
-		response.sendRedirect(request.getContextPath() + "/inicio");
-		} catch (UsuarioRepetidoException e) {	
-		request.setAttribute("error", e.getMessage());
-		request.setAttribute("listaEsp", ICE.getNombreEspecialidades());
-		request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);}
+			String nroRegistro = request.getParameter("nroReg");
+			Mes licencia = Mes.values()[Integer.parseInt(request.getParameter("meses"))];
+			String pagWeb = request.getParameter("linkWeb");
+			String[] marcadas = request.getParameterValues("especialidades");
+			List<String> espSeleccionadas = (marcadas != null) ? Arrays.asList(marcadas) : new ArrayList<>();
+			float porAdic = Float.parseFloat(request.getParameter("costo"));
+			if (nombreArchivo == null){
+				nombreArchivo = defaultImgMed;
+			}
+			try {
+				servicios.StringArray arregloEsp = new servicios.StringArray();
+	        	arregloEsp.getItem().addAll(espSeleccionadas);
+				port.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, arregloEsp, contrasena, nombreArchivo);
+				//ICU.altaMedico(nickname, nombre, apellido, correo, nroRegistro, licencia, porAdic, pagWeb, espSeleccionadas, contrasena, nombreArchivo);
+				HttpSession sesion = request.getSession();
+				sesion.setAttribute("nickname", nickname);
+				sesion.setAttribute("rol", rol);
+				sesion.setAttribute("foto", nombreArchivo);
+				response.sendRedirect(request.getContextPath() + "/inicio");
+			} catch (UsuarioRepetidoException_Exception e) {	
+				request.setAttribute("error", e.getMessage());
+				request.setAttribute("listaEsp", port.getNombreEspecialidades().getItem().toArray(new String[0]));
+						//ICE.getNombreEspecialidades());
+				request.getRequestDispatcher("/WEB-INF/registrarMedico.jsp").forward(request, response);
+			}
 		}
 	}
 

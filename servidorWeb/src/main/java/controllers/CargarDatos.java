@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import logica.CargaDatos;
 
 /**
  * Servlet implementation class CargaDatos
@@ -36,8 +35,9 @@ public class CargarDatos extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		try {	
-			CargaDatos.cargar();
+		try {
+			servicios.Publicador port = config.ClienteWS.getPort();
+			port.cargar();
 			HttpSession sesion = request.getSession(false);
 			if (sesion != null) {
 				sesion.setAttribute("mensaje", "Carga de datos realizada con éxito");

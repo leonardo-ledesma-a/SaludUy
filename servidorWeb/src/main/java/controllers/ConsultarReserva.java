@@ -12,8 +12,11 @@ import java.util.Arrays;
 import logica.Fabrica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
+import logica.IControladorUsuario;
 import datatypes.DTConsulta;
+import datatypes.DTDetalleConsulta;
 import datatypes.DTReserva;
+import excepciones.NoExisteDetalleConsultaException;
 
 /**
  * Servlet implementation class ConsultarReserva
@@ -23,6 +26,7 @@ public class ConsultarReserva extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private IControladorDiaConsulta icdc;
 	private IControladorEspecialidad ice;
+	private IControladorUsuario icu;
        
     /**
      * @see HttpServlet#HttpServlet()
@@ -30,6 +34,8 @@ public class ConsultarReserva extends HttpServlet {
     public ConsultarReserva() {
     	icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         ice = Fabrica.getInstance().getIControladorEspecialidad();
+        icu = Fabrica.getInstance().getIControladorUsuario();
+
     }
 
 	/**
@@ -60,17 +66,10 @@ public class ConsultarReserva extends HttpServlet {
 		}
 		
 		DTReserva reserva = null;
-		
+
 		if ("paciente".equals(rol)) {
-			for (DTReserva r : consulta.getReservas()) {
-				if (r.getNicknamePaciente().equals(nickname)) {
-					reserva = r;
-					break;
-				}
-			}
-		}
-		
-		if ("medico".equals(rol)) {
+			reserva = icu.seleccionarReserva(nickname, nombreConsulta);
+		} else if ("medico".equals(rol)) {
 			String nicknamePaciente = (String) request.getParameter("nicknamePaciente");
 			for (DTReserva r : consulta.getReservas()) {
 				if (r.getNicknamePaciente().equals(nicknamePaciente)) {
@@ -85,8 +84,20 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
+		DTDetalleConsulta detalle = null;
+		boolean asistio = false;
+		try {
+			detalle = icu.consultarDetalleConsulta(reserva);
+			asistio = detalle.isAsistencia();
+			request.setAttribute("tieneDetalle", true);
+		} catch (NoExisteDetalleConsultaException e) {
+			request.setAttribute("tieneDetalle", false);
+		}
+
+		
 		String[] especialidades = (String[]) ice.getNombreEspecialidades();
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
+		request.setAttribute("asistio", asistio);
 		request.setAttribute("especialidades", especialidades);
 		request.setAttribute("reserva", reserva);
 		request.setAttribute("consulta", consulta);

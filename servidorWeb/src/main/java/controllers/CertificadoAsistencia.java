@@ -39,7 +39,7 @@ import com.itextpdf.layout.properties.TextAlignment;
 /**
  * Servlet implementation class CertificadoAsistencia
  */
-@WebServlet("/CertificadoAsistencia")
+@WebServlet("/certificadoAsistencia")
 public class CertificadoAsistencia extends HttpServlet {
        
 	IControladorUsuario icu;

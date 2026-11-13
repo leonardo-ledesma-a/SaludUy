@@ -1,4 +1,4 @@
-
+package controllers;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -8,16 +8,16 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * Servlet implementation class Consulta
+ * Servlet implementation class SolicitarMedicamento
  */
-@WebServlet("/consulta")
-public class Consulta extends HttpServlet {
+@WebServlet("/solicitarMedicamento")
+public class SolicitarMedicamento extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
-    public Consulta() {
+    public SolicitarMedicamento() {
         super();
         // TODO Auto-generated constructor stub
     }
@@ -27,6 +27,8 @@ public class Consulta extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		
+		
 		response.getWriter().append("Served at: ").append(request.getContextPath());
 	}
 

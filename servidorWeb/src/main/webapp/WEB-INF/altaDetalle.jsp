@@ -21,7 +21,7 @@
       		<div class="col-lg-8">
         		<div class="card glass shadow-lg">
           			<div class="card-body p-4">
-            			<h1 class="h3 text-center mb-4">Alta de Especialidad</h1>
+            			<h1 class="h3 text-center mb-4">Detallar Consulta</h1>
             			
             			<!-- Mensaje de error -->
             			<% String error = (String) request.getAttribute("error"); %>
@@ -55,8 +55,8 @@
 							</div>
 						
 						    <div class="d-flex justify-content-center gap-2">
-						        <button type="submit" class="btn btn-default">Confirmar</button>
 						        <button type="button" class="btn btn-secondary" onclick="history.back()">Cancelar</button>
+						       	<button type="submit" class="btn btn-default">Confirmar</button>
 						    </div>
 						</form>
             		</div>
@@ -81,7 +81,7 @@
                     <input type="text" id="medPosologia" class="form-control">
                 </div>
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" id="btnGuardarMed" class="btn btn-primary">Agregar</button>
+                <button type="button" id="btnGuardarMed" class="btn btn-default">Agregar</button>
             </div>
         </div>
     </div>

@@ -423,6 +423,10 @@ public class Publicador {
 		icu.valorarConsulta(nickname, nombreConsulta, calificacion);		
 	}
 	
+	@WebMethod
+	void verificarCredencialesSoloPaciente(@WebParam (name = "nickname") String nickname, @WebParam (name = "contrasena") String contrasena ) throws UsuarioContrasenaInvalidaException {
+		icu.verificarCredencialesSoloPaciente(nickname, contrasena);
+	}
 	
 	//------------------------------------------------------------------------------------------------------//
 	

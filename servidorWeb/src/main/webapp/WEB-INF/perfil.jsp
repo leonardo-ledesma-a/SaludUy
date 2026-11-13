@@ -9,6 +9,7 @@
 <%@ page import="servicios.DtConsultaArchivada" %>
 <%@ page import="servicios.Mes" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.time.LocalDate" %>
 
 <%!
 private String escaparHtml(String texto) {
@@ -26,6 +27,7 @@ List<DtBeneficioAnual> beneficiosAnuales = (List<DtBeneficioAnual>) request.getA
 List<DtConsultaArchivada> consultasArchivadas =(List<DtConsultaArchivada>) request.getAttribute("consultasArchivadas");
 String ctx = request.getContextPath();
 DtUsuario usuario = (DtUsuario) request.getAttribute("usuario");
+DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
 String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultMedico.jpg";
@@ -55,7 +57,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
     <!-- Botón volver: arriba a la izquierda -->
     <div class="mt-4">
       <a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
-        <i class="fa-solid fa-arrow-left"></i>Volver 
+        <i class="bi bi-arrow-left"></i>Volver 
       </a>
     </div>
        <!-- Perfil -->
@@ -372,8 +374,8 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
                 	<% for (DtConsultaArchivada c : consultasArchivadas) { %>
                     	<tr>
                         	<td><%= escaparHtml(c.getNombre()) %></td>
-                        	<td><%= c.getFechaConsulta() %></td>
-                        	<td><%= c.getFechaArchivo() %></td>
+                        	<td><%= LocalDate.parse(c.getFechaConsulta()).format(formato) %></td>
+                        	<td><%= LocalDate.parse(c.getFechaArchivo()).format(formato) %></td>
                         	<td><%= escaparHtml(c.getNicknameMedico()) %></td>
 							<td>
     							<% if (usuario instanceof DtMedico) { %>

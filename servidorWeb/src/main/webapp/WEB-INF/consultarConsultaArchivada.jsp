@@ -1,9 +1,10 @@
 
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="datatypes.DTConsultaArchivada" %>
-<%@ page import="datatypes.DTReservaArchivada" %>
+<%@ page import="servicios.DtConsultaArchivada" %>
+<%@ page import="servicios.DtReservaArchivada" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.time.LocalDate" %>
 <%@ page import="java.net.URLEncoder" %>
 
 <%!
@@ -17,15 +18,10 @@ private String escaparHtml(String texto) {
 }
 %>
 
-<%
-DTConsultaArchivada consulta =
-    (DTConsultaArchivada) request.getAttribute("consultaArchivada");
-
-List<DTReservaArchivada> reservas =
-    (List<DTReservaArchivada>) request.getAttribute("reservasArchivadas");
-
-DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-String ctx = request.getContextPath();
+<%	DtConsultaArchivada consulta = (DtConsultaArchivada) request.getAttribute("consultaArchivada");
+	List<DtReservaArchivada> reservas = (List<DtReservaArchivada>) request.getAttribute("reservasArchivadas");
+	DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	String ctx = request.getContextPath();
 %>
 
 <!DOCTYPE html>
@@ -37,9 +33,8 @@ String ctx = request.getContextPath();
 
     <title>Consulta archivada | SaludUy</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="<%= ctx %>/css/base.css">
 </head>
 
@@ -48,11 +43,12 @@ String ctx = request.getContextPath();
     <jsp:include page="header.jsp" />
 
     <div class="container py-5">
-
-        <a href="<%= ctx %>/perfil?nick=<%= URLEncoder.encode(consulta.getNicknameMedico(), "UTF-8") %>"
-           class="btn btn-secondary mb-4">
-            Volver al perfil
-        </a>
+		
+		<div class="mt-4">
+      		<a href="<%= ctx %>/perfil?nick=<%= URLEncoder.encode(consulta.getNicknameMedico(), "UTF-8") %>" class="btn btn-secondary mb-4">
+        		<i class="bi bi-arrow-left"></i>Volver 
+      		</a>
+    	</div>
 
         <!-- DATOS DE LA CONSULTA ARCHIVADA -->
         <div class="card mb-4">
@@ -72,11 +68,11 @@ String ctx = request.getContextPath();
                 </p>
 
                 <p><strong>Fecha de consulta:</strong>
-                    <%= consulta.getFechaConsulta().format(formato) %>
+                    <%= LocalDate.parse(consulta.getFechaConsulta()).format(formato) %>
                 </p>
 
                 <p><strong>Fecha de archivo:</strong>
-                    <%= consulta.getFechaArchivo().format(formato) %>
+                    <%= LocalDate.parse(consulta.getFechaArchivo()).format(formato) %>
                 </p>
 
                 <p><strong>Día de consulta:</strong>
@@ -125,12 +121,12 @@ String ctx = request.getContextPath();
 
                         <tbody>
 
-                        <% for (DTReservaArchivada r : reservas) { %>
+                        <% for (DtReservaArchivada r : reservas) { %>
 
                             <tr>
                                 <td><%= escaparHtml(r.getNicknamePaciente()) %></td>
                                 <td><%= r.getNumero() %></td>
-                                <td><%= r.getFechaReserva().format(formato) %></td>
+                                <td><%= LocalDate.parse(r.getFechaReserva()).format(formato) %></td>
                                 <td>$<%= String.format("%.2f", r.getCosto()) %></td>
                                 <td><%= r.isUsaBeneficio() ? "Sí" : "No" %></td>
                                 <td><%= r.isAsiste() ? "Sí" : "No" %></td>

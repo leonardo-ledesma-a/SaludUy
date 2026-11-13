@@ -16,27 +16,6 @@
       <version>6.1.0</version>
       <scope>provided</scope>
     </dependency>
-    <!-- TEMPORAL HASTA QUE SE MIGRUE TODA LA LÓGICA A  WEB SERVICES -->
-    <dependency>
-      <groupId>tpgr44</groupId>
-      <artifactId>tpgr44</artifactId>
-      <version>0.0.1-SNAPSHOT</version>
-    </dependency>
-    <dependency>
-      <groupId>jakarta.persistence</groupId>
-      <artifactId>jakarta.persistence-api</artifactId>
-      <version>3.1.0</version>
-    </dependency>
-    <dependency>
-      <groupId>org.eclipse.persistence</groupId>
-      <artifactId>org.eclipse.persistence.jpa</artifactId>
-      <version>4.0.8</version>
-    </dependency>
-    <dependency>
-      <groupId>org.hsqldb</groupId>
-      <artifactId>hsqldb</artifactId>
-      <version>2.7.4</version>
-    </dependency>
     <dependency>
         <groupId>com.sun.xml.ws</groupId>
         <artifactId>jaxws-rt</artifactId>

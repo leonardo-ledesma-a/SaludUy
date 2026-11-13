@@ -9,18 +9,21 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import servicios.DtConsultaArchivada;
+import servicios.DtReservaArchivada;
 
-import logica.Fabrica;
+/*import logica.Fabrica;
 import logica.IControladorUsuario;
 import datatypes.DTConsultaArchivada;
-import datatypes.DTReservaArchivada;
+import datatypes.DTReservaArchivada;*/
 
 @WebServlet("/consultarConsultaArchivada")
 public class ConsultarConsultaArchivada extends HttpServlet {
     private static final long serialVersionUID = 1L;
-    private final IControladorUsuario icu =Fabrica.getInstance().getIControladorUsuario();
+    //private final IControladorUsuario icu =Fabrica.getInstance().getIControladorUsuario();
     @Override
     protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
+    	servicios.Publicador port = config.ClienteWS.getPort();
         HttpSession session = request.getSession(false);
         // Solamente un médico autenticado puede ver todas las reservas.
         if (session == null|| session.getAttribute("nickname") == null) {
@@ -39,13 +42,15 @@ public class ConsultarConsultaArchivada extends HttpServlet {
             return;
         }
         // Buscamos la consulta solamente dentro del historial del médico.
-        DTConsultaArchivada consulta = icu.listarConsultasArchivadasMedico(nickMedico).stream().filter(c -> c.getNombre().equals(nombreConsulta)).findFirst().orElse(null);
+        DtConsultaArchivada consulta = port.listarConsultasArchivadasMedico(nickMedico).getItem().stream().filter(c -> c.getNombre().equals(nombreConsulta)).findFirst().orElse(null);
+        		//icu.listarConsultasArchivadasMedico(nickMedico).stream().filter(c -> c.getNombre().equals(nombreConsulta)).findFirst().orElse(null);
         if (consulta == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
         // Recuperamos las reservas desde la base histórica.
-        List<DTReservaArchivada> reservas = icu.listarReservasArchivadasConsultaMedico(nickMedico, nombreConsulta);
+        List<DtReservaArchivada> reservas = port.listarReservasArchivadasConsultaMedico(nickMedico, nombreConsulta).getItem();
+        		//icu.listarReservasArchivadasConsultaMedico(nickMedico, nombreConsulta);
         request.setAttribute("consultaArchivada", consulta);
         request.setAttribute("reservasArchivadas", reservas);
         request.getRequestDispatcher("/WEB-INF/consultarConsultaArchivada.jsp").forward(request, response);

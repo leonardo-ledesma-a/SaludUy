@@ -9,23 +9,25 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import servicios.DtConsultaArchivada;
+import servicios.DtReservaArchivada;
 
-import datatypes.DTConsultaArchivada;
+/*import datatypes.DTConsultaArchivada;
 import datatypes.DTReservaArchivada;
 import logica.Fabrica;
-import logica.IControladorUsuario;
+import logica.IControladorUsuario;*/
 
 @WebServlet("/consultarReservaArchivada")
 public class ConsultarReservaArchivada extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private IControladorUsuario icu =
-        Fabrica.getInstance().getIControladorUsuario();
+    //private IControladorUsuario icu = Fabrica.getInstance().getIControladorUsuario();
 
     @Override
     protected void doGet(HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
         HttpSession session = request.getSession(false);
+        servicios.Publicador port = config.ClienteWS.getPort();
         // Comprobamos que haya una sesión iniciada
         if (session == null || session.getAttribute("nickname") == null) {
             response.sendRedirect(
@@ -46,13 +48,15 @@ public class ConsultarReservaArchivada extends HttpServlet {
             return;
         }
         // Buscamos únicamente la reserva del paciente verificado
-        DTReservaArchivada reserva =icu.obtenerReservaArchivadaPaciente(nickPaciente, nombreConsulta);
+        DtReservaArchivada reserva = port.obtenerReservaArchivadaPaciente(nickPaciente, nombreConsulta);
+        		//icu.obtenerReservaArchivadaPaciente(nickPaciente, nombreConsulta);
         if (reserva == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
         // Recuperamos los datos de la consulta de su propio historial
-        DTConsultaArchivada consulta =icu.listarConsultasArchivadasPaciente(nickPaciente).stream().filter(c -> c.getNombre().equals(nombreConsulta)).findFirst().orElse(null);
+        DtConsultaArchivada consulta = port.listarConsultasArchivadasPaciente(nickPaciente).getItem().stream().filter(c -> c.getNombre().equals(nombreConsulta)).findFirst().orElse(null);
+        		//icu.listarConsultasArchivadasPaciente(nickPaciente).stream().filter(c -> c.getNombre().equals(nombreConsulta)).findFirst().orElse(null);
         if (consulta == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;

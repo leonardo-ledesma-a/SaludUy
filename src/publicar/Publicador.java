@@ -33,6 +33,7 @@ import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
+import datatypes.DTReservaArchivada;
 import datatypes.DTUsuario;
 import datatypes.DiaSemana;
 import datatypes.DTMedicamento;
@@ -259,6 +260,16 @@ public class Publicador {
 	}
 	
 	@WebMethod
+	public DTReservaArchivada[] listarReservasArchivadasConsultaMedico(String nickMedico, String nombreConsulta) {
+		return icu.listarReservasArchivadasConsultaMedico(nickMedico, nombreConsulta).toArray(new DTReservaArchivada[0]);
+	}
+	
+	@WebMethod
+	public DTReservaArchivada obtenerReservaArchivadaPaciente(String nickPaciente, String nombreConsulta) {
+		return icu.obtenerReservaArchivadaPaciente(nickPaciente, nombreConsulta);
+	}
+	
+	@WebMethod
 	public DTUsuario[] listarUsuarios() {
 		return icu.listarUsuarios().toArray(new DTUsuario[0]);
 	}
@@ -317,6 +328,7 @@ public class Publicador {
 			@WebParam ( name = "calificacion") int calificacion) {
 		icu.valorarConsulta(nickname, nombreConsulta, calificacion);		
 	}
+	
 	
 	//------------------------------------------------------------------------------------------------------//
 	

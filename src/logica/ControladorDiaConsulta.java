@@ -102,7 +102,12 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	@Override
 	public void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
 								throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
-		
+		PersistenciaArchivados persistencia= new PersistenciaArchivados();
+		for(ConsultaArchivada consulta : persistencia.obtenerTodasLasConsultasArchivadas()) {
+			if(consulta.getNombre().equals(nombre)) {
+				throw new ConsultaRepetidaException();
+			}
+		}
 		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
 		if (hdc.existeNombreConsulta(nombre)) {throw new ConsultaRepetidaException();
 		}

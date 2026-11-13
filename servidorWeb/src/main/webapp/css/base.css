@@ -4,6 +4,10 @@
   color: #000;
 }
 
+.btn-detalle {
+  border-color: #14D299;
+  color: #000;
+}
 
 .btn-default:not(.sin-hover):hover {
   background-color: #7EF1D2;

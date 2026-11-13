@@ -101,11 +101,42 @@
 								<dd class="col-sm-8"><%= usaBeneficio %></dd>
 							</dl>
 							
-							<%if ("paciente".equals(rol) && asistio){ %>
+							<%if (rol != null){ %>
+
 							<!-- Botón de certificado y detalle-->
-							<div class="card-footer d-flex gap-3 mt-3">
-							    <a class="btn btn-default" href="">Ver Detalle</a>
-							    <a class="btn btn-primary" href="<%= request.getContextPath() %>/certificadoAsistencia?nombreConsulta=<%=URLEncoder.encode(nombreConsulta, "UTF-8") %>"><i class="bi bi-file-earmark-pdf"></i> Descargar certificado</a>
+						
+							</div>
+							<div>
+							<div class="card-footer d-flex align-items-start justify-content-between gap-2">
+							    <details>
+    								<summary class="mt-2">Ver detalle</summary>
+									    <div class="mt-2">
+									    	<%if (!tieneDetalle){%>
+									    		<p style="text-align: center"><%String prefijo = ("medico".equals(rol)) ? "Usted " :  "El médico "; %> <%=prefijo %> no proporcionó un detalle para esta consulta todavía.</p>
+									    	<%}else{%>
+									    	<%if(detalle.isAsistencia()){%>
+									    		<p>Asistió: Sí</p>
+									    		<p>Motivo de la consulta: <%=detalle.getMotivo()%></p>
+									    		<p>Diagnóstico: <%=detalle.getDiagnostico()%></p>
+									    	<%}else{%>
+									    		<p>Asistió: No</p>
+									    		<%}%>	
+									        <%}%>
+									    </div>
+									</details>
+							<% if ("paciente".equals(rol)) { %>
+        						<a class="btn btn-primary flex-shrink-0"
+           							href="<%= request.getContextPath() %>/certificadoAsistencia?nombreConsulta=<%= URLEncoder.encode(nombreConsulta, "UTF-8") %>">
+            						<i class="bi bi-file-earmark-pdf"></i> Descargar certificado
+        						</a>
+						    <% } else { %>
+						    	<% if(true) {%>
+								<a class="btn btn-default flex-shrink-0"
+           							href="<%= request.getContextPath() %>/altaDetalle%>">
+            						<i class="bi bi-pencil-square"></i> Detallar Consulta
+        						</a>
+        						<%} %>
+						    <%} %>
 							</div>
 							<%} %>
 						</div>

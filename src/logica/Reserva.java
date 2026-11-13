@@ -79,7 +79,8 @@ public class Reserva {
 	};
 
 	public DTReserva getDTReserva() {
-		DTReserva DTR = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre());
+		boolean tieneDetalle = detalle != null;
+		DTReserva DTR = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre(), tieneDetalle);
 		return DTR;
 	};
 

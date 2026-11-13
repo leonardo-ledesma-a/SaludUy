@@ -17,16 +17,18 @@ public class DTReserva{
 	private boolean usaBeneficio;
 	private String nicknamePaciente;
 	private String nombreConsulta;
+	private boolean tieneDetalle;
 	
 	public DTReserva() {}
 		
-	public DTReserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio, String nicknamePaciente, String nombreConsulta) {
+	public DTReserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio, String nicknamePaciente, String nombreConsulta, boolean tieneDetalle) {
 	 	  this.fecha = fecha;
 	 	  this.nroPaciente = nroPaciente;
 	 	  this.costo = costo;
 	 	  this.usaBeneficio = usaBeneficio;
 	 	  this.nicknamePaciente = nicknamePaciente;
 	 	  this.nombreConsulta = nombreConsulta;
+	 	  this.tieneDetalle = tieneDetalle;
 	 }
 	 	  
 	
@@ -42,6 +44,8 @@ public class DTReserva{
 	public String getNicknamePaciente() { return nicknamePaciente; }
 	
 	public String getNombreConsulta() { return nombreConsulta; }
+	
+	public boolean isTieneDetalle() {return tieneDetalle;}
 	
 	@Override
 	public String toString() {

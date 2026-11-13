@@ -138,7 +138,8 @@
 										<tr>
 											<th>Paciente</th>
 											<th>Fecha</th>
-											<th></th>
+											<th>Ver</th>
+											<th>Detalle</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -147,6 +148,11 @@
 											<td><%= r.getNicknamePaciente() %></td>
 											<td><%= LocalDate.parse(r.getFecha()).format(formato) %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
+											<%if (r.isTieneDetalle()) {%>
+												<td>Tiene detalle</td>
+											<%}else{%>
+												<td><a href="<%= request.getContextPath() %>/altaDetalle?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>">Detallar</a></td>
+											<%}%>
 										</tr>
 									<% } %>
 									</tbody>

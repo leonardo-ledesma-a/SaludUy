@@ -90,6 +90,7 @@ public class ConsultarReserva extends HttpServlet {
 		
 		String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]);
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
+		request.setAttribute("detalle", detalle);
 		request.setAttribute("asistio", asistio);
 		request.setAttribute("especialidades", especialidades);
 		request.setAttribute("reserva", reserva);

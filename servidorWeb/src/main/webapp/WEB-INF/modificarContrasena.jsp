@@ -40,7 +40,7 @@
       </div>
 
       <div class="text-center">
-       <button type="button" class="btn btn-secondary" onclick="history.back()">Volver</button>
+       <button type="button" class="btn btn-secondary" onclick="history.back()">Cancelar</button>
        <button type="submit" class="btn btn-default">Confirmar</button>
       </div>
 

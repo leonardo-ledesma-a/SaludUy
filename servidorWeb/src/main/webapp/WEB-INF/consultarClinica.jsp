@@ -84,10 +84,10 @@
 	    					<div class="col-12 text-center">
 	        					
 	        					<div>
-	            					<img src="<%= request.getContextPath() + "/img/" + clinica.getFoto() %>"
+	            					<img src="<%= request.getContextPath() + "/imagen?nombre=" + clinica.getFoto() %>"
 	                 				class="img-fluid rounded"
 	                 				style="max-height: 300px;"
-	                 				alt="Imagen de la clínica">
+	                 				alt="<%= clinica.getNombre() %>">
 	        					</div>
 	    					</div>
 						<% } %>
@@ -104,7 +104,7 @@
 	
 						<div class="col-md-6">
 	    					<label class="form-label fw-bold">Sitio Web</label>
-	    					<p class="form-control-plaintext"><%= clinica.getSitioWeb() %></p>
+	    					<p class="form-control-plaintext"><%= clinica.getSitioWeb() != null ? clinica.getSitioWeb() : "No específicado" %></p>
 						</div>
 	
 						<div class="col-md-6">
@@ -135,7 +135,7 @@
 											<% if (dc.getImagen() == null || dc.getImagen().isBlank()) { %>
 												<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:4rem;"></i>
 											<% } else { %>
-												<img src="<%= request.getContextPath() %>/img/<%= dc.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= dc.getNombre() %>">
+												<img src="<%= request.getContextPath() %>/imagen?nombre=<%= dc.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= dc.getNombre() %>">
 											<% } %>
 										</div>
 										<div>

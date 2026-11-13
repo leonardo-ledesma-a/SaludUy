@@ -49,7 +49,7 @@
 				<div class="list-group list-group-flush w-auto mx-auto">
 					<% for (DtClinica c : clinicas) { %>
 				        <a href="<%= request.getContextPath() %>/consultarClinica?nombreClinica=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
-				            <img src="<%= request.getContextPath() %>/img/<%= c.getFoto() %>" class="avatar">
+				            <img src="<%= request.getContextPath() %>/imagen?nombre=<%= c.getFoto() %>" class="avatar">
 				            <span><%= c.getNombre() %></span>
 				        </a>
 					<% } %>

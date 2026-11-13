@@ -86,7 +86,7 @@
 							<% if (consulta.getImagen() == null || consulta.getImagen().isBlank()) { %>
 								<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:10rem;"></i>
 							<% } else { %>
-							<img src="<%= request.getContextPath() %>/img/<%= consulta.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= consulta.getNombre() %>">
+							<img src="<%= request.getContextPath() %>/imagen?nombre=<%= consulta.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= consulta.getNombre() %>">
 							<% } %>
 						</div>
 						
@@ -205,7 +205,7 @@
 								<% if (imagenDia == null || imagenDia.isBlank()) { %>
 										<i class="bi bi-calendar-week text-secondary " style="font-size:6rem;"></i>
 								<% } else { %>
-									<img src="<%= request.getContextPath() %>/img/<%= imagenDia %>" style="width:100%; height:100%; object-fit: cover;" alt="<%= nombreDia %>">
+									<img src="<%= request.getContextPath() %>/imagen?nombre=<%= imagenDia %>" style="width:100%; height:100%; object-fit: cover;" alt="<%= nombreDia %>">
 								<% } %>
 							</div>
 							<span class="semi-bold"><%= nombreDia %></span>
@@ -223,7 +223,7 @@
 						   		<% if (medico.getFoto() == null || medico.getFoto().isBlank()) { %>
 						   			<i class="bi bi-person-circle text-secondary d-block mb-2" style="font-size:6rem;"></i>
 						   		<% } else { %>
-						   			<img src="<%= request.getContextPath() %>/img/<%= medico.getFoto() %>" style="width:100%; height:100%; object-fit:cover;" alt="<%= medico.getNombre() %> <%= medico.getApellido() %>">
+						   			<img src="<%= request.getContextPath() %>/imagen?nombre=<%= medico.getFoto() %>" style="width:100%; height:100%; object-fit:cover;" alt="<%= medico.getNombre() %> <%= medico.getApellido() %>">
 						   		<% } %>
 						   	</div>
 					       	<span class="semi-bold"><%= medico.getNombre() %> <%= medico.getApellido() %></span>

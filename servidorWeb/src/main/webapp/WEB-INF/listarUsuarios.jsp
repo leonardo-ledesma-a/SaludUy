@@ -56,7 +56,7 @@
             <% String tipo = (u instanceof DtMedico) ? "Médico" : "Paciente"; %>
             <a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(u.getNickname(), "UTF-8") %>"
                class="list-group-item list-group-item-action d-flex align-items-center gap-3">
-                <img src="<%= request.getContextPath() %>/img/<%= u.getFoto() %>" class="avatar">
+                <img src="<%= request.getContextPath() %>/imagen?nombre=<%= u.getFoto() %>" class="avatar">
                 <span class="flex-grow-1 text-center"><%= u.getNickname() %></span>
                 <span class="text-secondary small"><%= tipo %></span>
             </a>

@@ -100,9 +100,9 @@
               </div>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <button type="submit" class="btn btn-default">Confirmar</button>
-                <% String volver = (diaSeleccionado != null) ? request.getContextPath() + "/consultarDiaConsulta?nombre=" + URLEncoder.encode(diaSeleccionado, "UTF-8") : request.getContextPath() + "/inicio"; %>
+              	<% String volver = (diaSeleccionado != null) ? request.getContextPath() + "/consultarDiaConsulta?nombre=" + URLEncoder.encode(diaSeleccionado, "UTF-8") : request.getContextPath() + "/inicio"; %>
 				<a href="<%= volver %>" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-default">Confirmar</button>
               </div>
             </form>
           </div>

@@ -74,8 +74,8 @@
             				</div>
  					   	    
  					   	    <div class="d-flex justify-content-center gap-2">
- 					   	    	<button type="submit" class="btn btn-default">Confirmar</button>
  					   	    	<button type="button" class="btn btn-secondary" onclick="volver()">Cancelar</button>
+ 					   	    	<button type="submit" class="btn btn-default">Confirmar</button>
  					   	    </div>
             			</form>
             		</div>
@@ -92,6 +92,7 @@
 						                ¿Desea modificarlo con los datos ingresados?
 						            </div>
 						            <div class="modal-footer d-flex justify-content-center gap-2">
+						            	<a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
 						                <form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post">
 						                    <input type="hidden" name="nicknamePaciente" value="<%= valor(request, "nicknamePaciente") %>">
 						                    <input type="hidden" name="anio" value="<%= valor(request, "anio") %>">
@@ -100,7 +101,6 @@
 						                    <input type="hidden" name="confirmado" value="true">
 						                    <button type="submit" class="btn btn-default">Confirmar</button>
 						                </form>
-						                <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
 						            </div>
 						        </div>
 						    </div>

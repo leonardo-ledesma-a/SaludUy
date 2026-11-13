@@ -12,10 +12,12 @@ import jakarta.servlet.http.Part;
 import servicios.ConsultaRepetidaException_Exception;
 import servicios.DtDiaConsulta;
 import servicios.FechaNoCoincideException_Exception;
+import servicios.IOException_Exception;
 import servicios.MedicoNoTieneEspecialidadException_Exception;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 
 import java.util.Comparator;
@@ -93,24 +95,41 @@ public class AltaConsulta extends HttpServlet {
 	    int nroDisp = Integer.parseInt(request.getParameter("nroDisp"));
 	    String nomDiaConsulta = request.getParameter("nomDiaConsulta");
 	    
-	    //Obtengo la imagen
-		Part foto = request.getPart("foto");
-		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
+	    Part foto = request.getPart("foto");
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null;
 		String nombreArchivo = "defaultConsulta.jpg";
-		//Si subió foto, la guardo en img/
-		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
-			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
+		
+		//Si subió una foto, la mando al servidor central
+		if (nombreOriginal != null && !nombreOriginal.isBlank()) {
 			
-		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
-	                request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
-	           return;     
-		    }
-		    
-		    nombreArchivo = nombre + extension;
-			String rutaCarpeta = getServletContext().getRealPath("/img");
-		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
-		    
+			int ultimoPunto = nombreOriginal.lastIndexOf(".");
+			if (ultimoPunto <= 0 || ultimoPunto == nombreOriginal.length() - 1) {
+				request.setAttribute("errorFormato", "El archivo no tiene una extensión válida");
+				request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+				return;
+			}
+			
+			String extension = nombreOriginal.substring(ultimoPunto).toLowerCase();
+		
+			if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+				request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png");
+				request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+				return;
+			}
+			
+			byte[] contenido;
+			
+			try (InputStream input = foto.getInputStream()) {
+				contenido = input.readAllBytes();
+			}
+			
+			try {
+				nombreArchivo = port.guardarImagen(contenido, nombreOriginal);
+			} catch (IOException_Exception e) {
+				request.setAttribute("errorFormato", "No se pudo guardar la imagen");
+				request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+				return;
+			}
 		}
 
 	    try {

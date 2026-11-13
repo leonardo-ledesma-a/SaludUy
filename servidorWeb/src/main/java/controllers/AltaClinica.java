@@ -11,17 +11,21 @@ import jakarta.servlet.http.Part;
 
 import servicios.ClinicaRepetidaException_Exception;
 import servicios.DtMedico;
+import servicios.IOException_Exception;
 
 import java.io.IOException;
-import java.util.List;
 import java.io.File;
+import java.io.InputStream;
+import java.util.List;
+
+
 
 
 /**
  * Servlet implementation class AltaClinica
  */
 @WebServlet("/altaClinica") 
-@MultipartConfig
+@MultipartConfig(maxFileSize = 5 * 1024 * 1024)
 public class AltaClinica extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
@@ -76,26 +80,45 @@ public class AltaClinica extends HttpServlet {
 		float costoTicketMedicamento= Float.parseFloat(request.getParameter("costoTicketMedicamento"));
 		float costoOrdenConsulta= Float.parseFloat(request.getParameter("costoOrdenConsulta"));
 		String sitioWeb= request.getParameter("sitioWeb");
-		if (sitioWeb != null && sitioWeb.isBlank()) { //por si no tiene sitio web para evitar probelmas con ""
-		    sitioWeb = null;
+		if (sitioWeb != null && sitioWeb.isBlank()) { 
+		    sitioWeb = "";
 		}
+		
 		Part foto = request.getPart("foto");
-		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null;
 		String nombreArchivo = "defaultClinica.jpg";
-		//Si subió foto, la guardo en img/
-		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
-			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
+		
+		//Si subió una foto, la mando al servidor central
+		if (nombreOriginal != null && !nombreOriginal.isBlank()) {
 			
-		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
-	                request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
-	           return;     
-		    }
-		    
-		    nombreArchivo = nombreClinica + extension;
-			String rutaCarpeta = getServletContext().getRealPath("/img");
-		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
-		    
+			int ultimoPunto = nombreOriginal.lastIndexOf(".");
+			if (ultimoPunto <= 0 || ultimoPunto == nombreOriginal.length() - 1) {
+				request.setAttribute("errorFormato", "El archivo no tiene una extensión válida");
+				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+				return;
+			}
+			
+			String extension = nombreOriginal.substring(ultimoPunto).toLowerCase();
+		
+			if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+				request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png");
+				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+				return;
+			}
+			
+			byte[] contenido;
+			
+			try (InputStream input = foto.getInputStream()) {
+				contenido = input.readAllBytes();
+			}
+			
+			try {
+				nombreArchivo = port.guardarImagen(contenido, nombreOriginal);
+			} catch (IOException_Exception e) {
+				request.setAttribute("errorFormato", "No se pudo guardar la imagen");
+				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+				return;
+			}
 		}
 		try {
 			port.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb, nombreArchivo);

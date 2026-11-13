@@ -73,7 +73,7 @@
 							<% if (dia.getImagen() == null || dia.getImagen().isBlank()) { %>
 									<i class="bi bi-calendar-week text-secondary " style="font-size:10rem;"></i>
 							<% } else { %>
-								<img src="<%= request.getContextPath() %>/img/<%= dia.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= dia.getNombre() %>">
+								<img src="<%= request.getContextPath() %>/imagen?nombre=<%= dia.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= dia.getNombre() %>">
 							<% } %>
 						</div>
 						
@@ -120,7 +120,7 @@
 										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 											<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 										<% } else { %>
-											<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
+											<img src="<%= request.getContextPath() %>/imagen?nombre=<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
 										<% } %>
 										<span><%= c.getNombre() %></span>
 									</a>

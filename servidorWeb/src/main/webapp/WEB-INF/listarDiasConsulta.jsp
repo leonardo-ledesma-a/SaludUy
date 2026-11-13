@@ -72,7 +72,7 @@
 											<% if (d.getImagen() == null || d.getImagen().isBlank()) { %>
 													<i class="bi bi-calendar-week text-secondary flex-shrink-0" style="font-size:5rem;"></i>
 											<% } else { %>
-												<img src="<%= request.getContextPath() %>/img/<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= d.getNombre() %>">
+												<img src="<%= request.getContextPath() %>/imagen?nombre=<%= d.getImagen() %>"  class="rounded flex-shrink-0" style="width:100%; height:100%; object-fit:cover" alt="<%= d.getNombre() %>">
 											<% } %>
 										</div>
 										<div>
@@ -108,7 +108,7 @@
 											<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 												<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:4rem;"></i>
 											<% } else { %>
-												<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= c.getNombre() %>">
+												<img src="<%= request.getContextPath() %>/imagen?nombre=<%= c.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= c.getNombre() %>">
 											<% } %>
 										</div>
 										<div>

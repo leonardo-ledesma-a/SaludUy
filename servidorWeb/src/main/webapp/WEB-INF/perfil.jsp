@@ -30,7 +30,7 @@ DtUsuario usuario = (DtUsuario) request.getAttribute("usuario");
 DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 boolean tieneFoto = usuario.getFoto() != null && !usuario.getFoto().isBlank();
-String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/defaultMedico.jpg";
+String srcFoto = tieneFoto ? ctx + "/imagen?nombre=" + usuario.getFoto() : ctx + "/imagen?nombre=defaultMedico.jpg";
 %>
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -132,7 +132,7 @@ String srcFoto = tieneFoto ? ctx + "/img/" + usuario.getFoto() : ctx + "/img/def
 
                 <div class="row py-3 fs-6">
                   <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
-                  <div class="col-sm-8"><input type="text" name="sitioWeb" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getSitioWeb() %>" readonly></div>
+                  <div class="col-sm-8"><input type="text" name="sitioWeb" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getSitioWeb() != null ? med.getSitioWeb() : "No específicado" %>" readonly></div>
                 </div>
                 <hr class="my-0">
 

@@ -132,7 +132,7 @@
 						    <% } else { %>
 						    	<% if(true) {%>
 								<a class="btn btn-default flex-shrink-0"
-           							href="<%= request.getContextPath() %>/altaDetalle%>">
+           							href="<%= request.getContextPath() %>/altaDetalle?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(reserva.getNicknamePaciente(), "UTF-8") %>">
             						<i class="bi bi-pencil-square"></i> Detallar Consulta
         						</a>
         						<%} %>

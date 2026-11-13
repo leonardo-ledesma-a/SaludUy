@@ -216,12 +216,14 @@ public class ControladorUsuario implements IControladorUsuario{
 		return pac.listarBeneficiosAnual();
 	}
 	
+	@Override
 	public List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname) {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(nickname);
 		return pac.listarBeneficiosAnualConOrdenesDisponibles();
 	}
 	
+	@Override
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
 	                          float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException {
 	    HandlerUsuario husr = HandlerUsuario.getInstance();
@@ -284,7 +286,7 @@ public class ControladorUsuario implements IControladorUsuario{
  	}
  	}
 
- 
+ 	@Override
  	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Usuario usuario = husr.obtenerUsuario(nick);
@@ -294,11 +296,15 @@ public class ControladorUsuario implements IControladorUsuario{
 			usuario.setContrasena(nueva);
 		}
  	}
+ 	
+ 	@Override
  	public List<DTConsulta> listarConsultasMedico(String nicknameMedico){
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Medico medico = (Medico) husr.obtenerMedico(nicknameMedico);
  		return medico.obtenerConsultas();
  	}
+ 	
+ 	@Override
  	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Paciente paciente = (Paciente) husr.obtenerPaciente(nicknamePaciente);
@@ -309,6 +315,8 @@ public class ControladorUsuario implements IControladorUsuario{
  		}
  		return null;
  	}
+ 	
+ 	@Override
 	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
@@ -325,35 +333,41 @@ public class ControladorUsuario implements IControladorUsuario{
 		return null;
 	}
 	
-
+	@Override
 	public List<DTConsulta> listarConsultasAsistidas(String nickname){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		return paciente.listarConsultasAsistidas();
 		}
 	
+	@Override
 	public DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		return paciente.seleccionarConsultaAsistida(nombreConsulta);
 	}
 	
+	@Override
 	public void valorarConsulta(String nickname, String nombreConsulta, int calificacion){
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		paciente.valorarConsulta(nombreConsulta, calificacion);
 	}
+	
+	@Override
 	public List<DTMedicamento> listarMedicamentos(String nicknamePaciente){
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
 		return paciente.getDTMedicamentos();
 	}
 	
+	@Override
 	public List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente) { //para q elija si usar ben anual para el medicamento
 	    Paciente paciente = (Paciente) HandlerUsuario.getInstance().obtenerPaciente(nicknamePaciente);
 	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
 	}
 	
+	@Override
 	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException {			
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
@@ -392,7 +406,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	}
 	
-
+	@Override
 	public void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
@@ -456,7 +470,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		}
 		return resultado;
 	}
-
+	@Override
 	public List<DTReservaArchivada> listarReservasArchivadasConsultaMedico(String nickMedico, String nombreConsulta) {
 		PersistenciaArchivados persistencia = new PersistenciaArchivados();
 		// Comprobamos que la consulta archivada pertenezca al médico.

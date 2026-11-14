@@ -6,7 +6,6 @@ import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import jakarta.jws.soap.SOAPBinding;
 
-import logica.CargaDatos;
 import logica.Fabrica;
 import logica.IControladorClinica;
 import logica.IControladorDiaConsulta;
@@ -14,18 +13,10 @@ import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
 import utilidades.AlmacenImagenes;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.awt.image.BufferedImage;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.ByteArrayInputStream;
 import java.util.Properties;
-import java.util.UUID;
-
-import javax.imageio.ImageIO;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -106,7 +97,7 @@ public class Publicador {
 	
 	@WebMethod(exclude = true)
 	public void detener() {
-	    if (endpoint != null) endpoint.stop();
+	    if (endpoint != null && endpoint.isPublished()) endpoint.stop();
 	}
 	
 	private Properties cargarProps() {

@@ -55,6 +55,7 @@ public class Principal {
 	private AceptarRechazarConsulta aceptarRechazarConsulta;
 	private ListarConsultasIngresadas listarConsultasIngresadas;
 	private DetalleAceptarRechazarConsulta detalleAceptarRechazarConsulta;
+	private Publicador publicador;
 	
 	//dimensiones
 	private final int jframeX = 0;
@@ -87,7 +88,7 @@ public class Principal {
     	almacen = new AlmacenImagenes();
     	
     	//Para publicar los web services
-    	Publicador publicador = new Publicador();
+    	this.publicador = new Publicador();
     	publicador.publicar();
 
         Fabrica f = Fabrica.getInstance();
@@ -394,9 +395,11 @@ public class Principal {
         JMenuItem menuSalir = new JMenuItem("Salir");
         menuSalir.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Salgo de la aplicación
-                frmSaludUy.setVisible(false);
+                if (publicador != null) {
+                    publicador.detener();
+                }
                 frmSaludUy.dispose();
+                System.exit(0);
             }
         });
         

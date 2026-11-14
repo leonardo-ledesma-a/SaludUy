@@ -265,11 +265,13 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public void verificarCredencialesSoloPaciente (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
+	public String verificarCredencialesSoloPaciente (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
 	HandlerUsuario husr = HandlerUsuario.getInstance();
 	Paciente usuario = (Paciente) husr.obtenerPaciente(nickname);
 	if (usuario == null || !usuario.getContrasena().equals(contrasena))
  		{throw new UsuarioContrasenaInvalidaException();}
+	
+	return "paciente";
 	}
 	
  	@Override

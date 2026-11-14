@@ -416,7 +416,7 @@ public class Publicador {
 	}
 	
 	@WebMethod
-	void valorarConsulta(
+	public void valorarConsulta(
 			@WebParam ( name = "nickPaciente") String nickname, 
 			@WebParam ( name = "nombreConsulta") String nombreConsulta, 
 			@WebParam ( name = "calificacion") int calificacion) {
@@ -424,8 +424,8 @@ public class Publicador {
 	}
 	
 	@WebMethod
-	void verificarCredencialesSoloPaciente(@WebParam (name = "nickname") String nickname, @WebParam (name = "contrasena") String contrasena ) throws UsuarioContrasenaInvalidaException {
-		icu.verificarCredencialesSoloPaciente(nickname, contrasena);
+	public String verificarCredencialesSoloPaciente(@WebParam (name = "nickname") String nickname, @WebParam (name = "contrasena") String contrasena ) throws UsuarioContrasenaInvalidaException {
+		return icu.verificarCredencialesSoloPaciente(nickname, contrasena);
 	}
 	
 	//------------------------------------------------------------------------------------------------------//

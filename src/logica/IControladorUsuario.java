@@ -115,7 +115,7 @@ public interface IControladorUsuario {
 	public DTReservaArchivada obtenerReservaArchivadaPaciente(String nickPaciente, String nombreConsulta);
 
 
-	void verificarCredencialesSoloPaciente(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
+	String verificarCredencialesSoloPaciente(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
 
 
 	DTCertificado getDatosCertificado(String nickPaciente, String nombreConsulta);

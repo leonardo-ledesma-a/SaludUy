@@ -32,18 +32,7 @@ public class ValorarConsulta extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		
-		HttpSession session = request.getSession(false);
-		servicios.Publicador port = config.ClienteWS.getPort();
-		String nombreConsulta = request.getParameter("nombreConsulta");
-		String nickname = (String) session.getAttribute("nickname");
-		DtPaciente paciente = (DtPaciente) port.seleccionarUsuario(nickname);
-		String calif = (String) request.getParameter("calificacion");
-		int calificacion = Integer.parseInt(calif);
-		port.valorarConsulta(nickname, nombreConsulta, calificacion);
-		request.setAttribute("reservas", paciente.getReservas());
-		
-		
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+
 	}
 
 	/**
@@ -51,7 +40,13 @@ public class ValorarConsulta extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		doGet(request, response);
+		HttpSession session = request.getSession(false);
+		servicios.Publicador port = config.ClienteWS.getPort();
+		String nombreConsulta = request.getParameter("nombreConsulta");
+		String nickname = (String) session.getAttribute("nickname");
+		String calif = (String) request.getParameter("calificacion");
+		int calificacion = Integer.parseInt(calif);
+		port.valorarConsulta(nickname, nombreConsulta, calificacion);
 	}
 
 }

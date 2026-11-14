@@ -31,12 +31,12 @@
 				
   		<div class="container py-4 mt-3">
 			<div class="d-flex flex-wrap justify-content-center gap-4">
-			   	<a href="<%= request.getContextPath() %>/consulta" class="btn btn-tile botonera-btn-verde shadow-lg">
+			   	<a href="<%= request.getContextPath() %>/mostrarConsultas" class="btn btn-tile botonera-btn-verde shadow-lg">
 			       	<i class="bi bi-heart-pulse-fill"></i>
 			    	<span>Consultas</span>
 			   	</a>
 			   			   	
-		       	<a href="<%= request.getContextPath() %>/consulta" class="btn btn-tile botonera-btn-verde shadow-lg">
+		       	<a href="<%= request.getContextPath() %>/solicitarMedicamento" class="btn btn-tile botonera-btn-verde shadow-lg">
 		       		<i class="bi bi-capsule"></i>
 		       		<span>Solicitar Medicamento</span>
 		       	</a>

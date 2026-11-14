@@ -82,7 +82,7 @@ public class RegistrarUsuario extends HttpServlet {
 		Part foto = request.getPart("foto");
 		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
 		String nombreArchivo = null;
-		//Si subió foto, la guardo en img/
+		//Si subió foto, la guardo en el servidor central
 		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
 		    int ultimoPunto = nombreOriginal.lastIndexOf(".");
 			if (ultimoPunto <= 0 || ultimoPunto == nombreOriginal.length() - 1) {

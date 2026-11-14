@@ -18,15 +18,12 @@ import java.time.format.ResolverStyle;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 import logica.IControladorDiaConsulta;
 import logica.IControladorUsuario;
-
+import utilidades.AlmacenImagenes;
 import excepciones.ConsultaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.FechaNoCoincideException;
@@ -61,8 +58,8 @@ public class AltaConsulta extends JInternalFrame {
     private JButton btnSeleccionarImagen;
     
     private File archivoImagen;
-    private static final String CARPETA_FOTOS = "src/img";
     private static final String IMAGEN_DEFAULT = "defaultConsulta.jpg";
+    private AlmacenImagenes almacen;
     
     public void cargarDiasConsulta() {
     	diasConsulta.removeAllItems();
@@ -86,22 +83,15 @@ public class AltaConsulta extends JInternalFrame {
         }
     }
     
-    private String copiarImagen(String nombreConsulta) throws IOException {
-        String nombreOriginal = archivoImagen.getName();
-        int punto = nombreOriginal.lastIndexOf('.');
-        String extension = (punto >= 0) ? nombreOriginal.substring(punto) : "";
-
-        Path carpeta = Paths.get(CARPETA_FOTOS);
-        Files.createDirectories(carpeta);
-
-        String nombreFinal = nombreConsulta.replaceAll("[^a-zA-Z0-9]", "_") + extension;
-        Files.copy(archivoImagen.toPath(), carpeta.resolve(nombreFinal), StandardCopyOption.REPLACE_EXISTING);
-        return nombreFinal;
+    private String copiarImagen() throws IOException {
+        byte[] datos = Files.readAllBytes(archivoImagen.toPath());
+        return almacen.guardarImagen(datos, archivoImagen.getName());
     }
 	
-	public AltaConsulta(IControladorDiaConsulta icdc, IControladorUsuario icu) {
-		this.ICDC=icdc;
-		this.ICU=icu;
+	public AltaConsulta(IControladorDiaConsulta icdc, IControladorUsuario icu, AlmacenImagenes almacen) {
+		this.ICDC = icdc;
+		this.ICU = icu;
+		this.almacen = almacen;
 		
         setTitle("Alta Consulta");
         setIconifiable(true);
@@ -229,7 +219,7 @@ public class AltaConsulta extends JInternalFrame {
             		
             		String nombreArchivo = IMAGEN_DEFAULT;
             		if (archivoImagen != null) {
-            		    nombreArchivo = copiarImagen(nombre);
+            		    nombreArchivo = copiarImagen();
             		}
             		
         			ICDC.altaConsulta(nombre, fecha, numSala, cantNums, medico, diaConsulta, nombreArchivo);

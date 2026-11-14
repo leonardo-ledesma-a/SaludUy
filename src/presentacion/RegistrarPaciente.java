@@ -5,6 +5,7 @@ import javax.swing.JInternalFrame;
 
 import excepciones.UsuarioRepetidoException;
 import logica.IControladorUsuario;
+import utilidades.AlmacenImagenes;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -29,9 +30,6 @@ import java.awt.event.ActionEvent;
 
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 
 @SuppressWarnings("serial")
 public class RegistrarPaciente extends JInternalFrame {
@@ -49,7 +47,6 @@ public class RegistrarPaciente extends JInternalFrame {
     private JTextField textFieldFechaIngreso;
     private JTextField textFieldFoto;
    
-    private static final String CARPETA_FOTOS = "src/img";
     private static final String fotoDefault = "defaultPaciente.jpg";
     private File archivoFoto;
 
@@ -69,6 +66,8 @@ public class RegistrarPaciente extends JInternalFrame {
     private JButton btnSeleccionarFoto;
     private JButton btnAceptar;
     private JButton btnCancelar;
+    
+    private AlmacenImagenes almacen;
 
 	
 
@@ -137,7 +136,7 @@ public class RegistrarPaciente extends JInternalFrame {
         String nombreFoto = fotoDefault;
         if (archivoFoto != null) {
             try {
-                nombreFoto = copiarFoto(nickname);
+                nombreFoto = copiarFoto();
             } catch (IOException e) {
                 JOptionPane.showMessageDialog(this, "Error al subir la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -197,18 +196,10 @@ public class RegistrarPaciente extends JInternalFrame {
     	    }
     	}
     	
-    	private String copiarFoto(String nickname) throws IOException {
-    	    String nombreOriginal = archivoFoto.getName();
-    	    int punto = nombreOriginal.lastIndexOf('.');
-    	    String extension = (punto >= 0) ? nombreOriginal.substring(punto) : "";
-
-    	    Path carpeta = Paths.get(CARPETA_FOTOS);
-    	    Files.createDirectories(carpeta);
-
-    	    String nombreFinal = nickname + extension;
-    	    Files.copy(archivoFoto.toPath(), carpeta.resolve(nombreFinal), StandardCopyOption.REPLACE_EXISTING);
-    	    return nombreFinal;
-    	}
+    	private String copiarFoto() throws IOException {
+            byte[] datos = Files.readAllBytes(archivoFoto.toPath());
+            return almacen.guardarImagen(datos, archivoFoto.getName());
+        }
 
     
     	
@@ -231,9 +222,10 @@ public class RegistrarPaciente extends JInternalFrame {
     
 
 
-    public RegistrarPaciente(IControladorUsuario icu) {
+    public RegistrarPaciente(IControladorUsuario icu, AlmacenImagenes almacen) {
         // Se inicializa con el controlador de usuarios
         controlUsr = icu;
+        this.almacen = almacen;
 
         // Propiedades del JInternalFrame como dimensión, posición dentro del frame,
         // etc.

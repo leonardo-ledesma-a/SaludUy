@@ -11,6 +11,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import datatypes.DTClinica;
+import utilidades.AlmacenImagenes;
 
 @SuppressWarnings("serial")
 public class DetalleClinica extends JInternalFrame {
@@ -32,7 +33,11 @@ public class DetalleClinica extends JInternalFrame {
 	
 	private JButton btnCerrar;
 	
-	public DetalleClinica() {
+	private AlmacenImagenes almacen;
+	
+	public DetalleClinica(AlmacenImagenes almacen) {
+		this.almacen = almacen;
+		
 		setResizable(false);
 		setIconifiable(true);
 		setMaximizable(true);
@@ -133,7 +138,7 @@ public class DetalleClinica extends JInternalFrame {
 		textFieldCostoOrden.setText("$" + detalle.getCostoConsulta());
 		textFieldCostoTicket.setText("$" + detalle.getCostoTicket());
 		textFieldSitioWeb.setText(detalle.getSitioWeb());
-		lblImagen.setIcon(Imagenes.cargar(detalle.getFoto(), "defaultClinica.jpg", 150, 150));
+		lblImagen.setIcon(Imagenes.cargar(almacen, detalle.getFoto(), "defaultClinica.jpg", 150, 150));
 		lblImagen.repaint();
 	}
 		

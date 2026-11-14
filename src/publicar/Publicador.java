@@ -12,6 +12,7 @@ import logica.IControladorClinica;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
 import logica.IControladorUsuario;
+import utilidades.AlmacenImagenes;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -74,16 +75,23 @@ public class Publicador {
 	private IControladorDiaConsulta icdc;
 	private IControladorClinica icc;
 	private IControladorEspecialidad ice;
+	private AlmacenImagenes almacen;
 	
 	private Endpoint endpoint = null;
 	
-	//Constructor que inicializa los controladores
+	//Constructor vacío 
 	public Publicador() {
+		this(new AlmacenImagenes());
+	}
+	
+	//Constructor que inicializa los controladores
+	public Publicador(AlmacenImagenes almacen) {
 		Fabrica fabrica = Fabrica.getInstance();
 		icu = fabrica.getIControladorUsuario();
 		icdc = fabrica.getIControladorDiaConsulta();
 		icc = fabrica.getIControladorClinica();
 		ice = fabrica.getIControladorEspecialidad();
+		this.almacen = almacen;
 	}
 	
 	//Operaciones para publicar
@@ -102,19 +110,19 @@ public class Publicador {
 	}
 	
 	private Properties cargarProps() {
-	    String ruta = System.getProperty("user.home")
-	                + "/.saludUy/servidor.properties";
+		String ruta = System.getProperty("user.home")
+                + "/.saludUy/servidor.properties";
 
-	    Properties props = new Properties();
+    Properties props = new Properties();
 
-	    try (InputStream in = new FileInputStream(ruta)) {
-	        props.load(in);
-	    } catch (IOException e) {
-	        throw new RuntimeException(
-	            "No se pudo leer el archivo de configuración: " + ruta, e);
-	    }
+    try (InputStream in = new FileInputStream(ruta)) {
+        props.load(in);
+    } catch (IOException e) {
+        throw new RuntimeException(
+            "No se pudo leer el archivo de configuración: " + ruta, e);
+    }
 
-	    return props;
+    return props;
 	}
 	
 	private String cargarUrl() {
@@ -128,36 +136,10 @@ public class Publicador {
 	}
 	
 	//Para las imagenes
-	private Path resolver(String name) throws IOException {
-		if (name == null || name.isBlank()) {
-			throw new IOException("Nombre de archivo inválido");
-		}
-	    Properties props = cargarProps();
-	    String dir = props.getProperty("imagenes.dir", "~/saludUyImg");
-	    if (dir.startsWith("~")) {
-	        dir = System.getProperty("user.home") + dir.substring(1);
-	    }
-	    Path base = Path.of(dir).toAbsolutePath().normalize();
-	    Path archivo = base.resolve(name).normalize();
-	    if (!archivo.startsWith(base)) {
-	        throw new IOException("Nombre de archivo inválido: " + name);
-	    }
-	    return archivo;
-	}
 	
 	@WebMethod
 	public byte[] getFile(@WebParam(name = "fileName") String name) throws IOException {
-	    Path archivo = resolver(name);
-	    if (!Files.isRegularFile(archivo)) {
-	        throw new IOException("Imagen no encontrada: " + name);
-	    }
-	    return Files.readAllBytes(archivo);
-	}
-	
-	private void guardarFile(String name, byte[] contenido) throws IOException {
-	    Path archivo = resolver(name);
-	    Files.createDirectories(archivo.getParent());
-	    Files.write(archivo, contenido, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+	    return almacen.getFile(name);
 	}
 	
 	@WebMethod
@@ -165,41 +147,7 @@ public class Publicador {
 			@WebParam (name = "contenido") byte[] contenido,
 			@WebParam (name = "nombreOriginal") String nombreOriginal)
 				throws IOException {
-		if (contenido == null || contenido.length == 0) {
-			throw new IllegalArgumentException("No se recibió ningún contenido");
-		}
-		
-		if (contenido.length > 5 * 1024 * 1024) {
-			throw new IllegalArgumentException("La imagen no puede superar los 5MB");
-		}
-		
-		if (nombreOriginal == null || nombreOriginal.isBlank()) {
-			throw new IllegalArgumentException("Nombre de archivo inválido");
-		}
-		
-		int ultimoPunto = nombreOriginal.lastIndexOf(".");
-		
-		if (ultimoPunto <= 0 || ultimoPunto == nombreOriginal.length() - 1) {
-			throw new IllegalArgumentException("El archivo no tiene una extensión válida");
-		}
-		
-		String extension = nombreOriginal.substring(ultimoPunto).toLowerCase();
-		
-		if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-			throw new IllegalArgumentException("Formato de imagen no válido");
-		}
-		
-		BufferedImage imagen = ImageIO.read(new ByteArrayInputStream(contenido));
-
-		if (imagen == null) {
-		    throw new IllegalArgumentException("El archivo no es una imagen válida.");
-		}
-		
-		String nombreArchivo = UUID.randomUUID() + extension;
-		
-		guardarFile(nombreArchivo, contenido);
-		
-		return nombreArchivo;
+		return almacen.guardarImagen(contenido, nombreOriginal);
 	}
 	
 	

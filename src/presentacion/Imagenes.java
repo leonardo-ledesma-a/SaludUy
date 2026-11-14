@@ -1,22 +1,34 @@
 package presentacion;
 
 import java.awt.Image;
-import java.io.File;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+
+import utilidades.AlmacenImagenes;
 
 public class Imagenes {
 
-    private static final String CARPETA = "src/img";
-
-    public static ImageIcon cargar(String nombreArchivo, String porDefecto, int ancho, int alto) {
-        File f = new File(CARPETA, (nombreArchivo == null || nombreArchivo.isBlank()) ? porDefecto : nombreArchivo);
-        if (!f.exists()) {
-            f = new File(CARPETA, porDefecto);
+    public static ImageIcon cargar(AlmacenImagenes almacen, String nombreArchivo, String porDefecto, int ancho, int alto) {
+        String nombre = (nombreArchivo == null || nombreArchivo.isBlank()) ? porDefecto : nombreArchivo;
+        BufferedImage img = leer(almacen, nombre);
+        if (img == null) {
+            img = leer(almacen, porDefecto);
         }
-        if (!f.exists()) {
+        if (img == null) {
             return null;
         }
-        Image escalada = new ImageIcon(f.getAbsolutePath()).getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
-        return new ImageIcon(escalada);
+        return new ImageIcon(img.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH));
+    }
+
+    private static BufferedImage leer(AlmacenImagenes almacen, String nombre) {
+        try {
+            return ImageIO.read(new ByteArrayInputStream(almacen.getFile(nombre)));
+        } catch (IOException e) {
+            return null;
+        }
     }
 }

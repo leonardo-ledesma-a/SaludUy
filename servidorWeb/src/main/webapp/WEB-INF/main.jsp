@@ -119,7 +119,7 @@
 									<tbody>
 									<% for (DtConsulta c : consultas) { %>
 										<tr>
-											<td><img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="avatar"></td>
+											<td><img src="<%= request.getContextPath() %>/imagen?nombre=<%= c.getImagen() %>" class="avatar"></td>
 											<td><%= c.getNombre() %></td>
 											<td><%= LocalDate.parse(c.getFecha()).format(formato) %></td>
 											<td><%= c.getNumSala() %></td>

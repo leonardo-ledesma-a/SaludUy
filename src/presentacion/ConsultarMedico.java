@@ -3,6 +3,7 @@ package presentacion;
 import datatypes.DTMedico;
 import datatypes.DTConsulta;
 import logica.IControladorUsuario;
+import utilidades.AlmacenImagenes;
 import logica.IControladorEspecialidad;
 import datatypes.Mes;
 
@@ -69,11 +70,13 @@ public class ConsultarMedico extends JInternalFrame {
     private boolean modoEdicion;
     private JLabel lblImagenFuente;
     private DTMedico medicoActual;
+    private AlmacenImagenes almacen;
 
 
-    public ConsultarMedico(IControladorUsuario ICU, IControladorEspecialidad ICE){
+    public ConsultarMedico(IControladorUsuario ICU, IControladorEspecialidad ICE, AlmacenImagenes almacen){
     	controladorU = ICU;
     	controladorE = ICE;
+    	this.almacen = almacen;
 
     	setResizable(false);
         setIconifiable(true);
@@ -81,12 +84,12 @@ public class ConsultarMedico extends JInternalFrame {
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setClosable(true);
         setTitle("Consultar un Usuario");
-        setBounds(30, 30, 769, 840);
+        setBounds(30, 30, 500, 500);
 
 
         panelContenido = new JPanel();
         panelContenido.setLayout(null);
-        panelContenido.setPreferredSize(new java.awt.Dimension(420, 800));
+        panelContenido.setPreferredSize(new java.awt.Dimension(420, 760));
 
 
         JScrollPane scrollPane = new JScrollPane(panelContenido);
@@ -244,22 +247,22 @@ public class ConsultarMedico extends JInternalFrame {
         });
 
        btnEditar = new JButton("Editar");
-       btnEditar.setBounds(110, 610, 100, 25);
+       btnEditar.setBounds(110, 723, 100, 25);
        panelContenido.add(btnEditar);
 
        btnCancelar = new JButton("Cancelar");
-       btnCancelar.setBounds(220, 610, 100, 25);
+       btnCancelar.setBounds(235, 723, 100, 25);
        btnCancelar.setVisible(false);
        panelContenido.add(btnCancelar);
 
        //IMAGEN
        JLabel lblImagen = new JLabel("Imagen:");
-       lblImagen.setBounds(10, 664, 65, 14);
+       lblImagen.setBounds(10, 612, 65, 14);
        panelContenido.add(lblImagen);
 
        // Sin "JLabel" adelante: se asigna al atributo de la clase
        lblImagenFuente = new JLabel();
-       lblImagenFuente.setBounds(110, 650, 100, 100);
+       lblImagenFuente.setBounds(110, 612, 100, 100);
        lblImagenFuente.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
        panelContenido.add(lblImagenFuente);
 
@@ -285,29 +288,25 @@ public class ConsultarMedico extends JInternalFrame {
     	this.ventanaConsulta = dtc;
 	}
 
-    private void cargarImagen(String ruta) {
-        lblImagenFuente.setIcon(null);
-        lblImagenFuente.setText("");
-        lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
-        if (ruta == null || ruta.trim().isEmpty()) {
-            lblImagenFuente.setText("Sin imagen");
-            return;
-        }
-        File archivo = new File("src/img", ruta);
-        if (!archivo.exists()) {
-            archivo = new File(ruta);
-        }
-        if (!archivo.exists()) {
+    private void cargarImagen(String nombreArchivo) {
+    	lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
+
+        if (nombreArchivo == null || nombreArchivo.trim().isEmpty()) {
+            lblImagenFuente.setIcon(null);
             lblImagenFuente.setText("Sin imagen");
             return;
         }
 
-        ImageIcon original = new ImageIcon(archivo.getPath());
-        Image escalada = original.getImage().getScaledInstance(
-                lblImagenFuente.getWidth() - 2,
-                lblImagenFuente.getHeight() - 2,
-                Image.SCALE_SMOOTH);
-        lblImagenFuente.setIcon(new ImageIcon(escalada));
+        ImageIcon icono = Imagenes.cargar(almacen, nombreArchivo, "defaultMedico.jpg",
+                lblImagenFuente.getWidth() - 2, lblImagenFuente.getHeight() - 2);
+
+        if (icono == null) {
+            lblImagenFuente.setIcon(null);
+            lblImagenFuente.setText("Sin imagen");
+        } else {
+            lblImagenFuente.setText("");
+            lblImagenFuente.setIcon(icono);
+        }
     }
 
     public void cargarEspecialidades(List<String> especialidadesDelMedico) {

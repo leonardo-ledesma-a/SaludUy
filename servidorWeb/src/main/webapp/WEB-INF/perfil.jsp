@@ -56,7 +56,7 @@ String srcFoto = tieneFoto ? ctx + "/imagen?nombre=" + usuario.getFoto() : ctx +
 
     <!-- Botón volver: arriba a la izquierda -->
     <div class="mt-4">
-      <a href="<%=request.getAttribute("volverA")%>" class="btn btn-secondary">
+      <a href="<%= request.getAttribute("volverA")%>" class="btn btn-secondary">
         <i class="bi bi-arrow-left"></i>Volver 
       </a>
     </div>

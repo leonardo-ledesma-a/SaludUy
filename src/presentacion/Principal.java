@@ -8,6 +8,7 @@ import javax.swing.JMenuItem;
 import logica.Fabrica;
 import logica.IControladorUsuario;
 import publicar.Publicador;
+import utilidades.AlmacenImagenes;
 import logica.IControladorDiaConsulta;
 import logica.IControladorEspecialidad;
 import logica.IControladorClinica;
@@ -61,6 +62,9 @@ public class Principal {
     private final int jframeW = 1300;
     private final int jframeH = 800;
     
+    //El almacen de las imagenes
+    private final AlmacenImagenes almacen;
+    
     
     
     public static void main(String[] args) {
@@ -79,6 +83,9 @@ public class Principal {
     
     public Principal() {
     	
+    	//Para usar las imagenes
+    	almacen = new AlmacenImagenes();
+    	
     	//Para publicar los web services
     	Publicador publicador = new Publicador();
     	publicador.publicar();
@@ -90,10 +97,10 @@ public class Principal {
     	ICE = f.getIControladorEspecialidad();
     	
     	//Se crean las ventanas y se ocultan
-    	regMedInternalFrame = new RegistrarMedico(ICU, ICE);
+    	regMedInternalFrame = new RegistrarMedico(ICU, ICE, almacen);
     	regMedInternalFrame.setVisible(false);
     	
-    	regPacInternalFrame = new RegistrarPaciente(ICU);
+    	regPacInternalFrame = new RegistrarPaciente(ICU, almacen);
     	regPacInternalFrame.setVisible(false);
     	
     	altaEspInternalFrame = new AltaEspecialidad(ICE);
@@ -102,43 +109,43 @@ public class Principal {
     	altaBenAnInternalFrame = new AltaBeneficioAnual(ICU);
     	altaBenAnInternalFrame.setVisible(false);
     	
-    	altaDiaConsulta = new AltaDiaConsulta(ICDC,ICC,ICE);
+    	altaDiaConsulta = new AltaDiaConsulta(ICDC,ICC,ICE,almacen);
         altaDiaConsulta.setVisible(false);
         
-        altaConsulta = new AltaConsulta(ICDC,ICU);
+        altaConsulta = new AltaConsulta(ICDC,ICU,almacen);
         altaConsulta.setVisible(false);
         
     	
-    	altaClinica= new AltaClinica(ICC);
+    	altaClinica= new AltaClinica(ICC,almacen);
         altaClinica.setVisible(false);
         
         consultaClinica= new ConsultarClinica(ICC);
         consultaClinica.setVisible(false);
         
-        detalleClinica = new DetalleClinica();
+        detalleClinica = new DetalleClinica(almacen);
         detalleClinica.setVisible(false);
         consultaClinica.setVentanaDetalleClinica(detalleClinica);
     	
     	consDConsInternalFrame = new ConsultarDiaDeConsulta(ICDC);
     	consDConsInternalFrame.setVisible(false);
     	
-    	detalleDiaInternalFrame = new DetalleDiaConsulta(ICDC);
+    	detalleDiaInternalFrame = new DetalleDiaConsulta(ICDC,almacen);
     	detalleDiaInternalFrame.setVisible(false);
     	consDConsInternalFrame.setVentanaDetalleDia(detalleDiaInternalFrame);
     	
     	detalleResInternalFrame = new DetalleReserva();
     	detalleResInternalFrame.setVisible(false);
     	
-    	detalleConsInternalFrame = new DetalleConsulta();
+    	detalleConsInternalFrame = new DetalleConsulta(almacen);
     	detalleConsInternalFrame.setVisible(false);
     	detalleDiaInternalFrame.setVentanaDetalleCons(detalleConsInternalFrame);
     	detalleConsInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	
-    	consMedInternalFrame = new ConsultarMedico(ICU,ICE);
+    	consMedInternalFrame = new ConsultarMedico(ICU,ICE,almacen);
     	consMedInternalFrame.setVisible(false);
     	consMedInternalFrame.setVentanaConsulta(detalleConsInternalFrame);
     	
-    	consPacInternalFrame = new ConsultarPaciente(ICU);
+    	consPacInternalFrame = new ConsultarPaciente(ICU,almacen);
     	consPacInternalFrame.setVisible(false);
     	consPacInternalFrame.setVentanaReserva(detalleResInternalFrame);
     	 
@@ -176,7 +183,7 @@ public class Principal {
 
     	aceptarRechazarConsulta = new AceptarRechazarConsulta(ICDC);
     	listarConsultasIngresadas = new ListarConsultasIngresadas(ICDC);
-    	detalleAceptarRechazarConsulta = new DetalleAceptarRechazarConsulta(ICDC);
+    	detalleAceptarRechazarConsulta = new DetalleAceptarRechazarConsulta(ICDC,almacen);
     	
     	aceptarRechazarConsulta.setVentanaListarConsultasIngresadas(listarConsultasIngresadas);
     	listarConsultasIngresadas.setVentanaDetalleCons(detalleAceptarRechazarConsulta);

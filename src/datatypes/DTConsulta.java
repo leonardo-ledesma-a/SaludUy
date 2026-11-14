@@ -26,10 +26,11 @@ public class DTConsulta {
 	private String nombreClinica;
 	private String imagen;
 	private float calificacion;
+	private int votos;
 	
 	public DTConsulta() {}
 	
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen, float calificacion) {
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen, float calificacion, int votos) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
@@ -45,6 +46,7 @@ public class DTConsulta {
 		this.nombreClinica = nombreClinica;
 		this.imagen = imagen;
 		this.calificacion = calificacion;
+		this.votos = votos;
 	}
 	
 	public int getNroActual() {
@@ -156,5 +158,13 @@ public class DTConsulta {
 
 	public void setCalificacion(float calificacion) {
 		this.calificacion = calificacion;
+	}
+
+	public int getVotos() {
+		return votos;
+	}
+
+	public void setVotos(int votos) {
+		this.votos = votos;
 	}
 }

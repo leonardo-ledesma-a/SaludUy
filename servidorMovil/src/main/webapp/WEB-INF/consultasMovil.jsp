@@ -65,7 +65,7 @@
 					<% for (DtConsulta c : consultas) { %>
 						<tr class="position-relative" style="transform: rotate(0);">
 							<td>
-								<a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), StandardCharsets.UTF_8) %>"
+								<a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), StandardCharsets.UTF_8) %>"
 								   class="stretched-link text-decoration-none text-reset"
 								   title="Ver detalle de la reserva">
 									<%= c.getNombre() %>

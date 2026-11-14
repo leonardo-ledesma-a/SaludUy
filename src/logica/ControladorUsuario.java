@@ -372,7 +372,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	
 	@Override
 	public void solicitarMedicamentoADomicilio(String nicknamePaciente, int idMed , LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {			
-		if (!fechaEntrega.isAfter(LocalDate.now())) {
+		if (fechaEntrega.isBefore(LocalDate.now())) {
 		    throw new FechaDebeSerPosteriorException();
 		}
 		HandlerUsuario hu = HandlerUsuario.getInstance();

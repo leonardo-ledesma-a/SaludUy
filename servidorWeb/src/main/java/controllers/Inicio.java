@@ -33,8 +33,6 @@ public class Inicio extends HttpServlet {
 		String rol = (session == null) ? null : (String) session.getAttribute("rol");
 		servicios.Publicador port = config.ClienteWS.getPort();
 		
-		request.setAttribute("datosCargados", port.estanCargados());
-		
 		
 		//Visitante
 		if (rol == null) {

@@ -40,16 +40,6 @@
 	<% String rol = (sesion == null) ? null : (String) session.getAttribute("rol");%>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 	
-	<!-- Botón para cargar datos de prueba -->
-	<% Boolean datosCargados = (Boolean) Boolean.TRUE.equals(request.getAttribute("datosCargados")); %>
-	<% if (!datosCargados) { %>
-		<div class="m-3 mb-2">
-			<form action="<%= request.getContextPath() %>/cargarDatos" method="post">
-				<button type="submit" class="btn btn-warning btn-sm">Cargar datos de prueba</button>
-			</form>
-    	</div>
-    <% } %>
-	
 	<div class="container-fluid my-5">
   		<div class="row g-4">
   		<!-- Perfil del visitante -->

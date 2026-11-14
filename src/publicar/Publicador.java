@@ -507,18 +507,4 @@ public class Publicador {
 	
 	//------------------------------------------------------------------------------------------------------//
 	
-	
-	//CARGA DATOS
-	
-	@WebMethod
-	public void cargar() {
-		CargaDatos.cargar();
-	}
-	
-	@WebMethod
-	public boolean estanCargados() {
-		return CargaDatos.estanCargados();
-	}
-	
-	//------------------------------------------------------------------------------------------------------//
 }

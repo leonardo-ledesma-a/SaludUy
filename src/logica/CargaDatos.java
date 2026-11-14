@@ -193,11 +193,11 @@ public class CargaDatos {
 	        
 	        //Solicitar medicamento
 	        
-	        ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 8, 27), "Av. Rivera 2500, Montevideo", 0);
-	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 8, 28), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
-	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 10, 16), "Bv. Artigas 1800, Montevideo", 0);
-	        ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 10, 17), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
-	        ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 13), "Canelones 1500, Montevideo", 0);
+	        //ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 8, 27), "Av. Rivera 2500, Montevideo", 0);
+	        //ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 8, 28), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
+	        //ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 10, 16), "Bv. Artigas 1800, Montevideo", 0);
+	        //ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 10, 17), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
+	        //ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 13), "Canelones 1500, Montevideo", 0);
 	        ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 14), "Colonia 1800, Montevideo", 0);
 	       
 	        

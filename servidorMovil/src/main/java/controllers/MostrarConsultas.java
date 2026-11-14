@@ -6,10 +6,12 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import servicios.DtConsulta;
 import servicios.DtPaciente;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Servlet implementation class Consulta
@@ -44,8 +46,8 @@ public class MostrarConsultas extends HttpServlet {
 		//Paciente
 		} else if ("paciente".equals(rol)) { 
 			String nickname = (String) session.getAttribute("nickname");
-				DtPaciente paciente = (DtPaciente) port.seleccionarUsuario(nickname);;
-				request.setAttribute("reservas", paciente.getReservas());
+				List<DtConsulta> consultas = port.listarConsultasAsistidas(nickname).getItem();
+				request.setAttribute("consultas", consultas);
 				String[] especialidades = port.getNombreEspecialidades().getItem().toArray(new String[0]);
 				Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 				request.setAttribute("especialidades", especialidades);

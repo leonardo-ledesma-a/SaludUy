@@ -10,12 +10,16 @@ import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ClinicaRepetidaException;
 import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
+import excepciones.ElPacienteNoAsistioException;
 import excepciones.EspecialidadRepetidaException;
 import excepciones.FechaNoCoincideException;
 import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.NoExisteDetalleConsultaException;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioRepetidoException;
+import excepciones.YaExisteDetalleConsultaException;
+
 import java.util.ArrayList;
 
 public class CargaDatos {
@@ -144,7 +148,7 @@ public class CargaDatos {
 	        ICU.altaReserva("s.lopez", "Pediatría 080926", LocalDate.of(2026, 8, 27), 1097.25f, 0);
 	        ICU.altaReserva("lgomez", "Pediatría 080926", LocalDate.of(2026, 8, 28), 1097.25f, 0);
 	        ICU.altaReserva("mar.fernandez", "Medicina General 090926", LocalDate.of(2026, 8, 29), 1056f, 0);
-	        ICU.altaReserva("lgomez", "Cardiología 121026 6", LocalDate.of(2026, 10, 9), 0f, 2025);   //usa el beneficio anual BA01
+	        ICU.altaReserva("lgomez", "Cardiología 121026 6", LocalDate.of(2026, 10, 9), 0f, 2026);   //usa el beneficio anual BA01
 	        ICU.altaReserva("mar.fernandez", "Cardiología 121026 6", LocalDate.of(2026, 10, 8), 1324.8f, 0);
 	        ICU.altaReserva("s.lopez", "Cardiología 121026 6", LocalDate.of(2026, 10, 7), 1656f, 0);
 	        ICU.altaReserva("andrés.núñez19", "Pediatría 131026 7", LocalDate.of(2026, 10, 10), 877.8f, 0);
@@ -153,10 +157,49 @@ public class CargaDatos {
 	        ICU.altaReserva("daniel.quintana22", "Pediatría 131026 7", LocalDate.of(2026, 10, 7), 1097.25f, 0);
 	        ICU.altaReserva("daniel.quintana22", "Medicina General 141026 8", LocalDate.of(2026, 10, 11), 1380f, 0);
 	        ICU.altaReserva("emilia.ramos23", "Medicina General 141026 8", LocalDate.of(2026, 10, 10), 1380f, 0);
+	        
+	        
+	        //Detalle de las consultas
+	        ICU.altaDetallesConsulta("ana.perez", "lgomez", "Cardiología 240826", true, "Control cardiológico preventivo", "Sin hallazgos relevantes");
+	        ICU.altaDetallesConsulta("ana.perez", "mar.fernandez", "Cardiología 240826", true, "Seguimiento de hipertensión arterial", "Hipertensión arterial controlada");
+	        ICU.altaDetallesConsulta("bsilva", "s.lopez", "Pediatría 080926", false, "", "");
+	        ICU.altaDetallesConsulta("bsilva", "lgomez", "Pediatría 080926", true, "Consulta por síntomas respiratorios leves", "");
+	        ICU.altaDetallesConsulta("carla.rodriguez", "mar.fernandez", "Medicina General 090926", true, "Control general y revisión de antecedentes", "");
+	        ICU.altaDetallesConsulta("ana.perez", "lgomez", "Cardiología 121026 6", true, "Control cardiológico", "Sin hallazgos relevantes");
+	        ICU.altaDetallesConsulta("ana.perez", "mar.fernandez", "Cardiología 121026 6", true, "Seguimiento de presión arterial", "Hipertensión arterial controlada");
+	        ICU.altaDetallesConsulta("ana.perez", "s.lopez", "Cardiología 121026 6", false, "", "");
+	        ICU.altaDetallesConsulta("bsilva", "andrés.núñez19", "Pediatría 131026 7", true, "Consulta por congestión nasal", "Rinitis");
+	        ICU.altaDetallesConsulta("bsilva", "beatriz.ortiz20", "Pediatría 131026 7", true, "Control clínico", "");
+	        ICU.altaDetallesConsulta("ana.perez", "daniel.quintana22", "Medicina General 141026 8", true, "Consulta por síntomas respiratorios", "Cuadro respiratorio leve");
+	        ICU.altaDetallesConsulta("ana.perez", "emilia.ramos23", "Medicina General 141026 8", true, "Control general", "");
+	        
+	        
+	        //Recetar medicamento
+	        ICU.recetarMedicamento("ana.perez", "lgomez", "Cardiología 240826", "Medicamento A", "1 unidad cada 24 horas durante 7 días");
+	        ICU.recetarMedicamento("ana.perez", "mar.fernandez", "Cardiología 240826", "Medicamento B", "1 unidad cada 24 horas durante 30 días");
+	        ICU.recetarMedicamento("bsilva", "lgomez", "Pediatría 080926", "Medicamento C", "1 unidad cada 12 horas durante 5 días");
+	        ICU.recetarMedicamento("ana.perez", "lgomez", "Cardiología 121026 6", "Medicamento A", "1 unidad cada 24 horas durante 7 días");
+	        ICU.recetarMedicamento("ana.perez", "mar.fernandez", "Cardiología 121026 6", "Medicamento B", "1 unidad cada 24 horas durante 30 días");
+	        ICU.recetarMedicamento("bsilva", "andrés.núñez19", "Pediatría 131026 7", "Medicamento D", "1 unidad cada 12 horas durante 5 días");
+	        ICU.recetarMedicamento("ana.perez", "daniel.quintana22", "Medicina General 141026 8", "Medicamento C", "1 unidad cada 8 horas durante 3 días");
+	        ICU.recetarMedicamento("ana.perez", "daniel.quintana22", "Medicina General 141026 8", "Medicamento E", "1 unidad cada 24 horas durante 5 días");
+	        ICU.recetarMedicamento("ana.perez", "emilia.ramos23", "Medicina General 141026 8", "Medicamento F", "1 unidad cada 24 horas durante 10 días");
+	        ICU.recetarMedicamento("bsilva", "beatriz.ortiz20", "Pediatría 131026 7", "Medicamento D", "1 unidad cada 12 horas durante 5 días");
+	        
+	        
+	        //Valorar consulta
+	        ICU.valorarConsulta("lgomez", "Cardiología 240826", 5);
+	        ICU.valorarConsulta("mar.fernandez", "Cardiología 240826", 3);
+	        ICU.valorarConsulta("lgomez", "Cardiología 121026 6", 4);
+	        ICU.valorarConsulta("mar.fernandez", "Cardiología 121026 6", 5);
+	        ICU.valorarConsulta("andrés.núñez19", "Pediatría 131026 7", 3);
+	        ICU.valorarConsulta("daniel.quintana22", "Medicina General 141026 8", 5);
+	        ICU.valorarConsulta("emilia.ramos23", "Medicina General 141026 8", 4);
+	       
 	    } catch (BeneficioAnualAnioPosteriorException | BeneficioAnualRepetidoException | ClinicaRepetidaException
 	    		| ConsultaRepetidaException | DiaConsultaRepetidoException | EspecialidadRepetidaException 
 	    		| FechaNoCoincideException | MedicoNoTieneEspecialidadException | PacienteYaTieneReservaException 
-	    		| SinCuposDisponiblesException | UsuarioRepetidoException  e) {
+	    		| SinCuposDisponiblesException | UsuarioRepetidoException | YaExisteDetalleConsultaException | NoExisteDetalleConsultaException | ElPacienteNoAsistioException e) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    // Eliminamos de memoria las consultas ya archivadas en HSQLDB.

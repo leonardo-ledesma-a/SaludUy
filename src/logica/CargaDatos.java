@@ -12,11 +12,16 @@ import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
 import excepciones.ElPacienteNoAsistioException;
 import excepciones.EspecialidadRepetidaException;
+import excepciones.FechaDebeSerPosteriorException;
 import excepciones.FechaNoCoincideException;
+import excepciones.MedicamentoVencidoException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.NoExisteDetalleConsultaException;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.ReservaNoDetalladaException;
+import excepciones.SinBeneficioAnualException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.SinTicketsDisponiblesException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.YaExisteDetalleConsultaException;
 
@@ -186,6 +191,15 @@ public class CargaDatos {
 	        ICU.recetarMedicamento("ana.perez", "emilia.ramos23", "Medicina General 141026 8", "Medicamento F", "1 unidad cada 24 horas durante 10 días");
 	        ICU.recetarMedicamento("bsilva", "beatriz.ortiz20", "Pediatría 131026 7", "Medicamento D", "1 unidad cada 12 horas durante 5 días");
 	        
+	        //Solicitar medicamento
+	        
+	        ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 8, 27), "Av. Rivera 2500, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 8, 28), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
+	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 10, 16), "Bv. Artigas 1800, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 10, 17), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
+	        ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 13), "Canelones 1500, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 14), "Colonia 1800, Montevideo", 0);
+	       
 	        
 	        //Valorar consulta
 	        ICU.valorarConsulta("lgomez", "Cardiología 240826", 5);
@@ -195,11 +209,11 @@ public class CargaDatos {
 	        ICU.valorarConsulta("andrés.núñez19", "Pediatría 131026 7", 3);
 	        ICU.valorarConsulta("daniel.quintana22", "Medicina General 141026 8", 5);
 	        ICU.valorarConsulta("emilia.ramos23", "Medicina General 141026 8", 4);
-	       
 	    } catch (BeneficioAnualAnioPosteriorException | BeneficioAnualRepetidoException | ClinicaRepetidaException
 	    		| ConsultaRepetidaException | DiaConsultaRepetidoException | EspecialidadRepetidaException 
 	    		| FechaNoCoincideException | MedicoNoTieneEspecialidadException | PacienteYaTieneReservaException 
-	    		| SinCuposDisponiblesException | UsuarioRepetidoException | YaExisteDetalleConsultaException | NoExisteDetalleConsultaException | ElPacienteNoAsistioException e) {
+	    		| SinCuposDisponiblesException | UsuarioRepetidoException | YaExisteDetalleConsultaException | NoExisteDetalleConsultaException | ElPacienteNoAsistioException | SinBeneficioAnualException
+	    		|ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException e ) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    // Eliminamos de memoria las consultas ya archivadas en HSQLDB.

@@ -371,14 +371,13 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {			
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente, int idMed , LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {			
 		if (!fechaEntrega.isAfter(LocalDate.now())) {
 		    throw new FechaDebeSerPosteriorException();
 		}
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
-		int  id=medicamento.getId();
-		paciente.solicitarMedicamento(direccion,fechaEntrega,id,anioBeneficio);
+		paciente.solicitarMedicamento(direccion,fechaEntrega,idMed,anioBeneficio);
 	}
 	
 	@Override

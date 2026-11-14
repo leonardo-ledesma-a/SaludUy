@@ -33,7 +33,7 @@ public class CerrarSesion extends HttpServlet {
 		if (sesion != null) {
 			sesion.invalidate();
 		}
-		response.sendRedirect("inicio");
+		response.sendRedirect("iniciarSesion");
 	}
 
 	/**

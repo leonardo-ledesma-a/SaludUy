@@ -27,31 +27,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-		<!-- HEADER PACIENTE -->
-		<header class="p-2 bg-dark text-white sticky-top">
-  			<div class="container-fluid">
-   				 <div class="d-flex flex-wrap align-items-center">
-      				<!-- LOGO -->
-     		 		<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center text-white text-decoration-none">
-        				<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="me-3">
-      				</a>
-
-      				<!-- PERFIL -->
-      				<div class="dropdown ms-auto">
-       					<a href="#" class="d-block link-light text-decoration-none dropdown-toggle"
-           					id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				<img src="<%= request.getContextPath() %>/img/defaultPaciente.jpg" alt="Perfil" width="50" height="50" class="rounded-circle">
-        				</a>
-        				<ul class="dropdown-menu dropdown-menu-end text-small" aria-labelledby="dropdownUser1">
-          					<li><a class="dropdown-item" href="<%= request.getContextPath() %>/cerrarSesion">Cerrar Sesión</a></li>
-        				</ul>
-      				</div>
-    			</div>
-  			</div>
-		</header>
-
-
-		<!-- BOTONES FLOTANTES para todos -->  			
+		<jsp:include page="header.jsp"/>
+				
   		<div class="container py-4 mt-3">
 			<div class="d-flex flex-wrap justify-content-center gap-4">
 			   	<a href="<%= request.getContextPath() %>/consulta" class="btn btn-tile botonera-btn-verde shadow-lg">

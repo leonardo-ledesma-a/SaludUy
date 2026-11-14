@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page session="false" %>
 <!DOCTYPE html>
 <html lang="es-UY">
 <head>
@@ -8,15 +9,15 @@
   <title>Iniciar Sesión</title>
   <link rel="icon" type="image/png" href="../img/logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="<%= request.getContextPath() %>/css/base.css">
 </head>
 <body>
 
 <header class="p-2 bg-dark text-white sticky-top" >
     	  <div class="container-fluid">
       		<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-          			<a href="inicarSesion.html" class="d-flex align-items-center text-white text-decoration-none">
-        				<img src="../img/logo.png" alt="Logo SaludUy" height="50" class="me-3">
+          			<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center text-white text-decoration-none">
+        				<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="me-3">
       				</a>
       		</div>
     	  </div>
@@ -28,7 +29,7 @@
       <div class="card shadow-lg">
         <div class="card-body p-4">
           <h1 class="h3 text-center mb-4">Iniciar Sesión</h1>
-            <form method="post" action="main.html">
+            <form method="post" action="<%= request.getContextPath() %>/iniciarSesion">
               
                <div class="row g-3">
                   <div class="col-12">
@@ -44,6 +45,12 @@
                         <label for = "contrasena" class="form-label">Contraseña</label>
                       </div>
                  </div>
+                 
+                 <% if (request.getAttribute("error") != null) { %>
+  				 <div class="text-danger">
+  				 	<%= request.getAttribute("error") %>
+  				 </div>
+				<% } %>
 			
                   <div class="col-12 d-grid">
                     <button type="submit" name="iniciarSesion" class="btn btn-default">Iniciar Sesión</button>

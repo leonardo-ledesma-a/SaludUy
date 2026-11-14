@@ -20,7 +20,12 @@ public class IniciarSesion extends HttpServlet {
 	}
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
-	 request.getRequestDispatcher("WEB-INF/iniciarSesion.jsp").forward(request, response);
+		HttpSession sesion = request.getSession(false);
+		if (sesion != null) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+		} else {
+		request.getRequestDispatcher("WEB-INF/iniciarSesion.jsp").forward(request, response);
+		}
 	}
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -29,14 +34,19 @@ public class IniciarSesion extends HttpServlet {
 		
 		servicios.Publicador port = config.ClienteWS.getPort();
 		try {
-			String rol = port.verificarCredencialesSoloPaciente(nickname, contrasena);
-			DtUsuario dtu = port.seleccionarUsuario(nickname);
-			String foto = (dtu != null) ? dtu.getFoto() : null;
-			HttpSession sesion = request.getSession();
-			sesion.setAttribute("nickname", nickname);
-			sesion.setAttribute("rol", rol);
-			sesion.setAttribute("foto", foto);
-			response.sendRedirect(request.getContextPath() + "/inicio");
+			String rol = port.verificarCredenciales(nickname, contrasena);
+			if ("paciente".equals(rol)) {
+				DtUsuario dtu = port.seleccionarUsuario(nickname);
+				String foto = (dtu != null) ? dtu.getFoto() : null;
+				HttpSession sesion = request.getSession();
+				sesion.setAttribute("nickname", nickname);
+				sesion.setAttribute("rol", rol);
+				sesion.setAttribute("foto", foto);
+				response.sendRedirect(request.getContextPath() + "/inicio");
+			} else {
+				request.setAttribute("error", "Usuario o contraseña incorrectos");
+				request.getRequestDispatcher("WEB-INF/iniciarSesion.jsp").forward(request, response);
+			}
 		} catch (UsuarioContrasenaInvalidaException_Exception e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("WEB-INF/iniciarSesion.jsp").forward(request, response);

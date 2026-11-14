@@ -60,10 +60,11 @@ public class DetalleConsulta {
 		return listaDTMedicamentos;
 	}
 	
-	public void recetarMedicamento(String nomMedicamento, String posologia) {
+	public Medicamento recetarMedicamento(String nomMedicamento, String posologia) {
 		float costo = reserva.getCostoTicket();
 		Medicamento medicamento = new Medicamento(nomMedicamento, posologia, costo, this);
 		this.medicamentos.add(medicamento);
+		return medicamento;
 		
 	}
 	

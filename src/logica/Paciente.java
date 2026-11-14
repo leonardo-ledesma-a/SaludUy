@@ -12,6 +12,7 @@ import datatypes.DTMedicamento;
 import java.util.ArrayList;
 import java.util.List;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.MedicamentoVencidoException;
 
 public class Paciente extends Usuario{
 	private LocalDate fechaNacimiento;
@@ -20,6 +21,7 @@ public class Paciente extends Usuario{
 	private String antecedentes;
 	private Map<Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
+	private List<Medicamento> medicamentos;
 	
 	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String cedula, String antecedentes, String contrasena, String foto) {
 		super(nickname, nombre, apellido, correo, contrasena, foto);
@@ -29,6 +31,7 @@ public class Paciente extends Usuario{
 		this.antecedentes = antecedentes;
 		this.reservas = new ArrayList<>();
 		this.beneficiosPorAnio = new HashMap<>();
+		this.medicamentos = new ArrayList<>();
 	}
 	
 
@@ -63,6 +66,17 @@ public class Paciente extends Usuario{
 		return resultado;
 	}
 	
+	public List <DTMedicamento> obtenerTodosLosMedicamentos(){
+		List <DTMedicamento> resultado= new ArrayList <>();
+		for(Medicamento med : this.medicamentos) {
+			DTMedicamento medic = med.getDTMedicamento();
+			resultado.add(medic);
+		}
+		return resultado;
+	}
+	public void setMedicamento(Medicamento med) {
+		medicamentos.add(med);
+	}
 	
 	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, int anioBeneficio) throws PacienteYaTieneReservaException{
 		Reserva res;
@@ -232,19 +246,30 @@ public class Paciente extends Usuario{
 	    reservas.removeIf(r -> r.getNombreConsulta().equals(nombreConsulta));
 	}
 	
-	public void solicitarMedicamento(String direccion,LocalDate fecha, int id, int anioBeneficio) {
-		boolean solicitado = false;
-		for(Reserva r: reservas) {
-			solicitado = r.solicitarMedicamento(direccion,fecha,id,anioBeneficio);
-			if (solicitado) {
-				if(anioBeneficio != 0) {
-					beneficiosPorAnio.get(anioBeneficio).usarMedicamento();
+	public void solicitarMedicamento(String direccion,LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException {
+		for(Medicamento med : medicamentos) {
+			int cod=med.getId();
+			if(id==cod) {
+	            if (LocalDate.now().isAfter(med.getFecha().plusDays(30))) {
+	                throw new MedicamentoVencidoException();
+	            }
+				float costo= med.getCosto(); 	
+				if(anioBeneficio!=0) {
+					BeneficioAnual ben= this.beneficiosPorAnio.get(anioBeneficio);
+					if(ben!=null) {
+						int tickets=ben.getCantidadTickets();
+						if(tickets>0) {
+							tickets--;
+							ben.setCantidadTickets(tickets);
+							costo=0;
+						}
+					}
 				}
-				break;
+				med.crearSolicitud(direccion, fecha,costo);
+				return;
 			}
 		}
 	}
-	
 	
 	
 	

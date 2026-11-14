@@ -33,7 +33,7 @@ import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.BeneficioAnualAnioPosteriorException;
-
+import excepciones.FechaDebeSerPosteriorException;
 
 public interface IControladorUsuario {
 	
@@ -93,7 +93,7 @@ public interface IControladorUsuario {
 	
 	List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente);
 	
-	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException;
+	void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException;;
 
 	void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio,
 			String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException;

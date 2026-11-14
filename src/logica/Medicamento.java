@@ -40,9 +40,15 @@ public class Medicamento {
 	}
 	
 	
-	public void crearSolicitud(String direccion,LocalDate fecha,int anio) {
-		solicitud = new SolicitudMedicamento(direccion,fecha,anio,costo,this);
+	public void crearSolicitud(String direccion,LocalDate fecha,float costo) {
+		solicitud = new SolicitudMedicamento(direccion,fecha,costo,this);
 		
+	}
+	public float getCosto() {
+		return this.costo;
+	}
+	public LocalDate getFecha() {
+		return fecha;
 	}
 	
 }

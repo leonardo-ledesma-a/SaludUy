@@ -25,6 +25,7 @@ import excepciones.YaExisteDetalleConsultaException;
 import excepciones.NoExisteDetalleConsultaException;
 import excepciones.MedicamentoVencidoException;
 import excepciones.ElPacienteNoAsistioException;
+import excepciones.FechaDebeSerPosteriorException;
 
 import datatypes.DTConsultaArchivada;
 import datatypes.DTReserva;
@@ -360,7 +361,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	public List<DTMedicamento> listarMedicamentos(String nicknamePaciente){
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
-		return paciente.getDTMedicamentos();
+		return paciente.obtenerTodosLosMedicamentos();
 	}
 	
 	@Override
@@ -370,7 +371,10 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException {			
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente, DTMedicamento medicamento, LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {			
+		if (!fechaEntrega.isAfter(LocalDate.now())) {
+		    throw new FechaDebeSerPosteriorException();
+		}
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
 		int  id=medicamento.getId();
@@ -404,8 +408,9 @@ public class ControladorUsuario implements IControladorUsuario{
 	if (detalle == null) {throw new NoExisteDetalleConsultaException();}
 	if (!detalle.getAsistencia()) {throw new ElPacienteNoAsistioException();}
 	
-	detalle.recetarMedicamento(nombreMedicamento, posologia);
-
+	Medicamento med= detalle.recetarMedicamento(nombreMedicamento, posologia);
+	Paciente pac= (Paciente) hu.obtenerUsuario(nickPaciente);
+	pac.setMedicamento(med);
 	}
 	
 	@Override

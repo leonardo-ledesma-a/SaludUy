@@ -7,9 +7,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import servicios.DtConsulta;
+
 import servicios.DtReserva;
 
 import java.io.IOException;
+
 
 /**
  * Servlet implementation class DetalleConsulta

@@ -27,8 +27,8 @@ public class Medicamento {
 	}
 	
 	DTMedicamento getDTMedicamento () {
-	DTMedicamento dtm = new DTMedicamento(this.nombre, this.posologia, this.fecha, this.costo, this.id);
-	return dtm;
+		DTMedicamento dtm = new DTMedicamento(this.nombre, this.posologia, this.fecha, this.costo, this.id);
+		return dtm;
 	}
 	
 	int getId() {
@@ -39,16 +39,21 @@ public class Medicamento {
 		return this.detalleConsulta;
 	}
 	
-	
-	public void crearSolicitud(String direccion,LocalDate fecha,float costo) {
-		solicitud = new SolicitudMedicamento(direccion,fecha,costo,this);
+	public void crearSolicitud(String direccion, LocalDate fechaEntrega, float costo) {
+		solicitud = new SolicitudMedicamento(direccion, fechaEntrega, LocalDate.now(), costo, this);
 		
 	}
+	
 	public float getCosto() {
 		return this.costo;
 	}
+	
 	public LocalDate getFecha() {
 		return fecha;
+	}
+	
+	public SolicitudMedicamento getSolicitud() {
+		return this.solicitud;
 	}
 	
 }

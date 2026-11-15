@@ -377,7 +377,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		}
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) hu.obtenerPaciente(nicknamePaciente);
-		paciente.solicitarMedicamento(direccion,fechaEntrega,idMed,anioBeneficio);
+		paciente.solicitarMedicamento(direccion, fechaEntrega, idMed, anioBeneficio);
 	}
 	
 	@Override
@@ -398,18 +398,18 @@ public class ControladorUsuario implements IControladorUsuario{
 	public void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento, String posologia)
 									throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
 	
-	HandlerUsuario hu = HandlerUsuario.getInstance();
-	Medico medico = (Medico) hu.obtenerMedico(nickMedico);
-	Consulta consulta = medico.obtenerConsulta(nombreConsulta);
-	Reserva reserva= consulta.getReservaConsultaPaciente(nickPaciente);
-	DetalleConsulta detalle = reserva.getDetalleConsulta();
-	
-	if (detalle == null) {throw new NoExisteDetalleConsultaException();}
-	if (!detalle.getAsistencia()) {throw new ElPacienteNoAsistioException();}
-	
-	Medicamento med= detalle.recetarMedicamento(nombreMedicamento, posologia);
-	Paciente pac= (Paciente) hu.obtenerUsuario(nickPaciente);
-	pac.setMedicamento(med);
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
+		Consulta consulta = medico.obtenerConsulta(nombreConsulta);
+		Reserva reserva = consulta.getReservaConsultaPaciente(nickPaciente);
+		DetalleConsulta detalle = reserva.getDetalleConsulta();
+		
+		if (detalle == null) {throw new NoExisteDetalleConsultaException();}
+		if (!detalle.getAsistencia()) {throw new ElPacienteNoAsistioException();}
+		
+		Medicamento med = detalle.recetarMedicamento(nombreMedicamento, posologia);
+		Paciente pac = (Paciente) hu.obtenerUsuario(nickPaciente);
+		pac.setMedicamento(med);
 	}
 	
 	@Override

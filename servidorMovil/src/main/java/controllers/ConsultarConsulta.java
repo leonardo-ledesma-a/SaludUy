@@ -30,24 +30,27 @@ public class ConsultarConsulta extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
 		HttpSession session = request.getSession(false);
 		if (session == null) {
-			response.sendRedirect("iniciarSesion");
+			response.sendRedirect(request.getContextPath() + "/iniciarSesion");
 			return;
 		}
 		servicios.Publicador port = config.ClienteWS.getPort();
 		String nombreConsulta = request.getParameter("nombreConsulta");
 		if (nombreConsulta == null || nombreConsulta.isBlank()) {
-			response.sendRedirect("iniciarSesion");
+			response.sendRedirect(request.getContextPath() + "/iniciarSesion");
 			return;
 		}
 		String nickname = (String) session.getAttribute("nickname");
+		System.out.println("DEBUG nickname=[" + nickname + "] consulta=[" + nombreConsulta + "]");
 		DtConsulta dc = port.seleccionarConsultaAsistida(nickname,nombreConsulta);
 		if (dc == null) {
-			response.sendRedirect("iniciarSesion");
+			response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
 			return;
 		}	
 		request.setAttribute("consulta", dc);
+		request.getRequestDispatcher("/WEB-INF/consultarConsulta.jsp").forward(request, response);
 	}
 
 	/**

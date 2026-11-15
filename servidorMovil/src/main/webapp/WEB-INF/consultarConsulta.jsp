@@ -39,7 +39,7 @@
         <div>
           <a href="<%= request.getContextPath() %>/mostrarConsultas" class="btn btn-secondary p-2"><i class="bi bi-arrow-left"></i> Volver</a>
         </div>
-        <h1 class="h4 mb-0 text-center"><% consulta.getNombre(); %></h1>
+        <h1 class="h4 mb-0 text-center"><%= consulta.getNombre() %></h1>
         <div></div>
       </div>
  
@@ -58,8 +58,8 @@
           <i class="bi bi-star-fill"></i>
           <i class="bi bi-star-half"></i>
         </div>
-        <div class="fw-semibold"><% consulta.getCalificacion(); %></div>
-        <div class="text-secondary mb-3"><% consulta.getVotos(); %> calificaciones</div>
+        <div class="fw-semibold"><%= consulta.getCalificacion() %></div>
+        <div class="text-secondary mb-3"><%= consulta.getVotos() %> calificaciones</div>
  
         <button type="button" class="btn btn-default">
           <i class="bi bi-star"></i> Calificar consulta

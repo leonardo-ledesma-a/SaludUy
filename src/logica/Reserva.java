@@ -93,7 +93,7 @@ public class Reserva {
 	}
 	
 	public boolean buscarConsulta(String nombreConsulta) {
-		return nombreConsulta == consulta.getNombre();
+		return consulta.getNombre().equals(nombreConsulta);
 	}
 	
 	public DTConsulta seleccionarConsulta() {

@@ -190,11 +190,14 @@ public class Paciente extends Usuario{
 	
 	public DTConsulta seleccionarConsultaAsistida(String nombreConsulta) {
 		Boolean encontre = false;
+		System.out.println("CENTRAL reservas=" + reservas.size() + " buscando=[" + nombreConsulta + "]");
 		DTConsulta consulta = null;
 		for (Reserva r: reservas) {
 			encontre = r.buscarConsulta(nombreConsulta);
+			System.out.println("CENTRAL   reserva -> encontre=" + encontre);
 			if (encontre) {
 				consulta = r.seleccionarConsulta();
+				System.out.println("CENTRAL   seleccionarConsulta -> " + consulta);
 				break;
 			}
 		}

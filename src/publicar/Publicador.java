@@ -49,12 +49,17 @@ import excepciones.DiaConsultaRepetidoException;
 import excepciones.ElPacienteNoAsistioException;
 import excepciones.EspecialidadEnUsoException;
 import excepciones.EspecialidadRepetidaException;
+import excepciones.FechaDebeSerPosteriorException;
 import excepciones.FechaNoCoincideException;
 import excepciones.LaConsultaNoPuedeArchivarseException;
+import excepciones.MedicamentoVencidoException;
 import excepciones.MedicoNoTieneEspecialidadException;
 import excepciones.NoExisteDetalleConsultaException;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.ReservaNoDetalladaException;
+import excepciones.SinBeneficioAnualException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.SinTicketsDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioRepetidoException;
 
@@ -495,7 +500,17 @@ public class Publicador {
 		return ice.listarDiasPorEspecialidad(nombreEspecialidad).toArray(new DTDiaConsultaDetallado[0]);
 	}
 	
-	
+	@WebMethod
+	public void solicitarMedicamentoADomicilio(
+			@WebParam(name = "nickname") String nickname,
+			@WebParam(name = "idMed") int idMed,
+			@WebParam(name = "fechaEntrega") String fechaEntrega,
+			@WebParam(name = "direccion") String direccion,
+			@WebParam(name = "anioBeneficio") int anioBeneficio)
+			throws ReservaNoDetalladaException, SinBeneficioAnualException,
+			SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {
+		icu.solicitarMedicamentoADomicilio(nickname, idMed, LocalDate.parse(fechaEntrega), direccion, anioBeneficio);
+	}
 	//------------------------------------------------------------------------------------------------------//
 	
 }

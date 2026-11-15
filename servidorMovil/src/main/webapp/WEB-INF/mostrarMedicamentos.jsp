@@ -4,6 +4,8 @@
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="java.time.LocalDate" %>
+
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -37,6 +39,7 @@
 <%
 	DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	List<DtMedicamento> medicamentos = (List<DtMedicamento>) request.getAttribute("medicamentos");
+
 %>
 
 <div class="container py-3">
@@ -52,7 +55,8 @@
 						<div class="fw-semibold"><%= m.getNombre() %></div>
 						<small class="text-secondary"><%= LocalDate.parse(m.getFecha()).format(formato) %></small>
 					</div>
-					<button type="button" class="btn btn-success btn-sm" data-id="<%= m.getId() %>">Solicitar</button>
+					<a href="<%= request.getContextPath() %>/formularioSolicitarMedicamento?idMedicamento=<%= m.getId() %>"
+   							class="btn btn-success btn-sm">Solicitar</a>
 				</li>
 			<% } %>
 			</ul>

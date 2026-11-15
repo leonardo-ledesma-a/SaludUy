@@ -28,7 +28,7 @@
 </head>
 <body>
 		<jsp:include page="header.jsp"/>
-				
+		
   		<div class="container py-4 mt-3">
 			<div class="d-flex flex-wrap justify-content-center gap-4">
 			   	<a href="<%= request.getContextPath() %>/mostrarConsultas" class="btn btn-tile botonera-btn-verde shadow-lg">
@@ -50,6 +50,5 @@
 		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
 		crossorigin="anonymous"></script>
 	
-
 </body>
 </html>

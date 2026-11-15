@@ -138,8 +138,7 @@ String srcFoto = tieneFoto ? ctx + "/imagen?nombre=" + usuario.getFoto() : ctx +
 
                 <div class="row py-3 fs-6">
                   <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
-                  <!-- <div class="col-sm-8"><input type="text" name="mesLicencia" class="form-control-plaintext text-muted mb-0 campoEdit" value="<%= med.getLicencia().value() %>" readonly></div>-->
-                  <div class="col-sm-8">
+                  	<div class="col-sm-8">
 	                  <select name="mesLicencia" id="mesLicencia" class="form-select selectEdit" disabled>
 	                  	<% for (Mes m : Mes.values()) { %>
 	                  		<option value="<%= m.value() %>" <%= m == med.getLicencia() ? "selected" : "" %>><%= m.value() %></option>

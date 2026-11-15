@@ -16,10 +16,12 @@ import servicios.DtMedico;
 import servicios.DtPaciente;
 import servicios.DtUsuario;
 import servicios.EspecialidadEnUsoException_Exception;
+import servicios.IOException_Exception;
 import servicios.Mes;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -97,7 +99,7 @@ public class Perfil extends HttpServlet {
 					request.setAttribute("especialidades", listEsp);
 					listaEspGlobal.removeAll(listEsp);
 					request.setAttribute("especialidadesQueNoTiene", listaEspGlobal);
-					session.setAttribute("mesLicencia", ((DtMedico) DTUsuarioLogueado).getLicencia().name());
+					session.setAttribute("mesLicencia", ((DtMedico) DTUsuarioLogueado).getLicencia().value());
 				}
 				request.setAttribute("rol", rolUsuarioLogueado);
 				
@@ -193,18 +195,33 @@ public class Perfil extends HttpServlet {
 		
 		Part part = request.getPart("foto");
 		String nombreOriginal = (part != null) ? part.getSubmittedFileName() : null;
-		String foto = usuario.getFoto();   //conserva la actual
+		String foto = usuario.getFoto();   // conserva la actual
 
 		if (nombreOriginal != null && !nombreOriginal.isBlank()) {
 		    int punto = nombreOriginal.lastIndexOf('.');
-		    String extension = (punto >= 0) ? nombreOriginal.substring(punto).toLowerCase() : "";
+		    String extension = (punto > 0 && punto < nombreOriginal.length() - 1) ? nombreOriginal.substring(punto).toLowerCase() : "";
 
-		    if (List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-		        foto = nick + extension;
-		        String rutaCarpeta = getServletContext().getRealPath("/img");
-		        part.write(new File(rutaCarpeta, foto).getAbsolutePath());
-		    } else {
-		        session.setAttribute("mensaje", "El formato debe ser jpg, jpeg o png.");
+		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+		        session.setAttribute("errorGlobal", "El formato debe ser jpg, jpeg o png.");
+		        response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
+		        return;
+		    }
+
+		    byte[] contenido;
+		    try (InputStream input = part.getInputStream()) {
+		        contenido = input.readAllBytes();
+		    }
+
+		    try {
+		        foto = port.guardarImagen(contenido, nombreOriginal);
+		    } catch (IOException_Exception e) {
+		        session.setAttribute("errorGlobal", "No se pudo guardar la imagen.");
+		        response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
+		        return;
+		    } catch (jakarta.xml.ws.soap.SOAPFaultException e) {
+		        session.setAttribute("errorGlobal", e.getMessage());
+		        response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
+		        return;
 		    }
 		}
 		

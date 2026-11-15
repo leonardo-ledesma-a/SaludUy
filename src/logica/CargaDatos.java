@@ -198,7 +198,15 @@ public class CargaDatos {
 	        //ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 10, 16), "Bv. Artigas 1800, Montevideo", 0);
 	        //ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 10, 17), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
 	        //ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 13), "Canelones 1500, Montevideo", 0);
-	        ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 14), "Colonia 1800, Montevideo", 0);
+	        //ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 14), "Colonia 1800, Montevideo", 0);
+	        
+	        //Estos no son los de los datos de prueba, es para testear que funciona, por tema de las fechas
+	        ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 11, 19), "Av. Rivera 2500, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 11, 20), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
+	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 11, 21), "Bv. Artigas 1800, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 11, 23), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
+	        ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 25), "Canelones 1500, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 30), "Colonia 1800, Montevideo", 0);
 	       
 	        
 	        //Valorar consulta
@@ -213,7 +221,7 @@ public class CargaDatos {
 	    		| ConsultaRepetidaException | DiaConsultaRepetidoException | EspecialidadRepetidaException 
 	    		| FechaNoCoincideException | MedicoNoTieneEspecialidadException | PacienteYaTieneReservaException 
 	    		| SinCuposDisponiblesException | UsuarioRepetidoException | YaExisteDetalleConsultaException | NoExisteDetalleConsultaException | ElPacienteNoAsistioException | SinBeneficioAnualException
-	    		|ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException e ) {
+	    		| ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException e ) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    // Eliminamos de memoria las consultas ya archivadas en HSQLDB.

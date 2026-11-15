@@ -30,8 +30,7 @@ public class ConsultarReservaArchivada extends HttpServlet {
         servicios.Publicador port = config.ClienteWS.getPort();
         // Comprobamos que haya una sesión iniciada
         if (session == null || session.getAttribute("nickname") == null) {
-            response.sendRedirect(
-                request.getContextPath() + "/iniciarSesion");
+            response.sendRedirect(request.getContextPath() + "/iniciarSesion");
             return;
         }
 

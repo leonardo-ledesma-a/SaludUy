@@ -2,6 +2,8 @@
     pageEncoding="UTF-8"%>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="servicios.DtConsulta" %>
+<%@ page import="servicios.DtMedico" %>
+<%@ page import="java.net.URLEncoder" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -28,6 +30,7 @@
 <body>
 	<%	DtConsulta consulta = (DtConsulta) request.getAttribute("consulta");
 		String nickname = (String) session.getAttribute("nickname");
+		DtMedico medico = (DtMedico) request.getAttribute("medico");
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	%>
 
@@ -66,39 +69,23 @@
         </button>
       </div>
     </article>
- 
-    <!-- MEDICAMENTOS -->
-    <section class="card">
-      <h2 class="card-header text-center h4">Medicamentos</h2>
-      <ul class="list-group list-group-flush">
- 
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold">Perifar Migra</div>
-            <small class="text-secondary">01/08/2026</small>
-          </div>
-          <button type="button" class="btn btn-default btn-sm">Retirar</button>
-        </li>
- 
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold">Perifar 400</div>
-            <small class="text-secondary">01/08/2026</small>
-          </div>
-          <button type="button" class="btn btn-default btn-sm">Retirar</button>
-        </li>
- 
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <div class="fw-semibold">Salbutamol 100</div>
-            <small class="text-secondary">27/07/2026</small>
-          </div>
-          <button type="button" class="btn btn-default btn-sm">Retirar</button>
-        </li>
- 
-      </ul>
-    </section>
- 
+    
+    <!-- Médico asociado -->
+	<div class="card">
+		<h2 class="card-header text-center">Médico</h2>
+			<div class="list-group list-group-flush">
+				<a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(medico.getNickname(), "UTF-8") %>" class="list-group-item list-group-item-action text-center p-3">
+					<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded-circle overflow-hidden" style="width:200px; height:200px;">
+						<% if (medico.getFoto() == null || medico.getFoto().isBlank()) { %>
+						<i class="bi bi-person-circle text-secondary d-block mb-2" style="font-size:6rem;"></i>
+						<% } else { %>
+						<img src="<%= request.getContextPath() %>/imagen?nombre=<%= medico.getFoto() %>" style="width:100%; height:100%; object-fit:cover;" alt="<%= medico.getNombre() %> <%= medico.getApellido() %>">
+						<% } %>
+					</div>
+					<span class="semi-bold"><%= medico.getNombre() %> <%= medico.getApellido() %></span>
+				</a>
+			</div>
+	</div> 
   </div>
   
 	<!-- SCRIPT BOOTSTRAP -->

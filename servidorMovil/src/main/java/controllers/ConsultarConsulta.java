@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import servicios.DtConsulta;
-
+import servicios.DtMedico;
 import servicios.DtReserva;
 import servicios.UsuarioNoExisteException_Exception;
 
@@ -46,17 +46,20 @@ public class ConsultarConsulta extends HttpServlet {
 			return;
 		}
 		String nickname = (String) session.getAttribute("nickname");
-		System.out.println("DEBUG nickname=[" + nickname + "] consulta=[" + nombreConsulta + "]");
 		try {
-			DtConsulta dc = port.seleccionarConsultaAsistida(nickname,nombreConsulta);
-			if (dc == null) {
-			response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
-			return;
-		}
-			request.setAttribute("consulta", dc);
-			request.getRequestDispatcher("/WEB-INF/consultarConsulta.jsp").forward(request, response);
+		    DtConsulta dc = port.seleccionarConsultaAsistida(nickname, nombreConsulta);
+		    if (dc == null) {
+		        response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
+		        return;
+		    }
+		    DtMedico medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
+
+		    request.setAttribute("medicoConsulta", medico);
+		    request.setAttribute("consulta", dc);
+		    request.getRequestDispatcher("/WEB-INF/consultarConsulta.jsp").forward(request, response);
 		} catch (UsuarioNoExisteException_Exception e) {
-			e.printStackTrace();
+		    session.setAttribute("errorGlobal", e.getMessage());
+		    response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
 		}
 	}
 

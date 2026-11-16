@@ -14,11 +14,6 @@
 
 		<header class="p-2 bg-dark text-white sticky-top">
   			<div class="container-fluid">
-
-   				<form class="mb-2" role="search">
-      				<input type="search" class="form-control form-control-dark" placeholder="No implementada..." aria-label="Buscar">
-    			</form>
-
     			<div class="d-flex align-items-center justify-content-between">
       				<a href="<%= request.getContextPath() %>/inicio" class="d-flex align-items-center text-white text-decoration-none">
         				<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50">

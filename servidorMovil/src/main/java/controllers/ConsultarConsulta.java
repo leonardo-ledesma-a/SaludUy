@@ -54,7 +54,7 @@ public class ConsultarConsulta extends HttpServlet {
 		    }
 		    DtMedico medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
 
-		    request.setAttribute("medicoConsulta", medico);
+		    request.setAttribute("medico", medico);
 		    request.setAttribute("consulta", dc);
 		    request.getRequestDispatcher("/WEB-INF/consultarConsulta.jsp").forward(request, response);
 		} catch (UsuarioNoExisteException_Exception e) {

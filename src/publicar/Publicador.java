@@ -63,6 +63,7 @@ import excepciones.SinTicketsDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioNoExisteException;
 import excepciones.UsuarioRepetidoException;
+import excepciones.YaExisteDetalleConsultaException;
 
 
 @WebService
@@ -368,11 +369,17 @@ public class Publicador {
 		icu.valorarConsulta(nickname, nombreConsulta, calificacion);		
 	}
 	
-	/*@WebMethod
-	public String verificarCredencialesSoloPaciente(@WebParam (name = "nickname") String nickname, @WebParam (name = "contrasena") String contrasena ) throws UsuarioContrasenaInvalidaException {
-		return icu.verificarCredencialesSoloPaciente(nickname, contrasena);
-	}*/
-	
+	@WebMethod
+	public void altaDetallesConsulta(
+			@WebParam ( name = "nickMedico") String nickMedico,
+			@WebParam ( name = "nickPacinte") String nicknamePaciente,		
+			@WebParam ( name = "nomConsulta") String nombreConsulta,
+			@WebParam ( name = "asistencia") boolean asistio,
+			@WebParam ( name = "motivo") String motivoConsulta,
+			@WebParam ( name = "diagnostico")  String diagnostico) throws YaExisteDetalleConsultaException, UsuarioNoExisteException { 
+			
+		icu.altaDetallesConsulta(nickMedico, nicknamePaciente, nombreConsulta, asistio, motivoConsulta, diagnostico);
+	}
 	//------------------------------------------------------------------------------------------------------//
 	
 	

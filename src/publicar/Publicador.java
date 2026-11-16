@@ -61,6 +61,7 @@ import excepciones.SinBeneficioAnualException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.SinTicketsDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
+import excepciones.UsuarioNoExisteException;
 import excepciones.UsuarioRepetidoException;
 
 
@@ -151,7 +152,7 @@ public class Publicador {
 	
 	
 	@WebMethod
-	public DTUsuario seleccionarUsuario(@WebParam (name = "nickname") String nickname) {
+	public DTUsuario seleccionarUsuario(@WebParam (name = "nickname") String nickname) throws UsuarioNoExisteException {
 		return icu.seleccionarUsuario(nickname);
 	}
 	
@@ -166,7 +167,7 @@ public class Publicador {
 			@WebParam (name = "anio") int anio,
 			@WebParam (name = "cantOrdenes") int cantOrdenes,
 			@WebParam (name = "cantTickets") int cantTickets) 
-					throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException {
+					throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException, UsuarioNoExisteException {
 		icu.altaBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
 	}
 	
@@ -175,17 +176,17 @@ public class Publicador {
 			@WebParam(name = "nicknamePaciente") String nicknamePaciente,
 			@WebParam(name = "anio") int anio,
 			@WebParam(name = "cantOrdenes") int cantOrdenes,
-			@WebParam(name = "cantTickets") int cantTickets) {
+			@WebParam(name = "cantTickets") int cantTickets) throws UsuarioNoExisteException {
 		icu.editarBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
 	}
 	
 	@WebMethod
-	public DTBeneficioAnual[] listarBeneficioAnuales(String nickname) {
+	public DTBeneficioAnual[] listarBeneficioAnuales(String nickname) throws UsuarioNoExisteException {
 		return icu.listarBeneficioAnuales(nickname).toArray(new DTBeneficioAnual[0]);
 	}
 	
 	@WebMethod
-	public DTBeneficioAnual[] listarBeneficioAnualesConOrdenesDisponibles(@WebParam (name = "nickname") String nickname) {
+	public DTBeneficioAnual[] listarBeneficioAnualesConOrdenesDisponibles(@WebParam (name = "nickname") String nickname) throws UsuarioNoExisteException {
 		return icu.listarBeneficioAnuales(nickname).toArray(new DTBeneficioAnual[0]);
 	}
 	
@@ -196,7 +197,7 @@ public class Publicador {
 			@WebParam (name = "fecha") String fecha,
 			@WebParam (name = "costoReserva") float costoReserva, 
 			@WebParam (name = "anioBeneficio") int anioBeneficio) 
-					throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
+					throws PacienteYaTieneReservaException, SinCuposDisponiblesException, UsuarioNoExisteException {
 		return icu.altaReserva(nicknamePaciente, nombreConsulta, LocalDate.parse(fecha), costoReserva, anioBeneficio);
 	}
 	
@@ -211,7 +212,7 @@ public class Publicador {
 			@WebParam (name = "web") String web, 
 			@WebParam (name = "especialidades") String[] especialidades, 
 			@WebParam (name = "imagen") String imagen) 
-					throws EspecialidadEnUsoException {
+					throws EspecialidadEnUsoException, UsuarioNoExisteException {
 		List<String> listaEspecialidades = (especialidades != null) ? new ArrayList<>(Arrays.asList(especialidades)) : new ArrayList<>();
 		icu.editarMedico(nickname, nombre, apellido, registro, licencia, costoAdicional, web, listaEspecialidades, imagen);
 	}
@@ -225,7 +226,7 @@ public class Publicador {
 			@WebParam (name = "fechaIngreso") String fechaIngreso, 
 			@WebParam (name = "cedula") String cedula, 
 			@WebParam (name = "antecedentes") String antecedentes, 
-			@WebParam (name = "imagen") String imagen) {
+			@WebParam (name = "imagen") String imagen) throws UsuarioNoExisteException {
 		icu.editarPaciente(nickname, nombre, apellido, LocalDate.parse(fechaNacimiento), LocalDate.parse(fechaIngreso), cedula, antecedentes, imagen);
 	}
 	
@@ -270,12 +271,12 @@ public class Publicador {
 	public String verificarCredenciales(
 			@WebParam (name = "nickname") String nickname, 
 			@WebParam (name = "contrasena") String contrasena) 
-					throws UsuarioContrasenaInvalidaException {
+					throws UsuarioContrasenaInvalidaException, UsuarioNoExisteException {
 		return icu.verificarCredenciales(nickname, contrasena);
 	}
 	
 	@WebMethod
-	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
+	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException, UsuarioNoExisteException {
 		icu.modificarContrasena(nick, nueva, confirmar);
 	}
 	
@@ -283,7 +284,7 @@ public class Publicador {
 	public void archivarConsulta(
 			@WebParam (name = "nickMedico") String nickMedico, 
 			@WebParam (name = "nombreConsulta") String nombreConsulta) 
-					throws LaConsultaNoPuedeArchivarseException {
+					throws LaConsultaNoPuedeArchivarseException, UsuarioNoExisteException {
 		icu.archivarConsulta(nickMedico, nombreConsulta);
 	}
 	
@@ -314,18 +315,18 @@ public class Publicador {
 	
 	
 	@WebMethod
-	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
+	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) throws UsuarioNoExisteException {
 		return icu.seleccionarReserva(nicknamePaciente, nombreConsulta);
 	}
 	
 	@WebMethod
-	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
+	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException, UsuarioNoExisteException {
 		return icu.consultarDetalleConsulta(reserva);
 	}
 	
 	@WebMethod
 	public DTMedicamento[] listarMedicamentos(
-		@WebParam (name = "nickPaciente") String nickname) {
+		@WebParam (name = "nickPaciente") String nickname) throws UsuarioNoExisteException {
 		return icu.listarMedicamentos(nickname).toArray(new DTMedicamento[0]);
 	}
 	
@@ -335,27 +336,27 @@ public class Publicador {
 			@WebParam ( name = "nickPaciente") String nickPaciente, 
 			@WebParam ( name = "nombreConsulta")String nombreConsulta, 
 			@WebParam ( name = "nombreMedicamento")String nombreMedicamento,
-			@WebParam ( name = "posologia")String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
+			@WebParam ( name = "posologia")String posologia) throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException, UsuarioNoExisteException {
 		icu.recetarMedicamento(nickMedico, nickPaciente, nombreConsulta, nombreMedicamento, posologia);	
 	}
 	
 	@WebMethod
 	public DTCertificado getDatosCertificado(
 			@WebParam ( name = "nickPaciente")String nickPaciente, 
-			@WebParam ( name = "nombreConsulta")String nombreConsulta) {
+			@WebParam ( name = "nombreConsulta")String nombreConsulta) throws UsuarioNoExisteException {
 		return icu.getDatosCertificado(nickPaciente, nombreConsulta);
 	}
 	
 	@WebMethod
 	public DTConsulta[] listarConsultasAsistidas(
-			@WebParam ( name = "nickPaciente") String nickname) {
+			@WebParam ( name = "nickPaciente") String nickname) throws UsuarioNoExisteException {
 		return icu.listarConsultasAsistidas(nickname).toArray(new DTConsulta[0]);
 	}
 	
 	@WebMethod
 	public DTConsulta seleccionarConsultaAsistida(
 			@WebParam ( name = "nickPaciente") String nickname, 
-			@WebParam ( name = "nombreConsulta") String nombreConsulta) {
+			@WebParam ( name = "nombreConsulta") String nombreConsulta) throws UsuarioNoExisteException {
 		return icu.seleccionarConsultaAsistida(nickname, nombreConsulta);
 	}
 	
@@ -363,14 +364,14 @@ public class Publicador {
 	public void valorarConsulta(
 			@WebParam ( name = "nickPaciente") String nickname, 
 			@WebParam ( name = "nombreConsulta") String nombreConsulta, 
-			@WebParam ( name = "calificacion") int calificacion) {
+			@WebParam ( name = "calificacion") int calificacion) throws UsuarioNoExisteException {
 		icu.valorarConsulta(nickname, nombreConsulta, calificacion);		
 	}
 	
-	@WebMethod
+	/*@WebMethod
 	public String verificarCredencialesSoloPaciente(@WebParam (name = "nickname") String nickname, @WebParam (name = "contrasena") String contrasena ) throws UsuarioContrasenaInvalidaException {
 		return icu.verificarCredencialesSoloPaciente(nickname, contrasena);
-	}
+	}*/
 	
 	//------------------------------------------------------------------------------------------------------//
 	
@@ -391,7 +392,7 @@ public class Publicador {
 			@WebParam (name = "nickMedico") String nickMedico, 
 			@WebParam (name = "nomDiaConsulta") String nomDiaConsulta, 
 			@WebParam (name = "imagen") String imagen) 
-					throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
+					throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException, UsuarioNoExisteException {
 		icdc.altaConsulta(nombre, LocalDate.parse(fecha), numSala, nroDisp, nickMedico, nomDiaConsulta, imagen);
 	}
 	
@@ -508,9 +509,11 @@ public class Publicador {
 			@WebParam(name = "direccion") String direccion,
 			@WebParam(name = "anioBeneficio") int anioBeneficio)
 			throws ReservaNoDetalladaException, SinBeneficioAnualException,
-			SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {
+			SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException, UsuarioNoExisteException {
 		icu.solicitarMedicamentoADomicilio(nickname, idMed, LocalDate.parse(fechaEntrega), direccion, anioBeneficio);
 	}
+
+	
 	//------------------------------------------------------------------------------------------------------//
 	
 }

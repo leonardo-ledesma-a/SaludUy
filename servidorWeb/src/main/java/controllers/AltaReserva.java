@@ -12,6 +12,7 @@ import servicios.DtConsulta;
 import servicios.DtDiaConsulta;
 import servicios.PacienteYaTieneReservaException_Exception;
 import servicios.SinCuposDisponiblesException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 
@@ -52,7 +53,13 @@ public class AltaReserva extends HttpServlet {
 		lista.sort(Comparator.comparing(DtDiaConsulta::getDia)); //Los ordeno en orden semanal
 		request.setAttribute("diasDeConsulta", lista);
 		
-		List<DtBeneficioAnual> beneficios = port.listarBeneficioAnualesConOrdenesDisponibles(nickPaciente).getItem();
+		List<DtBeneficioAnual> beneficios;
+		try {
+			beneficios = port.listarBeneficioAnualesConOrdenesDisponibles(nickPaciente).getItem();
+		} catch (UsuarioNoExisteException_Exception e) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
 		request.setAttribute("beneficios", beneficios);
 		
 		//ME FIJO SI SE SELECCIONA EL BENEFICIO
@@ -95,16 +102,23 @@ public class AltaReserva extends HttpServlet {
 			sesion.setAttribute("mensaje", "Reserva realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 		} 
-		catch (PacienteYaTieneReservaException_Exception | SinCuposDisponiblesException_Exception e){
+		catch (PacienteYaTieneReservaException_Exception | SinCuposDisponiblesException_Exception | UsuarioNoExisteException_Exception e){
 			//CARGO LOS CAMPOS DE NUEVO
 			request.setAttribute("error", e.getMessage());
 			request.setAttribute("diasDeConsulta", port.listarDiasConsultas().getItem());
 			String dia = request.getParameter("dia");
 			request.setAttribute("diaElegido", dia);
 			request.setAttribute("consultaElegida", nomConsulta);
-			request.setAttribute("consultas", port.listarConsultasDiaConsultaAceptadasConCupo(nomConsulta).getItem());
+			request.setAttribute("consultas", port.listarConsultasDiaConsultaAceptadasConCupo(dia).getItem());
 			request.setAttribute("beneficioElegido", beneficioParam);
-			request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem());
+			List<DtBeneficioAnual> beneficios;
+			try {
+				beneficios = port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem();
+			} catch (UsuarioNoExisteException_Exception ex) {
+				response.sendRedirect(request.getContextPath() + "/inicio");
+				return;
+			}
+			request.setAttribute("beneficios", beneficios);
 			request.getRequestDispatcher("WEB-INF/altaReserva.jsp").forward(request, response);
 		}
 		

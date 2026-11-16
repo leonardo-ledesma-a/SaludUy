@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
 import datatypes.DTConsultaArchivada;
+import excepciones.UsuarioNoExisteException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -55,18 +56,15 @@ public class ArchivadoConsultaTest {
 	    assertFalse(historial.isEmpty());
 	}
 	@Test
-	void comprobarReservasEnMemoria() {
+	void comprobarReservasEnMemoria() throws UsuarioNoExisteException {
 
 	    CargaDatos.cargar();
 
-	    Medico medico = (Medico)
-	        HandlerUsuario.getInstance().obtenerMedico("ana.perez");
+	    Medico medico = (Medico) HandlerUsuario.getInstance().obtenerMedico("ana.perez");
 
-	    Consulta consulta =
-	        medico.obtenerConsulta("Cardiología 240826");
+	    Consulta consulta = medico.obtenerConsulta("Cardiología 240826");
 
-	    System.out.println("Reservas en memoria: "
-	        + consulta.getReservas().size());
+	    System.out.println("Reservas en memoria: " + consulta.getReservas().size());
 
 	    assertEquals(2, consulta.getReservas().size());
 	}

@@ -36,6 +36,7 @@ import datatypes.Mes;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.UsuarioContrasenaInvalidaException;
+import excepciones.UsuarioNoExisteException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
 import excepciones.ContrasenaConfirmarException;
@@ -112,7 +113,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha,
-			float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
+			float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException, UsuarioNoExisteException {
 		
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(nicknamePaciente);
@@ -138,7 +139,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public List<DTReserva> listarReservas(String nickname) {
+	public List<DTReserva> listarReservas(String nickname) throws UsuarioNoExisteException{
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerUsuario(nickname);
 		List<DTReserva> reservas = pac.obtenerReservas();
@@ -152,7 +153,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public DTUsuario seleccionarUsuario(String nickname) {
+	public DTUsuario seleccionarUsuario(String nickname) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Usuario usr = husr.obtenerUsuario(nickname);
 		if (usr == null) {
@@ -163,7 +164,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento,
-	                            LocalDate fechaIngreso, String cedula, String antecedentes, String imagen) {
+	                            LocalDate fechaIngreso, String cedula, String antecedentes, String imagen) throws UsuarioNoExisteException{
 	    HandlerUsuario husr = HandlerUsuario.getInstance();
 	    Usuario usr = husr.obtenerPaciente(nickname);
 	    Paciente pac = (Paciente) usr;
@@ -178,7 +179,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	
 
 	@Override
-	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException {
+	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException, BeneficioAnualAnioPosteriorException, UsuarioNoExisteException {
 		int anioActual = LocalDate.now().getYear();
 		if (anio > anioActual) {
 			throw new BeneficioAnualAnioPosteriorException(anioActual);
@@ -192,7 +193,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) {
+	public void editarBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws UsuarioNoExisteException{
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(nicknamePaciente);
 		pac.editarBeneficioAnual(anio, cantOrdenes, cantTickets);
@@ -201,7 +202,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	
 	@Override
-	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio) {
+	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(nickPaciente);
 		return pac.getDTBeneficioAnual(anio);
@@ -211,14 +212,14 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	
 	@Override
-	public List<DTBeneficioAnual> listarBeneficioAnuales(String nickname) {
+	public List<DTBeneficioAnual> listarBeneficioAnuales(String nickname) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(nickname);
 		return pac.listarBeneficiosAnual();
 	}
 	
 	@Override
-	public List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname) {
+	public List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente pac = (Paciente) husr.obtenerPaciente(nickname);
 		return pac.listarBeneficiosAnualConOrdenesDisponibles();
@@ -226,7 +227,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	
 	@Override
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
-	                          float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException {
+	                          float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException, UsuarioNoExisteException {
 	    HandlerUsuario husr = HandlerUsuario.getInstance();
 	    Usuario usr = husr.obtenerMedico(nickname);
 	    Medico med = (Medico) usr;
@@ -265,7 +266,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	    med.setEspecialidades(listaEspecialidades);
 	}
 	
-	@Override
+	/*@Override
 	public String verificarCredencialesSoloPaciente (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
 	HandlerUsuario husr = HandlerUsuario.getInstance();
 	Paciente usuario = (Paciente) husr.obtenerPaciente(nickname);
@@ -273,10 +274,10 @@ public class ControladorUsuario implements IControladorUsuario{
  		{throw new UsuarioContrasenaInvalidaException();}
 	
 	return "paciente";
-	}
+	}*/
 	
  	@Override
-	public String verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
+	public String verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException, UsuarioNoExisteException {
  	
  	HandlerUsuario husr = HandlerUsuario.getInstance();
  	Usuario usuario = husr.obtenerUsuario(nickname);
@@ -290,7 +291,7 @@ public class ControladorUsuario implements IControladorUsuario{
  	}
 
  	@Override
- 	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
+ 	public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException, UsuarioNoExisteException {
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Usuario usuario = husr.obtenerUsuario(nick);
 		if (usuario == null || !nueva.equals(confirmar)) 
@@ -301,14 +302,14 @@ public class ControladorUsuario implements IControladorUsuario{
  	}
  	
  	@Override
- 	public List<DTConsulta> listarConsultasMedico(String nicknameMedico){
+ 	public List<DTConsulta> listarConsultasMedico(String nicknameMedico) throws UsuarioNoExisteException {
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Medico medico = (Medico) husr.obtenerMedico(nicknameMedico);
  		return medico.obtenerConsultas();
  	}
  	
  	@Override
- 	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) {
+ 	public DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) throws UsuarioNoExisteException {
  		HandlerUsuario husr = HandlerUsuario.getInstance();
  		Paciente paciente = (Paciente) husr.obtenerPaciente(nicknamePaciente);
  		for (DTReserva dr : paciente.obtenerReservas()) {
@@ -320,7 +321,7 @@ public class ControladorUsuario implements IControladorUsuario{
  	}
  	
  	@Override
-	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException {
+	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException,UsuarioNoExisteException {
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
 		for (Reserva r: paciente.getReservas()) {
@@ -337,41 +338,41 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public List<DTConsulta> listarConsultasAsistidas(String nickname){
+	public List<DTConsulta> listarConsultasAsistidas(String nickname) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		return paciente.listarConsultasAsistidas();
 		}
 	
 	@Override
-	public DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta){
+	public DTConsulta seleccionarConsultaAsistida(String nickname, String nombreConsulta) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		return paciente.seleccionarConsultaAsistida(nombreConsulta);
 	}
 	
 	@Override
-	public void valorarConsulta(String nickname, String nombreConsulta, int calificacion){
+	public void valorarConsulta(String nickname, String nombreConsulta, int calificacion) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
 		paciente.valorarConsulta(nombreConsulta, calificacion);
 	}
 	
 	@Override
-	public List<DTMedicamento> listarMedicamentos(String nicknamePaciente){
+	public List<DTMedicamento> listarMedicamentos(String nicknamePaciente) throws UsuarioNoExisteException {
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);
 		return paciente.obtenerTodosLosMedicamentos();
 	}
 	
 	@Override
-	public List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente) { //para q elija si usar ben anual para el medicamento
+	public List<DTBeneficioAnual> listarBeneficiosConTickets(String nicknamePaciente) throws UsuarioNoExisteException { //para q elija si usar ben anual para el medicamento
 	    Paciente paciente = (Paciente) HandlerUsuario.getInstance().obtenerPaciente(nicknamePaciente);
 	    return paciente.listarBeneficiosAnualConTicketsDisponibles();
 	}
 	
 	@Override
-	public void solicitarMedicamentoADomicilio(String nicknamePaciente, int idMed , LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException {			
+	public void solicitarMedicamentoADomicilio(String nicknamePaciente, int idMed , LocalDate fechaEntrega, String direccion, int anioBeneficio) throws ReservaNoDetalladaException, SinBeneficioAnualException, SinTicketsDisponiblesException, MedicamentoVencidoException, FechaDebeSerPosteriorException, UsuarioNoExisteException {			
 		if (fechaEntrega.isBefore(LocalDate.now())) {
 		    throw new FechaDebeSerPosteriorException();
 		}
@@ -381,7 +382,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException {
+	public void altaDetallesConsulta(String nickMedico, String nicknamePaciente, String nombreConsulta, boolean asistio, String motivoConsulta, String diagnostico) throws YaExisteDetalleConsultaException, UsuarioNoExisteException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico m = (Medico) hu.obtenerMedico(nickMedico);
 		Consulta c = m.obtenerConsulta(nombreConsulta);
@@ -396,7 +397,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	
 	@Override
 	public void recetarMedicamento(String nickMedico, String nickPaciente, String nombreConsulta, String nombreMedicamento, String posologia)
-									throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException {
+									throws NoExisteDetalleConsultaException, ElPacienteNoAsistioException, UsuarioNoExisteException {
 	
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
@@ -413,7 +414,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException {
+	public void archivarConsulta(String nickMedico, String nombreConsulta) throws LaConsultaNoPuedeArchivarseException, UsuarioNoExisteException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Medico medico = (Medico) hu.obtenerMedico(nickMedico);
 		Consulta c = medico.obtenerConsulta(nombreConsulta);
@@ -523,7 +524,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
-	public DTCertificado getDatosCertificado(String nickPaciente, String nombreConsulta) {
+	public DTCertificado getDatosCertificado(String nickPaciente, String nombreConsulta) throws UsuarioNoExisteException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		Paciente paciente = (Paciente) hu.obtenerPaciente(nickPaciente);
 		

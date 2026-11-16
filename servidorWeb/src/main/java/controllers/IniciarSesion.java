@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpSession;
 
 import servicios.DtUsuario;
 import servicios.UsuarioContrasenaInvalidaException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 @WebServlet("/iniciarSesion")
 public class IniciarSesion extends HttpServlet {
@@ -39,7 +40,7 @@ public class IniciarSesion extends HttpServlet {
 			sesion.setAttribute("rol", rol);
 			sesion.setAttribute("foto", foto);
 			response.sendRedirect(request.getContextPath() + "/inicio");
-		} catch (UsuarioContrasenaInvalidaException_Exception e) {
+		} catch (UsuarioContrasenaInvalidaException_Exception | UsuarioNoExisteException_Exception e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("WEB-INF/iniciarSesion.jsp").forward(request, response);
 		}

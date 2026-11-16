@@ -22,6 +22,7 @@ import excepciones.ReservaNoDetalladaException;
 import excepciones.SinBeneficioAnualException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.SinTicketsDisponiblesException;
+import excepciones.UsuarioNoExisteException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.YaExisteDetalleConsultaException;
 
@@ -221,7 +222,7 @@ public class CargaDatos {
 	    		| ConsultaRepetidaException | DiaConsultaRepetidoException | EspecialidadRepetidaException 
 	    		| FechaNoCoincideException | MedicoNoTieneEspecialidadException | PacienteYaTieneReservaException 
 	    		| SinCuposDisponiblesException | UsuarioRepetidoException | YaExisteDetalleConsultaException | NoExisteDetalleConsultaException | ElPacienteNoAsistioException | SinBeneficioAnualException
-	    		| ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException e ) {
+	    		| ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException | UsuarioNoExisteException e ) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    // Eliminamos de memoria las consultas ya archivadas en HSQLDB.
@@ -243,25 +244,29 @@ public class CargaDatos {
 		PersistenciaArchivados persistencia = new PersistenciaArchivados();
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		for (ConsultaArchivada archivada :persistencia.obtenerTodasLasConsultasArchivadas()) {
-			Medico medico = (Medico)hu.obtenerMedico(archivada.getMedico().getNickname());
-			if (medico == null) {
-				continue; //paso a a siguiente consulta archivada
+			try {
+				Medico medico = (Medico)hu.obtenerMedico(archivada.getMedico().getNickname());
+				if (medico == null) {
+					continue; //paso a a siguiente consulta archivada
+				}
+				Consulta consulta = medico.obtenerConsulta(archivada.getNombre());
+				// Si ya no está en memoria, termino
+				if (consulta == null) {
+					continue; //paso a a siguiente consulta archivada
+				}
+				// Sacamo las reservas de las colecciones de los pacientes
+				for (Reserva reserva : new ArrayList<>(consulta.getReservas())) {
+					reserva.getPaciente().eliminarReserva(consulta.getNombre());
+				}
+				// Quitamos la consulta de sus colecciones activas.
+				if (consulta.getDiaConsulta() != null) {
+					consulta.getDiaConsulta().eliminarConsulta(consulta.getNombre());
+				}
+				medico.eliminarConsulta(consulta.getNombre());
+				consulta.desasociarDiaConsulta();
+			} catch (UsuarioNoExisteException e) {
+				//El médico no está en memoria: no hay nada que limpiar para esta consulta.
 			}
-			Consulta consulta = medico.obtenerConsulta(archivada.getNombre());
-			// Si ya no está en memoria, termino
-			if (consulta == null) {
-				continue; //paso a a siguiente consulta archivada
-			}
-			// Sacamo las reservas de las colecciones de los pacientes
-			for (Reserva reserva : new ArrayList<>(consulta.getReservas())) {
-				reserva.getPaciente().eliminarReserva(consulta.getNombre());
-			}
-			// Quitamos la consulta de sus colecciones activas.
-			if (consulta.getDiaConsulta() != null) {
-				consulta.getDiaConsulta().eliminarConsulta(consulta.getNombre());
-			}
-			medico.eliminarConsulta(consulta.getNombre());
-			consulta.desasociarDiaConsulta();
 		}
 	}
 

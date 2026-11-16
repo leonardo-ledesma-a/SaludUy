@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import servicios.ContrasenaConfirmarException_Exception;
 import servicios.UsuarioContrasenaInvalidaException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -88,6 +89,10 @@ public class ModificarContrasena extends HttpServlet {
 		}
 		catch (ContrasenaConfirmarException_Exception e) {
 			session.setAttribute("errorGlobal", "Las contrasenas no coinciden.");
+			response.sendRedirect(destino);
+		}
+		catch (UsuarioNoExisteException_Exception e) {
+			session.setAttribute("errorGlobal", e.getMessage());
 			response.sendRedirect(destino);
 		}
 	}

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTUsuario;
+import excepciones.UsuarioNoExisteException;
 
 
 public class HandlerUsuario {
@@ -103,21 +104,33 @@ public List<DTUsuario> listarUsuarios(){
 	return usuarios;
 }
 
-public Usuario obtenerUsuario(String nickname) {
-    return users.get(nickname);
+public Usuario obtenerUsuario(String nickname) throws UsuarioNoExisteException {
+	Usuario usuario = users.get(nickname);
+	if (usuario == null) {
+		throw new UsuarioNoExisteException();
+	} else {
+		return usuario;
+	}
 }
 
 
-public Usuario obtenerPaciente(String nickname) {
+public Usuario obtenerPaciente(String nickname) throws UsuarioNoExisteException {
 	Usuario pac = users.get(nickname);
-	return pac;
-	
+	if (pac == null)  {
+		throw new UsuarioNoExisteException();
+	} else {
+		return pac;
+	}
 }
 
 
-public Usuario obtenerMedico(String nickname) {
+public Usuario obtenerMedico(String nickname) throws UsuarioNoExisteException{
 	Usuario med = users.get(nickname);
-	return med;
+	if (med == null) {
+		throw new UsuarioNoExisteException();
+	} else {
+		return med;
+	}
 }
 
 public void limpiarInstancia() {

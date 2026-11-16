@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpSession;
 
 import servicios.DtMedico;
 import servicios.DtPaciente;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -46,7 +47,13 @@ public class Inicio extends HttpServlet {
 			String nickname = (String) session.getAttribute("nickname");
 			if ("paciente".equals(rol)){
 				
-				DtPaciente paciente = (DtPaciente) port.seleccionarUsuario(nickname);;
+				DtPaciente paciente;
+				try {
+					paciente = (DtPaciente) port.seleccionarUsuario(nickname);
+				} catch (UsuarioNoExisteException_Exception e) {
+					response.sendRedirect(request.getContextPath() + "/inicio");
+					return;
+				}
 				
 				request.setAttribute("reservas", paciente.getReservas());
 				
@@ -56,7 +63,13 @@ public class Inicio extends HttpServlet {
 			//Médico
 			} else if ("medico".equals(rol)) {
 				
-				DtMedico medico = (DtMedico) port.seleccionarUsuario(nickname);
+				DtMedico medico;
+				try {
+					medico = (DtMedico) port.seleccionarUsuario(nickname);
+				} catch (UsuarioNoExisteException_Exception e) {
+					response.sendRedirect(request.getContextPath() + "/inicio");
+					return;
+				}
 				
 				request.setAttribute("consultas", medico.getConsultas());
 			}

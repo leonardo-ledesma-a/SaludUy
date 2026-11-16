@@ -34,7 +34,7 @@
            			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Cerrar"></button>
         		</div>
       			<div class="toast-body"><%= errorGlobal %></div>
-    		</div>
+    		</div>W
 	    <% } %>
 	    
     </div>

@@ -12,6 +12,8 @@ import datatypes.DTMedicamento;
 import java.util.ArrayList;
 import java.util.List;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinBeneficioAnualException;
+import excepciones.SinTicketsDisponiblesException;
 import excepciones.MedicamentoVencidoException;
 
 public class Paciente extends Usuario{
@@ -249,7 +251,7 @@ public class Paciente extends Usuario{
 	    reservas.removeIf(r -> r.getNombreConsulta().equals(nombreConsulta));
 	}
 	
-	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException {
+	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException, SinTicketsDisponiblesException, SinBeneficioAnualException {
 		for(Medicamento med : medicamentos) {
 			if(id == med.getId()) {
 	            if (LocalDate.now().isAfter(med.getFecha().plusDays(30))) {
@@ -265,10 +267,16 @@ public class Paciente extends Usuario{
 							ben.setCantidadTickets(tickets);
 							costo = 0;
 						}
+						else {
+							throw new SinTicketsDisponiblesException();
+						}
 					}
 				}
 				med.crearSolicitud(direccion, fecha, costo);
 				return;
+			}
+			else {
+				throw new SinBeneficioAnualException();
 			}
 		}
 	}

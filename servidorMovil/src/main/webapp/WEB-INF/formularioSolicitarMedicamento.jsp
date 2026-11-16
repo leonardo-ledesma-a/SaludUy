@@ -42,7 +42,7 @@
 
 <!-- HEADER -->
 <jsp:include page="header.jsp"/>
-
+ <jsp:include page="mensajeExito.jsp"/><
 <div class="container py-4">
 	<div class="row justify-content-center">
 		<div class="col-12 col-md-8 col-lg-5">
@@ -56,7 +56,7 @@
 						<div class="alert alert-danger"><%= error %></div>
 					<% } %>
 
-					<form action="<%= request.getContextPath() %>/inicio" method="post">
+					<form action="<%= request.getContextPath() %>/formularioSolicitarMedicamento" method="post">
 						<input type="hidden" name="idMedicamento" value="<%= idMedicamentoHtml %>">
 
 						<div class="form-floating mb-3">

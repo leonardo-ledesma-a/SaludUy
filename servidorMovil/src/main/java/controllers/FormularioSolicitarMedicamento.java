@@ -14,15 +14,7 @@ import servicios.SinBeneficioAnualException_Exception;
 import servicios.SinTicketsDisponiblesException_Exception;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.List;
-
-import servicios.FechaDebeSerPosteriorException_Exception;
-import servicios.MedicamentoVencidoException_Exception;
-import servicios.ReservaNoDetalladaException_Exception;
-import servicios.SinBeneficioAnualException_Exception;
-import servicios.SinTicketsDisponiblesException_Exception;
-
 /**
  * Servlet implementation class FormularioSolicitarMedicamento
  */
@@ -74,7 +66,7 @@ public class FormularioSolicitarMedicamento extends HttpServlet {
 		} catch (ReservaNoDetalladaException_Exception | SinBeneficioAnualException_Exception
 				| SinTicketsDisponiblesException_Exception | MedicamentoVencidoException_Exception
 				| FechaDebeSerPosteriorException_Exception e) {
-			request.setAttribute("error", e.getMessage());
+			session.setAttribute("errorGlobal", e.getMessage());
 			response.sendRedirect(request.getContextPath() + "/formularioSolicitarMedicamento?idMedicamento=" + idMedicamento);
 		}
 	}

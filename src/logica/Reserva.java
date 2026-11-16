@@ -107,12 +107,12 @@ public class Reserva {
 		return null;
 	}
 	
-	//public boolean yaCalificado() {
-		//if (calificacion != 0) {
-			//return true;
-		//}
-		//return false;
-	//}
+	public boolean yaCalificado() {
+		if (calificacion != 0) {
+			return true;
+		}
+		return false;
+	}
 	
 	public void valorarConsulta(float calificacion) {
 		this.calificacion = calificacion;

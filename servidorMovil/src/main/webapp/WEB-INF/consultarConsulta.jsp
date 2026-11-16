@@ -3,7 +3,6 @@
 <%@ page import="java.time.format.DateTimeFormatter" %>
 <%@ page import="servicios.DtConsulta" %>
 <%@ page import="servicios.DtMedico" %>
-<%@ page import="java.net.URLEncoder" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -74,7 +73,6 @@
 	<div class="card">
 		<h2 class="card-header text-center">Médico</h2>
 			<div class="list-group list-group-flush">
-				<a href="<%= request.getContextPath() %>/perfil?nick=<%= URLEncoder.encode(medico.getNickname(), "UTF-8") %>" class="list-group-item list-group-item-action text-center p-3">
 					<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded-circle overflow-hidden" style="width:200px; height:200px;">
 						<% if (medico.getFoto() == null || medico.getFoto().isBlank()) { %>
 						<i class="bi bi-person-circle text-secondary d-block mb-2" style="font-size:6rem;"></i>
@@ -83,7 +81,6 @@
 						<% } %>
 					</div>
 					<span class="semi-bold"><%= medico.getNombre() %> <%= medico.getApellido() %></span>
-				</a>
 			</div>
 	</div> 
   </div>

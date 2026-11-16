@@ -252,6 +252,7 @@ public class Paciente extends Usuario{
 	    reservas.removeIf(r -> r.getNombreConsulta().equals(nombreConsulta));
 	}
 	
+
 	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException, SinBeneficioAnualException, SinTicketsDisponiblesException {
 		for(Medicamento med : medicamentos) {
 			if(id == med.getId()) {
@@ -261,24 +262,29 @@ public class Paciente extends Usuario{
 				float costo = med.getCosto(); 	
 				if(anioBeneficio != 0) {
 					BeneficioAnual ben = this.beneficiosPorAnio.get(anioBeneficio);
-					if (ben == null) {
+					if(ben != null) {
+						int tickets = ben.getCantidadTickets();
+						if(tickets>0) {
+							tickets--;
+							ben.setCantidadTickets(tickets);
+							costo = 0;
+							medicamentos.remove(med);
+						}
+						else {
+							throw new SinTicketsDisponiblesException();
+						}
+					}
+					else {
 						throw new SinBeneficioAnualException();
 					}
-					
-					int tickets = ben.getCantidadTickets();
-					if (tickets <= 0) {
-						throw new SinTicketsDisponiblesException();
-					}
-					
-					tickets--;
-					ben.setCantidadTickets(tickets);
-					costo = 0;
 				}
+
 				med.crearSolicitud(direccion, fecha, costo);
 				return;
+
 			}
-		}
-	}
+}
+}
 	
 	
 	

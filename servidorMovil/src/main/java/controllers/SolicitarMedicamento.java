@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import servicios.DtMedicamento;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -36,7 +37,12 @@ public class SolicitarMedicamento extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		servicios.Publicador port = config.ClienteWS.getPort();
 		String nickname = (String) session.getAttribute("nickname");
-		List<DtMedicamento> medicamentos = port.listarMedicamentos(nickname).getItem();
+		List<DtMedicamento> medicamentos = new ArrayList<>();
+		try {
+		medicamentos = port.listarMedicamentos(nickname).getItem();
+		}
+		catch (UsuarioNoExisteException_Exception e){ 
+		}
 		List<DtMedicamento> medicamentosSinVencer = new ArrayList<>();
 		for (DtMedicamento dtm: medicamentos) {
 			long dias = ChronoUnit.DAYS.between(LocalDate.parse(dtm.getFecha()), LocalDate.now());

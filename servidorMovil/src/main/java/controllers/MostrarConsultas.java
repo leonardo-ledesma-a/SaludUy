@@ -8,8 +8,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import servicios.DtConsulta;
 import servicios.DtPaciente;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -46,7 +48,11 @@ public class MostrarConsultas extends HttpServlet {
 		//Paciente
 		} else if ("paciente".equals(rol)) { 
 			String nickname = (String) session.getAttribute("nickname");
-				List<DtConsulta> consultas = port.listarConsultasAsistidas(nickname).getItem();
+			List<DtConsulta> consultas = new ArrayList<>();
+				try {
+				consultas = port.listarConsultasAsistidas(nickname).getItem();
+				}
+				catch (UsuarioNoExisteException_Exception e) {}
 				request.setAttribute("consultas", consultas);
 				String[] especialidades = port.getNombreEspecialidades().getItem().toArray(new String[0]);
 				Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);

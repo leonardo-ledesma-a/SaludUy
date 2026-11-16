@@ -117,20 +117,24 @@
 									    	<%if(detalle.isAsistencia()){%>
 									    		<p>Asistió: Sí</p>
 									    		<p>Motivo de la consulta: <%=detalle.getMotivo()%></p>
-									    		<p>Diagnóstico: <%=detalle.getDiagnostico()%></p>
+									    		<%if (!detalle.getDiagnostico().isBlank()) {%>
+									    			<p>Diagnóstico: <%=detalle.getDiagnostico()%></p>
+									    			<%}%>
 									    	<%}else{%>
-									    		<p>Asistió: No</p>
+									    		<p>No asistió a la consulta.</p>
 									    		<%}%>	
 									        <%}%>
 									    </div>
 									</details>
 							<% if ("paciente".equals(rol)) { %>
+								<%if (asistio){ %>
         						<a class="btn btn-primary flex-shrink-0"
            							href="<%= request.getContextPath() %>/certificadoAsistencia?nombreConsulta=<%= URLEncoder.encode(nombreConsulta, "UTF-8") %>">
             						<i class="bi bi-file-earmark-pdf"></i> Descargar certificado
         						</a>
+        						<% } %>
 						    <% } else { %>
-						    	<% if(true) {%>
+						    	<% if(!tieneDetalle) {%>
 								<a class="btn btn-default flex-shrink-0"
            							href="<%= request.getContextPath() %>/altaDetalle?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(reserva.getNicknamePaciente(), "UTF-8") %>">
             						<i class="bi bi-pencil-square"></i> Detallar Consulta

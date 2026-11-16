@@ -26,6 +26,7 @@ import logica.IControladorUsuario;
 import utilidades.AlmacenImagenes;
 import excepciones.ConsultaRepetidaException;
 import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.UsuarioNoExisteException;
 import excepciones.FechaNoCoincideException;
 
 import datatypes.DTDiaConsulta;
@@ -232,28 +233,28 @@ public class AltaConsulta extends JInternalFrame {
         			JOptionPane.showMessageDialog(AltaConsulta.this, "Ya existe una consulta con ese nombre", 
         					"Error",JOptionPane.ERROR_MESSAGE);
         			
-        		}
-        			catch(DateTimeParseException ex){
+        		} catch(DateTimeParseException ex){
         				JOptionPane.showMessageDialog(AltaConsulta.this, "La fecha ingresada no es válida", 
     					"Error",JOptionPane.ERROR_MESSAGE);
-    			
-    		}
-        		catch(MedicoNoTieneEspecialidadException ex){
+        				
+        		} catch(MedicoNoTieneEspecialidadException ex){
         			JOptionPane.showMessageDialog(AltaConsulta.this, "EL médico no posee la especialidad seleccionada",
         					"Error",JOptionPane.ERROR_MESSAGE);
         			
-        		}
-        		catch(FechaNoCoincideException ex) {
+        		} catch(FechaNoCoincideException ex) {
         			JOptionPane.showMessageDialog(AltaConsulta.this, ex.getMessage(),
         					"Error",JOptionPane.ERROR_MESSAGE);
-        		}
-        		catch(NumberFormatException ex) {
+        		
+        		} catch(NumberFormatException ex) {
         			JOptionPane.showMessageDialog(AltaConsulta.this, "Número de sala y cantidad de números deben ser enteros",
         					"Error",JOptionPane.ERROR_MESSAGE);	
-        		}
         		
-        		catch (IOException ex) {
+        		} catch (IOException ex) {
         		    JOptionPane.showMessageDialog(AltaConsulta.this, "Error al copiar la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
+        		    
+        		} catch (UsuarioNoExisteException ex) {
+        			JOptionPane.showMessageDialog(AltaConsulta.this, ex.getMessage(),
+        					"Error",JOptionPane.ERROR_MESSAGE);
         		}
       
         		

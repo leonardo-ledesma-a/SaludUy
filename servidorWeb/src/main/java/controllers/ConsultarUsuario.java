@@ -13,6 +13,7 @@ import servicios.DtPaciente;
 import servicios.DtReserva;
 import servicios.DtUsuario;
 import servicios.EstadoConsulta;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 
@@ -39,20 +40,22 @@ public class ConsultarUsuario extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String nickUsuario= request.getParameter("nick");
 		servicios.Publicador port = config.ClienteWS.getPort();
-		if(nickUsuario == null) {
+		if (nickUsuario == null) {
 			List<DtUsuario> usuarios = port.listarUsuarios().getItem();
 			request.setAttribute("usuarios", usuarios);
 			request.getRequestDispatcher("/WEB-INF/listarUsuarios.jsp").forward(request, response);
 		}
-		else{ 
+		else { 
 			HttpSession sesion = request.getSession(false); //veo si es alguien q inicio sesion
 			String usuarioLogueado = null;
 			if (sesion != null)
 				usuarioLogueado = (String) sesion.getAttribute("usuarioLogueado"); //si inicio sesion obtengo su nick
 			boolean perfilDeSiMismo = nickUsuario.equals(usuarioLogueado); //veo si quiere ver su propia info
-			DtUsuario dtu= port.seleccionarUsuario(nickUsuario);
-			if (dtu == null) {
-			    response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			DtUsuario dtu;
+			try {
+				dtu = port.seleccionarUsuario(nickUsuario);
+			} catch (UsuarioNoExisteException_Exception e) {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
 			    return;
 			}
 			request.setAttribute("usuario", dtu);

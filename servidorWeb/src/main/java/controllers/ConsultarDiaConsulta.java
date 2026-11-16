@@ -12,6 +12,7 @@ import servicios.DtDiaConsulta;
 import servicios.DtDiaConsultaDetallado;
 import servicios.DtMedico;
 import servicios.DtUsuario;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -76,10 +77,15 @@ public class ConsultarDiaConsulta extends HttpServlet {
 			HttpSession sesion = request.getSession(false);
 			String nickname = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
 			if (nickname != null) {
-				DtUsuario usuario = port.seleccionarUsuario(nickname);
-				if (usuario instanceof DtMedico medico) {
-					puedoCrearConsulta = medico.getEspecialidades().contains(dtdc.getEspecialidad());
+				try {
+					DtUsuario usuario = port.seleccionarUsuario(nickname);
+					if (usuario instanceof DtMedico medico) {
+						puedoCrearConsulta = medico.getEspecialidades().contains(dtdc.getEspecialidad());
+					}
+				} catch (UsuarioNoExisteException_Exception e) {
+					puedoCrearConsulta = false;
 				}
+				
 			}
 			request.setAttribute("puedoCrearConsulta", puedoCrearConsulta);
 			

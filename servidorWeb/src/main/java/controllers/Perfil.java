@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
+import jakarta.xml.ws.soap.SOAPFaultException;
 
 import servicios.DtBeneficioAnual;
 import servicios.DtConsulta;
@@ -18,6 +19,7 @@ import servicios.DtUsuario;
 import servicios.EspecialidadEnUsoException_Exception;
 import servicios.IOException_Exception;
 import servicios.Mes;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.File;
 import java.io.IOException;
@@ -50,21 +52,29 @@ public class Perfil extends HttpServlet {
 		// TODO Auto-generated method stub
 		servicios.Publicador port = config.ClienteWS.getPort();
 		HttpSession session = request.getSession(false);
-		String nickUsuarioSolicitado = request.getParameter("nick");
+		String nickUsuarioSolicitado = (String) request.getParameter("nick");
 		String nickUsuarioSesion = (session != null) ? (String) session.getAttribute("nickname") : null;
 		String rolUsuarioSolicitado = (String) request.getAttribute("rol");
-		String rolUsuarioLogueado = (String) session.getAttribute("rol");
-		DtUsuario DTUsuarioLogueado = (nickUsuarioSesion != null) ? port.seleccionarUsuario(nickUsuarioSesion) : null;
-		DtUsuario DTUsuarioSolicitado = port.seleccionarUsuario(nickUsuarioSolicitado);
+		String rolUsuarioLogueado = (session != null) ? (String) session.getAttribute("rol") : null;
+		DtUsuario DTUsuarioLogueado;
+		try {
+			DTUsuarioLogueado = (nickUsuarioSesion != null) ? port.seleccionarUsuario(nickUsuarioSesion) : null;
+		} catch (UsuarioNoExisteException_Exception e) {
+			DTUsuarioLogueado = null;
+		}
+		DtUsuario DTUsuarioSolicitado;
+		try {
+
+			DTUsuarioSolicitado = port.seleccionarUsuario(nickUsuarioSolicitado);
+		} catch (UsuarioNoExisteException_Exception e) {
+			response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
+		    return;
+		}
 		boolean tienenMismoNick;
 		if (nickUsuarioSolicitado != null)
 			tienenMismoNick = nickUsuarioSolicitado.equals(nickUsuarioSesion);
 		else 
 			tienenMismoNick = false;
-		if (DTUsuarioSolicitado == null) {
-		    response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
-		    return;
-		}
 		// Recuperamos el historial archivado únicamente para el perfil propio
 		if (tienenMismoNick) {
 		    List<DtConsultaArchivada> consultasArchivadas = new ArrayList<>();
@@ -86,7 +96,12 @@ public class Perfil extends HttpServlet {
 
 			 /* soy paciente */ 
 			 if (DTUsuarioLogueado instanceof DtPaciente){
-				List<DtBeneficioAnual> beneficiosAnuales = port.listarBeneficioAnuales(nickUsuarioSolicitado).getItem();
+				List<DtBeneficioAnual> beneficiosAnuales;
+				try {
+					beneficiosAnuales = port.listarBeneficioAnuales(nickUsuarioSolicitado).getItem();
+				} catch (UsuarioNoExisteException_Exception e) {
+					beneficiosAnuales = new ArrayList<DtBeneficioAnual>();
+				}
 				request.setAttribute("beneficiosAnuales", beneficiosAnuales);
 
 			 }
@@ -115,9 +130,9 @@ public class Perfil extends HttpServlet {
 				request.setAttribute("especialidades", listaEsp); 
 				List<DtConsulta> consultasAceptadas = new ArrayList<>();
 				
-				 if(consultas!=null) {
+				 if(consultas != null) {
 			        	for(DtConsulta dc : consultas) {
-			        		if(dc.getEstadoActual() != null && "Aceptadad".equals(dc.getEstadoActual().value())) 
+			        		if(dc.getEstadoActual() != null && "Aceptadas".equals(dc.getEstadoActual().value())) 
 								consultasAceptadas.add(dc);
 			        	}
 			}
@@ -151,7 +166,13 @@ public class Perfil extends HttpServlet {
 		String nick = (String) session.getAttribute("nickname");
 		String accion = request.getParameter("accion");
 		if ("borrarEspecialidad".equals(accion) || "agregarEspecialidad".equals(accion)) {
-		    DtUsuario u = port.seleccionarUsuario(nick);
+		    DtUsuario u;
+		    try {
+		    	u = port.seleccionarUsuario(nick);
+		    } catch (UsuarioNoExisteException_Exception e) {
+		    	response.sendRedirect(request.getContextPath() + "/iniciarSesion");
+		    	return;
+		    }
 		    if (u instanceof DtMedico med) {
 		        List<String> esps = med.getEspecialidades();
 		        String aBorrar  = request.getParameter("espElegida");
@@ -166,6 +187,8 @@ public class Perfil extends HttpServlet {
 		        } catch (EspecialidadEnUsoException_Exception e) {
 		            session.setAttribute("errorGlobal",
 		                "La especialidad no se puede eliminar porque está actualmente en uso.");
+		        } catch (UsuarioNoExisteException_Exception e) {
+		        	session.setAttribute("errorGlobal", e.getMessage());
 		        }
 		    }
 		    response.sendRedirect(request.getContextPath() + "/perfil?nick="
@@ -174,7 +197,13 @@ public class Perfil extends HttpServlet {
 		}
 		String nombre = (String) request.getParameter("nombre");
 		String apellido = (String) request.getParameter("apellido");
-		DtUsuario usuario = port.seleccionarUsuario(nick);
+		DtUsuario usuario;
+		try {
+			usuario = port.seleccionarUsuario(nick);
+		} catch (UsuarioNoExisteException_Exception e) {
+			response.sendRedirect(request.getContextPath() + "/iniciarSesion");
+			return;
+		}
 		
 		if (nombre == null || nombre.isBlank() || apellido == null || apellido.isBlank()) {
 		    session.setAttribute("errorGlobal", "El nombre y el apellido no pueden estar vacíos.");
@@ -218,7 +247,7 @@ public class Perfil extends HttpServlet {
 		        session.setAttribute("errorGlobal", "No se pudo guardar la imagen.");
 		        response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
 		        return;
-		    } catch (jakarta.xml.ws.soap.SOAPFaultException e) {
+		    } catch (SOAPFaultException e) {
 		        session.setAttribute("errorGlobal", e.getMessage());
 		        response.sendRedirect(request.getContextPath() + "/perfil?nick=" + java.net.URLEncoder.encode(nick, "UTF-8"));
 		        return;
@@ -271,8 +300,13 @@ public class Perfil extends HttpServlet {
 					}
 					catch (IllegalArgumentException e) {
 						session.setAttribute("errorGlobal", "Por favor, ingrese un mes válido.");
-						 response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
-						 return;
+						response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));
+						return;
+					}
+					catch (UsuarioNoExisteException_Exception e) {
+						session.setAttribute("errorGlobal", e.getMessage());
+						response.sendRedirect(request.getContextPath() + "/inicio");
+						return;
 					}
 				}
 		else if (usuario instanceof DtPaciente) {
@@ -280,7 +314,13 @@ public class Perfil extends HttpServlet {
 			LocalDate fechaIngreso = LocalDate.parse(request.getParameter("fechaIngreso"));
 			String ci = request.getParameter("ci");
 			String antecedentes = request.getParameter("antecedentes");
-			port.editarPaciente(nick, nombre, apellido, fechaNacimiento.toString(), fechaIngreso.toString(), ci, antecedentes, foto);
+			try {
+				port.editarPaciente(nick, nombre, apellido, fechaNacimiento.toString(), fechaIngreso.toString(), ci, antecedentes, foto);
+			} catch (UsuarioNoExisteException_Exception e) {
+				session.setAttribute("errorGlobal", e.getMessage());
+				response.sendRedirect(request.getContextPath() + "/inicio");
+				return;
+			}
 			session.setAttribute("foto", foto);
 		    session.setAttribute("mensaje", "Datos de usuario modificados con éxito.");
 		    response.sendRedirect(request.getContextPath() + "/perfil?nick="+ java.net.URLEncoder.encode(nick, "UTF-8"));

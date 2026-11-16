@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import servicios.DtCertificado;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 
@@ -57,15 +58,27 @@ public class CertificadoAsistencia extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		servicios.Publicador port = config.ClienteWS.getPort();
-		response.setContentType("application/pdf");
-		response.setHeader("Content-Disposition", "attachment; filename=\"certificado-asistencia.pdf\"");
-		
 		HttpSession sesion = request.getSession(false);
 		String nickPaciente = (String) sesion.getAttribute("nickname");
 		String nombreConsulta = request.getParameter("nombreConsulta");
-		DtCertificado datos = port.getDatosCertificado(nickPaciente, nombreConsulta);
-				//icu.getDatosCertificado(nickPaciente, nombreConsulta);
+		if (nickPaciente == null || nombreConsulta == null) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
+		
+		servicios.Publicador port = config.ClienteWS.getPort();
+		DtCertificado datos;
+		try {
+			datos = port.getDatosCertificado(nickPaciente, nombreConsulta);
+		} catch (UsuarioNoExisteException_Exception e) {
+			sesion.setAttribute("errorGlobal", e.getMessage());
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
+		
+		response.setContentType("application/pdf");
+		response.setHeader("Content-Disposition", "attachment; filename=\"certificado-asistencia.pdf\"");
+		
 		
 		try (PdfWriter writer = new PdfWriter(response.getOutputStream());
 			     PdfDocument pdf = new PdfDocument(writer);

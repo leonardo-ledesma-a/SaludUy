@@ -9,6 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import excepciones.EspecialidadRepetidaException;
+import excepciones.UsuarioNoExisteException;
 
 class CargaDatosTest {
 
@@ -22,7 +23,7 @@ class CargaDatosTest {
 		}
 	
 	@Test
-	void cargaDatosTest() {
+	void cargaDatosTest() throws UsuarioNoExisteException {
 		CargaDatos.cargar();
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();

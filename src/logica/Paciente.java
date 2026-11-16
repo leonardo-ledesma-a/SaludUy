@@ -88,9 +88,10 @@ public class Paciente extends Usuario{
 				throw new PacienteYaTieneReservaException();
 			}
 		}
-		boolean usaBeneficio = anioBeneficio != 0;
+		BeneficioAnual beneficio = beneficiosPorAnio.get(anioBeneficio);
+		boolean usaBeneficio = (anioBeneficio != 0 && beneficio != null);
 		if (usaBeneficio) {
-			beneficiosPorAnio.get(anioBeneficio).usarReserva();
+			beneficio.usarReserva();
 		}
 		res = new Reserva(fecha, nroPaciente, costo, usaBeneficio, this);
 		reservas.add(res);
@@ -198,7 +199,7 @@ public class Paciente extends Usuario{
 			encontre = r.buscarConsulta(nombreConsulta);
 			System.out.println("CENTRAL   reserva -> encontre=" + encontre);
 			if (encontre) {
-				consulta = r.seleccionarConsulta();
+				consulta = r.getConsultaAsistida();
 				System.out.println("CENTRAL   seleccionarConsulta -> " + consulta);
 				break;
 			}
@@ -251,7 +252,8 @@ public class Paciente extends Usuario{
 	    reservas.removeIf(r -> r.getNombreConsulta().equals(nombreConsulta));
 	}
 	
-	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException, SinTicketsDisponiblesException, SinBeneficioAnualException {
+
+	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException, SinBeneficioAnualException, SinTicketsDisponiblesException {
 		for(Medicamento med : medicamentos) {
 			if(id == med.getId()) {
 	            if (LocalDate.now().isAfter(med.getFecha().plusDays(30))) {
@@ -266,20 +268,23 @@ public class Paciente extends Usuario{
 							tickets--;
 							ben.setCantidadTickets(tickets);
 							costo = 0;
+							medicamentos.remove(med);
 						}
 						else {
 							throw new SinTicketsDisponiblesException();
 						}
 					}
+					else {
+						throw new SinBeneficioAnualException();
+					}
 				}
+
 				med.crearSolicitud(direccion, fecha, costo);
 				return;
+
 			}
-			else {
-				throw new SinBeneficioAnualException();
-			}
-		}
-	}
+}
+}
 	
 	
 	

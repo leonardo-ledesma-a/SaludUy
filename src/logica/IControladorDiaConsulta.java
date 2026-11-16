@@ -4,6 +4,7 @@ import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
 import excepciones.FechaNoCoincideException;
 import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.UsuarioNoExisteException;
 
 import java.time.LocalTime;
 
@@ -34,7 +35,7 @@ public interface IControladorDiaConsulta {
 	DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(String nombreDia);
 	
 	void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
-			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException;
+			throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException, UsuarioNoExisteException;
 	
 	DTConsulta seleccionarConsultaMedico(String nombreDiaConsulta, String nombreConsulta);
 	DTConsulta seleccionarConsulta(String nombreConsulta);

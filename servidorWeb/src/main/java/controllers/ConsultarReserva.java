@@ -11,6 +11,7 @@ import servicios.DtConsulta;
 import servicios.DtDetalleConsulta;
 import servicios.DtReserva;
 import servicios.NoExisteDetalleConsultaException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -60,8 +61,12 @@ public class ConsultarReserva extends HttpServlet {
 		DtReserva reserva = null;
 
 		if ("paciente".equals(rol)) {
-			reserva = port.seleccionarReserva(nickname, nombreConsulta);
-					//icu.seleccionarReserva(nickname, nombreConsulta);
+			try {
+				reserva = port.seleccionarReserva(nickname, nombreConsulta);
+			} catch (UsuarioNoExisteException_Exception e) {
+				reserva = null;
+			}
+			
 		} else if ("medico".equals(rol)) {
 			String nicknamePaciente = (String) request.getParameter("nicknamePaciente");
 			for (DtReserva r : consulta.getReservas()) {
@@ -85,6 +90,9 @@ public class ConsultarReserva extends HttpServlet {
 			request.setAttribute("tieneDetalle", true);
 		} catch (NoExisteDetalleConsultaException_Exception e) {
 			request.setAttribute("tieneDetalle", false);
+		} catch (UsuarioNoExisteException_Exception ex) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
 		}
 
 		

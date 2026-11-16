@@ -10,6 +10,7 @@ import excepciones.ConsultaRepetidaException;
 import excepciones.DiaConsultaRepetidoException;
 import excepciones.FechaNoCoincideException;
 import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.UsuarioNoExisteException;
 import datatypes.DiaSemana;
 import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
@@ -101,7 +102,7 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	
 	@Override
 	public void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
-								throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException {
+								throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException, UsuarioNoExisteException {
 		PersistenciaArchivados persistencia= new PersistenciaArchivados();
 		for(ConsultaArchivada consulta : persistencia.obtenerTodasLasConsultasArchivadas()) {
 			if(consulta.getNombre().equals(nombre)) {

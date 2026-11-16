@@ -2,6 +2,7 @@ package presentacion;
 
 import logica.IControladorUsuario;
 import datatypes.DTUsuario;
+import excepciones.UsuarioNoExisteException;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 
@@ -94,8 +95,14 @@ public class ListarUsuarios extends JInternalFrame {
                     JOptionPane.showMessageDialog(ListarUsuarios.this, "Seleccione un usuario.", "Aviso", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
+                DTUsuario dtu;
+                try {
+                	dtu = icu.seleccionarUsuario(usuarioSeleccionado);
+                } catch (UsuarioNoExisteException ex) {
+                	JOptionPane.showMessageDialog(ListarUsuarios.this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                	return;
+                }
                 setVisible(false);
-                DTUsuario dtu = icu.seleccionarUsuario(usuarioSeleccionado);
                 if (dtu instanceof DTMedico) {
                 	DTMedico dtm = (DTMedico) dtu;
                 	cnsMedico.llenarCampos(dtm);

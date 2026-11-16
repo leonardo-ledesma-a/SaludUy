@@ -22,6 +22,7 @@
 		<% String nickname = (String) session.getAttribute("nickname"); %>
 		<% boolean esElMedico = nickname != null && "medico".equals(rol) &&  nickname.equals(consulta.getNicknameMedico()); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
+		<% DtReserva miReserva = (DtReserva) request.getAttribute("miReserva"); %>
 		<title><%= consulta.getNombre() %> | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 		
@@ -76,7 +77,7 @@
 							<h1><%= consulta.getNombre() %></h1>
 							<div class="text-end">
 							<!-- Botón de reservar -->
-							<% if ("paciente".equals(rol) && (consulta.getNroDisp() > 0)) { %>
+							<% if ("paciente".equals(rol) && consulta.getNroDisp() > 0 && miReserva == null) { %>
 								<!-- ESTO ES PARA LA VENTANA QUE APARECE ARRIBA -->
     							<button type="button" class="btn btn-default" data-bs-toggle="modal" data-bs-target="#modalBeneficios">Reservar</button>
 							<% } %>
@@ -163,7 +164,6 @@
 							<% } %>
 							
 					<% } else if (rol.equals("paciente")) { %>
-							<% DtReserva miReserva = (DtReserva) request.getAttribute("miReserva"); %>
 							<% if (miReserva == null) { %>
 								<!-- No se muestra nada porque el paciente no tiene reserva en esa consulta -->
 							<% } else { %>

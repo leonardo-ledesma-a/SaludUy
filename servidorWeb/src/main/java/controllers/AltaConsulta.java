@@ -14,6 +14,7 @@ import servicios.DtDiaConsulta;
 import servicios.FechaNoCoincideException_Exception;
 import servicios.IOException_Exception;
 import servicios.MedicoNoTieneEspecialidadException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.File;
 import java.io.IOException;
@@ -137,7 +138,7 @@ public class AltaConsulta extends HttpServlet {
 	        sesion.setAttribute("mensaje", "Alta de consulta realizada con éxito");
 	        response.sendRedirect(request.getContextPath() + "/inicio");
 	    }
-	    catch (FechaNoCoincideException_Exception | MedicoNoTieneEspecialidadException_Exception | ConsultaRepetidaException_Exception e) {
+	    catch (FechaNoCoincideException_Exception | MedicoNoTieneEspecialidadException_Exception | ConsultaRepetidaException_Exception | UsuarioNoExisteException_Exception e) {
 	        request.setAttribute("error", e.getMessage());
 	        List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
 	        lista.sort(Comparator.comparing(DtDiaConsulta::getDia));

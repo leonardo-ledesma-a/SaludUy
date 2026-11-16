@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import servicios.BeneficioAnualAnioPosteriorException_Exception;
 import servicios.BeneficioAnualRepetidoException_Exception;
 import servicios.DtPaciente;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -70,10 +71,16 @@ public class AltaBeneficioAnual extends HttpServlet {
 		}
 		
 		if ("true".equals(confirmado)) {
-		    port.editarBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
-		    sesion.setAttribute("mensaje", "Beneficio anual modificado con éxito");
-		    response.sendRedirect(request.getContextPath() + "/inicio");
-		    return;
+			try {
+			    port.editarBeneficioAnual(nicknamePaciente, anio, cantOrdenes, cantTickets);
+			    sesion.setAttribute("mensaje", "Beneficio anual modificado con éxito");
+			    response.sendRedirect(request.getContextPath() + "/inicio");
+			} catch (UsuarioNoExisteException_Exception e) {
+				request.setAttribute("error", e.getMessage());
+				request.setAttribute("pacientes", port.listarPacientes().getItem());
+				request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
+			}
+			return;
 		}
 		
 		try {
@@ -88,6 +95,11 @@ public class AltaBeneficioAnual extends HttpServlet {
 			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
 		}
 		catch (BeneficioAnualAnioPosteriorException_Exception ex) {
+			List<DtPaciente> pacientes = (List<DtPaciente>) port.listarPacientes().getItem();
+			request.setAttribute("pacientes", pacientes);
+			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);
+		}
+		catch (UsuarioNoExisteException_Exception exe) {
 			List<DtPaciente> pacientes = (List<DtPaciente>) port.listarPacientes().getItem();
 			request.setAttribute("pacientes", pacientes);
 			request.getRequestDispatcher("/WEB-INF/altaBeneficioAnual.jsp").forward(request, response);

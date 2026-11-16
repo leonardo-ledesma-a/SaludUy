@@ -22,6 +22,7 @@ import excepciones.ReservaNoDetalladaException;
 import excepciones.SinBeneficioAnualException;
 import excepciones.SinCuposDisponiblesException;
 import excepciones.SinTicketsDisponiblesException;
+import excepciones.UsuarioNoExisteException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.YaExisteDetalleConsultaException;
 
@@ -193,20 +194,12 @@ public class CargaDatos {
 	        
 	        //Solicitar medicamento
 	        
-	        //ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 8, 27), "Av. Rivera 2500, Montevideo", 0);
-	        //ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 8, 28), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
-	        //ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 10, 16), "Bv. Artigas 1800, Montevideo", 0);
-	        //ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 10, 17), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
-	        //ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 13), "Canelones 1500, Montevideo", 0);
-	        //ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 14), "Colonia 1800, Montevideo", 0);
-	        
-	        //Estos no son los de los datos de prueba, es para testear que funciona, por tema de las fechas
-	        ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 11, 19), "Av. Rivera 2500, Montevideo", 0);
-	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 11, 20), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
-	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 11, 21), "Bv. Artigas 1800, Montevideo", 0);
-	        ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 11, 23), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
-	        ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 25), "Canelones 1500, Montevideo", 0);
-	        ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 30), "Colonia 1800, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.of(2026, 8, 27), "Av. Rivera 2500, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 2, LocalDate.of(2026, 8, 28), "Bv. Artigas 1800, Montevideo", 2026);   //usa el beneficio anual BA03
+	        ICU.solicitarMedicamentoADomicilio("mar.fernandez", 5, LocalDate.of(2026, 10, 16), "Bv. Artigas 1800, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("andrés.núñez19",6, LocalDate.of(2026, 10, 17), "Av. Italia 3200, Montevideo", 2026);   //usa el beneficio anual BA08
+	        ICU.solicitarMedicamentoADomicilio("daniel.quintana22",7, LocalDate.of(2026, 11, 13), "Canelones 1500, Montevideo", 0);
+	        ICU.solicitarMedicamentoADomicilio("emilia.ramos23",9, LocalDate.of(2026, 11, 14), "Colonia 1800, Montevideo", 0);
 	       
 	        
 	        //Valorar consulta
@@ -221,7 +214,7 @@ public class CargaDatos {
 	    		| ConsultaRepetidaException | DiaConsultaRepetidoException | EspecialidadRepetidaException 
 	    		| FechaNoCoincideException | MedicoNoTieneEspecialidadException | PacienteYaTieneReservaException 
 	    		| SinCuposDisponiblesException | UsuarioRepetidoException | YaExisteDetalleConsultaException | NoExisteDetalleConsultaException | ElPacienteNoAsistioException | SinBeneficioAnualException
-	    		| ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException e ) {
+	    		| ReservaNoDetalladaException | MedicamentoVencidoException | FechaDebeSerPosteriorException | SinTicketsDisponiblesException | UsuarioNoExisteException e ) {
 	        throw new RuntimeException("No se pudieron cargar los datos de prueba: " + e.getMessage(), e);
 	    }
 	    // Eliminamos de memoria las consultas ya archivadas en HSQLDB.
@@ -243,25 +236,29 @@ public class CargaDatos {
 		PersistenciaArchivados persistencia = new PersistenciaArchivados();
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		for (ConsultaArchivada archivada :persistencia.obtenerTodasLasConsultasArchivadas()) {
-			Medico medico = (Medico)hu.obtenerMedico(archivada.getMedico().getNickname());
-			if (medico == null) {
-				continue; //paso a a siguiente consulta archivada
+			try {
+				Medico medico = (Medico)hu.obtenerMedico(archivada.getMedico().getNickname());
+				if (medico == null) {
+					continue; //paso a a siguiente consulta archivada
+				}
+				Consulta consulta = medico.obtenerConsulta(archivada.getNombre());
+				// Si ya no está en memoria, termino
+				if (consulta == null) {
+					continue; //paso a a siguiente consulta archivada
+				}
+				// Sacamo las reservas de las colecciones de los pacientes
+				for (Reserva reserva : new ArrayList<>(consulta.getReservas())) {
+					reserva.getPaciente().eliminarReserva(consulta.getNombre());
+				}
+				// Quitamos la consulta de sus colecciones activas.
+				if (consulta.getDiaConsulta() != null) {
+					consulta.getDiaConsulta().eliminarConsulta(consulta.getNombre());
+				}
+				medico.eliminarConsulta(consulta.getNombre());
+				consulta.desasociarDiaConsulta();
+			} catch (UsuarioNoExisteException e) {
+				//El médico no está en memoria: no hay nada que limpiar para esta consulta.
 			}
-			Consulta consulta = medico.obtenerConsulta(archivada.getNombre());
-			// Si ya no está en memoria, termino
-			if (consulta == null) {
-				continue; //paso a a siguiente consulta archivada
-			}
-			// Sacamo las reservas de las colecciones de los pacientes
-			for (Reserva reserva : new ArrayList<>(consulta.getReservas())) {
-				reserva.getPaciente().eliminarReserva(consulta.getNombre());
-			}
-			// Quitamos la consulta de sus colecciones activas.
-			if (consulta.getDiaConsulta() != null) {
-				consulta.getDiaConsulta().eliminarConsulta(consulta.getNombre());
-			}
-			medico.eliminarConsulta(consulta.getNombre());
-			consulta.desasociarDiaConsulta();
 		}
 	}
 

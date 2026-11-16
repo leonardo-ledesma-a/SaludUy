@@ -131,7 +131,7 @@ public class ListarConsultasIngresadas extends JInternalFrame {
 			modeloLista.addAll(consultas);
 			return true;
 		} else {
-			JOptionPane.showMessageDialog(this, "El dia de consulta no tiene consultas.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
+			JOptionPane.showMessageDialog(this, "El día de consulta no tiene consultas en estado Ingresada.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
 			return false;
 		}
 	}

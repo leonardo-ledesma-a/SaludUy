@@ -18,6 +18,7 @@ import logica.IControladorDiaConsulta;
 import datatypes.DTUsuario;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioNoExisteException;
 
 @SuppressWarnings("serial")
 public class ReservaConsulta extends JInternalFrame {
@@ -77,9 +78,10 @@ public class ReservaConsulta extends JInternalFrame {
                     }
                 } catch (PacienteYaTieneReservaException ex) {
                     JOptionPane.showMessageDialog(ReservaConsulta.this, ex.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
-                }
-                catch (SinCuposDisponiblesException sc) {
+                } catch (SinCuposDisponiblesException sc) {
                 	JOptionPane.showMessageDialog(ReservaConsulta.this, sc.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
+                } catch (UsuarioNoExisteException exe) {
+                	JOptionPane.showMessageDialog(ReservaConsulta.this, exe.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });

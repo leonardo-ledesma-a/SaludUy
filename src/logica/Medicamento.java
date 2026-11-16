@@ -56,4 +56,8 @@ public class Medicamento {
 		return this.solicitud;
 	}
 	
+	public static void reiniciarIds() {
+	    proximaId = 0;
+	}
+	
 }

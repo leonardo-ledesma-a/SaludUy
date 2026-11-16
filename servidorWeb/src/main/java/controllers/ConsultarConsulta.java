@@ -6,17 +6,17 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
+import servicios.DtBeneficioAnual;
 import servicios.DtConsulta;
 import servicios.DtDiaConsultaDetallado;
 import servicios.DtMedico;
 import servicios.DtReserva;
 import servicios.LaConsultaNoPuedeArchivarseException_Exception;
-
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -72,7 +72,15 @@ public class ConsultarConsulta extends HttpServlet {
 		request.setAttribute("consulta", dc);
 		request.setAttribute("nombreDia", nombreDia);
 		
-		DtMedico medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
+		DtMedico medico;
+		try {
+			medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
+		} catch (UsuarioNoExisteException_Exception e) {
+			HttpSession sesion = request.getSession();
+			sesion.setAttribute("errorGlobal", e.getMessage());
+		    response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta");
+		    return;
+		}
 		request.setAttribute("medicoConsulta", medico);
 		
 		DtDiaConsultaDetallado dia = port.getDTDiaConsultaDetalladoAceptadas(nombreDia);
@@ -87,7 +95,11 @@ public class ConsultarConsulta extends HttpServlet {
 		//Se fija si el usuario es paciente, agrego los beneficios y si tiene una reserva en la consulta, se cargan en atributos
 		if ("paciente".equals(rol)) {
 			String nickname = (String) session.getAttribute("nickname");
-			request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem());
+			try {
+				request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem());
+			} catch (UsuarioNoExisteException_Exception e) {
+				request.setAttribute("beneficios", new ArrayList<DtBeneficioAnual>());
+			}
 			for (DtReserva r : dc.getReservas()) {
 				if (r.getNicknamePaciente().equals(nickname)) {
 					request.setAttribute("miReserva", r);
@@ -131,6 +143,9 @@ public class ConsultarConsulta extends HttpServlet {
 	    } catch (LaConsultaNoPuedeArchivarseException_Exception e) {
 	        session.setAttribute("errorGlobal","La consulta no puede archivarse. Debe estar aceptada "+ "y tener una fecha anterior a hoy.");
 	        response.sendRedirect(request.getContextPath()+ "/consultarConsulta?nombreConsulta=" + nombreCodificado);
+	    } catch (UsuarioNoExisteException_Exception ex) {
+	    	session.setAttribute("errorGlobal", ex.getMessage());
+	    	response.sendRedirect(request.getContextPath() + "/inicio");
 	    }
 	}
 

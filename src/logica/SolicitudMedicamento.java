@@ -16,24 +16,24 @@ public class SolicitudMedicamento {
 		this.medicamento = medicamento;
 	}
 
-	public Medicamento getMedicamento() {
-		return medicamento;
-	}
+	//public Medicamento getMedicamento() {
+		//return medicamento;
+	//}
 
-	public LocalDate getFechaEntrega() {
-		return fechaEntrega;
-	}
+	//public LocalDate getFechaEntrega() {
+		//return fechaEntrega;
+	//}
 	
-	public LocalDate getFechaSolicitud() {
-		return fechaSolicitud;
-	}
+	//public LocalDate getFechaSolicitud() {
+		//return fechaSolicitud;
+	//}
 	
-	public String getDireccion() {
-		return direccion;
-	}
+	//public String getDireccion() {
+		//return direccion;
+	//}
 
-	public float getCosto() {
-		return costo;
-	}
+	//public float getCosto() {
+		//return costo;
+	//}
 
 }

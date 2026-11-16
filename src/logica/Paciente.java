@@ -12,6 +12,8 @@ import datatypes.DTMedicamento;
 import java.util.ArrayList;
 import java.util.List;
 import excepciones.PacienteYaTieneReservaException;
+import excepciones.SinBeneficioAnualException;
+import excepciones.SinTicketsDisponiblesException;
 import excepciones.MedicamentoVencidoException;
 
 public class Paciente extends Usuario{
@@ -86,9 +88,10 @@ public class Paciente extends Usuario{
 				throw new PacienteYaTieneReservaException();
 			}
 		}
-		boolean usaBeneficio = anioBeneficio != 0;
+		BeneficioAnual beneficio = beneficiosPorAnio.get(anioBeneficio);
+		boolean usaBeneficio = (anioBeneficio != 0 && beneficio != null);
 		if (usaBeneficio) {
-			beneficiosPorAnio.get(anioBeneficio).usarReserva();
+			beneficio.usarReserva();
 		}
 		res = new Reserva(fecha, nroPaciente, costo, usaBeneficio, this);
 		reservas.add(res);
@@ -196,7 +199,7 @@ public class Paciente extends Usuario{
 			encontre = r.buscarConsulta(nombreConsulta);
 			System.out.println("CENTRAL   reserva -> encontre=" + encontre);
 			if (encontre) {
-				consulta = r.seleccionarConsulta();
+				consulta = r.getConsultaAsistida();
 				System.out.println("CENTRAL   seleccionarConsulta -> " + consulta);
 				break;
 			}
@@ -249,7 +252,7 @@ public class Paciente extends Usuario{
 	    reservas.removeIf(r -> r.getNombreConsulta().equals(nombreConsulta));
 	}
 	
-	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException {
+	public void solicitarMedicamento(String direccion, LocalDate fecha, int id, int anioBeneficio) throws MedicamentoVencidoException, SinBeneficioAnualException, SinTicketsDisponiblesException {
 		for(Medicamento med : medicamentos) {
 			if(id == med.getId()) {
 	            if (LocalDate.now().isAfter(med.getFecha().plusDays(30))) {
@@ -258,14 +261,18 @@ public class Paciente extends Usuario{
 				float costo = med.getCosto(); 	
 				if(anioBeneficio != 0) {
 					BeneficioAnual ben = this.beneficiosPorAnio.get(anioBeneficio);
-					if(ben != null) {
-						int tickets = ben.getCantidadTickets();
-						if(tickets>0) {
-							tickets--;
-							ben.setCantidadTickets(tickets);
-							costo = 0;
-						}
+					if (ben == null) {
+						throw new SinBeneficioAnualException();
 					}
+					
+					int tickets = ben.getCantidadTickets();
+					if (tickets <= 0) {
+						throw new SinTicketsDisponiblesException();
+					}
+					
+					tickets--;
+					ben.setCantidadTickets(tickets);
+					costo = 0;
 				}
 				med.crearSolicitud(direccion, fecha, costo);
 				return;

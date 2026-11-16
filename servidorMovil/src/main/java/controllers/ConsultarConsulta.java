@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpSession;
 import servicios.DtConsulta;
 
 import servicios.DtReserva;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
 
@@ -46,7 +47,12 @@ public class ConsultarConsulta extends HttpServlet {
 		}
 		String nickname = (String) session.getAttribute("nickname");
 		System.out.println("DEBUG nickname=[" + nickname + "] consulta=[" + nombreConsulta + "]");
-		DtConsulta dc = port.seleccionarConsultaAsistida(nickname,nombreConsulta);
+		DtConsulta dc = new DtConsulta(); /* puede fallar */
+		try {
+		dc = port.seleccionarConsultaAsistida(nickname,nombreConsulta);
+		}
+		catch (UsuarioNoExisteException_Exception e){ 
+		}
 		if (dc == null) {
 			response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
 			return;
@@ -65,7 +71,11 @@ public class ConsultarConsulta extends HttpServlet {
 		String nickname = (String) session.getAttribute("nickname");
 		String calif = (String) request.getParameter("calificacion");
 		int calificacion = Integer.parseInt(calif);
+		try {
 		port.valorarConsulta(nickname, nombreConsulta, calificacion);
+		}
+		catch (UsuarioNoExisteException_Exception e){ 
+		}
 		session.setAttribute("mensaje", "Consulta calificada con éxito");
 		response.sendRedirect(request.getContextPath() + "/consultarConsulta?nombreConsulta=" + nombreConsulta);
 	}

@@ -12,8 +12,10 @@ import servicios.MedicamentoVencidoException_Exception;
 import servicios.ReservaNoDetalladaException_Exception;
 import servicios.SinBeneficioAnualException_Exception;
 import servicios.SinTicketsDisponiblesException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 /**
  * Servlet implementation class FormularioSolicitarMedicamento
@@ -38,7 +40,12 @@ public class FormularioSolicitarMedicamento extends HttpServlet {
 		servicios.Publicador port = config.ClienteWS.getPort();
 		HttpSession session = request.getSession(false);
 		String nickname = (String) session.getAttribute("nickname");
-		List<DtBeneficioAnual> listaBeneficios = port.listarBeneficioAnuales(nickname).getItem();
+		List<DtBeneficioAnual> listaBeneficios = new ArrayList<>();
+		try {
+		listaBeneficios = port.listarBeneficioAnuales(nickname).getItem();
+		}
+		catch (UsuarioNoExisteException_Exception e){ 
+		}
 		request.setAttribute("beneficios", listaBeneficios);
 		request.getRequestDispatcher("/WEB-INF/formularioSolicitarMedicamento.jsp").forward(request, response);
 	}
@@ -65,7 +72,7 @@ public class FormularioSolicitarMedicamento extends HttpServlet {
 		 
 		} catch (ReservaNoDetalladaException_Exception | SinBeneficioAnualException_Exception
 				| SinTicketsDisponiblesException_Exception | MedicamentoVencidoException_Exception
-				| FechaDebeSerPosteriorException_Exception e) {
+				| FechaDebeSerPosteriorException_Exception | UsuarioNoExisteException_Exception e) {
 			session.setAttribute("errorGlobal", e.getMessage());
 			response.sendRedirect(request.getContextPath() + "/formularioSolicitarMedicamento?idMedicamento=" + idMedicamento);
 		}

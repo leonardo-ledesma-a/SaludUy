@@ -44,7 +44,6 @@ public class ArchivadoConsultaTest {
 		} finally {
         em.close();
         emf.close();
-        PersistenciaArchivados.cerrar();
 		}
 	
 	}
@@ -92,7 +91,6 @@ public class ArchivadoConsultaTest {
 	    } finally {
 	        em.close();
 	        emf.close();
-	        PersistenciaArchivados.cerrar();
 	    }
 	}
 	@Test

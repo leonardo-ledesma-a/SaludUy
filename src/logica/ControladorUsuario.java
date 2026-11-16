@@ -322,20 +322,22 @@ public class ControladorUsuario implements IControladorUsuario{
  	
  	@Override
 	public DTDetalleConsulta consultarDetalleConsulta(DTReserva reserva) throws NoExisteDetalleConsultaException,UsuarioNoExisteException {
-		HandlerUsuario husr= HandlerUsuario.getInstance();
-		Paciente paciente= (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
-		for (Reserva r: paciente.getReservas()) {
-			if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
-				DetalleConsulta detalle = r.getDetalleConsulta();
-				if (detalle != null) {
-					return detalle.getDTDetalleConsulta();				
-				} else {
-					throw new NoExisteDetalleConsultaException();
+ 		if (reserva != null) {
+			HandlerUsuario husr = HandlerUsuario.getInstance();
+			Paciente paciente = (Paciente) husr.obtenerUsuario(reserva.getNicknamePaciente());
+			for (Reserva r: paciente.getReservas()) {
+				if (r.getNombreConsulta().equals(reserva.getNombreConsulta())) {
+					DetalleConsulta detalle = r.getDetalleConsulta();
+					if (detalle != null) {
+						return detalle.getDTDetalleConsulta();				
+					} else {
+						throw new NoExisteDetalleConsultaException();
+					}
 				}
 			}
 		}
-		return null;
-	}
+ 		throw new NoExisteDetalleConsultaException();
+ 	}
 	
 	@Override
 	public List<DTConsulta> listarConsultasAsistidas(String nickname) throws UsuarioNoExisteException {

@@ -214,7 +214,7 @@ class ControladorDiaConsultaTest {
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 
 		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
-		assertNull(lista);
+		assertEquals(0, lista.size());
 	}
 	
 	@Test
@@ -435,7 +435,7 @@ class ControladorDiaConsultaTest {
 	@Test
 	void listarConsultasAceptadasConCupoDiaInexistente() {
 	    IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-	    assertNull(ICD.listarConsultasDiaConsultaAceptadasConCupo("Dermatología - Viernes"));
+	    assertEquals(0, ICD.listarConsultasDiaConsultaAceptadasConCupo("Dermatología - Viernes").size());
 	}
 	
 	@Test
@@ -633,13 +633,13 @@ class ControladorDiaConsultaTest {
 	@Test
 	void testListarConsultasIngresadasDiaInexistente() {
 		IControladorDiaConsulta ICD =Fabrica.getInstance().getIControladorDiaConsulta();
-		List<DTConsulta> lista =ICD.listarConsultasDiaConsultaIngresadas("DiaQueNoExiste");
-		assertNull(lista);
+		List<DTConsulta> lista = ICD.listarConsultasDiaConsultaIngresadas("DiaQueNoExiste");
+		assertEquals(0, lista.size());
 	}
 	@Test
 	void testListarConsultasAceptadasDiaInexistente() {
 		IControladorDiaConsulta ICD =Fabrica.getInstance().getIControladorDiaConsulta();
 		List<DTConsulta> lista =ICD.listarConsultasDiaConsultaAceptadas("DiaQueNoExiste");
-		assertNull(lista);
+		assertEquals(0, lista.size());
 	}
 }

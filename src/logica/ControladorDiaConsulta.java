@@ -101,33 +101,45 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 	
 	
 	@Override
-	public void altaConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, String nickMedico, String nomDiaConsulta, String imagen) 
-								throws FechaNoCoincideException, MedicoNoTieneEspecialidadException, ConsultaRepetidaException, UsuarioNoExisteException {
-		PersistenciaArchivados persistencia= new PersistenciaArchivados();
-		for(ConsultaArchivada consulta : persistencia.obtenerTodasLasConsultasArchivadas()) {
-			if(consulta.getNombre().equals(nombre)) {
-				throw new ConsultaRepetidaException();
-			}
-		}
-		HandlerDiaConsulta hdc= HandlerDiaConsulta.getInstance();
-		if (hdc.existeNombreConsulta(nombre)) {throw new ConsultaRepetidaException();
-		}
-		
-		DiaConsulta diaConsulta = hdc.getDiaConsulta(nomDiaConsulta);
-		HandlerUsuario husr = HandlerUsuario.getInstance();
-		Medico medico = (Medico) husr.obtenerUsuario(nickMedico);
-		Especialidad especialidadDC = diaConsulta.getEspecialidad();
-		if (!medico.tieneEspecialidad(especialidadDC)){ throw new MedicoNoTieneEspecialidadException(especialidadDC.getNombre());
-		}
-		
-		DiaSemana dia = diaConsulta.getDia();
-		if (dia.ordinal() != fecha.getDayOfWeek().ordinal()){ throw new FechaNoCoincideException(dia);
-		}
+	public void altaConsulta(String nombre, LocalDate fecha, int numSala,int nroDisp, String nickMedico, String nomDiaConsulta, String imagen)
+	        throws FechaNoCoincideException, MedicoNoTieneEspecialidadException,ConsultaRepetidaException, UsuarioNoExisteException {
+	    altaConsulta(nombre, fecha, numSala, nroDisp, nickMedico,nomDiaConsulta, imagen, false);
+	}
 
-		
-		float costoConsulta = diaConsulta.getCosto() * (1 + (medico.getCostoAdicional()/100)) ;
-		Consulta cons = diaConsulta.crearConsulta(nombre, fecha, numSala, nroDisp, costoConsulta, medico, imagen);
-		cons.agregarConjuntoConsultas();
+	void altaConsulta(String nombre, LocalDate fecha, int numSala,int nroDisp, String nickMedico, String nomDiaConsulta, String imagen,boolean cargaDePrueba)
+	        throws FechaNoCoincideException, MedicoNoTieneEspecialidadException,ConsultaRepetidaException, UsuarioNoExisteException {
+	    if (!cargaDePrueba) {
+	        PersistenciaArchivados persistencia = new PersistenciaArchivados();
+	        for (ConsultaArchivada consulta : persistencia.obtenerTodasLasConsultasArchivadas()) {
+	            if (consulta.getNombre().equals(nombre)) {
+	                throw new ConsultaRepetidaException();
+	            }
+	        }
+	    }
+
+	    HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
+	    if (hdc.existeNombreConsulta(nombre)) {
+	        throw new ConsultaRepetidaException();
+	    }
+
+	    DiaConsulta diaConsulta = hdc.getDiaConsulta(nomDiaConsulta);
+	    HandlerUsuario husr = HandlerUsuario.getInstance();
+	    Medico medico = (Medico) husr.obtenerUsuario(nickMedico);
+	    Especialidad especialidadDC = diaConsulta.getEspecialidad();
+
+	    if (!medico.tieneEspecialidad(especialidadDC)) {
+	        throw new MedicoNoTieneEspecialidadException(especialidadDC.getNombre());
+	    }
+
+	    DiaSemana dia = diaConsulta.getDia();
+	    if (dia.ordinal() != fecha.getDayOfWeek().ordinal()) {
+	        throw new FechaNoCoincideException(dia);
+	    }
+
+	    float costoConsulta = diaConsulta.getCosto() * (1 + (medico.getCostoAdicional() / 100));
+	    Consulta cons = diaConsulta.crearConsulta(
+	            nombre, fecha, numSala, nroDisp, costoConsulta, medico, imagen);
+	    cons.agregarConjuntoConsultas();
 	}
 
 	@Override

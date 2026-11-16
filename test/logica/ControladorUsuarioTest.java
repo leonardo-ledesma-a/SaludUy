@@ -1300,6 +1300,19 @@ class ControladorUsuarioTest {
 				ICU.getDatosCertificado("lgomez", "Cardiología 240826");
 			});
 		}
+		@Test
+		void devuelveRegistroLicenciaYSitioWebDelMedico() {
+		    datatypes.Mes licencia = datatypes.Mes.values()[0];
+
+		    Medico medico = new Medico(
+		            "medico.test", "Ana", "Pérez", "medico@example.com",
+		            "REGTEST", licencia, 0, "https://example.com",
+		            java.util.List.of(), "prueba123", null);
+
+		    assertEquals("REGTEST", medico.getNroRegistro());
+		    assertEquals(licencia, medico.getLicencia());
+		    assertEquals("https://example.com", medico.getSitioWeb());
+		}
 }
 
 

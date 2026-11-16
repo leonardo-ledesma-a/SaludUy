@@ -1,120 +1,129 @@
 package logica;
+
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
-import datatypes.DTConsultaArchivada;
-import excepciones.UsuarioNoExisteException;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
+import java.util.UUID;
+
+import datatypes.DiaSemana;
+import datatypes.Mes;
+
+
+
 public class ArchivadoConsultaTest {
-	
+
 	@Test
-	void probarArchivado() throws Exception {
-		CargaDatos.cargar();
-    	// Usar los nombres de los datos creados para la prueba
-		String nickMedico = "carla.rodriguez";
-		String nombreConsulta = "Medicina General 090926";
+	void archivarConsultaYVolverACargar() throws Exception {
+	    String consulta = "Medicina General 090926";
+	    String medico = "carla.rodriguez";
+	    String paciente = "mar.fernandez";
 
-		ControladorUsuario cu = new ControladorUsuario();
-
-		// Archivamos la consulta
-		cu.archivarConsulta(nickMedico, nombreConsulta);
-
-		// Comprobamos que desapareció de memoria
-		assertFalse(HandlerDiaConsulta.getInstance().existeNombreConsulta(nombreConsulta));
-		// Comprobamos que quedó guardada en HSQLDB
-		EntityManagerFactory emf =Persistence.createEntityManagerFactory("SaludUyPU");
-		EntityManager em = emf.createEntityManager();
-		try {
-			Long cantidad = em.createQuery("SELECT COUNT(c) FROM ConsultaArchivada c " +"WHERE c.nombre = :nombre", Long.class).setParameter("nombre", nombreConsulta).getSingleResult();
-        assertEquals(1L, cantidad);
-        Long reservasGuardadas = em.createQuery(
-        	    "SELECT COUNT(r) FROM ReservaArchivada r " +
-        	    "WHERE r.consulta.nombre = :nombre",
-        	    Long.class
-        	)
-        	.setParameter("nombre", nombreConsulta)
-        	.getSingleResult();
-
-        	System.out.println("Reservas guardadas: " + reservasGuardadas);
-
-        	assertEquals(1L, reservasGuardadas);
-		} finally {
-        em.close();
-        emf.close();
-		}
-	
-	}
-	@Test
-	void probarHistorialMedico() {
-	    PersistenciaArchivados persistencia = new PersistenciaArchivados();
-	    List<ConsultaArchivada> historial =
-	        persistencia.obtenerConsultasArchivadasMedico("ana.perez");
-	    assertFalse(historial.isEmpty());
-	}
-	@Test
-	void comprobarReservasEnMemoria() throws UsuarioNoExisteException {
-
+	    limpiarMemoria();
 	    CargaDatos.cargar();
 
-	    Medico medico = (Medico) HandlerUsuario.getInstance().obtenerMedico("ana.perez");
+	    IControladorUsuario controlador = Fabrica.getInstance().getIControladorUsuario();
 
-	    Consulta consulta = medico.obtenerConsulta("Cardiología 240826");
+	    assertNotNull(controlador.getDatosCertificado(paciente, consulta));
+	    assertNull(controlador.obtenerReservaArchivadaPaciente(paciente, consulta));
 
-	    System.out.println("Reservas en memoria: " + consulta.getReservas().size());
+	    assertThrows(excepciones.LaConsultaNoPuedeArchivarseException.class,
+	            () -> controlador.archivarConsulta(medico, "Consulta inexistente"));
 
-	    assertEquals(2, consulta.getReservas().size());
-	}
-	@Test
-	void probarReservasArchivadas() {
-	    EntityManagerFactory emf =
-	        Persistence.createEntityManagerFactory("SaludUyPU");
-	    EntityManager em = emf.createEntityManager();
-	    try {
-	        Long cantidad = em.createQuery("SELECT COUNT(r) FROM ReservaArchivada r " +"WHERE r.consulta.nombre = :nombre",Long.class).setParameter("nombre", "Medicina General 090926").getSingleResult();
-	        Long total = em.createQuery("SELECT COUNT(r) FROM ReservaArchivada r",Long.class).getSingleResult();
-	        System.out.println("Total reservas archivadas: " + total);
-	        System.out.println("Reservas de Cardiología 240826: " + cantidad);
-	        Number totalSQL = (Number) em.createNativeQuery(
-	        	    "SELECT COUNT(*) FROM RESERVA_ARCHIVADA"
-	        	).getSingleResult();
+	    controlador.archivarConsulta(medico, consulta);
+	    assertFalse(HandlerDiaConsulta.getInstance().existeNombreConsulta(consulta));
 
-	        	Number consultasSQL = (Number) em.createNativeQuery(
-	        	    "SELECT COUNT(*) FROM CONSULTAS_ARCHIVADAS"
-	        	).getSingleResult();
+	    limpiarMemoria();
+	    CargaDatos.cargar();
 
-	        	System.out.println("Reservas SQL: " + totalSQL);
-	        	System.out.println("Consultas SQL: " + consultasSQL);
-	        assertEquals(1L, cantidad);
-	    } finally {
-	        em.close();
-	        emf.close();
-	    }
-	}
-	@Test
-	void probarHistorialPaciente() {
-	    PersistenciaArchivados persistencia = new PersistenciaArchivados();
-	    List<ConsultaArchivada> historial =
-	        persistencia.obtenerConsultasArchivadasPaciente("mar.fernandez");
-	    System.out.println("Consultas archivadas del paciente: "
-	        + historial.size());
-	    assertFalse(historial.isEmpty());
+	    assertTrue(CargaDatos.estanCargados());
+	    assertFalse(HandlerDiaConsulta.getInstance().existeNombreConsulta(consulta));
+	    assertTrue(HandlerDiaConsulta.getInstance().existeNombreConsulta("Cardiología 240826"));
+
+	    assertEquals(1, controlador.listarConsultasArchivadasMedico(medico).size());
+	    assertEquals(1, controlador.listarConsultasArchivadasPaciente(paciente).size());
+	    assertEquals(1, controlador.listarReservasArchivadasConsultaMedico(medico, consulta).size());
+	    assertNotNull(controlador.obtenerReservaArchivadaPaciente(paciente, consulta));
+
+	    assertThrows(SecurityException.class,
+	            () -> controlador.listarReservasArchivadasConsultaMedico("bsilva", consulta));
 	}
 
-	@Test
-	void probarHistorialDesdeControlador() {
-		IControladorUsuario cu =Fabrica.getInstance().getIControladorUsuario();
-		// Historial del médico
-		List<DTConsultaArchivada> historialMedico =cu.listarConsultasArchivadasMedico("carla.rodriguez");
-		// Historial del paciente
-		List<DTConsultaArchivada> historialPaciente =cu.listarConsultasArchivadasPaciente("mar.fernandez");
-		assertFalse(historialMedico.isEmpty());
-		assertFalse(historialPaciente.isEmpty());
-		System.out.println("Historial médico: " + historialMedico.size());
-    	System.out.println("Historial paciente: " + historialPaciente.size());
-}
+    private void limpiarMemoria() {
+        HandlerUsuario.getInstance().limpiarInstancia();
+        HandlerDiaConsulta.getInstance().limpiarInstancia();
+        HandlerClinica.getInstance().limpiarInstancia();
+        HandlerEspecialidades.getInstance().limpiarInstancia();
+        CargaDatos.reiniciar();
+    }
+    @Test
+    void guardaYRecuperaConsultasYReservasArchivadas() throws Exception {
+        String sufijo = UUID.randomUUID().toString().substring(0, 8);
+        String primera = "Archivo con detalle " + sufijo;
+        String segunda = "Archivo sin detalle " + sufijo;
+        LocalDate fecha = LocalDate.of(2026, 8, 24);
 
+        Especialidad especialidad = new Especialidad("Cardiología", 20);
+        Clinica clinica = new Clinica("Clínica de prueba", "", "Av. Italia 1000", 350, 1000);
+        DiaConsulta dia = new DiaConsulta("Cardiología - Lunes", "",
+                DiaSemana.Lunes, LocalTime.of(10, 0), clinica, especialidad, null);
 
+        Medico medico = new Medico("med." + sufijo, "Ana", "Pérez",
+                "med." + sufijo + "@example.com", "REG" + sufijo,
+                Mes.values()[0], 0, null, List.of(especialidad), "prueba123", null);
+
+        Paciente paciente = new Paciente("pac." + sufijo, "Mario", "Fernández",
+                "pac." + sufijo + "@example.com", LocalDate.of(1990, 1, 1),
+                LocalDate.of(2024, 1, 1), "32145678", "", "prueba123", null);
+
+        Consulta conDetalle = dia.crearConsulta(primera, fecha, 101, 3, 1200, medico, null);
+        Reserva reserva1 = new Reserva(fecha.minusDays(1), 1, 1200, false, paciente);
+        reserva1.setConsulta(conDetalle);
+        reserva1.ingresarDetalles(true, "Control", "Sin hallazgos");
+        conDetalle.agregarReserva(reserva1);
+
+        Consulta sinDetalle = dia.crearConsulta(segunda, fecha.plusWeeks(1),
+                101, 3, 1200, medico, null);
+        Reserva reserva2 = new Reserva(fecha.plusDays(6), 1, 1200, false, paciente);
+        reserva2.setConsulta(sinDetalle);
+        sinDetalle.agregarReserva(reserva2);
+
+        PersistenciaArchivados persistencia = new PersistenciaArchivados();
+        String nickPaciente = paciente.getNickname();
+
+        assertNull(persistencia.obtenerReservaArchivadaPaciente(nickPaciente, primera));
+
+        persistencia.guardarConsulta(conDetalle);
+        persistencia.guardarConsulta(sinDetalle);
+
+        List<String> nombresEsperados = List.of(primera, segunda);
+        assertEquals(nombresEsperados.stream().sorted().toList(),
+                persistencia.obtenerConsultasArchivadasMedico(medico.getNickname())
+                        .stream().map(ConsultaArchivada::getNombre).sorted().toList());
+        assertEquals(nombresEsperados.stream().sorted().toList(),
+                persistencia.obtenerConsultasArchivadasPaciente(nickPaciente)
+                        .stream().map(ConsultaArchivada::getNombre).sorted().toList());
+        assertTrue(persistencia.obtenerTodasLasConsultasArchivadas().stream()
+                .map(ConsultaArchivada::getNombre).toList().containsAll(nombresEsperados));
+
+        List<ReservaArchivada> reservas = persistencia.obtenerReservasArchivadasConsulta(primera);
+        assertEquals(1, reservas.size());
+        assertEquals(nickPaciente, reservas.get(0).getPaciente().getNickname());
+        assertTrue(reservas.get(0).isAsiste());
+        assertEquals("Control", reservas.get(0).getMotivo());
+        assertEquals("Sin hallazgos", reservas.get(0).getDiagnostico());
+
+        ReservaArchivada archivada = persistencia.obtenerReservaArchivadaPaciente(nickPaciente, segunda);
+        assertNotNull(archivada);
+        assertFalse(archivada.isAsiste());
+        assertNull(archivada.getMotivo());
+        assertNull(archivada.getDiagnostico());
+    }
 }

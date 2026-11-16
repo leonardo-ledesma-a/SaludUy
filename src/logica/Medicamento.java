@@ -35,9 +35,9 @@ public class Medicamento {
 		return this.id;
 	}
 	
-	DetalleConsulta getDetalleConsulta() {
-		return this.detalleConsulta;
-	}
+	//DetalleConsulta getDetalleConsulta() {
+		//return this.detalleConsulta;
+	//}
 	
 	public void crearSolicitud(String direccion, LocalDate fechaEntrega, float costo) {
 		solicitud = new SolicitudMedicamento(direccion, fechaEntrega, LocalDate.now(), costo, this);
@@ -52,9 +52,9 @@ public class Medicamento {
 		return fecha;
 	}
 	
-	public SolicitudMedicamento getSolicitud() {
-		return this.solicitud;
-	}
+	//public SolicitudMedicamento getSolicitud() {
+		//return this.solicitud;
+	//}
 	
 	public static void reiniciarIds() {
 	    proximaId = 0;

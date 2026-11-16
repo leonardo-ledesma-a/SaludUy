@@ -156,9 +156,6 @@ public class ControladorUsuario implements IControladorUsuario{
 	public DTUsuario seleccionarUsuario(String nickname) throws UsuarioNoExisteException {
 		HandlerUsuario husr = HandlerUsuario.getInstance();
 		Usuario usr = husr.obtenerUsuario(nickname);
-		if (usr == null) {
-			return null;
-		}
 		return usr.obtenerDTUsuario();
 	}
 

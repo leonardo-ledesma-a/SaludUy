@@ -12,6 +12,8 @@ import servicios.DtReserva;
 import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 
 /**
@@ -53,12 +55,13 @@ public class ConsultarConsulta extends HttpServlet {
 		        return;
 		    }
 		    DtMedico medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
-
+		    boolean calificado = port.yaCalificado(nickname, nombreConsulta);
+		    request.setAttribute("calificado", calificado);
 		    request.setAttribute("medico", medico);
 		    request.setAttribute("consulta", dc);
 		    request.getRequestDispatcher("/WEB-INF/consultarConsulta.jsp").forward(request, response);
 		} catch (UsuarioNoExisteException_Exception e) {
-		    session.setAttribute("errorGlobal", e.getMessage());
+		    session.setAttribute("error", e.getMessage());
 		    response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
 		}
 	}
@@ -67,19 +70,30 @@ public class ConsultarConsulta extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
 		HttpSession session = request.getSession(false);
+		if (session == null) {
+			response.sendRedirect(request.getContextPath() + "/iniciarSesion");
+			return;
+		}
 		servicios.Publicador port = config.ClienteWS.getPort();
 		String nombreConsulta = request.getParameter("nombreConsulta");
 		String nickname = (String) session.getAttribute("nickname");
-		String calif = (String) request.getParameter("calificacion");
-		int calificacion = Integer.parseInt(calif);
-		try {
-			port.valorarConsulta(nickname, nombreConsulta, calificacion);
-		} catch (UsuarioNoExisteException_Exception e) {
-			e.printStackTrace();
-		}
-		session.setAttribute("mensaje", "Consulta calificada con éxito");
-		response.sendRedirect(request.getContextPath() + "/consultarConsulta?nombreConsulta=" + nombreConsulta);
-	}
 
+		if (nombreConsulta == null || nombreConsulta.isBlank()) {
+			response.sendRedirect(request.getContextPath() + "/mostrarConsultas");
+			return;
+		}
+
+		String nombreCodificado =URLEncoder.encode(nombreConsulta, StandardCharsets.UTF_8);
+
+		try {
+			int calificacion = Integer.parseInt(request.getParameter("calificacion"));
+			port.valorarConsulta(nickname, nombreConsulta, calificacion);
+			session.setAttribute("mensaje", "Consulta calificada con éxito");
+		} catch (UsuarioNoExisteException_Exception e) {
+			session.setAttribute("error", e.getMessage());
+		}
+		response.sendRedirect(request.getContextPath() + "/consultarConsulta?nombreConsulta=" + nombreCodificado);
+	}
 }

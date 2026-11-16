@@ -86,6 +86,8 @@ public interface IControladorUsuario {
 	
 	void valorarConsulta(String nickname, String nombreConsulta, int calificacion) throws UsuarioNoExisteException;
 	
+	boolean yaCalificado(String nickname, String nombreConsulta) throws UsuarioNoExisteException;
+	
 	List<DTConsulta> listarConsultasMedico(String nicknameMedico) throws UsuarioNoExisteException;
 	
 	DTReserva seleccionarReserva(String nicknamePaciente, String nombreConsulta) throws UsuarioNoExisteException;

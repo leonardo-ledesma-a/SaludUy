@@ -31,6 +31,7 @@
 		String nickname = (String) session.getAttribute("nickname");
 		DtMedico medico = (DtMedico) request.getAttribute("medico");
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		boolean calificado = (boolean) request.getAttribute("calificado");
 	%>
 
 
@@ -47,44 +48,90 @@
  
       <div class="card-body text-center">
         <div class="d-flex align-items-center justify-content-center mx-auto mb-3 rounded overflow-hidden bg-light" style="width:200px; height:200px;">
-          <img src="<%= request.getContextPath() %>/imagen?nombre=<%= consulta.getImagen() %>" alt="Cardiología" style="width:100%; height:100%; object-fit:cover;"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <img src="<%= request.getContextPath() %>/imagen?nombre=<%= consulta.getImagen() %>" alt="Imagen Consulta" style="width:100%; height:100%; object-fit:cover">
           <i class="bi bi-clipboard2-pulse text-secondary" style="font-size:8rem; display:none;"></i>
         </div>
  
-        <!-- CALIFICACIÓN -->
-        <div class="text-warning fs-3">
-          <i class="bi bi-star-fill"></i>
-          <i class="bi bi-star-fill"></i>
-          <i class="bi bi-star-fill"></i>
-          <i class="bi bi-star-fill"></i>
-          <i class="bi bi-star-half"></i>
-        </div>
-        <div class="fw-semibold"><%= consulta.getCalificacion() %></div>
-        <div class="text-secondary mb-3"><%= consulta.getVotos() %> calificaciones</div>
- 
-        <button type="button" class="btn btn-default">
-          <i class="bi bi-star"></i> Calificar consulta
-        </button>
-      </div>
-    </article>
-    
-    <!-- Médico asociado -->
-	<div class="card">
-		<h2 class="card-header text-center">Médico</h2>
-			<div class="list-group list-group-flush">
-					<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded-circle overflow-hidden" style="width:200px; height:200px;">
-						<% if (medico.getFoto() == null || medico.getFoto().isBlank()) { %>
-						<i class="bi bi-person-circle text-secondary d-block mb-2" style="font-size:6rem;"></i>
-						<% } else { %>
-						<img src="<%= request.getContextPath() %>/imagen?nombre=<%= medico.getFoto() %>" style="width:100%; height:100%; object-fit:cover;" alt="<%= medico.getNombre() %> <%= medico.getApellido() %>">
-						<% } %>
-					</div>
-					<span class="semi-bold"><%= medico.getNombre() %> <%= medico.getApellido() %></span>
+        <!-- MENSAJES -->
+		<%
+		String mensaje = (String) session.getAttribute("mensaje");
+		if (mensaje != null) { session.removeAttribute("mensaje"); %>
+			<div class="alert alert-dismissible fade show btn-default" role="alert">
+				<%= mensaje %>
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
 			</div>
-	</div> 
-  </div>
+		<%	} %>
+
+			<!-- CALIFICACION -->
+		<%
+			double calif = consulta.getCalificacion();
+			double redondeada = Math.round(calif * 2) / 2.0;
+		%>
+		<div class="text-warning fs-3" role="img" aria-label="Calificación: <%= String.format("%.1f", calif) %> de 5">
+		<% for (int i = 1; i <= 5; i++) {
+			if (redondeada >= i) { %>
+				<i class="bi bi-star-fill"></i>
+			<% } else if (redondeada >= i - 0.5) { %>
+				<i class="bi bi-star-half"></i>
+			<% } else { %>
+				<i class="bi bi-star"></i>
+			<% }
+			} %>
+		</div>
+		<div class="fw-semibold"><%= String.format("%.1f", calif) %></div>
+		<div class="text-secondary mb-3"><%= consulta.getVotos() %> calificaciones</div>
+		<% if (!calificado) { %>
+			<button type="button" class="btn btn-default" data-bs-toggle="modal" data-bs-target="#modalCalificar">
+				<i class="bi bi-star"></i> Calificar consulta
+			</button>
+		<% } %>
+		</div>
+	</article>
+    
+    <!--  MEDICO ASOCIADO -->
+	<div class="card">
+		<h2 class="card-header h5 text-center">Médico</h2>
+		<div class="card-body text-center">
+			<div class="mx-auto mb-3 rounded-circle overflow-hidden bg-light d-flex align-items-center justify-content-center"
+				 style="width:min(200px, 50vw); aspect-ratio:1/1;">
+				<% if (medico.getFoto() == null || medico.getFoto().isBlank()) { %>
+					<i class="bi bi-person-circle text-secondary" style="font-size:min(6rem, 25vw);"></i>
+				<% } else { %>
+					<img src="<%= request.getContextPath() %>/imagen?nombre=<%= medico.getFoto() %>"
+						 style="width:100%; height:100%; object-fit:cover;"
+					 	alt="<%= medico.getNombre() %> <%= medico.getApellido() %>">
+				<% } %>
+			</div>
+			<h3 class="h5 mb-0 text-break"><%= medico.getNombre() %> <%= medico.getApellido() %></h3>
+		</div>
+	</div>
   
+  <!-- MODAL CALIFICAR -->
+	<div class="modal fade" id="modalCalificar" tabindex="-1" aria-labelledby="tituloCalificar" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<form class="modal-content" method="post" action="<%= request.getContextPath() %>/consultarConsulta">
+				<div class="modal-header">
+					<h2 class="modal-title h5" id="tituloCalificar">Calificar consulta</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+				</div>
+					<div class="modal-body text-center">
+						<input type="hidden" name="nombreConsulta" value="<%= consulta.getNombre() %>">
+
+						<div class="rating-input d-inline-flex flex-row-reverse fs-1" role="radiogroup" aria-label="Elegí de 1 a 5 estrellas">
+							<% for (int i = 5; i >= 1; i--) { %>
+								<input type="radio" class="btn-check" name="calificacion" id="star<%= i %>" value="<%= i %>" required>
+								<label for="star<%= i %>" title="<%= i %> estrellas"><i class="bi bi-star-fill"></i></label>
+							<% } %>
+						</div>
+					</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="submit" class="btn btn-default">Enviar</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	</div>
 	<!-- SCRIPT BOOTSTRAP -->
 	<script
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

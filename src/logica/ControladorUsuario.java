@@ -358,6 +358,13 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 	
 	@Override
+	public boolean yaCalificado(String nickname, String nombreConsulta) throws UsuarioNoExisteException {
+		HandlerUsuario husr = HandlerUsuario.getInstance();
+		Paciente paciente = (Paciente) husr.obtenerPaciente(nickname);
+		return paciente.yaCalificado(nombreConsulta);
+	}
+	
+	@Override
 	public List<DTMedicamento> listarMedicamentos(String nicknamePaciente) throws UsuarioNoExisteException {
 		HandlerUsuario husr= HandlerUsuario.getInstance();
 		Paciente paciente= (Paciente) husr.obtenerPaciente(nicknamePaciente);

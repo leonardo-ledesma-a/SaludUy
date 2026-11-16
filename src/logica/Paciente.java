@@ -193,25 +193,33 @@ public class Paciente extends Usuario{
 	
 	public DTConsulta seleccionarConsultaAsistida(String nombreConsulta) {
 		Boolean encontre = false;
-		System.out.println("CENTRAL reservas=" + reservas.size() + " buscando=[" + nombreConsulta + "]");
 		DTConsulta consulta = null;
 		for (Reserva r: reservas) {
 			encontre = r.buscarConsulta(nombreConsulta);
-			System.out.println("CENTRAL   reserva -> encontre=" + encontre);
 			if (encontre) {
 				consulta = r.getConsultaAsistida();
-				System.out.println("CENTRAL   seleccionarConsulta -> " + consulta);
 				break;
 			}
 		}
 		return consulta;
 	}
 	
+	public boolean yaCalificado(String nombreConsulta) {
+		Boolean encontre = false;
+		for(Reserva r: reservas) {
+			encontre = r.buscarConsulta(nombreConsulta);
+			if (encontre) {
+				return r.yaCalificado();
+			}
+		}
+		return true;
+	}
+	
 	public void valorarConsulta(String nombreConsulta, float calificacion) {
 		Boolean encontre = false;
 		for (Reserva r: reservas) {
 			encontre = r.buscarConsulta(nombreConsulta);
-			if (encontre) {
+			if (encontre && !r.yaCalificado()) {
 				r.valorarConsulta(calificacion);
 				break;
 			}

@@ -42,7 +42,7 @@
 
 <!-- HEADER -->
 <jsp:include page="header.jsp"/>
- <jsp:include page="mensajeExito.jsp"/><
+<jsp:include page="mensajeExito.jsp"/>
 <div class="container py-4">
 	<div class="row justify-content-center">
 		<div class="col-12 col-md-8 col-lg-5">

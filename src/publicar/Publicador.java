@@ -380,6 +380,13 @@ public class Publicador {
 			
 		icu.altaDetallesConsulta(nickMedico, nicknamePaciente, nombreConsulta, asistio, motivoConsulta, diagnostico);
 	}
+	
+	@WebMethod
+	public boolean yaCalificado(
+			@WebParam ( name = "nicknamePaciente") String nicknamePaciente,
+			@WebParam ( name = "nombreConsulta") String nombreConsulta) throws UsuarioNoExisteException {
+		return icu.yaCalificado(nicknamePaciente, nombreConsulta);
+	}
 	//------------------------------------------------------------------------------------------------------//
 	
 	

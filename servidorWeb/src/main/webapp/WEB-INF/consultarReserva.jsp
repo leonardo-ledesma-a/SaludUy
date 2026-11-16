@@ -20,6 +20,7 @@
 	<% String nombreDia = consulta.getNombreDia(); %>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 	<% String nombreConsulta = consulta.getNombre(); %>
+	<% boolean consultaFinalizada = LocalDate.now().isAfter(LocalDate.parse(consulta.getFecha())); %>
 
 	<title><%= LocalDate.parse(reserva.getFecha()).format(formato) %> | SaludUy</title>
 	<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
@@ -134,7 +135,7 @@
         						</a>
         						<% } %>
 						    <% } else { %>
-						    	<% if(!tieneDetalle) {%>
+						    	<% if(!tieneDetalle && consultaFinalizada) {%>
 								<a class="btn btn-default flex-shrink-0"
            							href="<%= request.getContextPath() %>/altaDetalle?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(reserva.getNicknamePaciente(), "UTF-8") %>">
             						<i class="bi bi-pencil-square"></i> Detallar Consulta

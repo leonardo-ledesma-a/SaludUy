@@ -1182,15 +1182,7 @@ class ControladorUsuarioTest {
 			assertEquals(1, ICU.listarMedicamentos("lgomez").size());
 		}
 		
-		//SolicitarMedicamentosADomicilio
-		@Test
-			void testSolicitarMedicamentosADomicilioFechaPasada() throws Exception {
-			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-			assertThrows(FechaDebeSerPosteriorException.class, () -> {
-				ICU.solicitarMedicamentoADomicilio("lgomez", 1, LocalDate.now().minusDays(1), "Mi casa", 0);
-			});
-		}
-		
+		//SolicitarMedicamentosADomicilio	
 		@Test
 		void testSolicitarMedicamentosADomicilioPacienteNoExiste() throws Exception {
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();

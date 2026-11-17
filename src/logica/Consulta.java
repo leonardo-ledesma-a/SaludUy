@@ -157,9 +157,8 @@ public EstadoConsulta getEstadoActual() {
 	}
 
 	public Reserva getReservaConsultaPaciente(String nicknamePaciente) {
-		
 		for (Reserva r: reservas.values()){
-			if (r.getNicknamePaciente().equals(nicknamePaciente)) 
+			if (r.getNicknamePaciente().equals(nicknamePaciente))
 				return r;
 		}
 		return null;

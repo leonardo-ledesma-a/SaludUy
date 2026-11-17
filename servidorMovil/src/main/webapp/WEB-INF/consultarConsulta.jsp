@@ -40,13 +40,16 @@
 	<div class="container py-3">
 	
 	<article class="card mb-3">
-      <div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr">
-        <div>
-          <a href="<%= request.getContextPath() %>/mostrarConsultas" class="btn btn-secondary p-2"><i class="bi bi-arrow-left"></i> Volver</a>
-        </div>
-        <h1 class="h4 mb-0 text-center"><%= consulta.getNombre() %></h1>
-        <div></div>
-      </div>
+     	 <div class="card-header d-flex align-items-center gap-2">
+			<a href="<%= request.getContextPath() %>/mostrarConsultas"
+	   			class="btn btn-default btn-sm flex-shrink-0 text-nowrap"
+	  		 	aria-label="Volver">
+				<i class="bi bi-arrow-left"></i>
+				<span class="d-none d-sm-inline">Volver</span>
+			</a>
+			<h1 class="h5 mb-0 flex-grow-1 text-center text-break"><%= consulta.getNombre() %></h1>
+			<span class="d-none d-sm-block" style="width:5.5rem;"></span>
+		</div>
  
       <div class="card-body text-center">
         <div class="d-flex align-items-center justify-content-center mx-auto mb-3 rounded overflow-hidden bg-light" style="width:200px; height:200px;">

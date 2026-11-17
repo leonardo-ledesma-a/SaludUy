@@ -139,7 +139,7 @@ public class ConsultarConsulta extends HttpServlet {
 	        // La lógica valida propietario, estado y fecha de la consulta
 	        port.archivarConsulta(nickMedico, nombreConsulta);
 	        session.setAttribute("mensaje","Consulta archivada correctamente.");
-	        response.sendRedirect(request.getContextPath()+ "/perfil?nick="+ URLEncoder.encode(nickMedico, StandardCharsets.UTF_8));
+	        response.sendRedirect(request.getContextPath()+ "/inicio");
 	    } catch (LaConsultaNoPuedeArchivarseException_Exception e) {
 	        session.setAttribute("errorGlobal","La consulta no puede archivarse. Debe estar aceptada "+ "y tener una fecha anterior a hoy.");
 	        response.sendRedirect(request.getContextPath()+ "/consultarConsulta?nombreConsulta=" + nombreCodificado);

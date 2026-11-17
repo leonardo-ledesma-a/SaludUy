@@ -15,6 +15,7 @@ import servicios.SinTicketsDisponiblesException_Exception;
 import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 /**

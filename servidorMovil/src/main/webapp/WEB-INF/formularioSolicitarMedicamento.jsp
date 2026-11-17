@@ -60,7 +60,7 @@
 						<input type="hidden" name="idMedicamento" value="<%= idMedicamentoHtml %>">
 
 						<div class="form-floating mb-3">
-							<input type="date" class="form-control" id="fechaEntrega" name="fechaEntrega" required>
+							<input type="date" class="form-control" id="fechaEntrega" name="fechaEntrega" min="<%= java.time.LocalDate.now() %>" required>
 							<label for="fechaEntrega">Fecha de entrega</label>
 						</div>
 

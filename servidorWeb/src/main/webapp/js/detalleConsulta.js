@@ -5,9 +5,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnAgregarMed = document.getElementById("btnAgregarMed");
   
   function actualizar() {
+	diagnostico.value = "";
+	motivo.value = "";
     motivo.disabled = noAsistio.checked;
     diagnostico.disabled = noAsistio.checked;
 	btnAgregarMed.disabled = noAsistio.checked;
+	
+	
   }
 
   noAsistio.addEventListener("change", actualizar);

@@ -116,10 +116,10 @@
 									    		<p style="text-align: center"><%String prefijo = ("medico".equals(rol)) ? "Usted " :  "El médico "; %> <%=prefijo %> no proporcionó un detalle para esta consulta todavía.</p>
 									    	<%}else{%>
 									    	<%if(detalle.isAsistencia()){%>
-									    		<p>Asistió: Sí</p>
-									    		<p>Motivo de la consulta: <%=detalle.getMotivo()%></p>
+									    		<p><strong>Asistió:</strong> Sí</p>
+									    		<p><strong>Motivo de la consulta:</strong> <%=detalle.getMotivo()%></p>
 									    		<%if (!detalle.getDiagnostico().isBlank()) {%>
-									    			<p>Diagnóstico: <%=detalle.getDiagnostico()%></p>
+									    			<p><strong>Diagnóstico:</strong> <%=detalle.getDiagnostico()%></p>
 									    			<%}%>
 									    	<%}else{%>
 									    		<p>No asistió a la consulta.</p>

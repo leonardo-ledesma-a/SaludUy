@@ -45,7 +45,7 @@
             				</div>
  					   	    
  					   	    <div class="d-flex justify-content-center gap-2">
- 					   	    	<button type="button" class="btn btn-secondary" onclick="history.back()">Cancelar</button>
+ 					   	    	<a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
  					   	    	<button type="submit" class="btn btn-default" name="enviar" value="confirmar" >Confirmar</button>
  					   	    	<button type="submit" class="btn btn-primary bi bi-plus" name="enviar" value="otro">Agregar otro</button>
  					   	    </div>

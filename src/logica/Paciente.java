@@ -76,6 +76,18 @@ public class Paciente extends Usuario{
 		}
 		return resultado;
 	}
+	
+	public List <DTMedicamento> obtenerMedicamentosNoSolicitados(){
+		List <DTMedicamento> resultado= new ArrayList <>();
+		for(Medicamento med : this.medicamentos) {
+			DTMedicamento medic = med.getDTMedicamento();
+			if(!med.estaSolicitado()) {
+			resultado.add(medic);
+			}
+		}
+		return resultado;
+	}
+	
 	public void setMedicamento(Medicamento med) {
 		medicamentos.add(med);
 	}
@@ -276,7 +288,6 @@ public class Paciente extends Usuario{
 							tickets--;
 							ben.setCantidadTickets(tickets);
 							costo = 0;
-							medicamentos.remove(med);
 						}
 						else {
 							throw new SinTicketsDisponiblesException();
@@ -288,6 +299,7 @@ public class Paciente extends Usuario{
 				}
 
 				med.crearSolicitud(direccion, fecha, costo);
+				medicamentos.remove(med);
 				return;
 
 			}

@@ -53,13 +53,7 @@ public class AltaDetalle extends HttpServlet {
 			motivo = request.getParameter("motivo");
 			diagnostico = request.getParameter("diagnostico");
 		}
-		
-		System.out.println(nickMedico);
-		System.out.println(nickPaciente);
-		System.out.println(nomConsulta);
-		System.out.println(asistencia);
-		System.out.println(motivo);
-		System.out.println(diagnostico);
+
 		
 		try {
 			port.altaDetallesConsulta(nickMedico, nickPaciente, nomConsulta, asistencia, motivo, diagnostico);

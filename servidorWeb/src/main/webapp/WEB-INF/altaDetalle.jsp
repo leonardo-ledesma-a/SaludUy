@@ -21,7 +21,7 @@
     boolean preguntarMed = request.getAttribute("preguntarMed") != null;
     String nick = request.getParameter("nicknamePaciente");
     String consulta = request.getParameter("nombreConsulta");
-%>
+	%>
 
 <% if (preguntarMed && nick != null && consulta != null) { %>
     <div class="modal d-block" tabindex="-1" style="background: rgba(0, 0, 0, .5);">
@@ -29,10 +29,10 @@
             <div class="modal-content">
                 <div class="modal-body text-center p-4">
                     <h5 class="mb-3">Detalle guardado</h5>
-                    <p>¿Querés agregar medicamentos?</p>
+                    <p>¿Desea recetar medicamentos?</p>
                     <div class="d-flex justify-content-center gap-2">
                         <a class="btn btn-default"
-                           href="<%= request.getContextPath() %>/agregarMedicamentos?nicknamePaciente=<%= URLEncoder.encode(nick, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta, "UTF-8") %>">Sí</a>
+                           href="<%= request.getContextPath() %>/agregarMedicamento?nicknamePaciente=<%= URLEncoder.encode(nick, "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(consulta, "UTF-8") %>">Sí</a>
                         <a class="btn btn-secondary"
                            href="<%= request.getContextPath() %>/inicio">No</a>
                     </div>
@@ -56,7 +56,7 @@
  					   	<% } %>
  					   	
             			<form method="post"
-     					 action="<%= request.getContextPath() %>/altaDetalle?nicknamePaciente=<%= URLEncoder.encode(request.getParameter("nicknamePaciente"), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(request.getParameter("nombreConsulta"), "UTF-8") %>" method="post">
+     					 action="<%= request.getContextPath() %>/altaDetalle?nicknamePaciente=<%= URLEncoder.encode(nick, "UTF-8")%>&nombreConsulta=<%= URLEncoder.encode(consulta, "UTF-8") %>" method="post">
 
 						    <div class="mb-3">
 						        <input type="checkbox" id="no_asistio" name="no_asistio" class="form-check-input">

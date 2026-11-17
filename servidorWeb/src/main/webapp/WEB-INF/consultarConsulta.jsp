@@ -23,6 +23,7 @@
 		<% boolean esElMedico = nickname != null && "medico".equals(rol) &&  nickname.equals(consulta.getNicknameMedico()); %>
 		<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 		<% DtReserva miReserva = (DtReserva) request.getAttribute("miReserva"); %>
+		<% boolean consultaNoFinalizada = LocalDate.now().isBefore(LocalDate.parse(consulta.getFecha())); %>
 		<title><%= consulta.getNombre() %> | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 		
@@ -151,8 +152,10 @@
 											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>
 											<%if (r.isTieneDetalle()) {%>
 												<td>Tiene detalle</td>
-											<%}else{%>
-												<td><a href="<%= request.getContextPath() %>/altaDetalle?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>">Detallar</a></td>
+											<%}else if (consultaNoFinalizada){%>
+												<td>No puede detallar aún</td>
+											<%} else {%>
+											<td><a href="<%= request.getContextPath() %>/altaDetalle?nombreConsulta=<%= URLEncoder.encode(consulta.getNombre(), "UTF-8") %>&nicknamePaciente=<%= URLEncoder.encode(r.getNicknamePaciente(), "UTF-8") %>">Detallar</a></td>
 											<%}%>
 										</tr>
 									<% } %>

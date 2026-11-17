@@ -31,12 +31,11 @@
       <artifactId>org.eclipse.persistence.jpa</artifactId>
       <version>4.0.8</version>
     </dependency>
-    <!-- Metro para los web services -->
-	<dependency>
-		<groupId>com.sun.xml.ws</groupId>
-		<artifactId>jaxws-rt</artifactId>
-		<version>4.0.5</version>
-	</dependency>
+    <dependency>
+      <groupId>com.sun.xml.ws</groupId>
+      <artifactId>jaxws-rt</artifactId>
+      <version>4.0.5</version>
+    </dependency>
   </dependencies>
 
   <build>
@@ -59,8 +58,39 @@
         </configuration>
       </plugin>
       <plugin>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.2</version>
+  		<artifactId>maven-surefire-plugin</artifactId>
+  		<version>3.5.2</version>
+  		 <configuration>
+    		<systemPropertyVariables>
+      		<saluduy.db.url>jdbc:hsqldb:mem:saluduy_test</saluduy.db.url>
+      	  </systemPropertyVariables>
+  		</configuration>
+	  </plugin>
+      <plugin>
+  		<groupId>org.apache.maven.plugins</groupId>
+  		<artifactId>maven-assembly-plugin</artifactId>
+  		<version>3.6.0</version>
+  		<configuration>
+    		<descriptorRefs>
+      		  <descriptorRef>jar-with-dependencies</descriptorRef>
+    		</descriptorRefs>
+    		<finalName>servidor</finalName>
+    		<appendAssemblyId>false</appendAssemblyId>
+    	  <archive>
+      	    <manifest>
+        	  <mainClass>presentacion.Principal</mainClass>
+      	    </manifest>
+    	  </archive>
+  		</configuration>
+  		<executions>
+    	  <execution>
+      		<id>assemble-all</id>
+      		<phase>package</phase>
+      		<goals>
+        	  <goal>single</goal>
+      		</goals>
+    	  </execution>
+  		</executions>
       </plugin>
     </plugins>
   </build>

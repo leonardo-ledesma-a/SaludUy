@@ -20,7 +20,10 @@ public class PersistenciaArchivados {
 
 	private static EntityManagerFactory crearFabrica() {
 		boolean faltanTablas = false;
-		String url = "jdbc:hsqldb:file:./saluduydb;shutdown=true";
+		String url = System.getProperty(
+			    "saluduy.db.url",
+			    "jdbc:hsqldb:file:./saluduydb;shutdown=true"
+			);
 		try {
 		    Class.forName("org.hsqldb.jdbc.JDBCDriver");
 		} catch (ClassNotFoundException e) {
@@ -48,7 +51,10 @@ public class PersistenciaArchivados {
 			throw new IllegalStateException("No se pudo revisar la base HSQLDB", e);
 		}
 		String generacion = faltanTablas? "create-or-extend-tables": "none";
-		return Persistence.createEntityManagerFactory("SaludUyPU",Map.of("eclipselink.ddl-generation", generacion));
+		return Persistence.createEntityManagerFactory("SaludUyPU", Map.of(
+			    "jakarta.persistence.jdbc.url", url,
+			    "eclipselink.ddl-generation", generacion
+			));
 	}
 
 

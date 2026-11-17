@@ -12,6 +12,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import org.junit.jupiter.api.AfterEach;
 
 import datatypes.DiaSemana;
 import datatypes.Mes;
@@ -54,6 +59,26 @@ public class ArchivadoConsultaTest {
 
 	    assertThrows(SecurityException.class,
 	            () -> controlador.listarReservasArchivadasConsultaMedico("bsilva", consulta));
+	}
+	@AfterEach
+	void limpiarArchivadosDePrueba() throws SQLException {
+	    String url = System.getProperty("saluduy.db.url");
+	    if (url == null || !url.startsWith("jdbc:hsqldb:mem:")) {
+	        return;
+	    }
+
+	    try (Connection conexion = DriverManager.getConnection(url, "SA", "");
+	         Statement sql = conexion.createStatement()) {
+	        conexion.setAutoCommit(false);
+	        try {
+	            sql.executeUpdate("DELETE FROM RESERVA_ARCHIVADA");
+	            sql.executeUpdate("DELETE FROM CONSULTAS_ARCHIVADAS");
+	            conexion.commit();
+	        } catch (SQLException e) {
+	            conexion.rollback();
+	            throw e;
+	        }
+	    }
 	}
 
     private void limpiarMemoria() {

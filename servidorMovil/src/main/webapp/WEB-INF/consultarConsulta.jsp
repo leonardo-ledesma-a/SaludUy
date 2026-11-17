@@ -33,7 +33,9 @@
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		boolean calificado = (boolean) request.getAttribute("calificado");
 	%>
-
+	
+	<jsp:include page="mensajeExito.jsp"/>
+	<jsp:include page="header.jsp"/>
 
 	<div class="container py-3">
 	
@@ -52,16 +54,6 @@
           <i class="bi bi-clipboard2-pulse text-secondary" style="font-size:8rem; display:none;"></i>
         </div>
  
-        <!-- MENSAJES -->
-		<%
-		String mensaje = (String) session.getAttribute("mensaje");
-		if (mensaje != null) { session.removeAttribute("mensaje"); %>
-			<div class="alert alert-dismissible fade show btn-default" role="alert">
-				<%= mensaje %>
-				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-			</div>
-		<%	} %>
-
 			<!-- CALIFICACION -->
 		<%
 			double calif = consulta.getCalificacion();

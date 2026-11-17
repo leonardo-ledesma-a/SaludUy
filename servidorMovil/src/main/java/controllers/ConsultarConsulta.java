@@ -92,7 +92,7 @@ public class ConsultarConsulta extends HttpServlet {
 			port.valorarConsulta(nickname, nombreConsulta, calificacion);
 			session.setAttribute("mensaje", "Consulta calificada con éxito");
 		} catch (UsuarioNoExisteException_Exception e) {
-			session.setAttribute("error", e.getMessage());
+			session.setAttribute("errorGlobal", e.getMessage());
 		}
 		response.sendRedirect(request.getContextPath() + "/consultarConsulta?nombreConsulta=" + nombreCodificado);
 	}

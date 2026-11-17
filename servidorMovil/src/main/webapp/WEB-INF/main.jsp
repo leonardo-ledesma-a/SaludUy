@@ -27,8 +27,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-  <jsp:include page="mensajeExito.jsp"/>
-		<jsp:include page="header.jsp"/>
+  	<jsp:include page="mensajeExito.jsp"/>
+	<jsp:include page="header.jsp"/>
 		
   		<div class="container py-4 mt-3">
 			<div class="d-flex flex-wrap justify-content-center gap-4">

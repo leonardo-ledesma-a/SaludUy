@@ -81,9 +81,7 @@ public class Paciente extends Usuario{
 		List <DTMedicamento> resultado= new ArrayList <>();
 		for(Medicamento med : this.medicamentos) {
 			DTMedicamento medic = med.getDTMedicamento();
-			if(!med.estaSolicitado()) {
 			resultado.add(medic);
-			}
 		}
 		return resultado;
 	}

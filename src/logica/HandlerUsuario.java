@@ -136,4 +136,24 @@ public Usuario obtenerMedico(String nickname) throws UsuarioNoExisteException{
 public void limpiarInstancia() {
 	instance = null;
 }
+
+public boolean existeNickname (String nickname) {
+	for (Usuario u : users.values()) {
+		if (u.getNickname().equals(nickname)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+
+public boolean existeCorreo(String correo) {
+	 for (Usuario u : users.values()) {
+	      if (u.getCorreo().equals(correo)) {
+	        return true;
+	        }
+	    }
+	 return false;
+}
+
 }

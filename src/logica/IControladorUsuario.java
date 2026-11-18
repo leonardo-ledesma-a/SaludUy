@@ -122,4 +122,9 @@ public interface IControladorUsuario {
 
 
 	DTCertificado getDatosCertificado(String nickPaciente, String nombreConsulta) throws UsuarioNoExisteException;
+
+
+	boolean existeNickname(String nick);
+	
+	boolean existeCorreo(String correo);
 }

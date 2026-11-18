@@ -387,6 +387,20 @@ public class Publicador {
 			@WebParam ( name = "nombreConsulta") String nombreConsulta) throws UsuarioNoExisteException {
 		return icu.yaCalificado(nicknamePaciente, nombreConsulta);
 	}
+	
+	@WebMethod
+	public boolean existeNickname( 
+			@WebParam ( name = "nick") String nick ) {
+		return icu.existeNickname(nick);
+	}
+	
+	@WebMethod
+	public boolean existeCorreo( 
+			@WebParam ( name = "correo") String correo) {
+		return icu.existeCorreo(correo);
+	}
+	
+	
 	//------------------------------------------------------------------------------------------------------//
 	
 	

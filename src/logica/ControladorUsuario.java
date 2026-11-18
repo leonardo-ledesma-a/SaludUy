@@ -545,6 +545,20 @@ public class ControladorUsuario implements IControladorUsuario{
 		
 		return datos;
 	}
+	
+	@Override
+	
+	public boolean existeNickname(String nick) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		return hu.existeNickname(nick);
+	}
+	
+	@Override 
+	
+	public boolean existeCorreo(String correo) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		return hu.existeCorreo(correo);
+	}
 
 }
 

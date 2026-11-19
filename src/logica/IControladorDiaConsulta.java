@@ -43,4 +43,18 @@ public interface IControladorDiaConsulta {
 	void rechazarConsulta(String nombreConsulta, String nombreDia);
 	
 	List<DTReserva> listarReservasConsulta(String nombreConsulta);
+
+	List<DTConsulta> filtrarConsultasAceptadasFechaCreciente(String query);
+
+	List<DTConsulta> filtrarConsultasAceptadasAZ(String query);
+
+	List<DTConsulta> filtrarConsultasAceptadasZA(String query);
+
+	List<DTDiaConsulta> filtrarDiasConsultaFechaCreciente(String query);
+
+	List<DTDiaConsulta> filtrarDiasConsultaAZ(String query);
+	
+	List<DTDiaConsulta> filtrarDiasConsultaZA(String query);
+
+	
 }

@@ -4,6 +4,7 @@ import java.time.LocalTime;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import excepciones.ConsultaRepetidaException;
@@ -18,6 +19,13 @@ import datatypes.DTDiaConsultaDetallado;
 import datatypes.DTReserva;
 
 public class ControladorDiaConsulta implements IControladorDiaConsulta {
+	
+	private static String normalizar(String s) {
+	    if (s == null) return "";
+	    return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD)
+	            .replaceAll("\\p{M}", "")
+	            .toLowerCase();
+	}
 	
 	@Override
 	public List<DTDiaConsulta> listarDiasConsultas() {
@@ -198,5 +206,96 @@ public class ControladorDiaConsulta implements IControladorDiaConsulta {
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		return hdc.listarReservasConsulta(nombreConsulta);
 	}
-
+	
+	@Override
+	public List<DTConsulta> filtrarConsultasAceptadasFechaCreciente(String query){
+		String q = normalizar(query);
+		List<DTConsulta> listaCompleta = this.listarTodasConsultasAceptada();
+		List<DTConsulta> listaFiltrada = new ArrayList<>();
+		
+		for (DTConsulta dtc : listaCompleta) {
+			if ((normalizar(dtc.getNombre()).contains(q))){
+					listaFiltrada.add(dtc);
+				}
+			}
+		listaFiltrada.sort(Comparator.comparing(DTConsulta::getFecha));
+		return listaFiltrada;
+	}
+	
+	@Override
+	public List<DTConsulta> filtrarConsultasAceptadasAZ(String query){
+		String q = normalizar(query);
+		List<DTConsulta> listaCompleta = this.listarTodasConsultasAceptada();
+		List<DTConsulta> listaFiltrada = new ArrayList<>();
+		
+		for (DTConsulta dtc : listaCompleta) {
+			if ((normalizar(dtc.getNombre()).contains(q))){
+					listaFiltrada.add(dtc);
+				}
+			}
+		listaFiltrada.sort(Comparator.comparing(DTConsulta::getNombre, String.CASE_INSENSITIVE_ORDER));
+		return listaFiltrada;
+	}
+	
+	@Override
+	public List<DTConsulta> filtrarConsultasAceptadasZA(String query){
+		String q = normalizar(query);
+		List<DTConsulta> listaCompleta = this.listarTodasConsultasAceptada();
+		List<DTConsulta> listaFiltrada = new ArrayList<>();
+		for (DTConsulta dtc : listaCompleta) {
+			if ((normalizar(dtc.getNombre()).contains(q))){
+					listaFiltrada.add(dtc);
+				}
+			}
+		
+		listaFiltrada.sort(Comparator.comparing(DTConsulta::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+		return listaFiltrada;
+	}
+	
+	@Override
+	public List<DTDiaConsulta> filtrarDiasConsultaFechaCreciente(String query){
+		String q = normalizar(query);
+		List<DTDiaConsulta> listaCompleta = this.listarDiasConsultas();
+		List<DTDiaConsulta> listaFiltrada = new ArrayList<>();
+		for (DTDiaConsulta dtdc : listaCompleta) {
+			if (normalizar(dtdc.getNombre()).contains(q) || normalizar(dtdc.getDescripcion()).contains(q)){
+					listaFiltrada.add(dtdc);
+				}
+			}
+		
+		listaFiltrada.sort(Comparator.comparing(DTDiaConsulta::getHoraInicio));
+		return listaFiltrada;
+	}
+	
+	@Override
+	public List<DTDiaConsulta> filtrarDiasConsultaAZ(String query){
+		String q = normalizar(query);
+		List<DTDiaConsulta> listaCompleta = this.listarDiasConsultas();
+		List<DTDiaConsulta> listaFiltrada = new ArrayList<>();
+		for (DTDiaConsulta dtdc : listaCompleta) {
+			if (normalizar(dtdc.getNombre()).contains(q) || normalizar(dtdc.getDescripcion()).contains(q)){
+					listaFiltrada.add(dtdc);
+				}
+			}
+		
+		listaFiltrada.sort(Comparator.comparing(DTDiaConsulta::getNombre, String.CASE_INSENSITIVE_ORDER));
+		return listaFiltrada;
+	}
+	
+	@Override
+	public List<DTDiaConsulta> filtrarDiasConsultaZA(String query){
+		String q = normalizar(query);
+		List<DTDiaConsulta> listaCompleta = this.listarDiasConsultas();
+		List<DTDiaConsulta> listaFiltrada = new ArrayList<>();
+		for (DTDiaConsulta dtdc : listaCompleta) {
+			if (normalizar(dtdc.getNombre()).contains(q) || normalizar(dtdc.getDescripcion()).contains(q)){
+					listaFiltrada.add(dtdc);
+				}
+			}
+		
+		listaFiltrada.sort(Comparator.comparing(DTDiaConsulta::getNombre, String.CASE_INSENSITIVE_ORDER).reversed());
+		return listaFiltrada;
+	}
+	
+	
 }

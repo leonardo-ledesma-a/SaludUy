@@ -461,9 +461,40 @@ public class Publicador {
 	public DTDiaConsultaDetallado getDTDiaConsultaDetalladoAceptadas(@WebParam (name = "nombreDia") String nombreDia) {
 		return icdc.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 	}
+	
+	@WebMethod
+	public DTConsulta[] filtrarConsultasAceptadasFechaCreciente(@WebParam (name = "query") String query) {
+		return icdc.filtrarConsultasAceptadasFechaCreciente(query).toArray(new DTConsulta[0]);
+	}
 
+	@WebMethod
+	public DTConsulta[]  filtrarConsultasAceptadasAZ(@WebParam (name = "query") String query) {
+		return icdc.filtrarConsultasAceptadasAZ(query).toArray(new DTConsulta[0]);
+	}
+
+
+	@WebMethod
+	public DTConsulta[]  filtrarConsultasAceptadasZA(@WebParam (name = "query") String query) {
+		return icdc.filtrarConsultasAceptadasZA(query).toArray(new DTConsulta[0]);
+	}
+
+
+	@WebMethod
+	public DTDiaConsulta[]  filtrarDiasConsultaFechaCreciente(@WebParam (name = "query") String query) {
+		return icdc.filtrarDiasConsultaFechaCreciente(query).toArray(new DTDiaConsulta[0]);
+	}
+
+
+	@WebMethod
+	public DTDiaConsulta[]  filtrarDiasConsultaAZ(@WebParam (name = "query") String query) {
+		return icdc.filtrarDiasConsultaAZ(query).toArray(new DTDiaConsulta[0]);
+	}
 	
-	
+	@WebMethod
+	public DTDiaConsulta[]  filtrarDiasConsultaZA(@WebParam (name = "query") String query) {
+		return icdc.filtrarDiasConsultaZA(query).toArray(new DTDiaConsulta[0]);
+	}
+
 	//------------------------------------------------------------------------------------------------------//
 	
 	

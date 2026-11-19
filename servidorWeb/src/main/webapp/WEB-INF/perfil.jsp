@@ -19,6 +19,8 @@ private String escaparHtml(String texto) {
 %>
 <%-- Llamo al servlet Perfil --%>
 <%
+HttpSession sesion = request.getSession();
+String rol = (String)sesion.getAttribute("rol");
 boolean perfilDeSiMismo = Boolean.TRUE.equals(request.getAttribute("perfilDeSiMismo"));
 List<String> especialidades = (List<String>) request.getAttribute("especialidades");
 List<String> especialidadesQueNoTiene = (List<String>) request.getAttribute("especialidadesQueNoTiene");
@@ -354,10 +356,14 @@ String srcFoto = tieneFoto ? ctx + "/imagen?nombre=" + usuario.getFoto() : ctx +
 	<div class="card mt-3">
 
     	<h2 class="card-header text-center">
+        <% if ("medico".equals(rol)){%>
         Mis consultas archivadas
+        <%}else{ %>
+        Mis reservas archivadas
+        <%} %>
     	</h2>
 
-    	<% if (consultasArchivadas != null&& !consultasArchivadas.isEmpty()) { %>
+    	<% if (consultasArchivadas != null && !consultasArchivadas.isEmpty()) { %>
         	<div class="table-responsive">
             	<table class="table table-striped table-hover align-middle mb-0">
                 <thead>
@@ -399,7 +405,11 @@ String srcFoto = tieneFoto ? ctx + "/imagen?nombre=" + usuario.getFoto() : ctx +
         </div>
     <% } else { %>
         <div class="text-secondary text-center p-3">
-            No hay consultas archivadas.
+           <% if ("medico".equals(rol)){%>
+        No hay consultas archivadas
+        <%}else{ %>
+        No hay reservas archivadas
+        <%} %>
         </div>
     <% } %>
 </div>

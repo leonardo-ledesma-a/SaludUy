@@ -3,16 +3,17 @@ package presentacion;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import datatypes.DTClinica;
 
-
+@SuppressWarnings("serial")
 public class DetalleClinica extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	
 	private JLabel lblNombre;
 	private JLabel lblDescripcion;
@@ -20,6 +21,7 @@ public class DetalleClinica extends JInternalFrame {
 	private JLabel lblCostoTicket;
 	private JLabel lblCostoOrden;
 	private JLabel lblSitioWeb;
+	private JLabel lblImagen;
 	
 	private JTextField textFieldNombre;
 	private JTextField textFieldDescripcion;
@@ -36,8 +38,8 @@ public class DetalleClinica extends JInternalFrame {
 		setMaximizable(true);
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
-		setTitle("Detalle de la Clinica");
-		setBounds(560, 100, 500, 380);
+		setTitle("Detalle de la Clínica");
+		setBounds(560, 100, 720, 380);
 		getContentPane().setLayout(null);
 		
         //Nombre:
@@ -52,7 +54,7 @@ public class DetalleClinica extends JInternalFrame {
         getContentPane().add(textFieldNombre);
         
         //Descripcion:
-        lblDescripcion= new JLabel("Descripcion:");
+        lblDescripcion= new JLabel("Descripción:");
         lblDescripcion.setBounds(20, 65, 120, 20);
         getContentPane().add(lblDescripcion);
         
@@ -63,7 +65,7 @@ public class DetalleClinica extends JInternalFrame {
         getContentPane().add(textFieldDescripcion);
         
         //Direccion:
-        lblDireccion= new JLabel("Direccion:");
+        lblDireccion= new JLabel("Dirección:");
         lblDireccion.setBounds(20, 105, 120, 20);
         getContentPane().add(lblDireccion);
         
@@ -106,6 +108,13 @@ public class DetalleClinica extends JInternalFrame {
         textFieldSitioWeb.setFocusable(false);
         getContentPane().add(textFieldSitioWeb);
         
+        //Imagen:
+        lblImagen = new JLabel();
+        lblImagen.setBounds(500, 25, 180, 190);
+        lblImagen.setHorizontalAlignment(SwingConstants.CENTER);
+        lblImagen.setBorder(BorderFactory.createTitledBorder("Clínica"));
+        getContentPane().add(lblImagen);
+        
         //Cerrar:
         btnCerrar= new JButton("Cerrar");
         btnCerrar.setBounds(295, 300, 100, 23);
@@ -123,7 +132,9 @@ public class DetalleClinica extends JInternalFrame {
 		textFieldDireccion.setText(detalle.getDireccion());
 		textFieldCostoOrden.setText("$" + detalle.getCostoConsulta());
 		textFieldCostoTicket.setText("$" + detalle.getCostoTicket());
-		textFieldSitioWeb.setText(detalle.getSitioWeb());	
+		textFieldSitioWeb.setText(detalle.getSitioWeb());
+		lblImagen.setIcon(Imagenes.cargar(detalle.getFoto(), "defaultClinica.jpg", 150, 150));
+		lblImagen.repaint();
 	}
 		
 }

@@ -19,15 +19,15 @@ import datatypes.DTUsuario;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
 
+@SuppressWarnings("serial")
 public class ReservaConsulta extends JInternalFrame {
 
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
     private IControladorDiaConsulta ICDC;
     private JLabel lblSeleccioneDia;
     private JLabel lblSeleccionePaciente;
-    private JButton btnCerrar;
-    private JButton btnAltaReserva;
+    private JButton btnCancelar;
+    private JButton btnAceptar;
     private JComboBox<DTDiaConsulta> comboBoxDiaConsulta;
     private JComboBox<DTConsulta> comboBoxConsulta;
     private JComboBox<DTUsuario> comboBoxPaciente;
@@ -49,32 +49,31 @@ public class ReservaConsulta extends JInternalFrame {
         lblSeleccionePaciente.setBounds(10, 106, 158, 14);
         getContentPane().add(lblSeleccionePaciente);
         
-        btnCerrar = new JButton("Cerrar");
-        btnCerrar.setBounds(455, 152, 89, 23);
-        btnCerrar.addActionListener(new ActionListener() {
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.setBounds(455, 152, 89, 23);
+        btnCancelar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
             	//comboBoxConsulta.clear();
                 setVisible(false);
             }
         });
-        getContentPane().add(btnCerrar);
+        getContentPane().add(btnCancelar);
 
-        btnAltaReserva = new JButton("Alta reserva");
-        btnAltaReserva.setBounds(306, 152, 140, 23);
-        btnAltaReserva.setEnabled(false);
+        btnAceptar= new JButton("Aceptar");
+        btnAceptar.setBounds(306, 152, 140, 23);
+        btnAceptar.setEnabled(false);
         
 
     	
-        btnAltaReserva.addActionListener(new ActionListener() {
+        btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 DTUsuario dt = getPacienteSeleccionado();
                 DTConsulta dtc = getConsultaSeleccionada();
                 try {
-                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getCosto());
+                    boolean altaExitosa = ICU.altaReserva(dt.getNickname(), dtc.getNombre(), dtc.getFecha(), dtc.getCosto(), 0);
                     if (altaExitosa) {
                         JOptionPane.showMessageDialog(ReservaConsulta.this, "Alta dada con éxito", "Alta reserva", JOptionPane.INFORMATION_MESSAGE);
-                        comboBoxConsulta.removeItem(dtc);
-                        //setVisible(false);
+                        setVisible(false);
                     }
                 } catch (PacienteYaTieneReservaException ex) {
                     JOptionPane.showMessageDialog(ReservaConsulta.this, ex.getMessage(), "ERROR", JOptionPane.ERROR_MESSAGE);
@@ -89,10 +88,10 @@ public class ReservaConsulta extends JInternalFrame {
             public void actionPerformed(ActionEvent e) {
                 boolean consultaSeleccionada = comboBoxConsulta.getSelectedItem() != null;
                 boolean pacienteSeleccionado = comboBoxPaciente.getSelectedItem() != null;
-                btnAltaReserva.setEnabled(consultaSeleccionada && pacienteSeleccionado);
+                btnAceptar.setEnabled(consultaSeleccionada && pacienteSeleccionado);
             }
         };
-        getContentPane().add(btnAltaReserva);
+        getContentPane().add(btnAceptar);
         
         comboBoxDiaConsulta = new JComboBox<DTDiaConsulta>();
         comboBoxDiaConsulta.addActionListener(new ActionListener() {
@@ -148,11 +147,15 @@ public class ReservaConsulta extends JInternalFrame {
     }
 
     public void agregarPacientes() {
-    	List<DTUsuario> pacientes = ICU.listarPacientes();
+    	List<DTPaciente> pacientes = ICU.listarPacientes();
     	DefaultComboBoxModel<DTUsuario> listapacientes = new DefaultComboBoxModel<DTUsuario>();
     	listapacientes.addAll(pacientes);
     	comboBoxPaciente.setModel(listapacientes);
-	
+    	
+    	comboBoxConsulta.setModel(new DefaultComboBoxModel<DTConsulta>());
+    	comboBoxConsulta.setEnabled(false);
+    	btnAceptar.setEnabled(false);
+    	
     }
 
     public DTPaciente getPacienteSeleccionado() {

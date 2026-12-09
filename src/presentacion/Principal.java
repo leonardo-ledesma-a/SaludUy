@@ -50,6 +50,9 @@ public class Principal {
 	private ReservaConsulta resConsInternalFrame;
 	private ConsultarBeneficioAnual consBAInternalFrame;
 	private DetalleBeneficioAnual detBenAnualInternalFrame;
+	private AceptarRechazarConsulta aceptarRechazarConsulta;
+	private ListarConsultasIngresadas listarConsultasIngresadas;
+	private DetalleAceptarRechazarConsulta detalleAceptarRechazarConsulta;
 	
 	//dimensiones
 	private final int jframeX = 0;
@@ -152,7 +155,7 @@ public class Principal {
     	listarResInternalFrame = new ListarReservas(ICU);
     	listarResInternalFrame.setVisible(false);
     	listarResInternalFrame.setVentanaDetalleReserva(detalleResInternalFrame);
-    	//consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
+    	consResConsInternalFrame.setVentanaListarReservas(listarResInternalFrame);
     	
     	detBenAnualInternalFrame = new DetalleBeneficioAnual();
     	detBenAnualInternalFrame.setVisible(false); 
@@ -164,6 +167,15 @@ public class Principal {
     	listarPacInternalFrame = new ListarPacientes(ICU);
     	listarPacInternalFrame.setVisible(false);
     	listarPacInternalFrame.setConsultarBeneficioAnual(consBAInternalFrame);
+    	
+
+    	aceptarRechazarConsulta = new AceptarRechazarConsulta(ICDC);
+    	listarConsultasIngresadas = new ListarConsultasIngresadas(ICDC);
+    	detalleAceptarRechazarConsulta = new DetalleAceptarRechazarConsulta(ICDC);
+    	
+    	aceptarRechazarConsulta.setVentanaListarConsultasIngresadas(listarConsultasIngresadas);
+    	listarConsultasIngresadas.setVentanaDetalleCons(detalleAceptarRechazarConsulta);
+    	detalleAceptarRechazarConsulta.setVentanaReserva(detalleResInternalFrame);
     	
         Initialize();
         
@@ -202,6 +214,9 @@ public class Principal {
     	frmSaludUy.getContentPane().add(listarConsInternalFrame);
     	frmSaludUy.getContentPane().add(detBenAnualInternalFrame);
     	frmSaludUy.getContentPane().add(listarResInternalFrame);
+    	frmSaludUy.getContentPane().add(aceptarRechazarConsulta);
+    	frmSaludUy.getContentPane().add(listarConsultasIngresadas);
+    	frmSaludUy.getContentPane().add(detalleAceptarRechazarConsulta);
 
     	//Agregamos internal frame de "Reserva consulta"
     	resConsInternalFrame = new ReservaConsulta(ICU, ICDC);
@@ -243,7 +258,7 @@ public class Principal {
         });
         
         //Ventana ConsultarDiaDeConsulta
-        JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Dia de Consulta");
+        JMenuItem menuConsultarDiaConsulta = new JMenuItem("Consultar Día de Consulta");
         menuConsultas.add(menuConsultarDiaConsulta);
         menuConsultarDiaConsulta.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
@@ -253,7 +268,7 @@ public class Principal {
         });
         
         //consultar clinica
-        JMenuItem menuClinica = new JMenuItem("Consultar Clinica");
+        JMenuItem menuClinica = new JMenuItem("Consultar Clínica");
         menuConsultas.add(menuClinica);
         menuClinica.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -272,6 +287,14 @@ public class Principal {
         		consConsInternalFrame.setVisible(true);
         	}
 
+        });
+        JMenuItem menuAceptarRechazarConsulta = new JMenuItem("Aceptar/Rechazar Consulta");
+        menuConsultas.add(menuAceptarRechazarConsulta);
+        menuAceptarRechazarConsulta.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		aceptarRechazarConsulta.cargarDiasConsulta();
+        		aceptarRechazarConsulta.setVisible(true);
+        	}
         });
         
         
@@ -312,7 +335,7 @@ public class Principal {
 
 
         //Ventana AltaClinica
-        JMenuItem menuAltaClinica= new JMenuItem("Alta Clinica");
+        JMenuItem menuAltaClinica= new JMenuItem("Alta Clínica");
         menuAltas.add(menuAltaClinica);
         menuAltaClinica.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
@@ -402,7 +425,6 @@ public class Principal {
     		}
     	});
     	menuConsultas.add(consBeneAnualMenuItem);
-        menuConsultas.add(mntmNewMenuItem);
     }	
 
 

@@ -5,6 +5,8 @@ import datatypes.DTReserva;
 import logica.IControladorUsuario;
 
 import java.awt.Component;
+import java.awt.Image;
+
 import javax.swing.JTextArea;
 import java.awt.Color;
 import javax.swing.JInternalFrame;
@@ -15,6 +17,7 @@ import javax.swing.JList;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 import javax.swing.JScrollPane;
 import javax.swing.JPanel;
 import javax.swing.JButton;
@@ -24,6 +27,7 @@ import javax.swing.JOptionPane;
 import java.time.LocalDate;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.File;
 import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 
@@ -57,6 +61,7 @@ public class ConsultarPaciente extends JInternalFrame {
     private JButton btnEditar;
     private JButton btnCancelar;
     private Boolean modoEdicion;
+    private JLabel lblImagenFuente;
     
     
     public ConsultarPaciente(IControladorUsuario ICU){
@@ -145,6 +150,15 @@ public class ConsultarPaciente extends JInternalFrame {
         textFieldFechaNacimiento.setBounds(125, 221, 271, 30);
         panelContenido.add(textFieldFechaNacimiento);
         
+        //IMAGEN
+        
+        JLabel lblImagen = new JLabel("Imagen:");
+        lblImagen.setBounds(10, 664, 65, 14);
+        panelContenido.add(lblImagen);
+        lblImagenFuente = new JLabel();
+        lblImagenFuente.setBounds(110, 650, 100, 100);
+        lblImagenFuente.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+        panelContenido.add(lblImagenFuente);
         
         //FECHA INGRESO
         lblFechaIngreso = new JLabel("Fecha Ingreso:");
@@ -155,6 +169,8 @@ public class ConsultarPaciente extends JInternalFrame {
         textFieldFechaIngreso.setEditable(false);
         textFieldFechaIngreso.setBounds(125, 263, 271, 30);
         panelContenido.add(textFieldFechaIngreso);
+        
+
         
         
         //CI
@@ -273,7 +289,7 @@ public class ConsultarPaciente extends JInternalFrame {
             DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate nuevaFechaNacimiento = LocalDate.parse(textFieldFechaNacimiento.getText(), formato);
             LocalDate nuevaFechaIngreso = LocalDate.parse(textFieldFechaIngreso.getText(), formato);
-            
+            String foto = pacienteActual.getFoto();
             controladorU.editarPaciente(
                 pacienteActual.getNickname(),
                 textFieldNombre.getText(),
@@ -281,7 +297,7 @@ public class ConsultarPaciente extends JInternalFrame {
                 nuevaFechaNacimiento,
                 nuevaFechaIngreso,
                 textFieldCI.getText(),
-                textAreaAntecedentes.getText()
+                textAreaAntecedentes.getText(), foto
             );
             
             modoEdicion = false;
@@ -304,6 +320,34 @@ public class ConsultarPaciente extends JInternalFrame {
         }
     }
     
+    private void cargarImagen(String ruta) {
+        lblImagenFuente.setIcon(null);
+        lblImagenFuente.setText("");
+        lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
+
+        if (ruta == null || ruta.trim().isEmpty()) {
+            lblImagenFuente.setText("Sin imagen");
+            return;
+        }
+
+        File archivo = new File("src/img", ruta);
+        if (!archivo.exists()) {
+            archivo = new File(ruta);
+        }
+
+        if (!archivo.exists()) {
+            lblImagenFuente.setText("Sin imagen");
+            return;
+        }
+
+        ImageIcon original = new ImageIcon(archivo.getPath());
+        Image escalada = original.getImage().getScaledInstance(
+                lblImagenFuente.getWidth() - 2,
+                lblImagenFuente.getHeight() - 2,
+                Image.SCALE_SMOOTH);
+        lblImagenFuente.setIcon(new ImageIcon(escalada));
+    }
+    
     public void llenarCampos(DTPaciente dtp) {
     	this.pacienteActual = dtp;
     	textFieldNombre.setText(dtp.getNombre());
@@ -316,6 +360,7 @@ public class ConsultarPaciente extends JInternalFrame {
     	textFieldCI.setText(dtp.getCi());
     	textAreaAntecedentes.setText(dtp.getAntecedentes());    	
     	modeloLReservas.clear();
+    	cargarImagen(dtp.getFoto());
     	if(dtp.getReservas() != null) {
     		modeloLReservas.addAll(dtp.getReservas());
     	}

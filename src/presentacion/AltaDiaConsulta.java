@@ -13,6 +13,15 @@ import javax.swing.JComboBox;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 
 import datatypes.DiaSemana;
 
@@ -25,8 +34,8 @@ import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
 
 import excepciones.DiaConsultaRepetidoException;
 
+@SuppressWarnings("serial")
 public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ventana q se puede abrir dentro de la ventana principal
-	private static final long serialVersionUID = 1L; // identificador de version de la clase
 	private IControladorDiaConsulta ICDC;
 	private IControladorClinica ICC;
 	private IControladorEspecialidad ICE;
@@ -37,17 +46,24 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
     private JLabel lblHoraInicio;
     private JLabel lblEspecialidad;
     private JLabel lblClinica;
+    private JLabel lblImagen;
 
     private JTextField textFieldNombre;
     private JTextField textFieldDescripcion;
     private JTextField textFieldHoraInicio;
+    private JTextField textFieldImagen;
     
     private JComboBox<DiaSemana> comboDia;
     private JComboBox<String> comboClinica;
     private JComboBox<String> comboEspecialidad;
 	
-    private JButton btnConfirmar;
-    private JButton btnCerrar;
+    private JButton btnAceptar;
+    private JButton btnCancelar;
+    private JButton btnSeleccionarImagen;
+    
+    private File archivoImagen;
+    private static final String CARPETA_FOTOS = "src/img";
+    private static final String IMAGEN_DEFAULT = "defaultDiaConsulta.jpg";
     
     //actualizo clinicas q hayan sido dadas de alta durante la ejecucion del programa
     public void cargarClinicas() {
@@ -66,16 +82,38 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
     	comboEspecialidad.setSelectedIndex(-1);
     }
     
+    private void seleccionarImagen() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("Imágenes (jpg, jpeg, png)", "jpg", "jpeg", "png"));
+        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            archivoImagen = chooser.getSelectedFile();
+            textFieldImagen.setText(archivoImagen.getName());
+        }
+    }
+    
+    private String copiarImagen(String nombreDia) throws IOException {
+        String nombreOriginal = archivoImagen.getName();
+        int punto = nombreOriginal.lastIndexOf('.');
+        String extension = (punto >= 0) ? nombreOriginal.substring(punto) : "";
+
+        Path carpeta = Paths.get(CARPETA_FOTOS);
+        Files.createDirectories(carpeta);
+
+        String nombreFinal = nombreDia.replaceAll("[^a-zA-Z0-9]", "_") + extension;
+        Files.copy(archivoImagen.toPath(), carpeta.resolve(nombreFinal), StandardCopyOption.REPLACE_EXISTING);
+        return nombreFinal;
+    }
+    
 	public AltaDiaConsulta(IControladorDiaConsulta icdc, IControladorClinica icc, IControladorEspecialidad ice) {
 		this.ICDC=icdc;
 		this.ICC=icc;
 		this.ICE=ice;
 		
-        setTitle("Alta de Dia Consulta");
+        setTitle("Alta de Día Consulta");
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
-        setBounds(10, 40, 430, 340);
+        setBounds(10, 40, 430, 390);
         getContentPane().setLayout(null);
         
         //Nombre:
@@ -88,7 +126,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         getContentPane().add(textFieldNombre);
         
         //Descripcion:
-        lblDescripcion= new JLabel("Descripcion:");
+        lblDescripcion= new JLabel("Descripción:");
         lblDescripcion.setBounds(20, 65, 120, 20);
         getContentPane().add(lblDescripcion);
         
@@ -97,7 +135,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         getContentPane().add(textFieldDescripcion);
         
         //Dia:
-        lblDia= new JLabel("Dia:");
+        lblDia= new JLabel("Día:");
         lblDia.setBounds(20, 105, 120, 20);
         getContentPane().add(lblDia);
         
@@ -107,7 +145,7 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         getContentPane().add(comboDia);
        
         //Hora Inicio:
-        lblHoraInicio= new JLabel ("Hora inicio:");
+        lblHoraInicio= new JLabel ("Hora de inicio:");
         lblHoraInicio.setBounds(20, 145, 120, 20);
         getContentPane().add(lblHoraInicio);
         
@@ -126,21 +164,40 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         
         
         //Clinica:
-        lblClinica = new JLabel("Clinica:");
+        lblClinica = new JLabel("Clínica:");
         lblClinica.setBounds(20,225,120,20);
         getContentPane().add(lblClinica);
         
         comboClinica= new JComboBox<String>();
         comboClinica.setBounds(150,225,240,23);
         getContentPane().add(comboClinica);
+        
+        //Imagen:
+        lblImagen = new JLabel("* Imagen:");
+        lblImagen.setBounds(20, 265, 120, 20);
+        getContentPane().add(lblImagen);
+
+        textFieldImagen = new JTextField();
+        textFieldImagen.setEditable(false);
+        textFieldImagen.setBounds(150, 265, 130, 23);
+        getContentPane().add(textFieldImagen);
+
+        btnSeleccionarImagen = new JButton("Seleccionar...");
+        btnSeleccionarImagen.setBounds(285, 265, 105, 23);
+        btnSeleccionarImagen.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                seleccionarImagen();
+            }
+        });
+        getContentPane().add(btnSeleccionarImagen);
 
         
         
-        //CONFIRMAR:
-        btnConfirmar= new JButton("Confirmar");
-        btnConfirmar.setBounds(150, 260, 100, 23);
+        //Aceptar:
+        btnAceptar = new JButton("Aceptar");
+        btnAceptar.setBounds(150, 305, 100, 23);
         
-        btnConfirmar.addActionListener(new ActionListener(){
+        btnAceptar.addActionListener(new ActionListener(){
         	  public void actionPerformed(ActionEvent e) {
         		  //obtengo los datos:
         		  String nombre= textFieldNombre.getText();
@@ -164,8 +221,18 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	        			"Error",JOptionPane.ERROR_MESSAGE);
         	            return;
         	        }
+        	        
+        	        String nombreArchivo = IMAGEN_DEFAULT;
+        	        if (archivoImagen != null) {
+        	            try {
+        	                nombreArchivo = copiarImagen(nombre);
+        	            } catch (IOException ex) {
+        	                JOptionPane.showMessageDialog(AltaDiaConsulta.this, "Error al copiar la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
+        	                return;
+        	            }
+        	        }
         	        try {
-        	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad);
+        	        	ICDC.altaDiaConsulta(nombre, descripcion, dia, hora, clinica, especialidad, nombreArchivo);
         	        	JOptionPane.showMessageDialog(AltaDiaConsulta.this, "El Día Consulta fue registrado con éxito",
         	        			"Alta Dia Consulta",JOptionPane.INFORMATION_MESSAGE);
         	        	limpiarCampos();
@@ -180,21 +247,21 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	  }
         	
         });
-        getContentPane().add(btnConfirmar);
+        getContentPane().add(btnAceptar);
         
         
-        //CERRAR
-        btnCerrar= new JButton("Cerrar");
-        btnCerrar.setBounds(285, 260, 100, 23);
+        //Cancelar:
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.setBounds(285, 305, 100, 23);
         
-        btnCerrar.addActionListener(new ActionListener(){
+        btnCancelar.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		limpiarCampos();
         		setVisible(false);
         		
         	}
         });
-        getContentPane().add(btnCerrar);
+        getContentPane().add(btnCancelar);
 	}
 	
 	//Limpiar los campos de texto
@@ -205,6 +272,8 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
 		comboDia.setSelectedIndex(-1);
 		comboEspecialidad.setSelectedIndex(-1);
 		comboClinica.setSelectedIndex(-1);
+		archivoImagen = null;
+		textFieldImagen.setText("");
 	}
 	
 

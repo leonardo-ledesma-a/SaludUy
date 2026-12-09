@@ -5,39 +5,47 @@ import excepciones.UsuarioRepetidoException;
 import java.time.LocalDate;
 import datatypes.Mes;
 import datatypes.DTBeneficioAnual;
+import datatypes.DTMedico;
+import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
 import datatypes.DTBeneficioAnual;
 import java.util.List;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.ContrasenaConfirmarException;
 import excepciones.EspecialidadEnUsoException;
 
+@SuppressWarnings("unused")
 public interface IControladorUsuario {
 	
 	void altaPaciente(String nickname,String nombre,String apellido,String correo,
-					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) throws UsuarioRepetidoException;
+					 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes,
+					 String contrasena,String foto) throws UsuarioRepetidoException;
+	
 	
 	void altaMedico(String nickname,String nombre,String apellido,String correo,
-				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades) throws UsuarioRepetidoException;
+				   String registro,Mes licencia,float costoAdicional,String web,List<String> especialidades,
+				   String contrasena,String foto) throws UsuarioRepetidoException;
 	
-	List<DTUsuario> listarPacientes(); 
+	List<DTPaciente> listarPacientes(); 
 	
-	List<DTUsuario> listarMedicos();
+	List<DTMedico> listarMedicos();
 	
-	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
+	boolean altaReserva(String nicknamePaciente,String nombreConsulta,LocalDate fecha,float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException;
 	
 	List<DTReserva> listarReservas(String nickname);
 	
-	List<String> listarUsuarios();
+	List<DTUsuario> listarUsuarios();
 	
 	DTUsuario seleccionarUsuario(String nickname);
 	
 	void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento, 
-            LocalDate fechaIngreso, String ci, String antecedentes);	
+            LocalDate fechaIngreso, String ci, String antecedentes, String imagen);	
 	
 	void editarMedico(String nickname,String nombre,String apellido,String registro,
-				      Mes licencia,float costoAdicional,String web,List<String> especialidades) throws EspecialidadEnUsoException;
+				      Mes licencia,float costoAdicional,String web,List<String> especialidades, String imagen) throws EspecialidadEnUsoException;
 	
 	void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException;
 	
@@ -47,5 +55,11 @@ public interface IControladorUsuario {
 	public DTBeneficioAnual getDTBeneficioAnualPacienteAnio(String nickPaciente, int anio);
 
 	List<DTBeneficioAnual> listarBeneficioAnuales(String nickname);
+	
+	List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname);
+	
+	String verificarCredenciales(String nickname, String contrasena) throws UsuarioContrasenaInvalidaException;
+	
+	void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException;
 
 }

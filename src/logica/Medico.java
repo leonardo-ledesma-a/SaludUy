@@ -19,8 +19,8 @@ public class Medico extends Usuario {
 	
 	//constructor
 	
-	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades){
-		super(nickname, nombre, apellido, correo);
+	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades,String contrasena, String foto){
+		super(nickname, nombre, apellido, correo, contrasena, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
 		this.costoAdicional = costoAdicional;
@@ -29,18 +29,7 @@ public class Medico extends Usuario {
 		this.consultas= new ArrayList<>(); //inicializar lista vacia
 	}
 	
-	//contructor sin sitioweb
-	
-/*	Medico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional,List<Especialidad> especialidades){ //faltaba especialidades
-		super(nickname, nombre, apellido, correo);
-		this.nroRegistro = nroRegistro;
-		this.licencia = licencia;
-		this.costoAdicional = costoAdicional;
-		this.sitioWeb = "";
-		this.especialidades=especialidades;
-		this.consultas= new ArrayList<>();
-	}*/
-	
+
 	//getters
 	
 	/*public String getNroRegistro() {return this.nroRegistro;}*/
@@ -59,6 +48,8 @@ public class Medico extends Usuario {
 		return listaEs;
 	}
 	
+
+	
 	//setters
 	
 	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
@@ -70,11 +61,10 @@ public class Medico extends Usuario {
 	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;} 
 	
 	
-	
 	@Override
 	public DTUsuario obtenerDTUsuario() {
 		DTUsuario dtu = new DTMedico(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.nroRegistro, this.licencia, this.costoAdicional, this.sitioWeb, 
-									this.obtenerConsultas(),this.getEspecialidades());
+									this.obtenerConsultas(), this.getEspecialidades(), this.getFoto());
 		return dtu;
 		}
 	

@@ -75,7 +75,7 @@ public class ListarConsultas extends JInternalFrame {
 		JScrollPane scrollPane = new JScrollPane(listaConsultas);
 		getContentPane().add(scrollPane, BorderLayout.CENTER);
 
-		lblConsulta = new JLabel("Consultas del Dia de Consulta");
+		lblConsulta = new JLabel("Consultas del Día de Consulta");
 		lblConsulta.setHorizontalAlignment(SwingConstants.CENTER);
 		getContentPane().add(lblConsulta, BorderLayout.NORTH);
 

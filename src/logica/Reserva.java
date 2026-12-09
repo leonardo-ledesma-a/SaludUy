@@ -81,9 +81,9 @@ public class Reserva {
 		return DT;
 	};
 
-	 public String getNickPaciente() {
-		return (paciente.getNickname());
-	} 
+	// public String getNickPaciente() {
+		//return (paciente.getNickname());
+	//} 
 	
 	public String getNombreConsulta() {
 		return (consulta.getNombre());

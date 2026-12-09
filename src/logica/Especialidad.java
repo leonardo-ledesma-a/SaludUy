@@ -43,14 +43,14 @@ public class Especialidad {
 		this.medicos = medicos;
 	}
 
-	public Map<String, DiaConsulta> getDiasConsulta() {
-		return diasConsulta;
-	}
-
 	public void setDiasConsulta(Map<String, DiaConsulta> diasConsulta) {
 		this.diasConsulta = diasConsulta;
 	} 
 */
+	public Map<String, DiaConsulta> getDiasConsulta() {
+		return diasConsulta;
+	}
+	
 	public void add(DiaConsulta dc) {
 		diasConsulta.put(dc.getNombre(), dc);
 	}

@@ -13,9 +13,10 @@ import excepciones.BeneficioAnualRepetidoException;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 
+@SuppressWarnings("serial")
 public class AltaBeneficioAnual extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 	private IControladorUsuario ICU;
 
 	private JLabel lblPaciente;
@@ -28,8 +29,8 @@ public class AltaBeneficioAnual extends JInternalFrame {
 	private JTextField textFieldOrdenes;
 	private JTextField textFieldTickets;
 
-	private JButton btnConfirmar;
-	private JButton btnCerrar;
+	private JButton btnAceptar;
+	private JButton btnCancelar;
 
 
 	public AltaBeneficioAnual(IControladorUsuario icu) {
@@ -62,7 +63,7 @@ public class AltaBeneficioAnual extends JInternalFrame {
 		getContentPane().add(textFieldAnio);
 
 		//CANTIDADORDENES
-		lblOrdenes = new JLabel("Ordenes de consulta:");
+		lblOrdenes = new JLabel("Órdenes de consulta:");
 		lblOrdenes.setBounds(20, 105, 150, 20);
 		getContentPane().add(lblOrdenes);
 
@@ -79,24 +80,24 @@ public class AltaBeneficioAnual extends JInternalFrame {
 		textFieldTickets.setBounds(180, 145, 240, 23);
 		getContentPane().add(textFieldTickets);
 
-		//CONFIRMAR
-		btnConfirmar = new JButton("Confirmar");
-		btnConfirmar.setBounds(180, 190, 110, 23);
-		getContentPane().add(btnConfirmar);
+		//ACEPTAR
+		btnAceptar = new JButton("Aceptar");
+		btnAceptar.setBounds(180, 190, 110, 23);
+		getContentPane().add(btnAceptar);
 
-		//CERRAR
-		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(310, 190, 110, 23);
-		btnCerrar.addActionListener(new ActionListener() {
+		//CANCELAR
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(310, 190, 110, 23);
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				limpiarCampos();
 				setVisible(false);
 			}
 		});
-		getContentPane().add(btnCerrar);
+		getContentPane().add(btnCancelar);
 
 
-		btnConfirmar.addActionListener(new ActionListener() {
+		btnAceptar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				DTUsuario paciente = (DTUsuario) comboPacientes.getSelectedItem();
 				String textoAnio = textFieldAnio.getText();
@@ -122,6 +123,11 @@ public class AltaBeneficioAnual extends JInternalFrame {
 							"Error", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
+				if (anio < LocalDate.now().getYear()) {
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año debe ser mayor o igual al año actual", "Error", JOptionPane.ERROR_MESSAGE);
+					return;
+				}
+				
 
 				if (ordenes < 0 || tickets < 0) {
 					JOptionPane.showMessageDialog(AltaBeneficioAnual.this,

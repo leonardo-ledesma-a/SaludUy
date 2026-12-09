@@ -20,8 +20,8 @@ public class Paciente extends Usuario{
 	private Map <Integer, BeneficioAnual> beneficiosPorAnio;
 	private List<Reserva> reservas;
 	
-	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes) {
-		super(nickname, nombre, apellido, correo);
+	public Paciente(String nickname, String nombre, String apellido, String correo, LocalDate fechaNacimiento, LocalDate fechaIngreso, String ci, String antecedentes, String contrasena, String foto) {
+		super(nickname, nombre, apellido, correo, contrasena, foto);
 		this.fechaNacimiento = fechaNacimiento;
 		this.fechaIngreso = fechaIngreso;
 		this.ci = ci;
@@ -39,7 +39,7 @@ public class Paciente extends Usuario{
 
 	public String getAntecedentes() { return antecedentes; } */
 	
-	public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
+	//public Map<Integer, BeneficioAnual> getBeneficiosPorAnio() { return beneficiosPorAnio; }
 	
 	public DTBeneficioAnual getDTBeneficioAnual(int anio) {
 		BeneficioAnual ba = beneficiosPorAnio.get(anio);
@@ -49,7 +49,7 @@ public class Paciente extends Usuario{
 	
 	@Override 
 	public DTUsuario obtenerDTUsuario() {
-		DTUsuario dtu = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes, this.obtenerReservas());
+		DTUsuario dtu = new DTPaciente(this.getNickname(), this.getNombre(), this.getApellido(), this.getCorreo(), this.fechaNacimiento, this.fechaIngreso, this.ci, this.antecedentes, this.obtenerReservas(), this.getFoto());
 		return dtu;
 	}
 	
@@ -63,16 +63,18 @@ public class Paciente extends Usuario{
 	}
 	
 	
-	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio) throws PacienteYaTieneReservaException{
+	public Reserva crearReserva(String nombreConsulta, LocalDate fecha, int nroPaciente, float costo, int anioBeneficio) throws PacienteYaTieneReservaException{
 		Reserva re;
 		for (Reserva r: reservas)
 		{
-
-		if (r.getNombreConsulta().equals(nombreConsulta)) {
-			throw new PacienteYaTieneReservaException();
+			if (r.getNombreConsulta().equals(nombreConsulta)) {
+				throw new PacienteYaTieneReservaException();
+			}
 		}
-	
-	}
+		boolean usaBeneficio = (anioBeneficio != 0);
+		if (usaBeneficio) {
+			beneficiosPorAnio.get(anioBeneficio).usarReserva();
+		}
 		re = new Reserva(fecha, nroPaciente, costo, usaBeneficio, this);
 		reservas.add(re);
 		return re;
@@ -100,6 +102,17 @@ public class Paciente extends Usuario{
 		for (BeneficioAnual b : beneficiosPorAnio.values()) {
 			DTBeneficioAnual dtba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
 			resultado.add(dtba);
+		}
+		return resultado;
+	}
+	
+	public List<DTBeneficioAnual> listarBeneficiosAnualConOrdenesDisponibles() {
+		List<DTBeneficioAnual> resultado = new ArrayList<>();
+		for (BeneficioAnual b : beneficiosPorAnio.values()) {
+			if (b.getCantidadOrdenes() > 0) {
+			DTBeneficioAnual dtba = new DTBeneficioAnual(b.getAnio(), b.getCantidadOrdenes(), b.getCantidadTickets(), this.getNickname());
+			resultado.add(dtba);
+			}
 		}
 		return resultado;
 	}
@@ -143,9 +156,9 @@ public class Paciente extends Usuario{
 		this.ci = ci;
 	}
 	
-	public void setBeneficiosPorAnio(Map<Integer,BeneficioAnual> beneficios) {
-		this.beneficiosPorAnio = beneficios;
-	}
+	//public void setBeneficiosPorAnio(Map<Integer,BeneficioAnual> beneficios) {
+		//this.beneficiosPorAnio = beneficios;
+	//}
 	
 	
 }

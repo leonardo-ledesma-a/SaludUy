@@ -4,6 +4,9 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
+
+import datatypes.DTMedico;
+import datatypes.DTPaciente;
 import datatypes.DTUsuario;
 
 
@@ -54,9 +57,9 @@ public void agregarMedico(Medico m) {
     users.put(m.getNickname(), m);
 }
 
-public List<DTUsuario> listarPacientes() {
+public List<DTPaciente> listarPacientes() {
 
-    List<DTUsuario> pacientes = new ArrayList<>();
+    List<DTPaciente> pacientes = new ArrayList<>();
 
     for (Usuario u : users.values()) {
 
@@ -64,7 +67,7 @@ public List<DTUsuario> listarPacientes() {
 
             Paciente p = (Paciente) u;
 
-            DTUsuario dtp = p.obtenerDTUsuario();
+            DTPaciente dtp = (DTPaciente) p.obtenerDTUsuario();
 
             pacientes.add(dtp);
         }
@@ -73,9 +76,9 @@ public List<DTUsuario> listarPacientes() {
     return pacientes;
 }
 
-public List<DTUsuario> listarMedicos(){
+public List<DTMedico> listarMedicos(){
 
-    List<DTUsuario> medicos = new ArrayList<>();
+    List<DTMedico> medicos = new ArrayList<>();
 
     for (Usuario u : users.values()) {
 
@@ -83,7 +86,7 @@ public List<DTUsuario> listarMedicos(){
 
             Medico m = (Medico) u;
 
-            DTUsuario dtp = m.obtenerDTUsuario();
+            DTMedico dtp = (DTMedico) m.obtenerDTUsuario();
 
             medicos.add(dtp);
         }
@@ -92,10 +95,10 @@ public List<DTUsuario> listarMedicos(){
     return medicos;
 }
 
-public List<String> listarUsuarios(){
-	List<String> usuarios = new ArrayList<>();
+public List<DTUsuario> listarUsuarios(){
+	List<DTUsuario> usuarios = new ArrayList<>();
 	for (Usuario u : users.values()) {
-		usuarios.add(u.getNickname());
+		usuarios.add(u.obtenerDTUsuario());
 	}
 	return usuarios;
 }
@@ -107,19 +110,14 @@ public Usuario obtenerUsuario(String nickname) {
 
 public Usuario obtenerPaciente(String nickname) {
 	Usuario p = users.get(nickname);
-	if (p instanceof Paciente) {
-		return p;
-	}
-	return null;
+	return p;
+	
 }
 
 
 public Usuario obtenerMedico(String nickname) {
 	Usuario m = users.get(nickname);
-	if (m instanceof Medico) {
-		return m;
-	}
-	return null;
+	return m;
 }
 
 public void limpiarInstancia() {

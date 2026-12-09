@@ -17,15 +17,15 @@ import javax.swing.JScrollPane;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-
+@SuppressWarnings("serial")
 public class DetalleConsulta extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 
 	private JTextField textFieldNombre;
 	private JTextField textFieldMedico;
@@ -33,13 +33,16 @@ public class DetalleConsulta extends JInternalFrame {
 	private JTextField textFieldNumSala;
 	private JTextField textFieldNroDisp;
 	private JTextField textFieldCosto;
+	private JTextField textFieldEstado;
 	private JLabel lblNombre;
 	private JLabel lblMedico;
 	private JLabel lblFecha;
 	private JLabel lblNumSala;
 	private JLabel lblNroDisp;
 	private JLabel lblCosto;
+	private JLabel lblEstado;
 	private JLabel lblReservas;
+	private JLabel lblImagen;
 	private JButton btnCerrar;
 	private JPanel panelContenido;
 	private JList<DTReserva> listaReservas;
@@ -53,7 +56,7 @@ public class DetalleConsulta extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.HIDE_ON_CLOSE);
 		setClosable(true);
 		setTitle("Detalle de la Consulta");
-		setBounds(560, 100, 450, 450);
+		setBounds(560, 100, 660, 450);
 
 		panelContenido = new JPanel();
 		panelContenido.setLayout(null);
@@ -70,7 +73,7 @@ public class DetalleConsulta extends JInternalFrame {
 		panelContenido.add(textFieldNombre);
 
 		//MEDICO
-		lblMedico = new JLabel("Medico: ");
+		lblMedico = new JLabel("Médico: ");
 		lblMedico.setBounds(20, 65, 140, 20);
 		panelContenido.add(lblMedico);
 
@@ -119,9 +122,19 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldCosto.setBounds(170, 223, 250, 25);
 		panelContenido.add(textFieldCosto);
 		
+		//ESTADO
+		lblEstado = new JLabel("Estado: ");
+		lblEstado.setBounds(20, 265, 140, 20);
+		panelContenido.add(lblEstado);
+		
+		textFieldEstado = new JTextField();
+		textFieldEstado.setEditable(false);
+		textFieldEstado.setBounds(170, 263, 250, 25);
+		panelContenido.add(textFieldEstado);
+		
 		//RESERVAS
         lblReservas = new JLabel("Reservas:");
-        lblReservas.setBounds(20, 265, 140, 20);
+        lblReservas.setBounds(20, 305, 140, 20);
         panelContenido.add(lblReservas);
         
         listaReservas = new JList<DTReserva>();
@@ -140,14 +153,19 @@ public class DetalleConsulta extends JInternalFrame {
                     return lineas;
                 }
             });
-        listaReservas.setBounds(170, 263, 250, 100);
-        panelContenido.add(listaReservas);
         modeloLReservas = new DefaultListModel<>();
         listaReservas.setModel(modeloLReservas);
         
         JScrollPane scrollReservas = new JScrollPane(listaReservas);
-        scrollReservas.setBounds(170, 263, 250, 100);
+        scrollReservas.setBounds(170, 303, 250, 100);
         panelContenido.add(scrollReservas);
+        
+        //IMAGEN
+        lblImagen = new JLabel();
+        lblImagen.setBounds(440, 25, 180, 190);
+        lblImagen.setHorizontalAlignment(SwingConstants.CENTER);
+        lblImagen.setBorder(BorderFactory.createTitledBorder("Consulta"));
+        panelContenido.add(lblImagen);
         
         listaReservas.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -192,9 +210,12 @@ public class DetalleConsulta extends JInternalFrame {
 		textFieldNumSala.setText(String.valueOf(detalle.getNumSala()));
 		textFieldNroDisp.setText(String.valueOf(detalle.getNroDisp()));
 		textFieldCosto.setText("$" + detalle.getCosto());
+		textFieldEstado.setText(String.valueOf(detalle.getEstadoActual()));
 		modeloLReservas.clear();
 		if (detalle.getReservas() != null) {
 			modeloLReservas.addAll(detalle.getReservas());
 		}
+		lblImagen.setIcon(Imagenes.cargar(detalle.getImagen(), "defaultConsulta.jpg", 150, 150));
+		lblImagen.repaint();
 	}
 }

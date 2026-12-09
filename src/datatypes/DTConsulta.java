@@ -11,11 +11,17 @@ public class DTConsulta {
 	private final int nroDisp;
 	private final float costo;
 	private final int nroActual;
-	private List<DTReserva> reservas;
-	private String nombreMedico;
+	private final List<DTReserva> reservas;
+	private final String nombreMedico;
+	private final String apellidoMedico;
+	private final String nicknameMedico;
+	private final EstadoConsulta estadoActual;
+	private final String nombreDia;
+	private final String nombreClinica;
+	private final String imagen;
 	
 
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico) {
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
@@ -24,6 +30,12 @@ public class DTConsulta {
 		this.nroActual = contador;
 		this.reservas = reservas;
 		this.nombreMedico = nombreMedico;
+		this.apellidoMedico = apellidoMedico;
+		this.nicknameMedico = nicknameMedico;
+		this.estadoActual= estadoActual;
+		this.nombreDia = nombreDia;
+		this.nombreClinica = nombreClinica;
+		this.imagen = imagen;
 	}
 	
 	/*public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
@@ -53,11 +65,29 @@ public class DTConsulta {
 	public float getCosto() {
 		return costo;
 	}
+	public EstadoConsulta getEstadoActual() {
+	    return estadoActual;
+	}
 	public List<DTReserva> getReservas() {
 		return reservas;
 	}
 	public String getNombreMedico() {
 		return nombreMedico;
+	}
+	public String getApellidoMedico() {
+		return apellidoMedico;
+	}
+	public String getNicknameMedico() {
+		return nicknameMedico;
+	}
+	public String getNombreDia() {
+		return nombreDia;
+	}
+	public String getImagen() {
+		return this.imagen;
+	}
+	public String getNombreClinica() {
+		return this.nombreClinica;
 	}
 	@Override
 	public String toString() {

@@ -1,5 +1,8 @@
 package logica;
 import java.util.Map;
+
+import datatypes.DTClinica;
+
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +33,14 @@ public List<String> listarNombreClinicas(){
 		conjunto.add(entry.getKey());
 	};
 return conjunto;
+}
+
+public List<DTClinica> listarDTClincas() {
+	List<DTClinica> resultado = new ArrayList<DTClinica>();
+	for (Clinica c : clinicas.values()) {
+		resultado.add(c.getDTClinica());
+	}
+	return resultado;
 }
 
 public boolean exists(String nombreClinica) {

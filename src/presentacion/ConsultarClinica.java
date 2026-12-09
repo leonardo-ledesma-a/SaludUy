@@ -12,14 +12,14 @@ import datatypes.DTClinica;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+@SuppressWarnings("serial")
 public class ConsultarClinica extends JInternalFrame{
-	private static final long serialVersionUID = 1L;
 	private IControladorClinica ICC;
 	
 	private JLabel lblClinica;
 	private JComboBox<String>clinicas;
 	private JButton btnConsultar;
-	private JButton btnCerrar;
+	private JButton btnCancelar;
 	
 	private DetalleClinica ventanaDetalleClinica; 
 	
@@ -34,7 +34,7 @@ public class ConsultarClinica extends JInternalFrame{
 	public ConsultarClinica(IControladorClinica icc) {
 		this.ICC=icc;
 		
-        setTitle("Consultar Clinica");
+        setTitle("Consultar Clínica");
         setIconifiable(true);
         setMaximizable(true);
         setClosable(true);
@@ -42,7 +42,7 @@ public class ConsultarClinica extends JInternalFrame{
         getContentPane().setLayout(null);
 		
 		//Clinincas:
-		lblClinica=new JLabel("Clinica:");
+		lblClinica=new JLabel("Clínica:");
 		lblClinica.setBounds(20, 25, 120, 20);
 		getContentPane().add(lblClinica);
 		
@@ -50,18 +50,18 @@ public class ConsultarClinica extends JInternalFrame{
 		clinicas.setBounds(150, 25, 240, 23);
 		getContentPane().add(clinicas);
 		
-		btnConsultar = new JButton("Consultar");
+		btnConsultar = new JButton("Aceptar");
 		btnConsultar.setBounds(10, 65, 120, 25);
 		
-		//CERRAR
-		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setBounds(280, 65, 110, 25);
-		btnCerrar.addActionListener(new ActionListener() {
+		//Cancelar:
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(280, 65, 110, 25);
+		btnCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				setVisible(false);
 			}
 		});
-		getContentPane().add(btnCerrar);
+		getContentPane().add(btnCancelar);
 		
 		btnConsultar.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {

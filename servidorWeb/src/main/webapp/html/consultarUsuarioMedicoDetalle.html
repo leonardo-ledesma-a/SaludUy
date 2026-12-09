@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Médico</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+
+<header class="p-2 bg-dark text-white sticky-top">
+  <div class="container-fluid">
+    <div class="d-flex flex-wrap align-items-start justify-content-center justify-content-lg-start">
+      <a href="mainMedico.html" class="d-flex align-items-center mb-3 mb-lg-0 text-white text-decoration-none">
+        <img src="../img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
+      </a>
+      <ul class="nav col-12 col-lg-auto mb-2 justify-content-center mb-md-0"></ul>
+    </div>
+  </div>
+</header>
+
+<div class="container py-5">
+
+  <!-- Botón volver: arriba a la izquierda -->
+  <div class="mt-4 mb-2">
+    <button type="button" class="btn btn-secondary" onclick="volver()">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </button>
+  </div>
+
+  <!-- Perfil -->
+  <div class="row" id="carta-1">
+
+    <!-- Columna izquierda -->
+    <div class="col-lg-4 d-flex flex-column">
+
+      <!-- Card del médico -->
+      <div class="card">
+        <div class="card-body">
+
+          <!-- Foto y nombre centrados -->
+          <div class="text-center">
+            <img src="../img/defaultIconMedico.png"
+                 alt="Foto de perfil"
+                 class="rounded-circle img-fluid"
+                 style="width: 200px; height: 200px;">
+
+            <h5 class="fs-3 mt-2">Juan.Blacky</h5>
+            <h6 class="text-muted mt-0 fs-5">Medico</h6>
+          </div>
+
+          <!-- Datos con sangría -->
+          <div class="px-4">
+
+            <p class="mb-2">
+              <span class="fw-bold">Nickname:</span>
+              <span class="text-muted ms-1">Juan.Blacky</span>
+            </p>
+
+            <p class="mb-2">
+              <span class="fw-bold">Nombre:</span>
+              <span class="text-muted ms-1 campoEdit">Juan</span>
+            </p>
+
+            <p class="mb-2">
+              <span class="fw-bold">Apellido:</span>
+              <span class="text-muted ms-1 campoEdit">Black</span>
+            </p>
+
+            <p class="mb-2">
+              <span class="fw-bold">Correo:</span>
+              <span class="text-muted ms-1">blackyJuan@gmail.com</span>
+            </p>
+          </div> <!-- cierra px-4 -->
+
+        </div> <!-- cierra card-body -->
+      </div> <!-- cierra card -->
+
+    </div> <!-- cierra col-lg-4 -->
+
+    <!-- Columna derecha -->
+    <div class="col-lg-8" id="carta-2">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+
+          <h5 class="fw-bold fs-4 mb-3">Información del médico</h5>
+          <hr class="mt-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Nº registro</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0">67</p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Sitio web</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0">https://paginamedico.com</p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Mes licencia</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0">Enero</p></div>
+          </div>
+          <hr class="my-0">
+
+          <div class="row py-3 fs-6">
+            <div class="col-sm-4"><p class="mb-0 fw-bold">Costo adicional</p></div>
+            <div class="col-sm-8"><p class="text-muted mb-0">67</p></div>
+          </div>
+          <hr class="my-0">
+          
+          <div class="row py-3 fs-6">
+          	<div class="col-sm-4"><p class="mb-0 fw-bold">Especialidades</p></div>
+          	<div class="col-sm-8"><p class="text-muted mb-0">Cardiología, Medicina General</p></div>
+          </div>
+
+        </div> <!-- cierra card-body -->
+      </div> <!-- cierra card -->
+    </div> <!-- cierra col-lg-8 -->
+
+  </div> <!-- cierra row -->
+  
+  <!-- Consultas del médico -->
+   		<div class="card mt-3">
+   			<h2 class="card-header">Consultas</h2>
+   			<div class="table-responsive">
+   				<table class="table table-striped table-hover align-middle mb-0">
+   					<thead class="table-light">
+   						<tr>
+   							<th>Foto</th>
+   							<th>Consulta</th>
+   							<th>Fecha de Consulta</th>
+   							<th>Número de Sala</th>
+   						</tr>
+   					</thead>
+   					<tbody>
+   						<tr>
+   							<td><img src="../img/lunes_24-08-26.png" class="avatar" alt="Lunes 240826"></td>
+	   						<td><a href="consultarConsultaMedico.html">Cardiología 240826</a></td>
+	   						<td>24/08/2026</td>
+	   						<td>101</td>
+	   					</tr>
+	   					<tr>
+	   						<td><img src="../img/lunes_14-09-26.png" class="avatar" alt="Lunes 140926"></td>
+	   						<td><a href="consultarConsultaMedico.html">Cardiología 140926</a></td>
+	   						<td>14/09/2026</td>
+	   						<td>101</td>
+	   					</tr>
+   					</tbody>
+   				</table>
+   			</div>
+   		</div>
+</div> <!-- cierra container -->
+
+<script src="../js/modificarDatosUsuario.js"></script>
+
+<!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="../js/mainjs.js"></script>
+</body>
+</html>

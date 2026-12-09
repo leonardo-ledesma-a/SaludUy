@@ -1,2 +1,9 @@
 /bin/
 *.class
+
+target/
+.project
+.classpath
+.settings/
+bin/
+/build/

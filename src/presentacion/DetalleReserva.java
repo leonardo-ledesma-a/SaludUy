@@ -11,9 +11,8 @@ import javax.swing.JTextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-
+@SuppressWarnings("serial")
 public class DetalleReserva extends JInternalFrame {
-	private static final long serialVersionUID = 1L;
 
 	private JTextField textFieldNickPaciente;
 	private JTextField textFieldNomConsulta;

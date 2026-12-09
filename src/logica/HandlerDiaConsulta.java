@@ -4,7 +4,10 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
+
+import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
+import datatypes.DTDiaConsultaDetallado;
 
 public class HandlerDiaConsulta {
 	private static HandlerDiaConsulta instance;
@@ -20,19 +23,15 @@ public class HandlerDiaConsulta {
 	}
 	
 	public boolean hayCuposConsulta(String nomConsulta) {
-		
-		for (DiaConsulta d: diasConsulta.values()) {
-			if (d.existeConsultaNombre (nomConsulta)) {
-				if (!(d.hayCuposConsulta(nomConsulta))){ 
-					return false;
-				 }
-				else {
-					return true;
-				 }
-			}
-		}
-		
-	return true;
+
+	    for (DiaConsulta d : diasConsulta.values()) {
+
+	        if (d.existeConsultaNombre(nomConsulta)) {
+	            return d.hayCuposConsulta(nomConsulta);
+	        }
+	    }
+
+	    return false;
 	}
 	
 	public boolean agregarReservaConsulta(Reserva r, String nomConsulta){ 
@@ -51,18 +50,35 @@ public class HandlerDiaConsulta {
 			
 		}
 		return dias;
-		
+	}
+	
+	public List<DTConsulta> getDTTodasConsultasAceptadas() {
+		List<DTConsulta> resultado = new ArrayList<>();
+		for (DiaConsulta d : diasConsulta.values()) {
+			resultado.addAll(d.getDTConsultasAceptadas());
+		}
+		return resultado;
 	}
 	
 	public boolean existeNombreConsulta(String nom) {
-		for(DiaConsulta d : diasConsulta.values()) {
+		for (DiaConsulta d : diasConsulta.values()) {
 			boolean encontrado = d.existeConsultaNombre(nom);
-			if (encontrado == true) {
+			if (encontrado) {
 				return true;
 			}
 			
 		}
 		return false;
+	}
+	
+	public DTConsulta seleccionarConsulta(String nombreConsulta) {
+		for (DiaConsulta d : diasConsulta.values()) {
+			DTConsulta consulta = d.seleccionarConsulta(nombreConsulta);
+			if (consulta != null) {
+				return consulta;
+			}
+		}
+		return null;
 	}
 
 	public boolean existe(String nombreDC) {

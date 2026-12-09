@@ -5,6 +5,6 @@ package excepciones;
 public class MedicoNoTieneEspecialidadException extends Exception {
 
 	public MedicoNoTieneEspecialidadException(String especialidad) {
-		super("El medico seleccionado no tiene la especialidad" + especialidad + ".");
+		super("El medico seleccionado no tiene la especialidad " + especialidad + ".");
 	}
 }

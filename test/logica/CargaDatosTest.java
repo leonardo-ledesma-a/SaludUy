@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import excepciones.EspecialidadRepetidaException;
+
 class CargaDatosTest {
 
 	@BeforeEach
@@ -13,6 +15,7 @@ class CargaDatosTest {
 			HandlerDiaConsulta.getInstance().limpiarInstancia();
 			HandlerClinica.getInstance().limpiarInstancia();
 			HandlerEspecialidades.getInstance().limpiarInstancia();
+			CargaDatos.reiniciar();
 		}
 	
 	@Test
@@ -22,20 +25,20 @@ class CargaDatosTest {
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		
-		assertEquals(3, ICE.getNombreEspecialidades().length);
+		assertEquals(10, ICE.getNombreEspecialidades().length);
 		
-		assertEquals(3, ICU.listarMedicos().size());
-		assertEquals(3, ICU.listarPacientes().size());
+		assertEquals(8, ICU.listarMedicos().size());
+		assertEquals(8, ICU.listarPacientes().size());
 		
-		assertEquals(4, ICD.listarDiasConsultas().size());
-		assertEquals(2, ICD.listarConsultasDiaConsulta("Cardiología - Lunes").size());
-		assertEquals(1, ICD.listarConsultasDiaConsulta("Pediatría - Martes").size());
-		assertEquals(1, ICD.listarConsultasDiaConsulta("Medicina General Central - Miércoles").size());
-		assertEquals(1, ICD.listarConsultasDiaConsulta("Cardiología - Jueves").size());
+		assertEquals(10, ICD.listarDiasConsultas().size());
+		assertEquals(3, ICD.listarConsultasDiaConsulta("Cardiología - Lunes").size());
+		assertEquals(2, ICD.listarConsultasDiaConsulta("Pediatría - Martes").size());
+		assertEquals(2, ICD.listarConsultasDiaConsulta("Medicina General Central - Miércoles").size());
+		assertEquals(2, ICD.listarConsultasDiaConsulta("Cardiología - Jueves").size());
 		
-		assertEquals(2, ICU.listarReservas("lgomez").size());
-		assertEquals(2, ICU.listarReservas("mar.fernandez").size());
-		assertEquals(1, ICU.listarReservas("s.lopez").size());
+		assertEquals(3, ICU.listarReservas("lgomez").size());
+		assertEquals(3, ICU.listarReservas("mar.fernandez").size());
+		assertEquals(2, ICU.listarReservas("s.lopez").size());
 		
 	}
 	
@@ -47,8 +50,32 @@ class CargaDatosTest {
 			IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 			IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
 			
-			assertEquals(3, ICE.getNombreEspecialidades().length);
+			assertEquals(10, ICE.getNombreEspecialidades().length);
 			
-			assertEquals(3, ICU.listarMedicos().size());
+			assertEquals(8, ICU.listarMedicos().size());
+	}
+	
+	@Test
+	void estanCargadosReflejaElEstado() {
+	    assertFalse(CargaDatos.estanCargados());
+
+	    CargaDatos.cargar();
+	    assertTrue(CargaDatos.estanCargados());
+
+	    CargaDatos.reiniciar();
+	    assertFalse(CargaDatos.estanCargados());
+	}
+	
+	@Test
+	void cargarFallaSiYaExisteUnDato() throws Exception {
+	    IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+	    ICE.crearEspecialidad("Cardiología", 20);
+
+	    RuntimeException e = assertThrows(RuntimeException.class, () -> CargaDatos.cargar());
+
+	    assertTrue(e.getMessage().startsWith("No se pudieron cargar los datos de prueba"));
+	    assertTrue(e.getCause() instanceof EspecialidadRepetidaException);
+
+	    assertFalse(CargaDatos.estanCargados());
 	}
 }

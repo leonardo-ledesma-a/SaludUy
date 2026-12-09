@@ -7,6 +7,7 @@ import java.util.List;
 
 
 import datatypes.DTBeneficioAnual;
+import datatypes.DTMedico;
 import datatypes.DTPaciente;
 
 import excepciones.EspecialidadEnUsoException;
@@ -18,14 +19,18 @@ import datatypes.DTBeneficioAnual;
 import datatypes.Mes;
 import excepciones.PacienteYaTieneReservaException;
 import excepciones.SinCuposDisponiblesException;
+import excepciones.UsuarioContrasenaInvalidaException;
 import excepciones.UsuarioRepetidoException;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.ContrasenaConfirmarException;
 
+@SuppressWarnings("unused")
 public class ControladorUsuario implements IControladorUsuario{
 	
 	@Override
 	public void altaPaciente(String nickname,String nombre,String apellido,String correo,
-			  				 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes) throws UsuarioRepetidoException  {
+			  				 LocalDate fechaNacimiento,String ci,LocalDate fechaIngreso, String antecedentes, 
+			  				 String contrasena, String foto) throws UsuarioRepetidoException  {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		
 		String excepcion = "";
@@ -35,14 +40,15 @@ public class ControladorUsuario implements IControladorUsuario{
 		if (caso == 3) {excepcion = "nickname y correo";}
 		if (caso != 0) {throw new UsuarioRepetidoException(excepcion);}
 		
-		Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,fechaIngreso,ci,antecedentes);
+		Paciente p = new Paciente(nickname,nombre,apellido,correo,fechaNacimiento,fechaIngreso,ci,antecedentes,contrasena,foto);
 		hu.agregarPaciente(p);
 		}
 	
 	
 	@Override
 	public void altaMedico(String nickname, String nombre, String apellido, String correo, String registro,
-						  Mes licencia, float costoAdicional, String web, List<String> especialidades) throws UsuarioRepetidoException{
+						  Mes licencia, float costoAdicional, String web, List<String> especialidades,
+						  String contrasena, String foto) throws UsuarioRepetidoException {
 		
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		String excepcion = "";
@@ -60,34 +66,39 @@ public class ControladorUsuario implements IControladorUsuario{
 					listaEspecialidades.add(he.find(especialidad));
 				}
 			}
-			Medico m = new Medico(nickname,nombre,apellido,correo,registro,licencia,costoAdicional,web, listaEspecialidades);
+			Medico m = new Medico(nickname,nombre,apellido,correo,registro,licencia,costoAdicional,web, listaEspecialidades,contrasena, foto);
 			hu.agregarMedico(m);
 		}
 
 	@Override
-	public List<DTUsuario> listarPacientes() {
+	public List<DTPaciente> listarPacientes() {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
-		List<DTUsuario> pacientes = hu.listarPacientes();
+		List<DTPaciente> pacientes = hu.listarPacientes();
 		return pacientes;
 	}
 	
 	@Override
-	public List<DTUsuario> listarMedicos(){
+	public List<DTMedico> listarMedicos(){
 		HandlerUsuario hu= HandlerUsuario.getInstance();
-		List<DTUsuario> medicos= hu.listarMedicos();
+		List<DTMedico> medicos= hu.listarMedicos();
 		return medicos;
 	}
 
 	@Override
 	public boolean altaReserva(String nicknamePaciente, String nombreConsulta, LocalDate fecha,
-			float costoReserva) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
+			float costoReserva, int anioBeneficio) throws PacienteYaTieneReservaException, SinCuposDisponiblesException {
 		
 		HandlerUsuario hp = HandlerUsuario.getInstance();
 		Paciente p = (Paciente) hp.obtenerPaciente(nicknamePaciente);
 		int edadPaciente = Period.between(p.getFechaNacimiento(), LocalDate.now()).getYears();	//edad del paciente
 		
-		if (edadPaciente >= 60) 
-			{ costoReserva = (float) (costoReserva*0.8);}					//bonificacion del 20% si es mayor de 60
+		if (anioBeneficio != 0) {
+			costoReserva = 0;
+		} else {
+			if (edadPaciente >= 60) {
+				costoReserva = (float) (costoReserva*0.8);
+			}//bonificacion del 20% si es mayor de 60
+		}
 		
 		HandlerDiaConsulta hdc = HandlerDiaConsulta.getInstance();
 		
@@ -95,7 +106,7 @@ public class ControladorUsuario implements IControladorUsuario{
 		throw new SinCuposDisponiblesException();
 		}
 		int nroPaciente = hdc.getNroActualConsulta(nombreConsulta);
-		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, false);
+		Reserva r = p.crearReserva(nombreConsulta, fecha, nroPaciente, costoReserva, anioBeneficio);
 		return hdc.agregarReservaConsulta(r, nombreConsulta);
 		
 	}
@@ -109,7 +120,7 @@ public class ControladorUsuario implements IControladorUsuario{
 	}
 
 	@Override
-	public List<String> listarUsuarios() {
+	public List<DTUsuario> listarUsuarios() {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
 		return hu.listarUsuarios();
 	}
@@ -126,7 +137,7 @@ public class ControladorUsuario implements IControladorUsuario{
 
 	@Override
 	public void editarPaciente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento,
-	                            LocalDate fechaIngreso, String ci, String antecedentes) {
+	                            LocalDate fechaIngreso, String ci, String antecedentes, String imagen) {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();
 	    Usuario u = hu.obtenerPaciente(nickname);
 	    Paciente p = (Paciente) u;
@@ -136,8 +147,10 @@ public class ControladorUsuario implements IControladorUsuario{
 	    p.setCi(ci);
 	    p.setFechaIngreso(fechaIngreso);
 	    p.setAntecedentes(antecedentes);
+	    p.setFoto(imagen);
 	}	
-		
+	
+
 	@Override
 	public void altaBeneficioAnual(String nicknamePaciente, int anio, int cantOrdenes, int cantTickets) throws BeneficioAnualRepetidoException {
 		HandlerUsuario hu = HandlerUsuario.getInstance();
@@ -174,24 +187,34 @@ public class ControladorUsuario implements IControladorUsuario{
 		return p.listarBeneficiosAnual();
 	}
 	
+	public List<DTBeneficioAnual> listarBeneficioAnualesConOrdenesDisponibles(String nickname) {
+		HandlerUsuario hu = HandlerUsuario.getInstance();
+		Paciente p = (Paciente) hu.obtenerPaciente(nickname);
+		return p.listarBeneficiosAnualConOrdenesDisponibles();
+	}
+	
 	public void editarMedico(String nickname, String nombre, String apellido, String registro, Mes licencia, 
-	                          float costoAdicional, String web, List<String> especialidades) throws EspecialidadEnUsoException {
+	                          float costoAdicional, String web, List<String> especialidades, String imagen) throws EspecialidadEnUsoException {
 	    HandlerUsuario hu = HandlerUsuario.getInstance();
 	    Usuario u = hu.obtenerMedico(nickname);
 	    Medico m = (Medico) u;
 	    
 	    HandlerEspecialidades he = HandlerEspecialidades.getInstance();
 	    List<String> especialidadesActuales = m.getEspecialidades();
+	    if (especialidadesActuales != null) {
 	    for (String especialidadVieja : especialidadesActuales) {
-	        if (!especialidades.contains(especialidadVieja)) {
+	        if (especialidades!=null && !especialidades.contains(especialidadVieja)) {
 	            Especialidad objEspecialidadVieja = he.find(especialidadVieja);
 	            if (objEspecialidadVieja != null && m.tieneConsultaConEspecialidad(objEspecialidadVieja)) {
 	                throw new EspecialidadEnUsoException(especialidadVieja);
 	            }
 	        } 
 	    }
+	    }
 	    
 	    List<Especialidad> listaEspecialidades = new ArrayList<>();
+	    if (especialidades != null)
+	    {
 	    for (String especialidad : especialidades) {
 	        Especialidad objEspecialidad = he.find(especialidad);
 	        if (objEspecialidad != null) {
@@ -199,6 +222,8 @@ public class ControladorUsuario implements IControladorUsuario{
 	        }
 	    
 	    }
+	    }
+	    m.setFoto(imagen);
 	    m.setNombre(nombre);
 	    m.setApellido(apellido);
 	    m.setNroRegistro(registro);
@@ -207,4 +232,27 @@ public class ControladorUsuario implements IControladorUsuario{
 	    m.setSitioWeb(web);
 	    m.setEspecialidades(listaEspecialidades);
 	}
+	
+ 	@Override
+	public String verificarCredenciales (String nickname, String contrasena) throws UsuarioContrasenaInvalidaException {
+ 	
+ 	HandlerUsuario hu = HandlerUsuario.getInstance();
+ 	Usuario usuario = hu.obtenerUsuario(nickname);
+ 	if (usuario == null || !usuario.getContrasena().equals(contrasena)) 
+ 		{throw new UsuarioContrasenaInvalidaException();}
+ 	if (usuario instanceof Medico) {return "medico";}
+ 	else {return "paciente";}
+ 	}
+
+ 
+public void modificarContrasena(String nick, String nueva, String confirmar) throws ContrasenaConfirmarException {
+	HandlerUsuario hu = HandlerUsuario.getInstance();
+	Usuario usuario = hu.obtenerUsuario(nick);
+	if (usuario == null || !nueva.equals(confirmar)) {
+		throw new ContrasenaConfirmarException();
+	}
+	else {
+		usuario.setContrasena(nueva);
+	}
+}
 }

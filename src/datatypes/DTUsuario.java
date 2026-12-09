@@ -6,12 +6,14 @@ package datatypes;
 	private final String nombre;
 	private final String apellido;
 	private final String correo;
+	private final String foto;
 	
-	DTUsuario(String nickname, String nombre, String apellido, String correo){
+	DTUsuario(String nickname, String nombre, String apellido, String correo, String foto){
 		this.nickname = nickname;
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.correo = correo;
+		this.foto = foto;
 	}
 	
 	//getters
@@ -24,9 +26,12 @@ package datatypes;
 	 
 	 public String getCorreo() {return this.correo;}
 	 
+	 public String getFoto() {return this.foto; }
+	 
 	 @Override
 	 public String toString() {
 		 return this.nickname;
 	 }
+
 	
 }

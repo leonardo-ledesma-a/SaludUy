@@ -7,3 +7,8 @@ target/
 .settings/
 bin/
 /build/
+
+.ruleset
+.pmd
+.checkstyle
+saluduydb*

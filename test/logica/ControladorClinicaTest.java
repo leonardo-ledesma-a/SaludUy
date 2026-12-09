@@ -1,13 +1,23 @@
 package logica;
 
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import datatypes.DTClinica;
+import datatypes.DTDiaConsultaDetallado;
+import datatypes.DiaSemana;
+import datatypes.Mes;
 import excepciones.ClinicaRepetidaException;
-
-import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.List;
 
 class ControladorClinicaTest {
 	private IControladorClinica controlador;
@@ -23,35 +33,35 @@ class ControladorClinicaTest {
 	void testExitoAlta() throws ClinicaRepetidaException {
 	    controlador.altaClinica("ClinicaTest", "DescripcionTest", "Avenida Julio Herrera y Reissig 565", 100, 10, "clinicatest@test.com", "CL01.jpg");
 
-	    DTClinica dt = controlador.seleccionarClinica("ClinicaTest");
-	    assertNotNull(dt);
-	    assertEquals("ClinicaTest", dt.getNombre());
-	    assertEquals("DescripcionTest", dt.getDescripcion());
-	    assertEquals("Avenida Julio Herrera y Reissig 565", dt.getDireccion());
-	    assertEquals(100, dt.getCostoTicket());
-	    assertEquals(10, dt.getCostoConsulta());
-	    assertEquals("clinicatest@test.com", dt.getSitioWeb());
-	    assertEquals("CL01.jpg", dt.getFoto());
+	    DTClinica dtclinica= controlador.seleccionarClinica("ClinicaTest");
+	    assertNotNull(dtclinica);
+	    assertEquals("ClinicaTest", dtclinica.getNombre());
+	    assertEquals("DescripcionTest", dtclinica.getDescripcion());
+	    assertEquals("Avenida Julio Herrera y Reissig 565", dtclinica.getDireccion());
+	    assertEquals(100, dtclinica.getCostoTicket());
+	    assertEquals(10, dtclinica.getCostoConsulta());
+	    assertEquals("clinicatest@test.com", dtclinica.getSitioWeb());
+	    assertEquals("CL01.jpg", dtclinica.getFoto());
 	}
 	
 	@Test
 	void testAltaSinSitioWebNiFoto() throws ClinicaRepetidaException {
 	    controlador.altaClinica("SinExtras", "DescripcionTest", "Dirección", 50, 20, null, null);
 
-	    DTClinica dt = controlador.seleccionarClinica("SinExtras");
-	    assertNotNull(dt);
-	    assertNull(dt.getSitioWeb());
-	    assertNull(dt.getFoto());
+	    DTClinica dtclinica = controlador.seleccionarClinica("SinExtras");
+	    assertNotNull(dtclinica);
+	    assertNull(dtclinica.getSitioWeb());
+	    assertNull(dtclinica.getFoto());
 	}
 	
 	@Test
 	void testAltaSoloConSitioWeb() throws ClinicaRepetidaException {
 	    controlador.altaClinica("SoloWeb", "DescripcionTest", "Dirección", 0, 0, "https://www.ejemplo.com/", null);
 
-	    DTClinica dt = controlador.seleccionarClinica("SoloWeb");
-	    assertNotNull(dt);
-	    assertEquals("https://www.ejemplo.com/", dt.getSitioWeb());
-	    assertNull(dt.getFoto());
+	    DTClinica dtclinica = controlador.seleccionarClinica("SoloWeb");
+	    assertNotNull(dtclinica);
+	    assertEquals("https://www.ejemplo.com/", dtclinica.getSitioWeb());
+	    assertNull(dtclinica.getFoto());
 	}
 	
 	@Test
@@ -92,14 +102,14 @@ class ControladorClinicaTest {
 
 	    ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
-	    DTClinica c = ICC.seleccionarClinica("Hospital Británico");
-	    assertNotNull(c);
-	    assertEquals("Hospital Británico", c.getNombre());
-	    assertEquals("Av. Italia 2420", c.getDireccion());
-	    assertEquals(350, c.getCostoTicket());
-	    assertEquals(1200, c.getCostoConsulta());
-	    assertEquals("https://www.hospitalbritanico.org.uy/", c.getSitioWeb());
-	    assertEquals("CL01.jpg", c.getFoto());
+	    DTClinica dtclinica = ICC.seleccionarClinica("Hospital Británico");
+	    assertNotNull(dtclinica);
+	    assertEquals("Hospital Británico", dtclinica.getNombre());
+	    assertEquals("Av. Italia 2420", dtclinica.getDireccion());
+	    assertEquals(350, dtclinica.getCostoTicket());
+	    assertEquals(1200, dtclinica.getCostoConsulta());
+	    assertEquals("https://www.hospitalbritanico.org.uy/", dtclinica.getSitioWeb());
+	    assertEquals("CL01.jpg", dtclinica.getFoto());
 	}
 	
 	@Test
@@ -108,10 +118,10 @@ class ControladorClinicaTest {
 
 	    ICC.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
 
-	    DTClinica c = ICC.seleccionarClinica("CASMU");
-	    assertNotNull(c);
-	    assertNull(c.getSitioWeb());
-	    assertNull(c.getFoto());
+	    DTClinica dtclinica = ICC.seleccionarClinica("CASMU");
+	    assertNotNull(dtclinica);
+	    assertNull(dtclinica.getSitioWeb());
+	    assertNull(dtclinica.getFoto());
 	}
 	
 	@Test
@@ -126,6 +136,39 @@ class ControladorClinicaTest {
 
 	    assertEquals(1, ICC.listarNombreClinicas().size());
 	}
-}
+
+	@Test
+	void listarClinicasTest() throws Exception {
+
+		controlador.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
+		controlador.altaClinica("a", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("b", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("c", "a", "a", 10, 10, null, null);
+	    controlador.altaClinica("d", "a", "a", 10, 10, null, null);
+		List<DTClinica> lista = controlador.listarClinicas();
+		assertEquals(5, lista.size());
+		assertNotNull(lista.getFirst());
+		assertNotNull(lista.getLast());
+	}
+	
+	@Test
+	void seleccionarClinicaConDiasConsultaAsociados() throws Exception {
+		IControladorDiaConsulta ICDC = Fabrica.getInstance().getIControladorDiaConsulta();
+		controlador.altaClinica("CASMU", "Institución de asistencia médica", "Av. 8 de Octubre 3310", 200, 950, null, null);
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
+		ICDC.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "CASMU", "Cardiología", "DC01.jpeg");
+		ICDC.altaDiaConsulta("Cardiología - Martes", "Atención cardiológica semanal de martes", DiaSemana.Martes, LocalTime.parse("15:00"), "CASMU", "Cardiología", "DC04.jpeg");
+		DTClinica clinica = controlador.seleccionarClinica("CASMU");
+		List<DTDiaConsultaDetallado> dias = clinica.getDiasConsulta();
+		assertEquals("CASMU", clinica.getNombre());
+		assertEquals(2, dias.size());
+		assertNotNull(dias.getFirst());
+	}
+	
+}	
  	
 

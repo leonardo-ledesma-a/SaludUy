@@ -3,16 +3,21 @@ package datatypes;
 import java.util.List;
 import java.util.ArrayList;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTClinica{
-	private final String nombre; 
-	private final String descripcion;
-	private final String direccion;
-	private final String sitioWeb;
-	private final float costoTicket;
-	private final float costoConsulta;
-	private final List<DTDiaConsultaDetallado> diasConsulta;
-	private final String foto;
+	private String nombre; 
+	private String descripcion;
+	private String direccion;
+	private String sitioWeb;
+	private float costoTicket;
+	private float costoConsulta;
+	private List<DTDiaConsultaDetallado> diasConsulta;
+	private String foto;
 	
+	public DTClinica() {}
 	
 	public DTClinica(String nombre, String descripcion, String direccion, String sitioWeb, float costoTicket, float costoConsulta, List<DTDiaConsultaDetallado> diasConsulta, String foto) {
 		this.nombre = nombre;
@@ -47,6 +52,38 @@ public class DTClinica{
 	}
 	public String getFoto() {
 		return foto;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
+
+	public void setSitioWeb(String sitioWeb) {
+		this.sitioWeb = sitioWeb;
+	}
+
+	public void setCostoTicket(float costoTicket) {
+		this.costoTicket = costoTicket;
+	}
+
+	public void setCostoConsulta(float costoConsulta) {
+		this.costoConsulta = costoConsulta;
+	}
+
+	public void setDiasConsulta(List<DTDiaConsultaDetallado> diasConsulta) {
+		this.diasConsulta = diasConsulta;
+	}
+
+	public void setFoto(String foto) {
+		this.foto = foto;
 	}
 	
 };

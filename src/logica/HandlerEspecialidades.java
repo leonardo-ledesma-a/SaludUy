@@ -20,7 +20,7 @@ public class HandlerEspecialidades{
 	}
 	
 	public void add(Especialidad esp) {
-		especialidades.put(esp.getNombre(),esp);
+		especialidades.put(esp.getNombre(), esp);
 	}
 	
 	public Especialidad find(String nombre) {
@@ -33,10 +33,10 @@ public class HandlerEspecialidades{
 	
 	public String[] listarNombreEspecialidades() {
 		 String[] lista = new String[especialidades.size()]; 
-		int i = 0;
+		int indice = 0;
 		for (String nomEspecialidad  : especialidades.keySet()){
-			lista[i] = nomEspecialidad;
-			i++;
+			lista[indice] = nomEspecialidad;
+			indice++;
 		}
 		return lista;
 	}

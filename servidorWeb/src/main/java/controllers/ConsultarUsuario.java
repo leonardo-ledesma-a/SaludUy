@@ -6,24 +6,19 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
+import servicios.DtConsulta;
+import servicios.DtMedico;
+import servicios.DtPaciente;
+import servicios.DtReserva;
+import servicios.DtUsuario;
+import servicios.EstadoConsulta;
+import servicios.UsuarioNoExisteException_Exception;
+
 import java.io.IOException;
-import java.time.LocalDate;
 
-import logica.Fabrica;
-import logica.IControladorUsuario;
-import logica.IControladorDiaConsulta;
-import datatypes.DTDiaConsulta;
-
-import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
-import datatypes.DTUsuario;
-import datatypes.Mes;
-import datatypes.DTMedico;
-import datatypes.DTPaciente;
-import datatypes.DTConsulta;
-import datatypes.EstadoConsulta;
-import datatypes.DTReserva;
 
 
 /**
@@ -32,51 +27,51 @@ import datatypes.DTReserva;
 @WebServlet("/consultarUsuario")
 public class ConsultarUsuario extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorUsuario icu;
-	private IControladorDiaConsulta icd;
+	//private IControladorUsuario icu;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarUsuario() {
-    	icu=Fabrica.getInstance().getIControladorUsuario();
-    	icd=Fabrica.getInstance().getIControladorDiaConsulta();
     }
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String nickUsuario= request.getParameter("nick");
-		if(nickUsuario==null) {
-			List<DTUsuario> usuarios = icu.listarUsuarios();
+		servicios.Publicador port = config.ClienteWS.getPort();
+		if (nickUsuario == null) {
+			List<DtUsuario> usuarios = port.listarUsuarios().getItem();
 			request.setAttribute("usuarios", usuarios);
 			request.getRequestDispatcher("/WEB-INF/listarUsuarios.jsp").forward(request, response);
 		}
-		else{ 
+		else { 
 			HttpSession sesion = request.getSession(false); //veo si es alguien q inicio sesion
 			String usuarioLogueado = null;
 			if (sesion != null)
 				usuarioLogueado = (String) sesion.getAttribute("usuarioLogueado"); //si inicio sesion obtengo su nick
 			boolean perfilDeSiMismo = nickUsuario.equals(usuarioLogueado); //veo si quiere ver su propia info
-			DTUsuario dtu= icu.seleccionarUsuario(nickUsuario);
-			if (dtu == null) {
-			    response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			DtUsuario dtu;
+			try {
+				dtu = port.seleccionarUsuario(nickUsuario);
+			} catch (UsuarioNoExisteException_Exception e) {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
 			    return;
 			}
 			request.setAttribute("usuario", dtu);
 			request.setAttribute("perfilDeSiMismo", perfilDeSiMismo);
-			if (dtu instanceof DTMedico) {
-				DTMedico med= (DTMedico)dtu;
-				List<DTConsulta> consultas = med.getConsultas();
+			if (dtu instanceof DtMedico) {
+				DtMedico med= (DtMedico) dtu;
+				List<DtConsulta> consultas = med.getConsultas();
 				if(perfilDeSiMismo) {	
 			        List<String> consultasIngresadas = new ArrayList<>();
 			        List<String> consultasRechazadas = new ArrayList<>();
 			        if(consultas!=null) {
-			        	for(DTConsulta dc : consultas) {
+			        	for(DtConsulta dc : consultas) {
 			        		EstadoConsulta estado=dc.getEstadoActual();
-			        		if(estado== EstadoConsulta.Ingresada) 
+			        		if(estado != null && "Ingresada".equals(estado.value())) 
 			        			consultasIngresadas.add(dc.getNombre());
-			        		if(estado == EstadoConsulta.Rechazada) 
+			        		if(estado != null && "Rechazada".equals(estado.value())) 
 			        			consultasRechazadas.add(dc.getNombre());
 			        	}
 			        }
@@ -85,29 +80,29 @@ public class ConsultarUsuario extends HttpServlet {
 				}
 				    request.setAttribute("especialidades", med.getEspecialidades());
 				    List<String> consultasAceptadas= new ArrayList<>();
-				if(consultas!=null) {
-					for(DTConsulta dcc : consultas) {
-						if(dcc.getEstadoActual()==EstadoConsulta.Aceptada) {
+				if(consultas != null) {
+					for(DtConsulta dcc : consultas) {
+						if(dcc.getEstadoActual() != null && "Aceptada".equals(dcc.getEstadoActual().value())) {
 							consultasAceptadas.add(dcc.getNombre());
 						}
 					}
 				}
 				request.setAttribute("consultasAceptadas", consultasAceptadas);
-				response.sendRedirect("perfil");
+				response.sendRedirect(request.getContextPath() + "perfil");
 			}
 			else {
 				if(perfilDeSiMismo) {
-					DTPaciente pac= (DTPaciente)dtu;
-					List<DTReserva> reservas= pac.getReservas();
+					DtPaciente pac= (DtPaciente)dtu;
+					List<DtReserva> reservas = pac.getReservas();
 					List<String> idsReserva=new ArrayList<>();
 					if(reservas!=null) {
-						for(DTReserva dr : reservas) {
+						for(DtReserva dr : reservas) {
 							idsReserva.add(dr.getNombreConsulta());
 						}
 					}
 					request.setAttribute("reservas", idsReserva);
 					}
-				response.sendRedirect("perfil");
+				response.sendRedirect(request.getContextPath() + "perfil");
 			}
 		}
 }

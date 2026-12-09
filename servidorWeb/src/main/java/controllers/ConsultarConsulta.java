@@ -6,15 +6,17 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import logica.Fabrica;
-import logica.IControladorDiaConsulta;
-import logica.IControladorEspecialidad;
-import logica.IControladorUsuario;
-import datatypes.DTConsulta;
-import datatypes.DTDiaConsultaDetallado;
-import datatypes.DTReserva;
-import datatypes.DTMedico;
+import servicios.DtBeneficioAnual;
+import servicios.DtConsulta;
+import servicios.DtDiaConsultaDetallado;
+import servicios.DtMedico;
+import servicios.DtReserva;
+import servicios.LaConsultaNoPuedeArchivarseException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -26,17 +28,11 @@ import java.io.IOException;
 @WebServlet("/consultarConsulta")
 public class ConsultarConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorDiaConsulta icdc;
-	private IControladorUsuario icu;
-	private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarConsulta() {
-        icdc = Fabrica.getInstance().getIControladorDiaConsulta();
-        icu = Fabrica.getInstance().getIControladorUsuario();
-        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
@@ -45,16 +41,16 @@ public class ConsultarConsulta extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession session = request.getSession(false);
 		String rol = (session == null) ? null : (String) session.getAttribute("rol");
-		
+		servicios.Publicador port = config.ClienteWS.getPort();
 		String nombreConsulta = request.getParameter("nombreConsulta");
 		String especialidad = request.getParameter("especialidad");
 		
 		//Esto es cuando se selecciona una especialidad en la lista de especialidades y se muestran las consultas con dicha especialidad
 		if (especialidad != null && !especialidad.isBlank()) {
-			List<DTConsulta> consultas = ice.listarConsultasPorEspecialidad(especialidad);
+			List<DtConsulta> consultas = port.listarConsultasPorEspecialidad(especialidad).getItem();
 			request.setAttribute("consultas", consultas);
 			request.setAttribute("especialidadFiltro", especialidad);
-			String[] especialidades = (String[]) ice.getNombreEspecialidades();
+			String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]); 
 			Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 			request.setAttribute("especialidades", especialidades);
 			request.getRequestDispatcher("/WEB-INF/listarConsultas.jsp").forward(request, response);
@@ -66,7 +62,7 @@ public class ConsultarConsulta extends HttpServlet {
 			return;
 		}
 		
-		DTConsulta dc = icdc.seleccionarConsulta(nombreConsulta);
+		DtConsulta dc = port.seleccionarConsulta(nombreConsulta);
 		if (dc == null) {
 			response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta"); //Acá estaría bueno que muestre mensaje de error y no que redireccione
 			return;
@@ -76,23 +72,35 @@ public class ConsultarConsulta extends HttpServlet {
 		request.setAttribute("consulta", dc);
 		request.setAttribute("nombreDia", nombreDia);
 		
-		DTMedico medico = (DTMedico) icu.seleccionarUsuario(dc.getNicknameMedico());
+		DtMedico medico;
+		try {
+			medico = (DtMedico) port.seleccionarUsuario(dc.getNicknameMedico());
+		} catch (UsuarioNoExisteException_Exception e) {
+			HttpSession sesion = request.getSession();
+			sesion.setAttribute("errorGlobal", e.getMessage());
+		    response.sendRedirect(request.getContextPath() + "/consultarDiaConsulta");
+		    return;
+		}
 		request.setAttribute("medicoConsulta", medico);
 		
-		DTDiaConsultaDetallado dia = icdc.getDTDiaConsultaDetalladoNombre(nombreDia);
+		DtDiaConsultaDetallado dia = port.getDTDiaConsultaDetalladoAceptadas(nombreDia);
 		if (dia != null) {
 			request.setAttribute("imagenDia", dia.getImagen());
 		}
 		
-		String[] especialidades = (String[]) ice.getNombreEspecialidades();
+		String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]);
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
 		request.setAttribute("especialidades", especialidades);
 		
 		//Se fija si el usuario es paciente, agrego los beneficios y si tiene una reserva en la consulta, se cargan en atributos
 		if ("paciente".equals(rol)) {
 			String nickname = (String) session.getAttribute("nickname");
-			request.setAttribute("beneficios", icu.listarBeneficioAnualesConOrdenesDisponibles(nickname));
-			for (DTReserva r : dc.getReservas()) {
+			try {
+				request.setAttribute("beneficios", port.listarBeneficioAnualesConOrdenesDisponibles(nickname).getItem());
+			} catch (UsuarioNoExisteException_Exception e) {
+				request.setAttribute("beneficios", new ArrayList<DtBeneficioAnual>());
+			}
+			for (DtReserva r : dc.getReservas()) {
 				if (r.getNicknamePaciente().equals(nickname)) {
 					request.setAttribute("miReserva", r);
 					break;
@@ -105,9 +113,40 @@ public class ConsultarConsulta extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
+	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		servicios.Publicador port = config.ClienteWS.getPort();
+	    String accion = request.getParameter("accion");
+	    // Otras solicitudes mantienen el comportamiento anterior
+	    if (!"archivar".equals(accion)) {
+	        doGet(request, response);
+	        return;
+	    }
+	    HttpSession session = request.getSession(false);
+	    // Debe haber un médico autenticado
+	    if (session == null|| !"medico".equals(session.getAttribute("rol"))|| session.getAttribute("nickname") == null) {
+	        response.sendError(HttpServletResponse.SC_FORBIDDEN,"Solo un médico VERIFICADO puede archivar consultas.");
+	        return;
+	    }
+	    String nickMedico = (String) session.getAttribute("nickname");
+	    String nombreConsulta = request.getParameter("nombreConsulta");
+	    if (nombreConsulta == null || nombreConsulta.isBlank()) {
+	        response.sendError(HttpServletResponse.SC_BAD_REQUEST,"Debe indicar una consulta.");
+	        return;
+	    }
+	    String nombreCodificado =URLEncoder.encode(nombreConsulta, StandardCharsets.UTF_8);
+	    try {
+	        // La lógica valida propietario, estado y fecha de la consulta
+	        port.archivarConsulta(nickMedico, nombreConsulta);
+	        session.setAttribute("mensaje","Consulta archivada correctamente.");
+	        response.sendRedirect(request.getContextPath()+ "/inicio");
+	    } catch (LaConsultaNoPuedeArchivarseException_Exception e) {
+	        session.setAttribute("errorGlobal","La consulta no puede archivarse. Debe estar aceptada "+ "y tener una fecha anterior a hoy.");
+	        response.sendRedirect(request.getContextPath()+ "/consultarConsulta?nombreConsulta=" + nombreCodificado);
+	    } catch (UsuarioNoExisteException_Exception ex) {
+	    	session.setAttribute("errorGlobal", ex.getMessage());
+	    	response.sendRedirect(request.getContextPath() + "/inicio");
+	    }
 	}
 
 }

@@ -8,8 +8,10 @@ import javax.swing.JButton;
 import javax.swing.JInternalFrame;
 
 import logica.IControladorUsuario;
+import excepciones.UsuarioNoExisteException;
 import datatypes.DTUsuario;
 import excepciones.BeneficioAnualRepetidoException;
+import excepciones.BeneficioAnualAnioPosteriorException;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -124,7 +126,7 @@ public class AltaBeneficioAnual extends JInternalFrame {
 					return;
 				}
 				if (anio < LocalDate.now().getYear()) {
-					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año debe ser mayor o igual al año actual", "Error", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El año debe igual al año actual", "Error", JOptionPane.ERROR_MESSAGE);
 					return;
 				}
 				
@@ -158,11 +160,19 @@ public class AltaBeneficioAnual extends JInternalFrame {
 							"Beneficio Anual Repetido", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
 
 					if (opcion == 0) {
-						ICU.editarBeneficioAnual(paciente.getNickname(), anio, ordenes, tickets);
-						JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El beneficio anual fue actualizado con éxito", "Alta Beneficio Anual", JOptionPane.INFORMATION_MESSAGE);
-						limpiarCampos();
-						setVisible(false);
+						try {
+							ICU.editarBeneficioAnual(paciente.getNickname(), anio, ordenes, tickets);
+							JOptionPane.showMessageDialog(AltaBeneficioAnual.this, "El beneficio anual fue actualizado con éxito", "Alta Beneficio Anual", JOptionPane.INFORMATION_MESSAGE);
+							limpiarCampos();
+							setVisible(false);
+						} catch (UsuarioNoExisteException excepcion) {
+							JOptionPane.showMessageDialog(AltaBeneficioAnual.this, excepcion, "Alta Beneficio Anual", JOptionPane.WARNING_MESSAGE);
+						}
 					}
+				} catch (BeneficioAnualAnioPosteriorException exe) {
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, exe.getMessage(), "Alta Beneficio Anual", JOptionPane.WARNING_MESSAGE);
+				} catch (UsuarioNoExisteException excep) {
+					JOptionPane.showMessageDialog(AltaBeneficioAnual.this, excep.getMessage(), "Alta Beneficio Anual", JOptionPane.WARNING_MESSAGE);
 				}
 			}
 		});

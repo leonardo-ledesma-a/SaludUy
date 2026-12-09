@@ -76,7 +76,7 @@ public class AceptarRechazarConsulta extends JInternalFrame{
         btnAceptar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
             	String nombreDia = (String) comboDiaConsulta.getSelectedItem();
-            	if (nombreDia == null) {JOptionPane.showMessageDialog(AceptarRechazarConsulta.this,"Seleccione un día de consulta.","Aviso",JOptionPane.WARNING_MESSAGE);
+            	if (nombreDia == null) {JOptionPane.showMessageDialog(AceptarRechazarConsulta.this, "Seleccione un día de consulta.", "Aviso", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
             	DTDiaConsulta diaSeleccionado = null;

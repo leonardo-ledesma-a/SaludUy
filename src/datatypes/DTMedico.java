@@ -2,17 +2,22 @@ package datatypes;
 
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTMedico extends DTUsuario {
 
-	private final String nroRegistro;
-	private final Mes licencia;
-	private final float costoAdicional;
-	private final String sitioWeb;
-	private final List<DTConsulta> consultas;
-	private final List<String> especialidades;
+	private String nroRegistro;
+	private Mes licencia;
+	private float costoAdicional;
+	private String sitioWeb;
+	private List<DTConsulta> consultas;
+	private List<String> especialidades;
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, String foto){
+	public DTMedico() {}
+	
+	public DTMedico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, String foto) {
 		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -22,7 +27,7 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String foto){
+	public DTMedico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String foto) {
 		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -32,7 +37,7 @@ public class DTMedico extends DTUsuario {
 		this.consultas = null;
 	}
 	
-	public DTMedico (String nickname,String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<DTConsulta> consultas, List<String> especialidades, String foto){
+	public DTMedico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<DTConsulta> consultas, List<String> especialidades, String foto) {
 		super(nickname, nombre, apellido, correo, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -42,13 +47,13 @@ public class DTMedico extends DTUsuario {
 		this.especialidades = especialidades;
 	}
 
-	public String getNroRegistro() {return this.nroRegistro;}
+	public String getNroRegistro() {return this.nroRegistro; }
 	
-	public Mes getLicencia() {return this.licencia;}
+	public Mes getLicencia() {return this.licencia; }
 	
-	public float getCostoAdicional() {return this.costoAdicional;}
+	public float getCostoAdicional() {return this.costoAdicional; }
 	
-	public String getSitioWeb() {return this.sitioWeb;}
+	public String getSitioWeb() {return this.sitioWeb; }
 
 	public List<DTConsulta> getConsultas() {
 		return consultas;
@@ -56,6 +61,30 @@ public class DTMedico extends DTUsuario {
 	
 	public List<String> getEspecialidades() {
 		return especialidades;
+	}
+
+	public void setNroRegistro(String nroRegistro) {
+		this.nroRegistro = nroRegistro;
+	}
+
+	public void setLicencia(Mes licencia) {
+		this.licencia = licencia;
+	}
+
+	public void setCostoAdicional(float costoAdicional) {
+		this.costoAdicional = costoAdicional;
+	}
+
+	public void setSitioWeb(String sitioWeb) {
+		this.sitioWeb = sitioWeb;
+	}
+
+	public void setConsultas(List<DTConsulta> consultas) {
+		this.consultas = consultas;
+	}
+
+	public void setEspecialidades(List<String> especialidades) {
+		this.especialidades = especialidades;
 	}
 	
 	

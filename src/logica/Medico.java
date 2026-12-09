@@ -19,7 +19,7 @@ public class Medico extends Usuario {
 	
 	//constructor
 	
-	Medico (String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades,String contrasena, String foto){
+	Medico(String nickname, String nombre, String apellido, String correo, String nroRegistro, Mes licencia, float costoAdicional, String sitioWeb, List<Especialidad> especialidades, String contrasena, String foto){
 		super(nickname, nombre, apellido, correo, contrasena, foto);
 		this.nroRegistro = nroRegistro;
 		this.licencia = licencia;
@@ -32,17 +32,17 @@ public class Medico extends Usuario {
 
 	//getters
 	
-	/*public String getNroRegistro() {return this.nroRegistro;}*/
+	public String getNroRegistro() {return this.nroRegistro;}
 	
-	/*public Mes getLicencia() {return this.licencia;}*/
+	public Mes getLicencia() {return this.licencia;}
 	
 	public float getCostoAdicional() {return this.costoAdicional;}
 	
-	/*public String getSitioWeb() {return this.sitioWeb;}*/
+	public String getSitioWeb() {return this.sitioWeb;}
 	
 	public List<String> getEspecialidades() {
 		List<String> listaEs = new ArrayList<>();
-		for(Especialidad es : especialidades) {
+		for (Especialidad es : especialidades) {
 			listaEs.add(es.getNombre());
 		}
 		return listaEs;
@@ -52,13 +52,17 @@ public class Medico extends Usuario {
 	
 	//setters
 	
-	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;}
+	 public void setNroRegistro(String nroRegistro) {this.nroRegistro = nroRegistro;
+	 }
 	
-	public void setLicencia(Mes licencia) {this.licencia = licencia;}
+	public void setLicencia(Mes licencia) {this.licencia = licencia; 
+	}
 	
-	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;}
+	public void setCostoAdicional(float costoAdicional) {this.costoAdicional = costoAdicional;
+	}
 	
-	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;} 
+	public void setSitioWeb(String sitioWeb) {this.sitioWeb = sitioWeb;
+	} 
 	
 	
 	@Override
@@ -81,25 +85,42 @@ public class Medico extends Usuario {
 		this.especialidades = especialidades;
 	} 
 	
-	public boolean tieneEspecialidad(Especialidad e) {
-		for(Especialidad esp : especialidades) { //recorro la lista 
-			if(esp==e) {
+	public boolean tieneEspecialidad(Especialidad especialidad) {
+		for (Especialidad esp : especialidades) { //recorro la lista 
+			if (esp==especialidad) {
 				return true;
 			}
 		}
 		return false;
 	}
 	
-	public void agregarConsulta(Consulta c) {
-		consultas.add(c);
+	public void agregarConsulta(Consulta cons) {
+		consultas.add(cons);
 	}
 	
-	public boolean tieneConsultaConEspecialidad(Especialidad e) {
+	public boolean tieneConsultaConEspecialidad(Especialidad esp) {
 	    for (Consulta c : consultas) {
-	        if (c.getDiaConsulta().getEspecialidad() == e) {
+	        if (c.getDiaConsulta().getEspecialidad() == esp) {
 	            return true;
 	        }
 	    }
 	    return false;
+	}
+	public Consulta obtenerConsulta(String nombre) {
+		for (Consulta c : consultas) {
+			if (nombre.equals(c.getNombre())) {
+				return c;
+			}
+		}
+		return null;
+	}
+	public void eliminarConsulta(String nombreConsulta) { //igual q en dia consulta debe quedar registrado en la base, no en memoria
+	    for(Consulta c :this.consultas) {
+	    	if(c.getNombre().equals(nombreConsulta)) {
+	    		consultas.remove(c);
+	    		break;
+	    	}
+	    }
+		
 	}
 }

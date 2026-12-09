@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTPaciente" %>
+<%@ page import="servicios.DtPaciente" %>
 
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -23,7 +23,7 @@
 			return (v == null) ? "" : v;
 		}
 	%>
-	<% List<DTPaciente> pacientes = (List<DTPaciente>) request.getAttribute("pacientes"); %>
+	<% List<DtPaciente> pacientes = (List<DtPaciente>) request.getAttribute("pacientes"); %>
 	<% String pacienteSeleccionado = valor(request, "nicknamePaciente"); %>
 	
   	<div class="container py-5 position-relative">
@@ -39,7 +39,7 @@
       						<div class="alert alert-danger"><%= error %></div>
  					   	<% } %>
  					   	
-            			<form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post" onsubmit="return validarAnio()">
+            			<form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post" onsubmit="return validarFormularioBeneficioAnual()">
             			
             				<div class="mb-3">
             					<label for="nicknamePaciente" class="form-label">Paciente</label>
@@ -48,7 +48,7 @@
             					<% } else { %>
 	            					<select id="nicknamePaciente" name="nicknamePaciente" class="form-select" required>
 		            					<option value="">Seleccione un paciente</option>
-			            				<% for (DTPaciente p : pacientes) { %>
+			            				<% for (DtPaciente p : pacientes) { %>
 			            					<option value="<%= p.getNickname() %>" <%= p.getNickname().equals(pacienteSeleccionado) ? "selected" : "" %>><%= p.getNickname() %></option>
 			            				<% } %>
 		            				</select>
@@ -56,33 +56,70 @@
             				</div>
             				
             				<div class="mb-3">
-            					<label for="anio" class="form-label">Año del beneficio anual</label>
-            					<input type="number" id="anio" name="anio" class="form-control" step="1" min="0" required value="<%= valor(request, "anio") %>">
+            					<label for="anioBA" class="form-label">Año del beneficio anual</label>
+            					<input type="number" id="anioBA" name="anio" class="form-control" step="1" min="0" required oninput="this.classList.remove('is-invalid')" value="<%= valor(request, "anio") %>">
             					<div class="invalid-feedback"></div>
             				</div>
             				
             				<div class="mb-3">
             					<label for="cantOrdenes" class="form-label">Cantidad de órdenes de consultas</label>
-            					<input type="number" id="cantOrdenes" name="cantOrdenes" class="form-control" step="1" min="0" required value="<%= valor(request, "cantOrdenes") %>">
+            					<input type="number" id="cantOrdenes" name="cantOrdenes" class="form-control" step="1" min="0" required oninput="this.classList.remove('is-invalid')" value="<%= valor(request, "cantOrdenes") %>">
+            					<div class="invalid-feedback"></div>
             				</div>
             				
             				<div class="mb-3">
             					<label for="cantTickets" class="form-label">Cantidad de tickets de medicamentos</label>
-            					<input type="number" id ="cantTickets" name="cantTickets" class="form-control" step="1" min="0" required value="<%= valor(request, "cantTickets") %>">
+            					<input type="number" id ="cantTickets" name="cantTickets" class="form-control" step="1" min="0" required oninput="this.classList.remove('is-invalid')" value="<%= valor(request, "cantTickets") %>">
+            					<div class="invalid-feedback"></div>
             				</div>
  					   	    
  					   	    <div class="d-flex justify-content-center gap-2">
- 					   	    	<button type="submit" class="btn btn-default">Confirmar</button>
  					   	    	<button type="button" class="btn btn-secondary" onclick="volver()">Cancelar</button>
+ 					   	    	<button type="submit" class="btn btn-default">Confirmar</button>
  					   	    </div>
             			</form>
             		</div>
+            		
+            		<% if (Boolean.TRUE.equals(request.getAttribute("confirmarEdicion"))) { %>
+						<div class="modal fade" id="modalConfirmar" tabindex="-1" data-bs-backdrop="static">
+						    <div class="modal-dialog modal-dialog-centered">
+						        <div class="modal-content">
+						            <div class="modal-header">
+						                <h5 class="modal-title">Beneficio anual existente</h5>
+						            </div>
+						            <div class="modal-body">
+						                El paciente ya tiene un beneficio anual para el año <%= valor(request, "anio") %>.
+						                ¿Desea modificarlo con los datos ingresados?
+						            </div>
+						            <div class="modal-footer d-flex justify-content-center gap-2">
+						            	<a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+						                <form action="<%= request.getContextPath() %>/altaBeneficioAnual" method="post">
+						                    <input type="hidden" name="nicknamePaciente" value="<%= valor(request, "nicknamePaciente") %>">
+						                    <input type="hidden" name="anio" value="<%= valor(request, "anio") %>">
+						                    <input type="hidden" name="cantOrdenes" value="<%= valor(request, "cantOrdenes") %>">
+						                    <input type="hidden" name="cantTickets" value="<%= valor(request, "cantTickets") %>">
+						                    <input type="hidden" name="confirmado" value="true">
+						                    <button type="submit" class="btn btn-default">Confirmar</button>
+						                </form>
+						            </div>
+						        </div>
+						    </div>
+						</div>
+					<% } %>
+
             	</div>
             </div>
 		</div>
 	</div>
 	<!-- JAVASCRIPT -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<script src="<%= request.getContextPath() %>/js/validaciones.js"></script>
 	<script src="<%= request.getContextPath() %>/js/mainjs.js"></script>
+	<script>
+    	window.addEventListener("load", function () {
+        	new bootstrap.Modal(document.getElementById("modalConfirmar")).show();
+    	});
+	</script>
+	
 </body>
 </html>

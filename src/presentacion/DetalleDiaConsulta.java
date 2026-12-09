@@ -1,7 +1,7 @@
 package presentacion;
 
 import logica.IControladorDiaConsulta;
-
+import utilidades.AlmacenImagenes;
 import datatypes.DTDiaConsulta;
 import datatypes.DTConsulta;
 
@@ -14,9 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.SwingConstants;
-import javax.swing.border.TitledBorder;
 
-import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -43,9 +41,11 @@ public class DetalleDiaConsulta extends JInternalFrame {
 	private JButton btnConsultarConsulta;
 	private JPanel panelContenido;
 	
+	private AlmacenImagenes almacen;
 	
-	public DetalleDiaConsulta(IControladorDiaConsulta icd) {
+	public DetalleDiaConsulta(IControladorDiaConsulta icd, AlmacenImagenes almacen) {
 		controladorDC = icd;
+		this.almacen = almacen;
 		
 		setResizable(false);
 		setIconifiable(true);
@@ -173,7 +173,7 @@ public class DetalleDiaConsulta extends JInternalFrame {
 			comboConsultas.addItem(c);
 		}
 		comboConsultas.setSelectedIndex(-1);
-		lblImagen.setIcon(Imagenes.cargar(dia.getImagen(), "defaultDiaConsulta.jpg", 160, 160));
+		lblImagen.setIcon(Imagenes.cargar(almacen, dia.getImagen(), "defaultDiaConsulta.jpg", 160, 160));
 		lblImagen.repaint();
 		
 	}

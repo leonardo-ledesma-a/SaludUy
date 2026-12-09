@@ -4,24 +4,33 @@ package datatypes;
 import java.time.LocalDate;
 import java.util.List;
 
-public class DTConsulta {
-	private final String nombre;
-	private final LocalDate fecha;
-	private final int numSala;
-	private final int nroDisp;
-	private final float costo;
-	private final int nroActual;
-	private final List<DTReserva> reservas;
-	private final String nombreMedico;
-	private final String apellidoMedico;
-	private final String nicknameMedico;
-	private final EstadoConsulta estadoActual;
-	private final String nombreDia;
-	private final String nombreClinica;
-	private final String imagen;
-	
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
-	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen) {
+@XmlAccessorType(XmlAccessType.FIELD)
+public class DTConsulta {
+	private String nombre;
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
+	private LocalDate fecha;
+	private int numSala;
+	private int nroDisp;
+	private float costo;
+	private int nroActual;
+	private List<DTReserva> reservas;
+	private String nombreMedico;
+	private String apellidoMedico;
+	private String nicknameMedico;
+	private EstadoConsulta estadoActual;
+	private String nombreDia;
+	private String nombreClinica;
+	private String imagen;
+	private float calificacion;
+	private int votos;
+	
+	public DTConsulta() {}
+	
+	public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, int contador, List<DTReserva> reservas, String nombreMedico, String apellidoMedico, String nicknameMedico, EstadoConsulta estadoActual, String nombreDia, String nombreClinica, String imagen, float calificacion, int votos) {
 		this.nombre=nombre;
 		this.fecha=fecha;
 		this.numSala=numSala;
@@ -36,16 +45,10 @@ public class DTConsulta {
 		this.nombreDia = nombreDia;
 		this.nombreClinica = nombreClinica;
 		this.imagen = imagen;
+		this.calificacion = calificacion;
+		this.votos = votos;
 	}
 	
-	/*public DTConsulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo) {
-		this.nombre=nombre;
-		this.fecha=fecha;
-		this.numSala=numSala;
-		this.nroDisp=nroDisp;
-		this.costo=costo;
-		this.nroActual = 0;
-	}*/
 	public int getNroActual() {
 		return nroActual;
 	}
@@ -89,8 +92,79 @@ public class DTConsulta {
 	public String getNombreClinica() {
 		return this.nombreClinica;
 	}
+	public float getCalificacion() {
+		return calificacion;
+	}
 	@Override
 	public String toString() {
 		return this.nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setFecha(LocalDate fecha) {
+		this.fecha = fecha;
+	}
+
+	public void setNumSala(int numSala) {
+		this.numSala = numSala;
+	}
+
+	public void setNroDisp(int nroDisp) {
+		this.nroDisp = nroDisp;
+	}
+
+	public void setCosto(float costo) {
+		this.costo = costo;
+	}
+
+	public void setNroActual(int nroActual) {
+		this.nroActual = nroActual;
+	}
+
+	public void setReservas(List<DTReserva> reservas) {
+		this.reservas = reservas;
+	}
+
+	public void setNombreMedico(String nombreMedico) {
+		this.nombreMedico = nombreMedico;
+	}
+
+	public void setApellidoMedico(String apellidoMedico) {
+		this.apellidoMedico = apellidoMedico;
+	}
+
+	public void setNicknameMedico(String nicknameMedico) {
+		this.nicknameMedico = nicknameMedico;
+	}
+
+	public void setEstadoActual(EstadoConsulta estadoActual) {
+		this.estadoActual = estadoActual;
+	}
+
+	public void setNombreDia(String nombreDia) {
+		this.nombreDia = nombreDia;
+	}
+
+	public void setNombreClinica(String nombreClinica) {
+		this.nombreClinica = nombreClinica;
+	}
+
+	public void setImagen(String imagen) {
+		this.imagen = imagen;
+	}
+
+	public void setCalificacion(float calificacion) {
+		this.calificacion = calificacion;
+	}
+
+	public int getVotos() {
+		return votos;
+	}
+
+	public void setVotos(int votos) {
+		this.votos = votos;
 	}
 }

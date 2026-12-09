@@ -42,8 +42,8 @@
             				</div>
  					   	    
  					   	    <div class="d-flex justify-content-center gap-2">
- 					   	    	<button type="submit" class="btn btn-default">Confirmar</button>
  					   	    	<button type="button" class="btn btn-secondary" onclick="history.back()">Cancelar</button>
+ 					   	    	<button type="submit" class="btn btn-default">Confirmar</button>
  					   	    </div>
             			</form>
             		</div>

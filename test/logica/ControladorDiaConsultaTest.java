@@ -1,24 +1,31 @@
 package logica;
 
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import datatypes.DTConsulta;
 import datatypes.DTDiaConsulta;
 import datatypes.DTDiaConsultaDetallado;
-import datatypes.DTConsulta;
+import datatypes.DTReserva;
 import datatypes.DiaSemana;
-import datatypes.Mes;
 import datatypes.EstadoConsulta;
-import excepciones.DiaConsultaRepetidoException;
+import datatypes.Mes;
 import excepciones.ConsultaRepetidaException;
-import excepciones.MedicoNoTieneEspecialidadException;
+import excepciones.DiaConsultaRepetidoException;
 import excepciones.FechaNoCoincideException;
+import excepciones.MedicoNoTieneEspecialidadException;
 
 class ControladorDiaConsultaTest {
 
@@ -74,7 +81,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -96,7 +103,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -117,7 +124,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("bsilva", "Bruno", "Silva", "bruno.silva@hospital.com", "REG1002", Mes.Julio, 5f, "", Arrays.asList("Pediatría"),"1234","US02.jpeg");
+		ICU.altaMedico("bsilva", "Bruno", "Silva", "bruno.silva@hospital.com", "REG1002", Mes.Julio, 5f, "", Arrays.asList("Pediatría"), "1234", "US02.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -136,7 +143,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		//Día de consulta es Lunes
@@ -186,7 +193,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -209,7 +216,7 @@ class ControladorDiaConsultaTest {
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 
 		List<DTConsulta> lista = ICD.listarConsultasDiaConsulta("Cardiología - Lunes");
-		assertNull(lista);
+		assertEquals(0, lista.size());
 	}
 	
 	@Test
@@ -404,7 +411,7 @@ class ControladorDiaConsultaTest {
 	}
 	
 	@Test
-	void listarConsultasAceptadasConCupoSeVacíaAlLlenarse() throws Exception {
+	void listarConsultasAceptadasConCupoSeVaciaAlLlenarse() throws Exception {
 		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
 		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
@@ -430,7 +437,7 @@ class ControladorDiaConsultaTest {
 	@Test
 	void listarConsultasAceptadasConCupoDiaInexistente() {
 	    IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
-	    assertNull(ICD.listarConsultasDiaConsultaAceptadasConCupo("Dermatología - Viernes"));
+	    assertEquals(0, ICD.listarConsultasDiaConsultaAceptadasConCupo("Dermatología - Viernes").size());
 	}
 	
 	@Test
@@ -446,15 +453,15 @@ class ControladorDiaConsultaTest {
 	    ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", null);
 	    ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "CO01.jpeg");
 
-	    DTConsulta c = ICD.seleccionarConsulta("Cardiología 240826");
+	    DTConsulta dtconsulta = ICD.seleccionarConsulta("Cardiología 240826");
 
-	    assertNotNull(c);
-	    assertEquals("Cardiología 240826", c.getNombre());
-	    assertEquals(LocalDate.of(2026, 8, 24), c.getFecha());
-	    assertEquals(101, c.getNumSala());
-	    assertEquals(3, c.getNroDisp());
-	    assertEquals(EstadoConsulta.Ingresada, c.getEstadoActual());
-	    assertEquals("CO01.jpeg", c.getImagen());
+	    assertNotNull(dtconsulta);
+	    assertEquals("Cardiología 240826", dtconsulta.getNombre());
+	    assertEquals(LocalDate.of(2026, 8, 24), dtconsulta.getFecha());
+	    assertEquals(101, dtconsulta.getNumSala());
+	    assertEquals(3, dtconsulta.getNroDisp());
+	    assertEquals(EstadoConsulta.Ingresada, dtconsulta.getEstadoActual());
+	    assertEquals("CO01.jpeg", dtconsulta.getImagen());
 	}
 	
 	@Test
@@ -493,7 +500,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -530,13 +537,13 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "CO01.jpeg");
-		DTConsulta consulta= ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
-		assertEquals(consulta.getEstadoActual(),EstadoConsulta.Ingresada);
+		DTConsulta consulta = ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
+		assertEquals(consulta.getEstadoActual(), EstadoConsulta.Ingresada);
 		
 	}
 	@Test
@@ -548,14 +555,14 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpeg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "CO01.jpeg");
 		ICD.aceptarConsulta("Cardiología 240826", "Cardiología - Lunes");
 		DTConsulta consulta = ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
-		assertEquals(EstadoConsulta.Aceptada,consulta.getEstadoActual());
+		assertEquals(EstadoConsulta.Aceptada, consulta.getEstadoActual());
 	}
 	@Test
 	void testRechazarConsulta()throws Exception{
@@ -566,14 +573,14 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
 		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "CO01.jpeg");
 		ICD.rechazarConsulta("Cardiología 240826", "Cardiología - Lunes");
 		DTConsulta consulta= ICD.seleccionarConsultaMedico("Cardiología - Lunes", "Cardiología 240826");
-		assertEquals(EstadoConsulta.Rechazada,consulta.getEstadoActual());
+		assertEquals(EstadoConsulta.Rechazada, consulta.getEstadoActual());
 	}
 	@Test
 	void consultasListadasSoloIngresadas()throws Exception{
@@ -584,7 +591,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -596,8 +603,8 @@ class ControladorDiaConsultaTest {
 		ICD.aceptarConsulta("Cardiología 140926", "Cardiología - Lunes");
 		List<DTConsulta> consultasIngresadas = ICD.listarConsultasDiaConsultaIngresadas("Cardiología - Lunes");
 		assertEquals(2, consultasIngresadas.size());
-		for(DTConsulta c : consultasIngresadas) {
-			assertEquals(EstadoConsulta.Ingresada,c.getEstadoActual());
+		for (DTConsulta dtconsulta : consultasIngresadas) {
+			assertEquals(EstadoConsulta.Ingresada, dtconsulta.getEstadoActual());
 		}
 	}
 	@Test
@@ -609,7 +616,7 @@ class ControladorDiaConsultaTest {
 		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
 
 		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
-		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"),"1234","US01.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología"), "1234", "US01.jpeg");
 
 		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
 		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
@@ -621,20 +628,71 @@ class ControladorDiaConsultaTest {
 		ICD.aceptarConsulta("Cardiología 140926", "Cardiología - Lunes");
 		List<DTConsulta> consultasAceptadas = ICD.listarConsultasDiaConsultaAceptadas("Cardiología - Lunes");
 		assertEquals(2, consultasAceptadas.size());
-		for(DTConsulta c : consultasAceptadas) {
-			assertEquals(EstadoConsulta.Aceptada,c.getEstadoActual());
+		for (DTConsulta c : consultasAceptadas) {
+			assertEquals(EstadoConsulta.Aceptada, c.getEstadoActual());
 		}
 	}
 	@Test
 	void testListarConsultasIngresadasDiaInexistente() {
 		IControladorDiaConsulta ICD =Fabrica.getInstance().getIControladorDiaConsulta();
-		List<DTConsulta> lista =ICD.listarConsultasDiaConsultaIngresadas("DiaQueNoExiste");
-		assertNull(lista);
+		List<DTConsulta> lista = ICD.listarConsultasDiaConsultaIngresadas("DiaQueNoExiste");
+		assertEquals(0, lista.size());
 	}
 	@Test
 	void testListarConsultasAceptadasDiaInexistente() {
 		IControladorDiaConsulta ICD =Fabrica.getInstance().getIControladorDiaConsulta();
 		List<DTConsulta> lista =ICD.listarConsultasDiaConsultaAceptadas("DiaQueNoExiste");
-		assertNull(lista);
+		assertEquals(0, lista.size());
+	}
+	
+	//ListarReservasConsulta
+	@Test
+	void testListarReservasConsultaVacia() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+		ICE.crearEspecialidad("Medicina General", 0);
+		
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
+		
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.", "1234", "US04.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","US01.jpeg");
+		
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "CO01.jpeg");
+		
+		List<DTReserva> reservas = ICD.listarReservasConsulta("Cardiología 240826");
+		assertNotNull(reservas);
+		assertTrue(reservas.isEmpty());
+	}
+	
+	@Test
+	void testListarReservasConsultaConReserva() throws Exception {
+		IControladorEspecialidad ICE = Fabrica.getInstance().getIControladorEspecialidad();
+		ICE.crearEspecialidad("Cardiología", 20);
+		ICE.crearEspecialidad("Medicina General", 0);
+		
+		IControladorClinica ICC = Fabrica.getInstance().getIControladorClinica();
+		ICC.altaClinica("Hospital Británico", "Hospital general privado", "Av. Italia 2420", 350, 1200, "https://www.hospitalbritanico.org.uy/", "CL01.jpg");
+		
+		IControladorUsuario ICU = Fabrica.getInstance().getIControladorUsuario();
+		ICU.altaPaciente("lgomez", "Laura", "Gómez", "laura.gomez@gmail.com", LocalDate.of(1990, 4, 12), "45678901", LocalDate.of(2024, 3, 1), "Sin antecedentes relevantes.", "1234", "US04.jpeg");
+		ICU.altaMedico("ana.perez", "Ana", "Pérez", "ana.perez@tuclinica.com", "REG1001", Mes.Enero, 15f, "https://www.hospitalbritanico.org.uy/", Arrays.asList("Cardiología", "Medicina General"),"1234","US01.jpeg");
+		
+		IControladorDiaConsulta ICD = Fabrica.getInstance().getIControladorDiaConsulta();
+		ICD.altaDiaConsulta("Cardiología - Lunes", "Atención cardiológica semanal", DiaSemana.Lunes, LocalTime.parse("09:00"), "Hospital Británico", "Cardiología", "DC01.jpeg");
+		ICD.altaConsulta("Cardiología 240826", LocalDate.of(2026, 8, 24), 101, 3, "ana.perez", "Cardiología - Lunes", "CO01.jpeg");
+		ICU.altaReserva("lgomez", "Cardiología 240826", LocalDate.of(2026, 8, 1),  1656f, 0);
+		
+		List<DTReserva> reservas = ICD.listarReservasConsulta("Cardiología 240826");
+		
+		assertEquals(1, reservas.size());
+		assertEquals("lgomez", reservas.get(0).getNicknamePaciente());
+		assertEquals(LocalDate.of(2026, 8, 1), reservas.get(0).getFecha());
+		assertEquals(1656f, reservas.get(0).getCosto());
+		assertEquals(1, reservas.get(0).getNroPaciente());
+		assertFalse(reservas.get(0).getUsaBeneficio());
 	}
 }

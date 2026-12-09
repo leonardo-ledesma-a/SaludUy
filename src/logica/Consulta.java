@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import java.util.Map;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -19,10 +20,12 @@ public class Consulta {
 	private int nroActual;
 	private float costo;
 	private Medico medico;
-	private Map<Integer,Reserva> reservas; //usar Integer en el map
+	private Map<Integer, Reserva> reservas; //usar Integer en el map
 	private DiaConsulta diaConsulta;
 	private EstadoConsulta estadoActual;
 	private String imagen;
+	private float calificacion;
+	private int votos;
 	
 	public Consulta(String nombre, LocalDate fecha, int numSala, int nroDisp, float costo, Medico medico, DiaConsulta diaConsulta, String imagen) {
 		this.nroActual = 1;
@@ -36,6 +39,8 @@ public class Consulta {
 		this.diaConsulta = diaConsulta;
 		estadoActual = EstadoConsulta.Ingresada;
 		this.imagen = imagen;
+		calificacion = 0;
+		votos = 0;
 		
 	}
 	
@@ -63,7 +68,7 @@ public EstadoConsulta getEstadoActual() {
 	
 	public List<DTReserva> getDTReservas(){
 		List<DTReserva> reservs= new ArrayList<>();
-		for(Reserva r : reservas.values()) {
+		for (Reserva r : reservas.values()) {
 			DTReserva dtr= r.getDTReserva();
 			reservs.add(dtr);
 			
@@ -77,7 +82,7 @@ public EstadoConsulta getEstadoActual() {
 		String nicknameMedico = medico.getNickname();
 		String apellidoMedico = medico.getApellido();
 		String nombreClinica = diaConsulta.getNombreClinica();
-		DTConsulta res= new DTConsulta(nombre,fecha,numSala,nroDisp,costo, nroActual,reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen);
+		DTConsulta res= new DTConsulta(nombre, fecha, numSala, nroDisp, costo,  nroActual, reservas, nombreMedico, apellidoMedico, nicknameMedico, estadoActual, diaConsulta.getNombre(), nombreClinica , imagen, calificacion, votos);
 		return res;
 	}
 	
@@ -88,7 +93,7 @@ public EstadoConsulta getEstadoActual() {
 	public DiaConsulta getDiaConsulta() {
 		return diaConsulta;
 	}
-/*	public LocalDate getFecha() {
+	public LocalDate getFecha() {
 		return fecha;
 	}
 	public int getNumSala() {
@@ -109,19 +114,19 @@ public EstadoConsulta getEstadoActual() {
 			reservs.add(r);
 		}
 		return reservs;
-	}*/
-	public String getImagen() {
+	}
+	/*public String getImagen() {
 		return this.imagen;
 	}
 	public void setImagen(String imagen) {
 		this.imagen = imagen;
-	}
+	}*/
 	
-	public void agregarReserva(Reserva r) {
-		reservas.put(r.getNroPaciente(), r);
+	public void agregarReserva(Reserva res) {
+		reservas.put(res.getNroPaciente(), res);
 		nroActual++;
 		nroDisp--;
-		r.setConsulta(this);
+		res.setConsulta(this);
 	}
 	
 	public void agregarConjuntoConsultas() {
@@ -129,7 +134,7 @@ public EstadoConsulta getEstadoActual() {
 	}
 	
 	public boolean hayCupos() {
-		return (nroDisp > 0);
+		return nroDisp > 0;
 	}
 	
 	public int getNroActual() {
@@ -139,7 +144,25 @@ public EstadoConsulta getEstadoActual() {
 	public void setEstadoActual(EstadoConsulta estado) {
 		this.estadoActual = estado;
 	}
+	
+	public void valorarConsulta(float nuevaCal) {
+		if (votos == 0) {
+			calificacion = nuevaCal;
+			votos++;
+		} else {
+		calificacion = ((calificacion * votos) + nuevaCal)/(votos + 1);
+		votos++;
+		}
+		
+	}
 
+	public Reserva getReservaConsultaPaciente(String nicknamePaciente) {
+		for (Reserva r: reservas.values()){
+			if (r.getNicknamePaciente().equals(nicknamePaciente))
+				return r;
+		}
+		return null;
+	}
 /* public boolean yaReservado(String nicknamePaciente) {
 		for (Reserva r : reservas.values()) {
 			if (nicknamePaciente.equals(r.getNickPaciente())) {
@@ -148,4 +171,18 @@ public EstadoConsulta getEstadoActual() {
 		}
 		return false;
 	} */
+
+	public float getCostoTicket() {
+		return diaConsulta.getCostoTicket();
+	}
+	//En la tabla de CONSULTAS_ARCHIVADAS debemos guardar la cantidad original
+	//de números de la consulta, no solamente los disponibles.
+	public int getCantidadNumeros() { 
+	    return nroDisp + reservas.size();
+	}
+	
+	public void desasociarDiaConsulta() {
+		diaConsulta = null;
+	}
+	
 }

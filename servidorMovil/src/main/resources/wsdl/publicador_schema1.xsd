@@ -1,0 +1,471 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.5 git-revision#c828e2e. --><xs:schema xmlns:tns="http://publicar/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://publicar/">
+
+<xs:element name="BeneficioAnualAnioPosteriorException" type="tns:BeneficioAnualAnioPosteriorException"/>
+
+<xs:element name="BeneficioAnualRepetidoException" type="tns:BeneficioAnualRepetidoException"/>
+
+<xs:element name="ClinicaRepetidaException" type="tns:ClinicaRepetidaException"/>
+
+<xs:element name="ConsultaRepetidaException" type="tns:ConsultaRepetidaException"/>
+
+<xs:element name="ContrasenaConfirmarException" type="tns:ContrasenaConfirmarException"/>
+
+<xs:element name="DiaConsultaRepetidoException" type="tns:DiaConsultaRepetidoException"/>
+
+<xs:element name="ElPacienteNoAsistioException" type="tns:ElPacienteNoAsistioException"/>
+
+<xs:element name="EspecialidadEnUsoException" type="tns:EspecialidadEnUsoException"/>
+
+<xs:element name="EspecialidadRepetidaException" type="tns:EspecialidadRepetidaException"/>
+
+<xs:element name="FechaDebeSerPosteriorException" type="tns:FechaDebeSerPosteriorException"/>
+
+<xs:element name="FechaNoCoincideException" type="tns:FechaNoCoincideException"/>
+
+<xs:element name="IOException" type="tns:IOException"/>
+
+<xs:element name="LaConsultaNoPuedeArchivarseException" type="tns:LaConsultaNoPuedeArchivarseException"/>
+
+<xs:element name="MedicamentoVencidoException" type="tns:MedicamentoVencidoException"/>
+
+<xs:element name="MedicoNoTieneEspecialidadException" type="tns:MedicoNoTieneEspecialidadException"/>
+
+<xs:element name="NoExisteDetalleConsultaException" type="tns:NoExisteDetalleConsultaException"/>
+
+<xs:element name="PacienteYaTieneReservaException" type="tns:PacienteYaTieneReservaException"/>
+
+<xs:element name="ReservaNoDetalladaException" type="tns:ReservaNoDetalladaException"/>
+
+<xs:element name="SinBeneficioAnualException" type="tns:SinBeneficioAnualException"/>
+
+<xs:element name="SinCuposDisponiblesException" type="tns:SinCuposDisponiblesException"/>
+
+<xs:element name="SinTicketsDisponiblesException" type="tns:SinTicketsDisponiblesException"/>
+
+<xs:element name="UsuarioContrasenaInvalidaException" type="tns:UsuarioContrasenaInvalidaException"/>
+
+<xs:element name="UsuarioNoExisteException" type="tns:UsuarioNoExisteException"/>
+
+<xs:element name="UsuarioRepetidoException" type="tns:UsuarioRepetidoException"/>
+
+<xs:element name="YaExisteDetalleConsultaException" type="tns:YaExisteDetalleConsultaException"/>
+
+<xs:complexType name="UsuarioContrasenaInvalidaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="UsuarioNoExisteException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtConsulta">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="numSala" type="xs:int"/>
+<xs:element name="nroDisp" type="xs:int"/>
+<xs:element name="costo" type="xs:float"/>
+<xs:element name="nroActual" type="xs:int"/>
+<xs:element name="reservas" type="tns:dtReserva" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="nombreMedico" type="xs:string" minOccurs="0"/>
+<xs:element name="apellidoMedico" type="xs:string" minOccurs="0"/>
+<xs:element name="nicknameMedico" type="xs:string" minOccurs="0"/>
+<xs:element name="estadoActual" type="tns:EstadoConsulta" minOccurs="0"/>
+<xs:element name="nombreDia" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreClinica" type="xs:string" minOccurs="0"/>
+<xs:element name="imagen" type="xs:string" minOccurs="0"/>
+<xs:element name="calificacion" type="xs:float"/>
+<xs:element name="votos" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtReserva">
+<xs:sequence>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="nroPaciente" type="xs:int"/>
+<xs:element name="costo" type="xs:float"/>
+<xs:element name="usaBeneficio" type="xs:boolean"/>
+<xs:element name="nicknamePaciente" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreConsulta" type="xs:string" minOccurs="0"/>
+<xs:element name="tieneDetalle" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtDiaConsultaDetallado">
+<xs:complexContent>
+<xs:extension base="tns:dtDiaConsulta">
+<xs:sequence>
+<xs:element name="consultas" type="tns:dtConsulta" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="especialidad" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="dtDiaConsulta">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="dia" type="tns:DiaSemana" minOccurs="0"/>
+<xs:element name="horaInicio" type="xs:string" minOccurs="0"/>
+<xs:element name="costo" type="xs:float"/>
+<xs:element name="imagen" type="xs:string" minOccurs="0"/>
+<xs:element name="clinica" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtMedicamento">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="posologia" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="costo" type="xs:float"/>
+<xs:element name="id" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtReservaArchivada">
+<xs:sequence>
+<xs:element name="nicknamePaciente" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreConsulta" type="xs:string" minOccurs="0"/>
+<xs:element name="usaBeneficio" type="xs:boolean"/>
+<xs:element name="numero" type="xs:int"/>
+<xs:element name="fechaReserva" type="xs:string" minOccurs="0"/>
+<xs:element name="costo" type="xs:float"/>
+<xs:element name="asiste" type="xs:boolean"/>
+<xs:element name="motivo" type="xs:string" minOccurs="0"/>
+<xs:element name="diagnostico" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DiaConsultaRepetidoException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="UsuarioRepetidoException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="NoExisteDetalleConsultaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ElPacienteNoAsistioException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtConsultaArchivada">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaConsulta" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaArchivo" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroSala" type="xs:int"/>
+<xs:element name="cantidadNumeros" type="xs:int"/>
+<xs:element name="costo" type="xs:float"/>
+<xs:element name="nombreDiaConsulta" type="xs:string" minOccurs="0"/>
+<xs:element name="nicknameMedico" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="FechaNoCoincideException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="MedicoNoTieneEspecialidadException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ConsultaRepetidaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="YaExisteDetalleConsultaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="EspecialidadEnUsoException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ContrasenaConfirmarException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtCertificado">
+<xs:sequence>
+<xs:element name="nombrePaciente" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="xs:string" minOccurs="0"/>
+<xs:element name="hora" type="xs:string" minOccurs="0"/>
+<xs:element name="clinica" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtBeneficioAnual">
+<xs:sequence>
+<xs:element name="anio" type="xs:int"/>
+<xs:element name="cantidadOrdenes" type="xs:int"/>
+<xs:element name="cantidadTickets" type="xs:int"/>
+<xs:element name="nicknamePaciente" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtPaciente">
+<xs:complexContent>
+<xs:extension base="tns:dtUsuario">
+<xs:sequence>
+<xs:element name="fechaNacimiento" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaIngreso" type="xs:string" minOccurs="0"/>
+<xs:element name="cedula" type="xs:string" minOccurs="0"/>
+<xs:element name="antecedentes" type="xs:string" minOccurs="0"/>
+<xs:element name="reservas" type="tns:dtReserva" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="dtUsuario" abstract="true">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="apellido" type="xs:string" minOccurs="0"/>
+<xs:element name="correo" type="xs:string" minOccurs="0"/>
+<xs:element name="foto" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtMedico">
+<xs:complexContent>
+<xs:extension base="tns:dtUsuario">
+<xs:sequence>
+<xs:element name="nroRegistro" type="xs:string" minOccurs="0"/>
+<xs:element name="licencia" type="tns:Mes" minOccurs="0"/>
+<xs:element name="costoAdicional" type="xs:float"/>
+<xs:element name="sitioWeb" type="xs:string" minOccurs="0"/>
+<xs:element name="consultas" type="tns:dtConsulta" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="especialidades" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="ClinicaRepetidaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="IOException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtClinica">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="direccion" type="xs:string" minOccurs="0"/>
+<xs:element name="sitioWeb" type="xs:string" minOccurs="0"/>
+<xs:element name="costoTicket" type="xs:float"/>
+<xs:element name="costoConsulta" type="xs:float"/>
+<xs:element name="diasConsulta" type="tns:dtDiaConsultaDetallado" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="foto" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ReservaNoDetalladaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="SinBeneficioAnualException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="SinTicketsDisponiblesException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="MedicamentoVencidoException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="FechaDebeSerPosteriorException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtDetalleConsulta">
+<xs:sequence>
+<xs:element name="asistencia" type="xs:boolean"/>
+<xs:element name="motivo" type="xs:string" minOccurs="0"/>
+<xs:element name="diagnostico" type="xs:string" minOccurs="0"/>
+<xs:element name="medicamentos" type="tns:dtMedicamento" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="PacienteYaTieneReservaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="SinCuposDisponiblesException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="BeneficioAnualRepetidoException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="BeneficioAnualAnioPosteriorException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="EspecialidadRepetidaException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="LaConsultaNoPuedeArchivarseException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:simpleType name="EstadoConsulta">
+<xs:restriction base="xs:string">
+<xs:enumeration value="Ingresada"/>
+<xs:enumeration value="Aceptada"/>
+<xs:enumeration value="Rechazada"/>
+</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="DiaSemana">
+<xs:restriction base="xs:string">
+<xs:enumeration value="Lunes"/>
+<xs:enumeration value="Martes"/>
+<xs:enumeration value="Miercoles"/>
+<xs:enumeration value="Jueves"/>
+<xs:enumeration value="Viernes"/>
+<xs:enumeration value="Sabado"/>
+<xs:enumeration value="Domingo"/>
+</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="Mes">
+<xs:restriction base="xs:string">
+<xs:enumeration value="Enero"/>
+<xs:enumeration value="Febrero"/>
+<xs:enumeration value="Marzo"/>
+<xs:enumeration value="Abril"/>
+<xs:enumeration value="Mayo"/>
+<xs:enumeration value="Junio"/>
+<xs:enumeration value="Julio"/>
+<xs:enumeration value="Agosto"/>
+<xs:enumeration value="Septiembre"/>
+<xs:enumeration value="Octubre"/>
+<xs:enumeration value="Noviembre"/>
+<xs:enumeration value="Diciembre"/>
+</xs:restriction>
+</xs:simpleType>
+
+<xs:complexType name="dtConsultaArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtConsulta" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtMedicamentoArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtMedicamento" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtReservaArchivadaArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtReservaArchivada" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtConsultaArchivadaArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtConsultaArchivada" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtDiaConsultaArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtDiaConsulta" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtBeneficioAnualArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtBeneficioAnual" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtDiaConsultaDetalladoArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtDiaConsultaDetallado" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtPacienteArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtPaciente" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtClinicaArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtClinica" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dtUsuarioArray" final="#all">
+<xs:sequence>
+<xs:element name="item" type="tns:dtUsuario" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

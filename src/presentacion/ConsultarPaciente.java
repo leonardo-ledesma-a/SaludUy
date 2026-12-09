@@ -3,6 +3,7 @@ package presentacion;
 import datatypes.DTPaciente;
 import datatypes.DTReserva;
 import logica.IControladorUsuario;
+import utilidades.AlmacenImagenes;
 
 import java.awt.Component;
 import java.awt.Image;
@@ -62,10 +63,12 @@ public class ConsultarPaciente extends JInternalFrame {
     private JButton btnCancelar;
     private Boolean modoEdicion;
     private JLabel lblImagenFuente;
+    private AlmacenImagenes almacen;
     
     
-    public ConsultarPaciente(IControladorUsuario ICU){
+    public ConsultarPaciente(IControladorUsuario ICU, AlmacenImagenes almacen){
     	controladorU = ICU;
+    	this.almacen = almacen;
     	modoEdicion = false;
     	
     	
@@ -81,7 +84,7 @@ public class ConsultarPaciente extends JInternalFrame {
         
         panelContenido = new JPanel();
         panelContenido.setLayout(null);
-        panelContenido.setPreferredSize(new java.awt.Dimension(420, 700)); 
+        panelContenido.setPreferredSize(new java.awt.Dimension(420, 760)); 
         
        
         JScrollPane scrollPane = new JScrollPane(panelContenido);
@@ -153,10 +156,10 @@ public class ConsultarPaciente extends JInternalFrame {
         //IMAGEN
         
         JLabel lblImagen = new JLabel("Imagen:");
-        lblImagen.setBounds(10, 664, 65, 14);
+        lblImagen.setBounds(10, 550, 65, 14);
         panelContenido.add(lblImagen);
         lblImagenFuente = new JLabel();
-        lblImagenFuente.setBounds(110, 650, 100, 100);
+        lblImagenFuente.setBounds(125, 550, 100, 100);
         lblImagenFuente.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
         panelContenido.add(lblImagenFuente);
         
@@ -241,11 +244,11 @@ public class ConsultarPaciente extends JInternalFrame {
         panelContenido.add(scrollAntecedentes);
         
         btnEditar = new JButton("Editar");
-        btnEditar.setBounds(125, 550, 100, 25);
+        btnEditar.setBounds(125, 661, 100, 25);
         panelContenido.add(btnEditar);
 
         btnCancelar = new JButton("Cancelar");
-        btnCancelar.setBounds(235, 550, 100, 25);
+        btnCancelar.setBounds(235, 661, 100, 25);
         btnCancelar.setVisible(false); 
         panelContenido.add(btnCancelar);
 
@@ -320,32 +323,25 @@ public class ConsultarPaciente extends JInternalFrame {
         }
     }
     
-    private void cargarImagen(String ruta) {
-        lblImagenFuente.setIcon(null);
-        lblImagenFuente.setText("");
-        lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
+    private void cargarImagen(String nombreArchivo) {
+    	lblImagenFuente.setHorizontalAlignment(JLabel.CENTER);
 
-        if (ruta == null || ruta.trim().isEmpty()) {
+        if (nombreArchivo == null || nombreArchivo.trim().isEmpty()) {
+            lblImagenFuente.setIcon(null);
             lblImagenFuente.setText("Sin imagen");
             return;
         }
 
-        File archivo = new File("src/img", ruta);
-        if (!archivo.exists()) {
-            archivo = new File(ruta);
-        }
+        ImageIcon icono = Imagenes.cargar(almacen, nombreArchivo, "defaultPaciente.jpg",
+                lblImagenFuente.getWidth() - 2, lblImagenFuente.getHeight() - 2);
 
-        if (!archivo.exists()) {
+        if (icono == null) {
+            lblImagenFuente.setIcon(null);
             lblImagenFuente.setText("Sin imagen");
-            return;
+        } else {
+            lblImagenFuente.setText("");
+            lblImagenFuente.setIcon(icono);
         }
-
-        ImageIcon original = new ImageIcon(archivo.getPath());
-        Image escalada = original.getImage().getScaledInstance(
-                lblImagenFuente.getWidth() - 2,
-                lblImagenFuente.getHeight() - 2,
-                Image.SCALE_SMOOTH);
-        lblImagenFuente.setIcon(new ImageIcon(escalada));
     }
     
     public void llenarCampos(DTPaciente dtp) {

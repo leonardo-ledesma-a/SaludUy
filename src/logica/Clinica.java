@@ -18,7 +18,7 @@ public class Clinica {
 	private String foto;
 
 	public Clinica(String nombre, String descripcion,
-			String direccion, float costoTicket, float costoConsulta,String sitioWeb, String foto){
+			String direccion, float costoTicket, float costoConsulta, String sitioWeb,  String foto){
 		    this.nombre = nombre;
 		    this.descripcion = descripcion;
 		    this.direccion = direccion;
@@ -59,9 +59,6 @@ public class Clinica {
 	public String getsitioWeb() {
 		return sitioWeb;
 	};
-	public float getcostoTicket() {
-		return costoTicket;
-	}; */
 	public float getcostoConsulta() {
 		return costoConsulta;
 	};
@@ -86,15 +83,20 @@ public class Clinica {
 	public void add(DiaConsulta dia) {
 		this.diasconsulta.put(dia.getNombre(), dia);
 	}
-	
+	public float getcostoTicket() {
+		return costoTicket;
+	}; 
+	public float getcostoConsulta() {
+		return costoConsulta;
+	};
 	
 	public DTClinica getDTClinica() {
 		List<DTDiaConsultaDetallado> dias = new ArrayList<>();
 		for (DiaConsulta d : diasconsulta.values()) {
 			dias.add(d.getDTDiaConsultaDetallado());
 		}
-		DTClinica DT = new DTClinica(this.nombre, this.descripcion, this.direccion, this.sitioWeb, this.costoTicket, this.costoConsulta, dias, this.foto);
-		return DT;
+		DTClinica DTC = new DTClinica(this.nombre, this.descripcion, this.direccion, this.sitioWeb, this.costoTicket, this.costoConsulta, dias, this.foto);
+		return DTC;
 		
 	}
 	/* public boolean altaDiaConsulta(String nombreDC, String nombreClinica, 

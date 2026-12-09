@@ -57,6 +57,7 @@ String error = (String) request.getAttribute("error");
                   <input name="nickname" id="nickname" type="text" value="<%= nickname%>" class="form-control" placeholder="Nickname" oninput="this.classList.remove('is-invalid')" required>
                   <label for="nickname"  class="form-label">Nickname</label>
                  </div>
+                   <div id="msgNickname" class="form-text text-end"></div>
                </div>
 
               <div class="col-md-6">
@@ -78,6 +79,7 @@ String error = (String) request.getAttribute("error");
                   <input name="correo" id="correo" type="email" value="<%=correo%>" class="form-control" placeholder="Correo" required>
                   <label for="correo"  class="form-label">Correo</label>
                 </div>
+               	 	<div id="msgCorreo" class="form-text text-end"></div>
               </div>
               
               <div class="col-md-6">
@@ -98,7 +100,7 @@ String error = (String) request.getAttribute("error");
               
               <div class="col-12">
                 <div class="form-floating">  
-                  <input name="antecedentes" id="antecedentes" type="text" value ="<%=antecedentes %>" class="form-control" placeholder="Antecedentes">
+                  <textarea name="antecedentes" id="antecedentes" class="form-control" placeholder="Antecedentes"><%=antecedentes %></textarea>
                   <label for="antecedentes"  class="form-label">Antecedentes</label>
                 </div>  
               </div>
@@ -153,5 +155,10 @@ String error = (String) request.getAttribute("error");
 <!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 		<script src="<%= request.getContextPath() %>/js/validaciones.js"></script>
+		<script>
+		    const urlServlet = "<%= request.getContextPath() %>/validacionNicknameCorreo";
+		    verificarDisponibilidad("nickname", "msgNickname", "nickname", urlServlet);
+		    verificarDisponibilidad("correo", "msgCorreo", "correo", urlServlet);
+		</script>
 </body>
 </html>

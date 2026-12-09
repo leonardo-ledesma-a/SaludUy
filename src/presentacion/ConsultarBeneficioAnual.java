@@ -24,6 +24,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 
 import datatypes.DTBeneficioAnual;
+import excepciones.UsuarioNoExisteException;
 import logica.IControladorUsuario;
 
 @SuppressWarnings("serial")
@@ -84,13 +85,17 @@ public class ConsultarBeneficioAnual extends JInternalFrame{
         panelBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 5, 0));
         btnEleccion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (listaBA.getSelectedValue() != null) {
-					int seleccionado =(int)listaBA.getSelectedValue();
-					detalleBAInternalFrame.mostrarDetalleBeneficioAnual(icu.getDTBeneficioAnualPacienteAnio(nicknamePaciente, seleccionado));
+				if (listaBA.getSelectedValue() == null) {
+					JOptionPane.showMessageDialog(ConsultarBeneficioAnual.this, "Seleccione un año.", "Aviso", JOptionPane.WARNING_MESSAGE);
+	                return;
+				}
+				int seleccionado = (int) listaBA.getSelectedValue();
+				try {
+					DTBeneficioAnual ba = icu.getDTBeneficioAnualPacienteAnio(nicknamePaciente, seleccionado);
+					detalleBAInternalFrame.mostrarDetalleBeneficioAnual(ba);
 					detalleBAInternalFrame.setVisible(true);
-			}else {
-				JOptionPane.showMessageDialog(ConsultarBeneficioAnual.this, "Seleccione un año.", "Aviso", JOptionPane.WARNING_MESSAGE);
-                return;
+				} catch (UsuarioNoExisteException ex) {
+					JOptionPane.showMessageDialog(ConsultarBeneficioAnual.this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});  
@@ -98,9 +103,15 @@ public class ConsultarBeneficioAnual extends JInternalFrame{
 	
 	public boolean cargarBeneficiosAnuales(String nickPaciente){
 		nicknamePaciente = nickPaciente;
+		List <DTBeneficioAnual> listaDTBA;
+		try {
+			listaDTBA = controladorU.listarBeneficioAnuales(nickPaciente);
+		} catch (UsuarioNoExisteException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
 		DefaultListModel<Integer> modeloLista = new DefaultListModel<Integer>();
 		List <Integer> listaBenAnual = new ArrayList<>();
-		List <DTBeneficioAnual> listaDTBA = controladorU.listarBeneficioAnuales(nickPaciente);
 		for (DTBeneficioAnual dtba : listaDTBA) {
 			listaBenAnual.add((Integer)dtba.getAnio());
 		}
@@ -109,7 +120,7 @@ public class ConsultarBeneficioAnual extends JInternalFrame{
 	            listaBA.setModel(modeloLista);
 	            return true;
 	        } else {
-	            JOptionPane.showMessageDialog(this, "El pacienten no tiene beneficios anuales.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
+	            JOptionPane.showMessageDialog(this, "El paciente no tiene beneficios anuales.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
 	            return false;
 	        }
 	        

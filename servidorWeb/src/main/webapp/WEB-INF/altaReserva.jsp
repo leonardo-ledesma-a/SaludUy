@@ -1,9 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List"%>
-<%@ page import="datatypes.DTConsulta" %>
-<%@ page import="datatypes.DTDiaConsulta" %>
-<%@ page import="datatypes.DTBeneficioAnual" %>
+<%@ page import="servicios.DtConsulta" %>
+<%@ page import="servicios.DtDiaConsulta" %>
+<%@ page import="servicios.DtBeneficioAnual" %>
 
 <!DOCTYPE html>
 <html>
@@ -36,9 +36,9 @@
 			return (v == null) ? "" : v;
 		}
 	%>
-	<% 	List<DTDiaConsulta> diasConsulta = (List<DTDiaConsulta>) request.getAttribute("diasDeConsulta"); %>
-	<% 	List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
-	<% 	List<DTBeneficioAnual> beneficios = (List<DTBeneficioAnual>) request.getAttribute("beneficios"); %>
+	<% 	List<DtDiaConsulta> diasConsulta = (List<DtDiaConsulta>) request.getAttribute("diasDeConsulta"); %>
+	<% 	List<DtConsulta> consultas = (List<DtConsulta>) request.getAttribute("consultas"); %>
+	<% 	List<DtBeneficioAnual> beneficios = (List<DtBeneficioAnual>) request.getAttribute("beneficios"); %>
 	<%	String consultaSeleccionada = (String) request.getAttribute("consultaElegida"); %>
 	<%	String diaSeleccionado = (String) request.getAttribute("diaElegido"); %>
 	<% if (diaSeleccionado == null) {
@@ -72,9 +72,9 @@
   					<select id="diaConsulta" name="dia" class="form-select" required 
   						onchange="window.location='<%= request.getContextPath() %>/altaReserva?nombreDia=' + encodeURIComponent(this.value)">
   					<option value="">Seleccione un día</option>
-  					<% for(DTDiaConsulta dia : diasConsulta) { %>
+  					<% for(DtDiaConsulta dia : diasConsulta) { %>
   						<option value ="<%= dia.getNombre() %>" <%= dia.getNombre().equals(diaSeleccionado) ? "selected" : "" %>>
-  							<%= dia %>
+  							<%= dia.getNombre() %>
   						</option>
   					<% } %>
   				</select>
@@ -85,9 +85,9 @@
                 <select id="consulta" name="consulta" class="form-select" required>
                   <option value="">Seleccione una consulta</option>
                   <% if(consultas != null) { %>
-                  	<% for(DTConsulta consulta : consultas) { %>
+                  	<% for(DtConsulta consulta : consultas) { %>
   						<option value ="<%= consulta.getNombre() %>" <%= consulta.getNombre().equals(consultaSeleccionada) ? "selected" : "" %>>
-  							<%= consulta %>
+  							<%= consulta.getNombre() %>
   						</option>
   					<% } %>
   					<% } %>
@@ -104,7 +104,7 @@
       				<span class="flex-grow-1">No usar beneficio</span>
     			</label>
 
-    			<% for (DTBeneficioAnual ben : beneficios) { %>
+    			<% for (DtBeneficioAnual ben : beneficios) { %>
     			<label class="list-group-item list-group-item-action d-flex align-items-center gap-3">
       				<input class="form-check-input m-0" type="radio" name="beneficio" value="<%= ben.getAnio() %>">
       				<span class="flex-grow-1">Beneficio <%= ben.getAnio() %></span>
@@ -117,8 +117,8 @@
 			<% } %>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <button type="submit" class="btn btn-default">Dar de alta</button>
-                <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+              	<a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-default">Confirmar</button>
               </div>
             </form>
           </div>

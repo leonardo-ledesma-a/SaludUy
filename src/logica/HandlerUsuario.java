@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import datatypes.DTMedico;
 import datatypes.DTPaciente;
 import datatypes.DTUsuario;
+import excepciones.UsuarioNoExisteException;
 
 
 public class HandlerUsuario {
@@ -49,25 +50,25 @@ public int existeNicknameCorreo(String nickname, String correo) {	//0 = ok, 1 = 
     return 3;
 }
 
-public void agregarPaciente(Paciente p) {
-    users.put(p.getNickname(), p);
+public void agregarPaciente(Paciente pac) {
+    users.put(pac.getNickname(), pac);
 }
 
-public void agregarMedico(Medico m) {
-    users.put(m.getNickname(), m);
+public void agregarMedico(Medico med) {
+    users.put(med.getNickname(), med);
 }
 
 public List<DTPaciente> listarPacientes() {
 
     List<DTPaciente> pacientes = new ArrayList<>();
 
-    for (Usuario u : users.values()) {
+    for (Usuario usr : users.values()) {
 
-        if (u instanceof Paciente) {
+        if (usr instanceof Paciente) {
 
-            Paciente p = (Paciente) u;
+            Paciente pac = (Paciente) usr;
 
-            DTPaciente dtp = (DTPaciente) p.obtenerDTUsuario();
+            DTPaciente dtp = (DTPaciente) pac.obtenerDTUsuario();
 
             pacientes.add(dtp);
         }
@@ -80,13 +81,13 @@ public List<DTMedico> listarMedicos(){
 
     List<DTMedico> medicos = new ArrayList<>();
 
-    for (Usuario u : users.values()) {
+    for (Usuario usr : users.values()) {
 
-        if (u instanceof Medico) {
+        if (usr instanceof Medico) {
 
-            Medico m = (Medico) u;
+            Medico med = (Medico) usr;
 
-            DTMedico dtp = (DTMedico) m.obtenerDTUsuario();
+            DTMedico dtp = (DTMedico) med.obtenerDTUsuario();
 
             medicos.add(dtp);
         }
@@ -97,30 +98,62 @@ public List<DTMedico> listarMedicos(){
 
 public List<DTUsuario> listarUsuarios(){
 	List<DTUsuario> usuarios = new ArrayList<>();
-	for (Usuario u : users.values()) {
-		usuarios.add(u.obtenerDTUsuario());
+	for (Usuario usr : users.values()) {
+		usuarios.add(usr.obtenerDTUsuario());
 	}
 	return usuarios;
 }
 
-public Usuario obtenerUsuario(String nickname) {
-    return users.get(nickname);
+public Usuario obtenerUsuario(String nickname) throws UsuarioNoExisteException {
+	Usuario usuario = users.get(nickname);
+	if (usuario == null) {
+		throw new UsuarioNoExisteException();
+	} else {
+		return usuario;
+	}
 }
 
 
-public Usuario obtenerPaciente(String nickname) {
-	Usuario p = users.get(nickname);
-	return p;
-	
+public Usuario obtenerPaciente(String nickname) throws UsuarioNoExisteException {
+	Usuario pac = users.get(nickname);
+	if (pac == null)  {
+		throw new UsuarioNoExisteException();
+	} else {
+		return pac;
+	}
 }
 
 
-public Usuario obtenerMedico(String nickname) {
-	Usuario m = users.get(nickname);
-	return m;
+public Usuario obtenerMedico(String nickname) throws UsuarioNoExisteException{
+	Usuario med = users.get(nickname);
+	if (med == null) {
+		throw new UsuarioNoExisteException();
+	} else {
+		return med;
+	}
 }
 
 public void limpiarInstancia() {
 	instance = null;
 }
+
+public boolean existeNickname (String nickname) {
+	for (Usuario u : users.values()) {
+		if (u.getNickname().equals(nickname)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+
+public boolean existeCorreo(String correo) {
+	 for (Usuario u : users.values()) {
+	      if (u.getCorreo().equals(correo)) {
+	        return true;
+	        }
+	    }
+	 return false;
+}
+
 }

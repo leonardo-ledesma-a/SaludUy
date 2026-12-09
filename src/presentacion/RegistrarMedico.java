@@ -4,14 +4,12 @@ import javax.swing.JInternalFrame;
 
 import excepciones.UsuarioRepetidoException;
 import logica.IControladorUsuario;
+import utilidades.AlmacenImagenes;
 import logica.IControladorEspecialidad;
 import datatypes.Mes;
 
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.io.File;
@@ -39,7 +37,6 @@ import java.awt.event.ActionEvent;
 public class RegistrarMedico extends JInternalFrame{
 	
 	private File archivoFoto;
-	private static final String CARPETA_FOTOS = "src/img";
 	private static final String fotoDefault = "defaultMedico.jpg";
 	
 	private IControladorUsuario controlUsr;
@@ -75,6 +72,8 @@ public class RegistrarMedico extends JInternalFrame{
     private JButton btnSeleccionarFoto;
     private JButton btnAceptar;
     private JButton btnCancelar;
+    
+    private AlmacenImagenes almacen;
 
     	protected void cmdRegistroMedicoActionPerformed(ActionEvent arg0) {
     	
@@ -122,7 +121,7 @@ public class RegistrarMedico extends JInternalFrame{
         
         if (archivoFoto != null) {
 	        try {
-	        nombreFoto = copiarFoto (nickname);}
+	        nombreFoto = copiarFoto ();}
 	        catch (IOException e) {
 	        	JOptionPane.showMessageDialog(null,"Error al subir la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
 				return;
@@ -183,22 +182,10 @@ public class RegistrarMedico extends JInternalFrame{
     	
     	
     	
-    	private String copiarFoto(String nickname) throws IOException {
-    	    if (archivoFoto == null) {
-    	        return null; // la foto es opcional
-    	    }
-    	    String nombre = archivoFoto.getName();
-    	    int punto = nombre.lastIndexOf('.');
-    	    String extension = (punto >= 0) ? nombre.substring(punto) : "";
-
-    	    Path carpeta = Paths.get(CARPETA_FOTOS);
-    	    Files.createDirectories(carpeta); // crea "img" si no existe
-
-    	    String nombreFinal = nickname + extension;
-    	    Files.copy(archivoFoto.toPath(), carpeta.resolve(nombreFinal),
-    	               StandardCopyOption.REPLACE_EXISTING);
-    	    return nombreFinal;
-    	}
+    	private String copiarFoto() throws IOException {
+            byte[] datos = Files.readAllBytes(archivoFoto.toPath());
+            return almacen.guardarImagen(datos, archivoFoto.getName());
+        }
     	
     	
     	
@@ -220,10 +207,11 @@ public class RegistrarMedico extends JInternalFrame{
         archivoFoto = null;
     }
     
-    public RegistrarMedico(IControladorUsuario icu, IControladorEspecialidad ice) {
+    public RegistrarMedico(IControladorUsuario icu, IControladorEspecialidad ice, AlmacenImagenes almacen) {
         // Se inicializa con el controlador de usuarios
         controlUsr = icu;
         controlEsp = ice;
+        this.almacen = almacen;
         
 
         // Propiedades del JInternalFrame como dimensión, posición dentro del frame,

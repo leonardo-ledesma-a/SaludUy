@@ -1,8 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.DTReserva" %>
-<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="servicios.DtReserva" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.time.LocalDate" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 
@@ -39,16 +40,6 @@
 	<% String rol = (sesion == null) ? null : (String) session.getAttribute("rol");%>
 	<% DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy"); %>
 	
-	<!-- Botón para cargar datos de prueba -->
-	<% Boolean datosCargados = (Boolean) Boolean.TRUE.equals(request.getAttribute("datosCargados")); %>
-	<% if (!datosCargados) { %>
-		<div class="m-3 mb-2">
-			<form action="<%= request.getContextPath() %>/cargarDatos" method="post">
-				<button type="submit" class="btn btn-warning btn-sm">Cargar datos de prueba</button>
-			</form>
-    	</div>
-    <% } %>
-	
 	<div class="container-fluid my-5">
   		<div class="row g-4">
   		<!-- Perfil del visitante -->
@@ -57,7 +48,7 @@
 				<!-- Lista de Especialidades para visitantes -->			
 		  		<jsp:include page="listarEspecialidades.jsp" />
 			<% } else { %>
-			<!-- Bloque de Mi Perfil para médicos y pacientes -->
+			<!-- Bloque de Acciones para médicos y pacientes -->
 			<div class="card mb-3">
 				<h2 class="card-header text-center">Acciones</h2>
 				<div class="list-group list-group-flush text-center">
@@ -69,9 +60,10 @@
 					<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
 				<% } else if ("paciente".equals(rol)) { %>
 					<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
-				<% } %>
 				</div>
 			</div>
+			<jsp:include page="listarEspecialidades.jsp" />
+				<% } %>
 			<% } %>
 		</nav>
 		
@@ -98,7 +90,7 @@
 			<% if ("medico".equals(rol)) { %>
 		   		
 		   		<!-- Consultas del médico -->
-			   	<% List<DTConsulta> consultas = (List<DTConsulta>) request.getAttribute("consultas"); %>
+			   	<% List<DtConsulta> consultas = (List<DtConsulta>) request.getAttribute("consultas"); %>
 			   		<div class="card mt-5">
 		   				<h2 class="card-header text-center">Mis Consultas</h2>
 		   				<% if (consultas != null && !consultas.isEmpty()) { %>
@@ -115,13 +107,13 @@
 										</tr>
 									</thead>
 									<tbody>
-									<% for (DTConsulta c : consultas) { %>
+									<% for (DtConsulta c : consultas) { %>
 										<tr>
-											<td><img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="avatar"></td>
+											<td><img src="<%= request.getContextPath() %>/imagen?nombre=<%= c.getImagen() %>" class="avatar"></td>
 											<td><%= c.getNombre() %></td>
-											<td><%= c.getFecha().format(formato) %></td>
+											<td><%= LocalDate.parse(c.getFecha()).format(formato) %></td>
 											<td><%= c.getNumSala() %></td>
-											<td><%= c.getEstadoActual() %></td>
+											<td><%= c.getEstadoActual().value() %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarConsulta?nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="ms-1 text-decoration-none" title="Ver detalle de la consulta"><i class="bi bi-eye"></i></a></td>
 										</tr>
 									<% } %>
@@ -137,7 +129,7 @@
 			<% } else if ("paciente".equals(rol)) { %>
 			
 		   		<!-- Reservas del paciente -->
-		   		<% List<DTReserva> reservas = (List<DTReserva>) request.getAttribute("reservas"); %>
+		   		<% List<DtReserva> reservas = (List<DtReserva>) request.getAttribute("reservas"); %>
 		   			<div class="card mt-5">
 		   				<h2 class="card-header text-center">Mis Reservas</h2>
 		   				<% if (reservas != null && !reservas.isEmpty()) {%>
@@ -146,17 +138,17 @@
 									<thead class="table-light">
 										<tr>
 											<th>Consulta</th>
-											<th>Fecha de Reserva</th>
+											<th>Fecha de Consulta</th>
 											<th>Número de Paciente</th>
 											<th>Costo</th>
 											<th></th>
 										</tr>
 									</thead>
 									<tbody>
-									<% for (DTReserva r : reservas) { %>
+									<% for (DtReserva r : reservas) { %>
 										<tr>
 											<td><%= r.getNombreConsulta() %></td>
-											<td><%= r.getFecha().format(formato) %></td>
+											<td><%= LocalDate.parse(r.getFecha()).format(formato) %></td>
 											<td><%= r.getNroPaciente() %></td>
 											<td>$<%= String.format("%.2f", r.getCosto()) %></td>
 											<td><a href="<%= request.getContextPath() %>/consultarReserva?nombreConsulta=<%= r.getNombreConsulta() %>" class="ms-1 text-decoration-none" title="Ver detalle de la reserva"><i class="bi bi-eye"></i></a></td>

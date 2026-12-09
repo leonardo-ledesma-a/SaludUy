@@ -23,8 +23,8 @@
         		</a>
         		<!-- BARRA DE BUSQUEDA -->
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
-        			<form class="d-flex w-100" style="max-width: 600px;" role="search">
-          			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
+        			<form  action="<%=request.getContextPath() %>/busqueda" method="GET" class="d-flex w-100" style="max-width: 600px;" role="search">
+          			<input type="search" name="query" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
           				<button type="submit" class="btn btn-default" aria-label="Buscar">
             				<i class="bi bi-search"></i>
          	 			</button>
@@ -32,10 +32,10 @@
       			</div>
       			<div class="dropdown text-end">
           			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="<%= request.getContextPath() %>/img/<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
+          				 <img src="<%= request.getContextPath() %>/imagen?nombre=<%= foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
-           				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/perfil?nick=<%=nick%>">Perfil</a></li>
+           				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/perfil?nick=<%= nick%>">Perfil</a></li>
            				<li><hr class="dropdown-divider"></li>
            				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/cerrarSesion">Cerrar Sesión</a></li>
           			</ul>
@@ -56,8 +56,8 @@
         		</a>
         		<!-- BARRA DE BUSQUEDA -->
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
-        			<form class="d-flex w-100" style="max-width: 600px;" role="search">
-          			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
+        			<form  action="<%=request.getContextPath() %>/busqueda" method="GET" class="d-flex w-100" style="max-width: 600px;" role="search">
+          			<input type="search" name="query" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
           				<button type="submit" class="btn btn-default" aria-label="Buscar">
             				<i class="bi bi-search"></i>
          	 			</button>
@@ -65,10 +65,10 @@
       			</div>
       			<div class="dropdown text-end me-2">
           			<a href="#" class="d-block link-light text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-          				 <img src="<%= request.getContextPath() %>/img/<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
+          				 <img src="<%= request.getContextPath() %>/imagen?nombre=<%=foto %>" alt="mdo" width="50" height="50" class="rounded-circle">
        				</a>
       				<ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1" style="">
-           				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/perfil?nick=<%=nick%>">Perfil</a></li>
+           				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/perfil?nick=<%= nick%>">Perfil</a></li>
            				<li><hr class="dropdown-divider"></li>
            				<li><a class="dropdown-item" href="<%= request.getContextPath() %>/cerrarSesion">Cerrar Sesión</a></li>
           			</ul>
@@ -87,8 +87,8 @@
           			<img src="<%= request.getContextPath() %>/img/logo.png" alt="Logo SaludUy" height="50" class="my-n5 me-3">
         		</a>
         		<div class="col-12 col-lg d-flex justify-content-center mb-3 mb-lg-0">
-        			<form class="d-flex w-100" style="max-width: 600px;" role="search">
-          			<input type="search" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
+        			<form  action="<%=request.getContextPath() %>/busqueda" method="GET" class="d-flex w-100" style="max-width: 600px;" role="search">
+          			<input type="search" name="query" class="form-control form-control-dark me-2" placeholder="Buscar..." aria-label="Buscar">
           				<button type="submit" class="btn btn-default" aria-label="Buscar">
             				<i class="bi bi-search"></i>
          	 			</button>

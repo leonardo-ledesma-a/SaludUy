@@ -38,7 +38,7 @@
       						<div class="alert alert-danger"><%= error %></div>
 						<% } %>
  					   	<!-- Mandamos al post -->
- 					   	<form action="<%= request.getContextPath() %>/AltaClinica"
+ 					   	<form action="<%= request.getContextPath() %>/altaClinica"
  					   		method="post" enctype="multipart/form-data">
  					   	<div class="mb-3">
             				<label for="nombreClinica" class="form-label">Nombre de la Clinica</label>
@@ -70,9 +70,8 @@
            					class="form-control" accept=".png, .jpg, .jpeg">
 						</div>
 						<div class="d-flex justify-content-center gap-2">
+							<button type="button" class="btn btn-secondary" onclick="history.back()">Cancelar</button>
     						<button type="submit" class="btn btn-default">Confirmar</button>
-    						<button type="button" class="btn btn-secondary"
-            				onclick="history.back()">Cancelar</button>
 						</div>
 					</form>
 				</div>

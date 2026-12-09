@@ -6,14 +6,15 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
+import servicios.DtConsulta;
+import servicios.DtDetalleConsulta;
+import servicios.DtReserva;
+import servicios.NoExisteDetalleConsultaException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
+
 import java.io.IOException;
 import java.util.Arrays;
-
-import logica.Fabrica;
-import logica.IControladorDiaConsulta;
-import logica.IControladorEspecialidad;
-import datatypes.DTConsulta;
-import datatypes.DTReserva;
 
 /**
  * Servlet implementation class ConsultarReserva
@@ -21,15 +22,11 @@ import datatypes.DTReserva;
 @WebServlet("/consultarReserva")
 public class ConsultarReserva extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorDiaConsulta icdc;
-	private IControladorEspecialidad ice;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public ConsultarReserva() {
-    	icdc = Fabrica.getInstance().getIControladorDiaConsulta();
-        ice = Fabrica.getInstance().getIControladorEspecialidad();
     }
 
 	/**
@@ -38,6 +35,8 @@ public class ConsultarReserva extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession session = request.getSession(false);
 		String rol = (session == null) ? null : (String) session.getAttribute("rol");
+		servicios.Publicador port = config.ClienteWS.getPort();
+
 		
 		String nombreConsulta = (String) request.getParameter("nombreConsulta");
 		if (nombreConsulta == null || nombreConsulta.isBlank()) {
@@ -45,7 +44,7 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
-		DTConsulta consulta = (DTConsulta) icdc.seleccionarConsulta(nombreConsulta);
+		DtConsulta consulta = (DtConsulta) port.seleccionarConsulta(nombreConsulta);
 		
 		if (consulta == null) {
 			response.sendRedirect(request.getContextPath() + "/consultarConsulta");
@@ -59,20 +58,18 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
-		DTReserva reserva = null;
-		
+		DtReserva reserva = null;
+
 		if ("paciente".equals(rol)) {
-			for (DTReserva r : consulta.getReservas()) {
-				if (r.getNicknamePaciente().equals(nickname)) {
-					reserva = r;
-					break;
-				}
+			try {
+				reserva = port.seleccionarReserva(nickname, nombreConsulta);
+			} catch (UsuarioNoExisteException_Exception e) {
+				reserva = null;
 			}
-		}
-		
-		if ("medico".equals(rol)) {
+			
+		} else if ("medico".equals(rol)) {
 			String nicknamePaciente = (String) request.getParameter("nicknamePaciente");
-			for (DTReserva r : consulta.getReservas()) {
+			for (DtReserva r : consulta.getReservas()) {
 				if (r.getNicknamePaciente().equals(nicknamePaciente)) {
 					reserva = r;
 					break;
@@ -85,8 +82,24 @@ public class ConsultarReserva extends HttpServlet {
 			return;
 		}
 		
-		String[] especialidades = (String[]) ice.getNombreEspecialidades();
+		DtDetalleConsulta detalle = null;
+		boolean asistio = false;
+		try {
+			detalle = port.consultarDetalleConsulta(reserva);
+			asistio = detalle.isAsistencia();
+			request.setAttribute("tieneDetalle", true);
+		} catch (NoExisteDetalleConsultaException_Exception e) {
+			request.setAttribute("tieneDetalle", false);
+		} catch (UsuarioNoExisteException_Exception ex) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
+
+		
+		String[] especialidades = (String[]) port.getNombreEspecialidades().getItem().toArray(new String[0]);
 		Arrays.sort(especialidades,  String.CASE_INSENSITIVE_ORDER);
+		request.setAttribute("detalle", detalle);
+		request.setAttribute("asistio", asistio);
 		request.setAttribute("especialidades", especialidades);
 		request.setAttribute("reserva", reserva);
 		request.setAttribute("consulta", consulta);

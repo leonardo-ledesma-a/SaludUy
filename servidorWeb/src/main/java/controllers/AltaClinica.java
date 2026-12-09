@@ -9,38 +9,32 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.http.Part;
 
+import servicios.ClinicaRepetidaException_Exception;
+import servicios.DtMedico;
+import servicios.IOException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.UUID;
 import java.io.IOException;
-import java.util.List;
 import java.io.File;
-
-import logica.IControladorClinica;
-import logica.IControladorUsuario;
-
-import logica.Fabrica;
-import datatypes.DTMedico;
+import java.io.InputStream;
+import java.util.List;
 
 
-import excepciones.ClinicaRepetidaException;
+
 
 /**
  * Servlet implementation class AltaClinica
  */
 @WebServlet("/altaClinica") 
-@MultipartConfig
+@MultipartConfig(maxFileSize = 5 * 1024 * 1024)
 public class AltaClinica extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorClinica icc;
 	
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AltaClinica() {
-        icc = Fabrica.getInstance().getIControladorClinica();
     }
 
 	/**
@@ -49,17 +43,11 @@ public class AltaClinica extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//usamos el doGet para obtener la sesion iniciada y ver si es de un medico
 		HttpSession sesion = request.getSession(false);
-		if (sesion == null) {
+		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+		if (!"medico".equals(rol)) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
-		String nickname = (String) sesion.getAttribute("nickname");
-		IControladorUsuario icu= Fabrica.getInstance().getIControladorUsuario();
-		boolean esMedico= icu.seleccionarUsuario(nickname) instanceof DTMedico;
-		if(!esMedico) {
-			response.sendRedirect(request.getContextPath() + "/inicio");
-			return;
-		} 
 		request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
 	}
 
@@ -69,13 +57,23 @@ public class AltaClinica extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//volvemos a chequear sesion
 		HttpSession sesion = request.getSession(false);
+		servicios.Publicador port = config.ClienteWS.getPort();
 		if (sesion == null) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
 		String nickname = (String) sesion.getAttribute("nickname");
-		IControladorUsuario icu= Fabrica.getInstance().getIControladorUsuario();
-		boolean esMedico= icu.seleccionarUsuario(nickname) instanceof DTMedico;
+		if (nickname == null) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
+		boolean esMedico;
+		try {
+			esMedico = port.seleccionarUsuario(nickname) instanceof DtMedico;
+		} catch (UsuarioNoExisteException_Exception e) {
+			response.sendRedirect(request.getContextPath() + "/inicio");
+			return;
+		}
 		if(!esMedico) {
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
@@ -87,34 +85,53 @@ public class AltaClinica extends HttpServlet {
 		float costoTicketMedicamento= Float.parseFloat(request.getParameter("costoTicketMedicamento"));
 		float costoOrdenConsulta= Float.parseFloat(request.getParameter("costoOrdenConsulta"));
 		String sitioWeb= request.getParameter("sitioWeb");
-		if (sitioWeb != null && sitioWeb.isBlank()) { //por si no tiene sitio web para evitar probelmas con ""
-		    sitioWeb = null;
+		if (sitioWeb != null && sitioWeb.isBlank()) { 
+		    sitioWeb = "";
 		}
+		
 		Part foto = request.getPart("foto");
-		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null;
 		String nombreArchivo = "defaultClinica.jpg";
-		//Si subió foto, la guardo en img/
-		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
-			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
+		
+		//Si subió una foto, la mando al servidor central
+		if (nombreOriginal != null && !nombreOriginal.isBlank()) {
 			
-		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
-	                request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
-	           return;     
-		    }
-		    
-		    nombreArchivo = nombreClinica + extension;
-			String rutaCarpeta = getServletContext().getRealPath("/img");
-		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
-		    
+			int ultimoPunto = nombreOriginal.lastIndexOf(".");
+			if (ultimoPunto <= 0 || ultimoPunto == nombreOriginal.length() - 1) {
+				request.setAttribute("errorFormato", "El archivo no tiene una extensión válida");
+				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+				return;
+			}
+			
+			String extension = nombreOriginal.substring(ultimoPunto).toLowerCase();
+		
+			if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+				request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png");
+				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+				return;
+			}
+			
+			byte[] contenido;
+			
+			try (InputStream input = foto.getInputStream()) {
+				contenido = input.readAllBytes();
+			}
+			
+			try {
+				nombreArchivo = port.guardarImagen(contenido, nombreOriginal);
+			} catch (IOException_Exception e) {
+				request.setAttribute("errorFormato", "No se pudo guardar la imagen");
+				request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
+				return;
+			}
 		}
 		try {
-			icc.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb,nombreArchivo);
+			port.altaClinica(nombreClinica, descripcion, direccion, costoTicketMedicamento, costoOrdenConsulta, sitioWeb, nombreArchivo);
 			sesion.setAttribute("mensaje", "Alta de clínica realizada con éxito");
 			response.sendRedirect(request.getContextPath() + "/inicio");
 			return;
 		}
-		catch (ClinicaRepetidaException e) {
+		catch (ClinicaRepetidaException_Exception e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("/WEB-INF/altaClinica.jsp").forward(request, response);
 		}

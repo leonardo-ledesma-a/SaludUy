@@ -1,8 +1,7 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ page import="java.util.*" %>
-<%@ page import="datatypes.DTDiaConsulta" %>
-<%@ page import="datatypes.DiaSemana" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.util.List" %>
+<%@ page import="servicios.DtDiaConsulta" %>
+<%@ page import="servicios.DiaSemana" %>
 <%@ page import="java.net.URLEncoder" %>
 
 <!DOCTYPE html>
@@ -36,8 +35,8 @@
 	return (v == null) ? "" : v;
 	}
 %>
-}
-<% List<DTDiaConsulta> lista = (List<DTDiaConsulta>) request.getAttribute("diasConsulta"); %>
+
+<% List<DtDiaConsulta> lista = (List<DtDiaConsulta>) request.getAttribute("diasConsulta"); %>
 <% String diaSeleccionado = (String) request.getAttribute("nomDiaConsulta"); %>
 <% if (diaSeleccionado == null) { %>
 	<!-- Me tengo que fijar si vengo de un forward del detalle del día de consulta o de un POST fallido -->
@@ -66,7 +65,7 @@
 <select id="diaConsulta" name="nomDiaConsulta" class="form-select" required>
     <option value="">Seleccione un día de consulta</option>
     <% if (lista != null) {
-        for (DTDiaConsulta dt : lista) { %>
+        for (DtDiaConsulta dt : lista) { %>
             <option value="<%= dt.getNombre() %>" <%= dt.getNombre().equals(diaSeleccionado) ? "selected" : ""%>>
                 <%= dt.getNombre() %>
             </option>
@@ -101,9 +100,9 @@
               </div>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <button type="submit" class="btn btn-default">Dar de alta</button>
-                <% String volver = (diaSeleccionado != null) ? request.getContextPath() + "/consultarDiaConsulta?nombre=" + URLEncoder.encode(diaSeleccionado, "UTF-8") : request.getContextPath() + "/inicio"; %>
+              	<% String volver = (diaSeleccionado != null) ? request.getContextPath() + "/consultarDiaConsulta?nombre=" + URLEncoder.encode(diaSeleccionado, "UTF-8") : request.getContextPath() + "/inicio"; %>
 				<a href="<%= volver %>" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-default">Confirmar</button>
               </div>
             </form>
           </div>

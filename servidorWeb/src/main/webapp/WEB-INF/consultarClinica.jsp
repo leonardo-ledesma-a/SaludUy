@@ -1,12 +1,10 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="datatypes.DTClinica"%>
-<%@ page import="datatypes.DTDiaConsultaDetallado" %>
+<%@ page import="servicios.DtClinica"%>
+<%@ page import="servicios.DtDiaConsultaDetallado" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.net.URLEncoder" %>
 <%-- Llamo al servlet consultarClinica pasando el nombre --%>
-<%
-DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
-%>
+<% DtClinica clinica = (DtClinica) request.getAttribute("infoClinica"); %>
 <!doctype html>
 <html lang="es-UY">
 <head>
@@ -41,10 +39,10 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 				
 				<% String rol = (String) session.getAttribute("rol"); %>
 				<% if (rol == null) { %>
-					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+					<!--  No se le muestra la parte de Acciones al visitante porque no tiene operaciones de dar de alta -->
 				<% } else { %>
 					<div class="card mb-3">
-						<h2 class="card-header text-center">Mi Perfil</h2>
+						<h2 class="card-header text-center">Acciones</h2>
 						<div class="list-group list-group-flush">
 							<% if ("medico".equals(rol)) { %>
 								<a href="<%= request.getContextPath() %>/altaDiaConsulta" class="list-group-item list-group-item-action">Alta de Día de Consulta</a>
@@ -65,20 +63,31 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 			
 			<!-- Detalle de la clínica -->
 			<div class="col-12 col-lg-7">
-				<div class="card shadow-sm p-4 rounded-4">
-					<h2 class="text-center mb-4"><%= clinica.getNombre() %></h2>
-	
-					<div class="row g-4">
-					<div class="col-md-7">
-						</div>
+			  <div class="card shadow-sm p-4 rounded-4">
+				<div class="d-grid align-items-center mb-4" style="grid-template-columns: 1fr auto 1fr;">
+
+    			<div class="text-start">
+       				 <a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary">
+            		 <i class="bi bi-arrow-left"></i> Volver
+       				 </a>
+			    </div>
+    			
+    			<h2 class="mb-0 text-center"><%= clinica.getNombre() %></h2>
+    			
+			    <div></div>
+				</div>
+				
+				<div class="row g-4">
+				<div class="col-md-7">
+					</div>
 						<% if (clinica.getFoto() != null && !clinica.getFoto().isBlank()) { %>
 	    					<div class="col-12 text-center">
 	        					
 	        					<div>
-	            					<img src="<%= request.getContextPath() + "/img/" + clinica.getFoto() %>"
+	            					<img src="<%= request.getContextPath() + "/imagen?nombre=" + clinica.getFoto() %>"
 	                 				class="img-fluid rounded"
 	                 				style="max-height: 300px;"
-	                 				alt="Imagen de la clínica">
+	                 				alt="<%= clinica.getNombre() %>">
 	        					</div>
 	    					</div>
 						<% } %>
@@ -95,7 +104,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 	
 						<div class="col-md-6">
 	    					<label class="form-label fw-bold">Sitio Web</label>
-	    					<p class="form-control-plaintext"><%= clinica.getSitioWeb() %></p>
+	    					<p class="form-control-plaintext"><%= clinica.getSitioWeb() != null ? clinica.getSitioWeb() : "No específicado" %></p>
 						</div>
 	
 						<div class="col-md-6">
@@ -107,11 +116,7 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 							<label class="form-label fw-bold">Costo Consulta</label>
 							<p class="form-control-plaintext">$<%= clinica.getCostoConsulta() %></p>
 					</div>
-					<div class="text-center mt-4">
-						<!-- Botón de volver -->
-						<!--  <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
-						<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
-					</div>
+
 					</div>
 				</div>
 			</div>
@@ -122,15 +127,15 @@ DTClinica clinica = (DTClinica) request.getAttribute("infoClinica");
 						<h2 class="card-header text-center">Días de Consulta</h2>
 						
 						<div class="list-group list-group-flush">
-						<% List<DTDiaConsultaDetallado> dias = (List<DTDiaConsultaDetallado>) request.getAttribute("diasConsulta"); %>
+						<% List<DtDiaConsultaDetallado> dias = (List<DtDiaConsultaDetallado>) request.getAttribute("diasConsulta"); %>
 							<% if (dias != null && !dias.isEmpty()) { %>
-								<% for (DTDiaConsultaDetallado dc : dias) { %>
+								<% for (DtDiaConsultaDetallado dc : dias) { %>
 									<a href="<%= request.getContextPath() %>/consultarDiaConsulta?nombreDia=<%= URLEncoder.encode(dc.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
 										<div class="d-flex align-items-center justify-content-center mx-auto mb-2" style="width:64px; height:64px;">
 											<% if (dc.getImagen() == null || dc.getImagen().isBlank()) { %>
 												<i class="bi bi-clipboard2-pulse text-secondary" style="font-size:4rem;"></i>
 											<% } else { %>
-												<img src="<%= request.getContextPath() %>/img/<%= dc.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= dc.getNombre() %>">
+												<img src="<%= request.getContextPath() %>/imagen?nombre=<%= dc.getImagen() %>" class="rounded" style="width:100%; height:100%; object-fit:cover;" alt="<%= dc.getNombre() %>">
 											<% } %>
 										</div>
 										<div>

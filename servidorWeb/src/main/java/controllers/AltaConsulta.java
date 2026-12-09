@@ -7,24 +7,24 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
 import jakarta.servlet.http.Part;
 
+import servicios.ConsultaRepetidaException_Exception;
+import servicios.DtDiaConsulta;
+import servicios.FechaNoCoincideException_Exception;
+import servicios.IOException_Exception;
+import servicios.MedicoNoTieneEspecialidadException_Exception;
+import servicios.UsuarioNoExisteException_Exception;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
-
-
-import excepciones.ConsultaRepetidaException;
-import excepciones.FechaNoCoincideException;
-import excepciones.MedicoNoTieneEspecialidadException;
-import logica.IControladorDiaConsulta;
-import logica.Fabrica;
-import datatypes.DTDiaConsulta;
 
 import java.util.Comparator;
 import java.util.List;
+
+
 /**
  * Servlet implementation class AltaConsulta
  */
@@ -32,14 +32,12 @@ import java.util.List;
 @WebServlet("/altaConsulta")
 public class AltaConsulta extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private IControladorDiaConsulta icdc;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AltaConsulta() {
         super();
-        icdc = Fabrica.getInstance().getIControladorDiaConsulta();
         // TODO Auto-generated constructor stub
     }
 
@@ -52,6 +50,7 @@ public class AltaConsulta extends HttpServlet {
 
 		HttpSession sesion = request.getSession(false);
 		String nickMedico = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
+		servicios.Publicador port = config.ClienteWS.getPort();
 		
 		String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
 		if (nickMedico == null || !"medico".equals(rol)) {
@@ -59,8 +58,8 @@ public class AltaConsulta extends HttpServlet {
 			return;
 		}
 		
-		List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
-		lista.sort(Comparator.comparing(DTDiaConsulta::getDia)); //Los ordeno en orden semanal
+		List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+		lista.sort(Comparator.comparing(DtDiaConsulta::getDia)); //Los ordeno en orden semanal
 		String nombreDiaURL = request.getParameter("nombreDia");
 		request.setAttribute("diasConsulta", lista);
 		request.setAttribute("nomDiaConsulta", nombreDiaURL);
@@ -75,6 +74,7 @@ public class AltaConsulta extends HttpServlet {
 	    HttpSession sesion = request.getSession(false);
 	    String nickMedico = (sesion == null) ? null : (String) sesion.getAttribute("nickname");
 	    String rol = (sesion == null) ? null : (String) sesion.getAttribute("rol");
+	    servicios.Publicador port = config.ClienteWS.getPort();
 
 	    if (nickMedico == null || !"medico".equals(rol)) {
 	        response.sendRedirect(request.getContextPath() + "/inicio");
@@ -83,41 +83,69 @@ public class AltaConsulta extends HttpServlet {
 
 	    String nombre = request.getParameter("nombreConsulta").trim();
 	    LocalDate fecha = LocalDate.parse(request.getParameter("fecha"));
+	    LocalDate fechaHoy = LocalDate.now();
+	    if (fecha.isBefore(fechaHoy)) {
+	    	request.setAttribute("error", "La fecha no puede ser anterior a la actual");
+	        List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+	        lista.sort(Comparator.comparing(DtDiaConsulta::getDia));
+	        request.setAttribute("diasConsulta", lista);
+	        request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+	        return;
+	    	
+	    };
 	    int nroSala = Integer.parseInt(request.getParameter("numSala"));
 	    int nroDisp = Integer.parseInt(request.getParameter("nroDisp"));
 	    String nomDiaConsulta = request.getParameter("nomDiaConsulta");
 	    
-	    //Obtengo la imagen
-		Part foto = request.getPart("foto");
-		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null ;
+	    Part foto = request.getPart("foto");
+		String nombreOriginal = (foto != null) ? foto.getSubmittedFileName() : null;
 		String nombreArchivo = "defaultConsulta.jpg";
-		//Si subió foto, la guardo en img/
-		if (nombreOriginal != null && !nombreOriginal.isBlank() ) {
-			String extension = nombreOriginal.substring(nombreOriginal.lastIndexOf("."));
+		
+		//Si subió una foto, la mando al servidor central
+		if (nombreOriginal != null && !nombreOriginal.isBlank()) {
 			
-		    if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
-	                request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png." );
-	                request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
-	           return;     
-		    }
-		    
-		    nombreArchivo = nombre + extension;
-			String rutaCarpeta = getServletContext().getRealPath("/img");
-		    foto.write(new File(rutaCarpeta, nombreArchivo).getAbsolutePath());
-		    
+			int ultimoPunto = nombreOriginal.lastIndexOf(".");
+			if (ultimoPunto <= 0 || ultimoPunto == nombreOriginal.length() - 1) {
+				request.setAttribute("errorFormato", "El archivo no tiene una extensión válida");
+				request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+				return;
+			}
+			
+			String extension = nombreOriginal.substring(ultimoPunto).toLowerCase();
+		
+			if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+				request.setAttribute("errorFormato", "El formato debe ser jpg, jpeg o png");
+				request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+				return;
+			}
+			
+			byte[] contenido;
+			
+			try (InputStream input = foto.getInputStream()) {
+				contenido = input.readAllBytes();
+			}
+			
+			try {
+				nombreArchivo = port.guardarImagen(contenido, nombreOriginal);
+			} catch (IOException_Exception e) {
+				request.setAttribute("errorFormato", "No se pudo guardar la imagen");
+				request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+				return;
+			}
 		}
 
 	    try {
-	        icdc.altaConsulta(nombre, fecha, nroSala, nroDisp, nickMedico, nomDiaConsulta, nombreArchivo);
+	    	port.altaConsulta(nombre, fecha.toString(), nroSala, nroDisp, nickMedico, nomDiaConsulta, nombreArchivo);
 	        sesion.setAttribute("mensaje", "Alta de consulta realizada con éxito");
 	        response.sendRedirect(request.getContextPath() + "/inicio");
 	    }
-	    catch (FechaNoCoincideException | MedicoNoTieneEspecialidadException | ConsultaRepetidaException e) {
+	    catch (FechaNoCoincideException_Exception | MedicoNoTieneEspecialidadException_Exception | ConsultaRepetidaException_Exception | UsuarioNoExisteException_Exception e) {
 	        request.setAttribute("error", e.getMessage());
-	        List<DTDiaConsulta> lista = icdc.listarDiasConsultas();
-	        lista.sort(Comparator.comparing(DTDiaConsulta::getDia));
+	        List<DtDiaConsulta> lista = port.listarDiasConsultas().getItem();
+	        lista.sort(Comparator.comparing(DtDiaConsulta::getDia));
 	        request.setAttribute("diasConsulta", lista);
 	        request.getRequestDispatcher("/WEB-INF/altaConsulta.jsp").forward(request, response);
+	        return;
 	    }
 	}
 

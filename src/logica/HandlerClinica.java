@@ -11,7 +11,7 @@ import java.util.Iterator;
 class HandlerClinica{
 
 private	static HandlerClinica instance;
-private	HashMap<String, Clinica> clinicas;
+private	Map<String, Clinica> clinicas;
 
 
 private HandlerClinica() {
@@ -26,10 +26,10 @@ public static HandlerClinica getInstance() {
 
 public List<String> listarNombreClinicas(){
 	
-	Iterator<Map.Entry<String, Clinica>> it = clinicas.entrySet().iterator();
+	Iterator<Map.Entry<String, Clinica>> itr = clinicas.entrySet().iterator();
 	List<String> conjunto = new ArrayList<String>();
-	while (it.hasNext()) {	
-		Map.Entry<String, Clinica> entry = it.next();
+	while (itr.hasNext()) {	
+		Map.Entry<String, Clinica> entry = itr.next();
 		conjunto.add(entry.getKey());
 	};
 return conjunto;
@@ -37,8 +37,8 @@ return conjunto;
 
 public List<DTClinica> listarDTClincas() {
 	List<DTClinica> resultado = new ArrayList<DTClinica>();
-	for (Clinica c : clinicas.values()) {
-		resultado.add(c.getDTClinica());
+	for (Clinica cli : clinicas.values()) {
+		resultado.add(cli.getDTClinica());
 	}
 	return resultado;
 }
@@ -52,7 +52,7 @@ public Clinica getClinica(String nombreClinica) {
 }
 
 public void add(Clinica clinica) {
-	clinicas.put(clinica.getNombre(),clinica);
+	clinicas.put(clinica.getNombre(), clinica);
 }
 
 public void limpiarInstancia() {

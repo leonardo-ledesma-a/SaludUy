@@ -4,6 +4,10 @@
   color: #000;
 }
 
+.btn-detalle {
+  border-color: #14D299;
+  color: #000;
+}
 
 .btn-default:not(.sin-hover):hover {
   background-color: #7EF1D2;
@@ -215,4 +219,25 @@ body {
 input[name="nombre"].campoEdit,
 input[name="apellido"].campoEdit {
   width: 200px !important;
+}
+
+.selectEdit {
+    width: calc(100% + 8px);
+    margin-left: -8px;
+    box-sizing: border-box;
+}
+
+.selectEdit:disabled {
+    background-color: transparent;
+    border: none;
+    appearance: none;
+    padding-left: 0.75rem;
+}
+
+.selectEdit:enabled {
+    background-color: white;
+    border: 1px solid #ced4da;
+    appearance: none;
+    padding-left: 0.75rem;
+    cursor: pointer;
 }

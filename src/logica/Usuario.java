@@ -22,27 +22,37 @@ abstract class Usuario {
 	
 	//getters
 	
-	 public String getNickname() {return this.nickname;}
+	 public String getNickname() {return this.nickname;
+	 }
 	 
-	 public String getNombre() {return this.nombre;}
+	 public String getNombre() {return this.nombre;
+	 }
 	 
-	 public String getApellido() {return this.apellido;}
+	 public String getApellido() {return this.apellido;
+	 }
 	  
-	 public String getCorreo() {return this.correo;}
+	 public String getCorreo() {return this.correo;
+	 }
 	 
-	 public String getContrasena() {return this.contrasena;}
+	 public String getContrasena() {return this.contrasena;
+	 }
 	 
-	 public String getFoto() {return this.foto;}
+	 public String getFoto() {return this.foto;
+	 }
 	
 	//setters
 	 
-	 public void setNombre(String nombre) {this.nombre = nombre;}
+	 public void setNombre(String nombre) {this.nombre = nombre;
+	 }
 
-	 public void setApellido(String apellido) {this.apellido = apellido;}
+	 public void setApellido(String apellido) {this.apellido = apellido;
+	 }
 	 
-	 public void setFoto(String foto) {this.foto = foto;}
+	 public void setFoto(String foto) {this.foto = foto;
+	 }
 	 
-	 public void setContrasena(String contrasena) {this.contrasena = contrasena;}
+	 public void setContrasena(String contrasena) {this.contrasena = contrasena;
+	 }
 	 
 	 //public void setNickname(String nickname) {
 		 	//this.nickname = nickname;

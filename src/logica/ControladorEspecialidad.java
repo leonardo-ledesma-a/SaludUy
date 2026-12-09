@@ -10,28 +10,29 @@ import excepciones.EspecialidadRepetidaException;
 public class ControladorEspecialidad implements IControladorEspecialidad {
 
 	@Override
-	public String [] getNombreEspecialidades () {
-	HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-	return he.listarNombreEspecialidades();	
+	public String [] getNombreEspecialidades(){
+	HandlerEspecialidades hesp = HandlerEspecialidades.getInstance();
+	return hesp.listarNombreEspecialidades();	
 	}
 	
 	@Override
 	public void crearEspecialidad(String nombre, float costo) throws EspecialidadRepetidaException{
-	HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-	if ( he.exists(nombre) ){ throw new EspecialidadRepetidaException();}
+	HandlerEspecialidades hesp = HandlerEspecialidades.getInstance();
+	if ( hesp.exists(nombre) ){ throw new EspecialidadRepetidaException();
+	}
 	Especialidad especialidad = new Especialidad(nombre, costo);
-	he.add(especialidad);
+	hesp.add(especialidad);
 	}
 	
 	@Override
 	public List<DTDiaConsultaDetallado> listarDiasPorEspecialidad(String nombreEspecialidad) {
-		HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-		Especialidad e = he.find(nombreEspecialidad);
-		if (e == null) {
+		HandlerEspecialidades hesp = HandlerEspecialidades.getInstance();
+		Especialidad esp = hesp.find(nombreEspecialidad);
+		if (esp == null) {
 			return new ArrayList<>();
 		}
 		List<DTDiaConsultaDetallado> resultado = new ArrayList<>();
-		for (DiaConsulta d : e.getDiasConsulta().values()) {
+		for (DiaConsulta d : esp.getDiasConsulta().values()) {
 			resultado.add(d.getDTDiaConsultaDetallado());
 		}
 		return resultado;
@@ -39,13 +40,13 @@ public class ControladorEspecialidad implements IControladorEspecialidad {
 	
 	@Override
 	public List<DTConsulta> listarConsultasPorEspecialidad(String nombreEspecialidad) {
-		HandlerEspecialidades he = HandlerEspecialidades.getInstance();
-		Especialidad e = he.find(nombreEspecialidad);
-		if (e == null) {
+		HandlerEspecialidades hesp = HandlerEspecialidades.getInstance();
+		Especialidad esp = hesp.find(nombreEspecialidad);
+		if (esp == null) {
 			return new ArrayList<>();
 		}
 		List<DTConsulta> resultado = new ArrayList<>();
-		for (DiaConsulta d : e.getDiasConsulta().values()) {
+		for (DiaConsulta d : esp.getDiasConsulta().values()) {
 			resultado.addAll(d.getDTConsultasAceptadas());
 		}
 		return resultado;

@@ -2,6 +2,10 @@ package logica;
 
 import datatypes.DTReserva;
 import java.time.LocalDate;
+import datatypes.DTConsulta;
+import datatypes.DTMedicamento;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Reserva {
 	private LocalDate fecha;
@@ -10,16 +14,18 @@ public class Reserva {
 	private boolean usaBeneficio;
 	private Paciente paciente;
 	private Consulta consulta;
+	private DetalleConsulta detalle;
+	private float calificacion;
 
-/*	public LocalDate getFecha() {
+	public LocalDate getFecha() {
 		return this.fecha;
-	};*/
+	}
 
 	public int getNroPaciente() {
 		return this.nroPaciente;
 	}
 
-/*	public float getCosto() {
+	public float getCosto() {
 		return this.costo;
 	}
 
@@ -30,10 +36,10 @@ public class Reserva {
 	public Paciente getPaciente() {
 		return paciente;
 	}
-	
+
 	public Consulta getConsulta() {
 		return consulta;
-	}
+	} 
 
 	public void setFecha(LocalDate fecha) {
 		this.fecha = fecha;
@@ -53,14 +59,14 @@ public class Reserva {
 	
 	public void setPaciente(Paciente paciente) {
 		this.paciente = paciente;
-	}*/
+	}
 	
 	public void setConsulta(Consulta consulta) {
 		this.consulta = consulta;
 	}
-
-	/*public Reserva() {
-	};*/
+	public void setDetalle(DetalleConsulta detalle) {
+		this.detalle= detalle;
+	}
 
 	public Reserva(LocalDate fecha, int nroPaciente, float costo, boolean usaBeneficio, Paciente paciente) {
 		this.fecha = fecha;
@@ -68,17 +74,14 @@ public class Reserva {
 		this.costo = costo;
 		this.usaBeneficio = usaBeneficio; // agrego
 		this.paciente = paciente;
+		calificacion = 0;
+		detalle = null;
 	};
 
-/*	Reserva(Reserva obj) {
-		this.fecha = obj.fecha;
-		this.nroPaciente = obj.nroPaciente;
-		this.costo = obj.costo;
-	};*/
-
 	public DTReserva getDTReserva() {
-		DTReserva DT = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre());
-		return DT;
+		boolean tieneDetalle = detalle != null;
+		DTReserva DTR = new DTReserva(this.fecha, this.nroPaciente, this.costo, this.usaBeneficio, this.paciente.getNickname(), this.consulta.getNombre(), tieneDetalle);
+		return DTR;
 	};
 
 	// public String getNickPaciente() {
@@ -86,7 +89,69 @@ public class Reserva {
 	//} 
 	
 	public String getNombreConsulta() {
-		return (consulta.getNombre());
+		return consulta.getNombre();
+	}
+	
+	public boolean buscarConsulta(String nombreConsulta) {
+		return consulta.getNombre().equals(nombreConsulta);
+	}
+	
+	public DTConsulta seleccionarConsulta() {
+		return consulta.getDTConsulta();
+	}
+	
+	public DTConsulta getConsultaAsistida() {
+		if (detalle != null && detalle.getAsistencia()) {
+			return seleccionarConsulta();
+		}
+		return null;
+	}
+	
+	public boolean yaCalificado() {
+		if (calificacion != 0) {
+			return true;
+		}
+		return false;
+	}
+	
+	public void valorarConsulta(float calificacion) {
+		this.calificacion = calificacion;
+		consulta.valorarConsulta(calificacion);	
 	}
 
+	public DetalleConsulta getDetalleConsulta() {
+		return this.detalle;
+	}
+	
+	public String getNicknamePaciente() {
+		return paciente.getNickname();
+	}
+
+	public void ingresarDetalles(boolean asistio, String motivoConsulta, String diagnostico) {
+		if (detalle == null) {
+			detalle = new DetalleConsulta(asistio, motivoConsulta, diagnostico, this);
+		}
+	}
+	
+	public List<DTMedicamento> getDTMedicamentos(){
+		List<DTMedicamento> listaDTMedicamentos = null;
+		if (this.detalle != null) {
+		listaDTMedicamentos = this.detalle.getDTMedicamentos();
+		}
+		return listaDTMedicamentos;
+	}
+
+	public float getCostoTicket() {
+		return consulta.getCostoTicket();
+	}
+	
+	public boolean solicitarMedicamento(String direccion, LocalDate fecha, int id, int anio) {
+		boolean solicitud = false;
+		if (detalle != null) {
+			solicitud = detalle.solicitarMedicamento(direccion,fecha,id,anio);
+			return solicitud;
+		}
+		return solicitud;
+	}
+	
 };

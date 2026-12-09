@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.DTDiaConsultaDetallado" %>
-<%@ page import="datatypes.DTConsulta" %>
+<%@ page import="servicios.DtDiaConsultaDetallado" %>
+<%@ page import="servicios.DtConsulta" %>
 <%@ page import="java.net.URLEncoder" %>
 
 <!doctype html>
@@ -9,7 +9,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		
-		<% DTDiaConsultaDetallado dia = (DTDiaConsultaDetallado) request.getAttribute("diaConsulta"); %>
+		<% DtDiaConsultaDetallado dia = (DtDiaConsultaDetallado) request.getAttribute("diaConsulta"); %>
 		<title><%= dia.getNombre() %> | SaludUy</title>
 		<link rel="icon" type="image/png" href="<%= request.getContextPath() %>/img/logo.png">
 		
@@ -27,7 +27,7 @@
 					
 				<% String rol = (String) session.getAttribute("rol"); %>
 				<% if (rol == null) { %>
-					<!--  No se le muestra la parte de Mi Perfil al visitante porque no tiene operaciones de dar de alta -->
+					<!--  No se le muestra la parte de Acciones al visitante porque no tiene operaciones de dar de alta -->
 				<% } else { %>
 					<div class="card mb-3">
 						<h2 class="card-header text-center">Acciones</h2>
@@ -38,9 +38,11 @@
 								<a href="<%= request.getContextPath() %>/altaClinica" class="list-group-item list-group-item-action">Alta de Clínica</a>
 								<a href="<%= request.getContextPath() %>/altaEspecialidad" class="list-group-item list-group-item-action">Alta de Especialidad</a>
 								<a href="<%= request.getContextPath() %>/altaBeneficioAnual" class="list-group-item list-group-item-action">Alta de Beneficio Anual</a>
+								
 							<% } else { %>
 								<a href="<%= request.getContextPath() %>/altaReserva" class="list-group-item list-group-item-action">Reserva de Consulta</a>
 							<% } %>
+								
 					</div>
 				</div>
 				<% } %>			
@@ -52,18 +54,26 @@
 				<!-- Columna central con el detalle del día de consulta -->
 				<main class="col-12 col-lg-7">
 					<article class="card mb-3">
-						<div class="card-header text-center position-relative">
+						<div class="card-header d-grid align-items-center" style="grid-template-columns: 1fr auto 1fr;">
+   							<div>
+        						<a href="<%= request.getAttribute("volverA") %>" class="btn btn-secondary p-2">
+            					<i class="bi bi-arrow-left"></i> Volver
+        						</a>
+    						</div>
+
 							<h1><%= dia.getNombre() %></h1>
 							<!-- Botón de reservar -->
-							<% if ("paciente".equals(rol)) { %>
-								<a href="<%= request.getContextPath() %>/altaReserva?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>" class="btn btn-default position-absolute top-50 end-0 translate-middle-y me-4">Reservar</a>
-							<% } %>
-						</div>
+								<div class="text-end">
+									<% if ("paciente".equals(rol)) { %>
+									<a href="<%= request.getContextPath() %>/altaReserva?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>" class="btn btn-default">Reservar</a>
+									<% } %>
+								</div>
+							</div>
 						<div class="d-flex align-items-center justify-content-center mx-auto my-3 rounded overflow-hidden" style="width:200px; height:200px;">
 							<% if (dia.getImagen() == null || dia.getImagen().isBlank()) { %>
 									<i class="bi bi-calendar-week text-secondary " style="font-size:10rem;"></i>
 							<% } else { %>
-								<img src="<%= request.getContextPath() %>/img/<%= dia.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= dia.getNombre() %>">
+								<img src="<%= request.getContextPath() %>/imagen?nombre=<%= dia.getImagen() %>" style="width:100%; height:100%; object-fit: cover" alt="<%= dia.getNombre() %>">
 							<% } %>
 						</div>
 						
@@ -73,7 +83,7 @@
 								<dd class="col-sm-8"><%= dia.getDescripcion() %></dd>
 								
 								<dt class="col-sm-4">Día:</dt>
-								<dd class="col-sm-8"><%= dia.getDia() %></dd>
+								<dd class="col-sm-8"><%= dia.getDia().value() %></dd>
 								
 								<dt class="col-sm-4">Hora de inicio:</dt>
 								<dd class="col-sm-8"><%= dia.getHoraInicio() %></dd>
@@ -93,10 +103,7 @@
 							</dl>
 							
 							<!-- Botón de volver -->
-							<div class="d-grid mt-3">
-						   <!-- <button type="button" class="btn btn-default" onclick="history.back()">Volver</button> -->
-								<a  class="btn btn-default" href="<%=request.getAttribute("volverA")%>">Volver</a>
-							</div>
+
 						</div>
 					</article>
 				</main>
@@ -108,12 +115,12 @@
 						
 						<div class="list-group list-group-flush border-bottom-0">
 							<% if (dia.getConsultas() != null && !dia.getConsultas().isEmpty()) { %>
-								<% for (DTConsulta c : dia.getConsultas()) { %>
+								<% for (DtConsulta c : dia.getConsultas()) { %>
 									<a href="<%= request.getContextPath() %>/consultarConsulta?nombreDia=<%= URLEncoder.encode(dia.getNombre(), "UTF-8") %>&nombreConsulta=<%= URLEncoder.encode(c.getNombre(), "UTF-8") %>" class="list-group-item list-group-item-action text-center">
 										<% if (c.getImagen() == null || c.getImagen().isBlank()) { %>
 											<i class="bi bi-clipboard2-pulse text-secondary d-block mb-2" style="font-size:6rem;"></i>
 										<% } else { %>
-											<img src="<%= request.getContextPath() %>/img/<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
+											<img src="<%= request.getContextPath() %>/imagen?nombre=<%= c.getImagen() %>" class="img-fluid rounded mx-auto d-block mb-2" style="max-height:150px" alt="<%= c.getNombre() %>">
 										<% } %>
 										<span><%= c.getNombre() %></span>
 									</a>

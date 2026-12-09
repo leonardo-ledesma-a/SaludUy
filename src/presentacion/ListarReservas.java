@@ -3,6 +3,7 @@ package presentacion;
 import logica.IControladorUsuario;
 import datatypes.DTReserva;
 import datatypes.DTUsuario;
+import excepciones.UsuarioNoExisteException;
 
 import java.util.List;
 import javax.swing.DefaultListCellRenderer;
@@ -122,7 +123,13 @@ public class ListarReservas extends JInternalFrame {
 	public boolean cargarReservas(DTUsuario paciente) {
 		lblReserva.setText("Reservas de " + paciente.getNickname());
 		modeloLista.removeAllElements();
-		List<DTReserva> reservas = controladorU.listarReservas(paciente.getNickname());
+		List<DTReserva> reservas;
+		try {
+			reservas = controladorU.listarReservas(paciente.getNickname());
+		} catch (UsuarioNoExisteException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
 		if (reservas != null && !reservas.isEmpty()) {
 			modeloLista.addAll(reservas);
 			return true;

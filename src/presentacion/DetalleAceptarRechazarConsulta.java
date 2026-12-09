@@ -19,6 +19,8 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import logica.IControladorDiaConsulta;
+import utilidades.AlmacenImagenes;
+
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -51,9 +53,11 @@ public class DetalleAceptarRechazarConsulta extends JInternalFrame {
 	private IControladorDiaConsulta ICDC;
 	private String nombreDiaActual;
 	private String nombreConsultaActual;
+	private AlmacenImagenes almacen;
 
-	public DetalleAceptarRechazarConsulta(IControladorDiaConsulta icdc) {
-		this.ICDC=icdc;
+	public DetalleAceptarRechazarConsulta(IControladorDiaConsulta icdc, AlmacenImagenes almacen) {
+		this.ICDC = icdc;
+		this.almacen = almacen;
 		setResizable(false);
 		setIconifiable(true);
 		setMaximizable(true);
@@ -235,7 +239,7 @@ public class DetalleAceptarRechazarConsulta extends JInternalFrame {
 		if (detalle.getReservas() != null) {
 			modeloLReservas.addAll(detalle.getReservas());
 		}
-		lblImagen.setIcon(Imagenes.cargar(detalle.getImagen(), "defaultConsulta.jpg", 150, 150));
+		lblImagen.setIcon(Imagenes.cargar(almacen, detalle.getImagen(), "defaultConsulta.jpg", 150, 150));
 		lblImagen.repaint();
 	}
 }

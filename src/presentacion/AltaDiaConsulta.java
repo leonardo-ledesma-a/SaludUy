@@ -16,9 +16,6 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
@@ -28,6 +25,7 @@ import datatypes.DiaSemana;
 import logica.IControladorDiaConsulta;
 import logica.IControladorClinica;
 import logica.IControladorEspecialidad;
+import utilidades.AlmacenImagenes;
 
 import java.time.LocalTime;
 import javax.swing.JOptionPane; //para ventanas emergentes cuando falla algo
@@ -62,8 +60,9 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
     private JButton btnSeleccionarImagen;
     
     private File archivoImagen;
-    private static final String CARPETA_FOTOS = "src/img";
     private static final String IMAGEN_DEFAULT = "defaultDiaConsulta.jpg";
+    
+    private AlmacenImagenes almacen;
     
     //actualizo clinicas q hayan sido dadas de alta durante la ejecucion del programa
     public void cargarClinicas() {
@@ -91,23 +90,16 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         }
     }
     
-    private String copiarImagen(String nombreDia) throws IOException {
-        String nombreOriginal = archivoImagen.getName();
-        int punto = nombreOriginal.lastIndexOf('.');
-        String extension = (punto >= 0) ? nombreOriginal.substring(punto) : "";
-
-        Path carpeta = Paths.get(CARPETA_FOTOS);
-        Files.createDirectories(carpeta);
-
-        String nombreFinal = nombreDia.replaceAll("[^a-zA-Z0-9]", "_") + extension;
-        Files.copy(archivoImagen.toPath(), carpeta.resolve(nombreFinal), StandardCopyOption.REPLACE_EXISTING);
-        return nombreFinal;
+    private String copiarImagen() throws IOException {
+        byte[] datos = Files.readAllBytes(archivoImagen.toPath());
+        return almacen.guardarImagen(datos, archivoImagen.getName());
     }
     
-	public AltaDiaConsulta(IControladorDiaConsulta icdc, IControladorClinica icc, IControladorEspecialidad ice) {
-		this.ICDC=icdc;
-		this.ICC=icc;
-		this.ICE=ice;
+	public AltaDiaConsulta(IControladorDiaConsulta icdc, IControladorClinica icc, IControladorEspecialidad ice, AlmacenImagenes almacen) {
+		this.ICDC = icdc;
+		this.ICC = icc;
+		this.ICE = ice;
+		this.almacen = almacen;
 		
         setTitle("Alta de Día Consulta");
         setIconifiable(true);
@@ -200,14 +192,14 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         btnAceptar.addActionListener(new ActionListener(){
         	  public void actionPerformed(ActionEvent e) {
         		  //obtengo los datos:
-        		  String nombre= textFieldNombre.getText();
-        		  String descripcion= textFieldDescripcion.getText();
-        		  DiaSemana dia= (DiaSemana) comboDia.getSelectedItem();
-        		  String horaInicio= textFieldHoraInicio.getText();
-        		  String especialidad= (String) comboEspecialidad.getSelectedItem();
-        		  String clinica= (String) comboClinica.getSelectedItem();
+        		  String nombre = textFieldNombre.getText();
+        		  String descripcion = textFieldDescripcion.getText();
+        		  DiaSemana dia = (DiaSemana) comboDia.getSelectedItem();
+        		  String horaInicio = textFieldHoraInicio.getText();
+        		  String especialidad = (String) comboEspecialidad.getSelectedItem();
+        		  String clinica = (String) comboClinica.getSelectedItem();
         		  //verifico que no falten datos:
-        		  if(nombre.isEmpty()||descripcion.isEmpty()||horaInicio.isEmpty()||dia==null||especialidad==null||clinica==null) {
+        		  if(nombre.isEmpty() || descripcion.isEmpty() || horaInicio.isEmpty() || dia == null || especialidad == null || clinica == null) {
         			  JOptionPane.showMessageDialog(AltaDiaConsulta.this , "Debe completar todos los campos"); 
         			  return;
         		  }
@@ -225,9 +217,9 @@ public class AltaDiaConsulta extends JInternalFrame  { //se comporta como una ve
         	        String nombreArchivo = IMAGEN_DEFAULT;
         	        if (archivoImagen != null) {
         	            try {
-        	                nombreArchivo = copiarImagen(nombre);
-        	            } catch (IOException ex) {
-        	                JOptionPane.showMessageDialog(AltaDiaConsulta.this, "Error al copiar la imagen.", "Error", JOptionPane.ERROR_MESSAGE);
+        	                nombreArchivo = copiarImagen();
+        	            } catch (IOException | IllegalArgumentException ex) {
+        	                JOptionPane.showMessageDialog(AltaDiaConsulta.this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         	                return;
         	            }
         	        }

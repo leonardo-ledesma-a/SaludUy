@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.util.*" %>
-<%@ page import="datatypes.DiaSemana" %>
+<%@ page import="java.util.List" %>
+<%@ page import="servicios.DiaSemana" %>
 
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -71,9 +71,9 @@
   					<% String diaSeleccionado = valor(request, "diaSemana"); %>
   					<option value="">Seleccione un día</option>
   					<% for(DiaSemana d : DiaSemana.values()) { %>
-  						<option value ="<%= d %>" <%= d.toString().equals(diaSeleccionado) ? "selected" : "" %>><%= d %></option>
+  						<option value ="<%= d.value() %>" <%= d.value().equals(diaSeleccionado) ? "selected" : "" %>><%= d.value() %></option>
   					<% } %>
-  				</select>
+  					</select>
 				</div>
               <div class="mb-3">
                 <label for="horaInicio" class="form-label">Hora de inicio</label>
@@ -115,8 +115,8 @@
               </div>
 
               <div class="d-flex justify-content-center gap-2 mt-4">
-                <button type="submit" class="btn btn-default">Dar de alta</button>
-                <a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+              	<a href="<%= request.getContextPath() %>/inicio" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-default">Confirmar</button>
               </div>
             </form>
           </div>

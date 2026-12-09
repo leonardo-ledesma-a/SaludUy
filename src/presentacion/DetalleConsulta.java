@@ -2,6 +2,7 @@ package presentacion;
 
 import datatypes.DTConsulta;
 import datatypes.DTReserva;
+import utilidades.AlmacenImagenes;
 
 import java.time.format.DateTimeFormatter;
 
@@ -48,8 +49,11 @@ public class DetalleConsulta extends JInternalFrame {
 	private JList<DTReserva> listaReservas;
 	private DefaultListModel<DTReserva> modeloLReservas;
 	private DetalleReserva ventanaReserva;
+	private AlmacenImagenes almacen;
 
-	public DetalleConsulta() {
+	public DetalleConsulta(AlmacenImagenes almacen) {
+		this.almacen = almacen;
+		
 		setResizable(false);
 		setIconifiable(true);
 		setMaximizable(true);
@@ -215,7 +219,7 @@ public class DetalleConsulta extends JInternalFrame {
 		if (detalle.getReservas() != null) {
 			modeloLReservas.addAll(detalle.getReservas());
 		}
-		lblImagen.setIcon(Imagenes.cargar(detalle.getImagen(), "defaultConsulta.jpg", 150, 150));
+		lblImagen.setIcon(Imagenes.cargar(almacen, detalle.getImagen(), "defaultConsulta.jpg", 150, 150));
 		lblImagen.repaint();
 	}
 }

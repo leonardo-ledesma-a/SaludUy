@@ -68,6 +68,7 @@ String error = (String) request.getAttribute("error");
                     <input name="nickname" id="nickname" type="text" class="form-control" value ="<%=nickname%>" placeholder="Nickname" required>
                     <label for="nickname" class="form-label">Nickname</label>
                   </div>
+                     <div id="msgNickname" class="form-text text-end"></div>
                 </div>
 
                 <div class="col-md-6">
@@ -75,6 +76,7 @@ String error = (String) request.getAttribute("error");
                     <input name="correo" id="correo" type="email" class="form-control" value="<%=correo%>" placeholder="Correo" required>
                     <label for="correo" class="form-label">Correo</label>
                   </div>  
+                    <div id="msgCorreo" class="form-text text-end"></div>
                 </div>
 
                 <div class="col-md-6">
@@ -198,6 +200,11 @@ String error = (String) request.getAttribute("error");
 <!-- ESTO ES PARA JAVASCRIPT, DEJAR ABAJO DEL TODO EN BODY -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 		<script src="<%= request.getContextPath() %>/js/validaciones.js"></script>
+		<script>
+		    const urlServlet = "<%= request.getContextPath() %>/validacionNicknameCorreo";
+		    verificarDisponibilidad("nickname", "msgNickname", "nickname", urlServlet);
+		    verificarDisponibilidad("correo", "msgCorreo", "correo", urlServlet);
+		</script>
 </body>
 
 </html>
